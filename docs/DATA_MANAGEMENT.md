@@ -29,14 +29,19 @@ The local pipeline is:
    after interruption earlier accepted items remain durable; rerunning is
    idempotent.
 
-ZIP files are read without extraction. Absolute paths, traversal members,
-symbolic links, files larger than 16 MiB, and archives larger than 256 MiB are
-rejected. Files are limited to `.dat` entries in directory and ZIP providers.
-The directory provider is non-recursive unless `--recursive` is supplied.
+ZIP files are read without extraction. The archive byte size is capped at
+256 MiB; its central directory is preflighted before `ZipFile` materializes
+member objects and is capped at 16 MiB and 10,000 members. Total declared
+uncompressed content is capped at 512 MiB and each member at 16 MiB. Absolute
+paths, POSIX/Windows traversal paths, symbolic links, unsupported non-DAT
+members, malformed archives, and unsupported compression are reported as
+rejections. Directories are not traversed in ZIPs. Directory traversal is
+non-recursive unless `--recursive` is supplied.
 
 `--dry-run` and `validate` parse and check inputs without creating or changing
-the database. Dry runs compare geometry IDs with an existing database when one
-is present. They do not create a durable import session.
+the database. Dry runs use the same source fingerprint function and effective
+provenance metadata as storage, so expected source-record counts match an
+actual import. They do not create a durable import session.
 
 ## Provenance and source permissions
 
@@ -59,14 +64,29 @@ or uniform chordwise spacing, a configurable number of points, and open or
 closed trailing edges. It uses the standard four-digit thickness polynomial
 and piecewise parabolic mean-line equations documented in
 [`airfoil-database.md`](airfoil-database.md). To preserve the Phase 2A
-x-aligned chord convention, sampled thickness is applied as a vertical
-ordinate offset from the mean line; it is not offset along the local mean-line
-normal. Generated coordinates are labeled as analytical, not measured.
+x-aligned chord convention while preserving the standard NACA profile, the
+generator computes local slope `dyc/dx` and `theta = atan(dyc/dx)`, then uses:
+
+```text
+x_upper = x - yt sin(theta)    y_upper = yc + yt cos(theta)
+x_lower = x + yt sin(theta)    y_lower = yc - yt cos(theta)
+```
+
+Normal offsets can put the upper/lower leading-edge-near samples just outside
+the nominal x/c interval. A finite-gap open trailing edge can also have
+different upper and lower endpoint x coordinates. The parser normalizes from
+the shared leading-edge point to mean trailing-edge x and preserves these
+sample coordinates instead of snapping them to chord limits. Geometry metrics
+are evaluated over `[0, 1]`. References: NACA Report 460 (1933) and Abbott and
+von Doenhoff, *Theory of Wing Sections*, Chapter 4. Generated coordinates are
+labeled analytical, not measured. Generator provenance version is
+`naca-four-digit-generator-2`.
 
 Nominal NACA parameters describe the continuous equations. Database maximum
 thickness and camber are computed from the finite sampled coordinates with
-piecewise-linear interpolation over the union of sample x positions; those
-reported values and locations can differ slightly from nominal parameters.
+piecewise-linear interpolation over the union of sample x positions in
+`[0, 1]`, including interval endpoints; those reported values and locations can
+differ slightly from nominal parameters.
 No aerodynamic coefficients or predictions are generated.
 
 ## Database schema and recovery

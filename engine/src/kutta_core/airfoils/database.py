@@ -197,6 +197,38 @@ def _source_fingerprint(
     ).hexdigest()
 
 
+def source_fingerprint(
+    *,
+    name: str,
+    coordinate_format: str,
+    raw_coordinates: tuple[tuple[float, float], ...],
+    source_name: str | None,
+    source_reference: str | None,
+    source_identifier: str | None,
+    attribution: str | None,
+    license_name: str | None,
+    provider_id: str,
+    original_filename: str | None,
+    file_checksum: str | None,
+    dataset_version: str | None,
+) -> str:
+    """Build the exact fingerprint used to identify a stored source record."""
+    return _source_fingerprint(
+        name,
+        coordinate_format,
+        _raw_hash(raw_coordinates),
+        source_name,
+        source_reference,
+        source_identifier,
+        attribution,
+        license_name,
+        provider_id,
+        original_filename,
+        file_checksum,
+        dataset_version,
+    )
+
+
 def _create_v1(connection: sqlite3.Connection) -> None:
     for statement in _V1_SCHEMA:
         connection.execute(statement)
@@ -454,19 +486,19 @@ def _store_source(
         (airfoil_id, name),
     ).fetchone()
     raw_digest = _raw_hash(raw_coordinates)
-    fingerprint = _source_fingerprint(
-        name,
-        coordinate_format,
-        raw_digest,
-        source_name,
-        source_reference,
-        source_identifier,
-        attribution,
-        license_name,
-        provider_id,
-        original_filename,
-        file_checksum,
-        dataset_version,
+    fingerprint = source_fingerprint(
+        name=name,
+        coordinate_format=coordinate_format,
+        raw_coordinates=raw_coordinates,
+        source_name=source_name,
+        source_reference=source_reference,
+        source_identifier=source_identifier,
+        attribution=attribution,
+        license_name=license_name,
+        provider_id=provider_id,
+        original_filename=original_filename,
+        file_checksum=file_checksum,
+        dataset_version=dataset_version,
     )
     existing = connection.execute(
         """

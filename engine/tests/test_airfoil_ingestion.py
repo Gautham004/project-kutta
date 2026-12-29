@@ -1,9 +1,12 @@
 import hashlib
 import json
+import math
 import zipfile
+from dataclasses import replace
 
 import pytest
 
+from kutta_core.airfoils import providers as airfoil_providers
 from kutta_core.airfoils.database import (
     SCHEMA_VERSION,
     connect,
@@ -16,6 +19,7 @@ from kutta_core.airfoils.ingestion import import_provider, validate_provider
 from kutta_core.airfoils.manifest import build_manifest
 from kutta_core.airfoils.naca import (
     generate_naca_dat,
+    naca_source_record,
     parse_naca_designation,
 )
 from kutta_core.airfoils.providers import (
@@ -108,6 +112,119 @@ def test_zip_import_rejects_traversal_without_extracting(tmp_path):
     assert not (tmp_path.parent / "outside.dat").exists()
 
 
+def test_zip_import_enforces_member_total_size_and_file_count_limits(
+    tmp_path, monkeypatch
+):
+    oversized_archive = tmp_path / "oversized.zip"
+    with zipfile.ZipFile(oversized_archive, "w") as archive:
+        archive.writestr("a.dat", b"123456789")
+    member_limited = LocalZipProvider(oversized_archive)
+    member_limited.max_member_size = 8
+    member_result = list(member_limited.records())
+    assert "exceeds 8 byte limit" in member_result[0].acquisition_error
+
+    total_archive = tmp_path / "total.zip"
+    with zipfile.ZipFile(total_archive, "w") as archive:
+        archive.writestr("a.dat", b"1234567")
+        archive.writestr("b.dat", b"1234567")
+    total_limited = LocalZipProvider(total_archive)
+    total_limited.max_total_uncompressed_size = 12
+    total_result = list(total_limited.records())
+    assert "12 byte total uncompressed" in total_result[0].acquisition_error
+
+    count_archive = tmp_path / "count.zip"
+    with zipfile.ZipFile(count_archive, "w") as archive:
+        for index in range(3):
+            archive.writestr(f"{index}.dat", VALID)
+    count_limited = LocalZipProvider(count_archive)
+    count_limited.max_member_count = 2
+    monkeypatch.setattr(
+        airfoil_providers.zipfile,
+        "ZipFile",
+        lambda *_args, **_kwargs: pytest.fail(
+            "member-count limit must run before ZipFile materializes entries"
+        ),
+    )
+    count_result = list(count_limited.records())
+    assert "more than 2 members" in count_result[0].acquisition_error
+
+
+def test_zip_import_enforces_central_directory_limit_before_member_read(tmp_path):
+    archive_path = tmp_path / "central-directory.zip"
+    with zipfile.ZipFile(archive_path, "w") as archive:
+        archive.writestr("section.dat", VALID)
+    provider = LocalZipProvider(archive_path)
+    provider.max_central_directory_size = 1
+
+    result = list(provider.records())
+
+    assert len(result) == 1
+    assert "central directory exceeds 1 byte limit" in result[0].acquisition_error
+
+
+def test_zip_import_reports_unsupported_members_and_rejects_symlinks(tmp_path):
+    archive_path = tmp_path / "unsupported.zip"
+    link = zipfile.ZipInfo("link.dat")
+    link.external_attr = 0o120777 << 16
+    with zipfile.ZipFile(archive_path, "w") as archive:
+        archive.writestr("notes.txt", "not a coordinate format")
+        archive.writestr(link, "target.dat")
+
+    report = import_provider(
+        tmp_path / "airfoils.sqlite3", LocalZipProvider(archive_path)
+    )
+
+    assert report["rejected"] == 2
+    assert {item["reason"] for item in report["items"]} == {
+        "unsupported archive member type; expected .dat",
+        "symbolic links are not accepted in ZIP archives",
+    }
+
+
+def test_zip_import_reports_corrupted_members(tmp_path):
+    archive_path = tmp_path / "corrupted.zip"
+    with zipfile.ZipFile(archive_path, "w", compression=zipfile.ZIP_STORED) as archive:
+        archive.writestr("corrupted.dat", VALID)
+    archive_bytes = bytearray(archive_path.read_bytes())
+    payload_start = archive_bytes.index(b"PK\x03\x04") + 30
+    filename_length = int.from_bytes(
+        archive_bytes[payload_start - 4 : payload_start - 2], "little"
+    )
+    extra_length = int.from_bytes(
+        archive_bytes[payload_start - 2 : payload_start], "little"
+    )
+    archive_bytes[payload_start + filename_length + extra_length + 5] ^= 0x01
+    archive_path.write_bytes(archive_bytes)
+
+    report = import_provider(
+        tmp_path / "airfoils.sqlite3", LocalZipProvider(archive_path)
+    )
+
+    assert report["rejected"] == 1
+    assert "cannot read archive member" in report["items"][0]["reason"]
+
+
+def test_zip_import_reports_unsupported_compression_method(tmp_path):
+    archive_path = tmp_path / "unsupported-compression.zip"
+    with zipfile.ZipFile(archive_path, "w", compression=zipfile.ZIP_STORED) as archive:
+        archive.writestr("section.dat", VALID)
+    archive_bytes = bytearray(archive_path.read_bytes())
+    local_header = archive_bytes.index(b"PK\x03\x04")
+    central_header = archive_bytes.index(b"PK\x01\x02")
+    archive_bytes[local_header + 8 : local_header + 10] = (99).to_bytes(2, "little")
+    archive_bytes[central_header + 10 : central_header + 12] = (99).to_bytes(
+        2, "little"
+    )
+    archive_path.write_bytes(archive_bytes)
+
+    report = import_provider(
+        tmp_path / "airfoils.sqlite3", LocalZipProvider(archive_path)
+    )
+
+    assert report["rejected"] == 1
+    assert "cannot read archive member" in report["items"][0]["reason"]
+
+
 def test_repeated_imports_are_idempotent_and_keep_distinct_source_records(tmp_path):
     source = tmp_path / "section.dat"
     source.write_text(VALID, encoding="utf-8")
@@ -176,6 +293,113 @@ def test_provider_checksum_mismatch_is_rejected_in_real_and_dry_run_imports(tmp_
     assert database_stats(database)["geometries"] == 0
 
 
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [
+        ("attribution", "Updated attribution"),
+        ("license_name", "MIT"),
+        ("source_reference", "https://example.invalid/reference"),
+        ("source_identifier", "catalog-id-2"),
+        ("display_name", "Alternate designation"),
+        ("dataset_version", "naca-fixture-v2"),
+    ],
+)
+def test_dry_run_uses_actual_source_fingerprint_for_metadata_overrides(
+    tmp_path, field, value
+):
+    class Provider:
+        provider_id = "analytical-naca"
+        dataset_version = "naca-four-digit-generator-2"
+
+        def __init__(self, record):
+            self.record = record
+
+        def records(self):
+            yield self.record
+
+    database = tmp_path / f"{field}.sqlite3"
+    record = naca_source_record("2412", points=51)
+    provider = Provider(record)
+    import_provider(database, provider)
+    options = {field: value}
+    before_bytes = database.read_bytes()
+    before_mtime = database.stat().st_mtime_ns
+
+    dry_run = import_provider(database, provider, dry_run=True, **options)
+
+    assert dry_run["new_sources"] == 1
+    assert database.read_bytes() == before_bytes
+    assert database.stat().st_mtime_ns == before_mtime
+    actual = import_provider(database, provider, **options)
+
+    assert actual["new_sources"] == 1
+    assert actual["duplicates"] == 1
+    assert database_stats(database)["source_records"] == 2
+
+
+@pytest.mark.parametrize("changed", ["coordinate_format", "original_filename"])
+def test_dry_run_matches_actual_source_fingerprint_for_file_metadata(tmp_path, changed):
+    class Provider:
+        provider_id = "analytical-naca"
+        dataset_version = "naca-four-digit-generator-2"
+
+        def __init__(self, record):
+            self.record = record
+
+        def records(self):
+            yield self.record
+
+    initial = naca_source_record("2412", points=51)
+    database = tmp_path / f"{changed}.sqlite3"
+    import_provider(database, Provider(initial))
+
+    if changed == "original_filename":
+        replacement = replace(initial, original_filename="NACA2412 alternate.dat")
+    else:
+        parsed = parse_dat(initial.raw_content.decode())
+        upper = parsed.upper_surface
+        lower = parsed.lower_surface
+        rows = [parsed.name, f"{len(upper)} {len(lower)}"]
+        rows.extend(f"{x:.12f} {y:.12f}" for x, y in upper)
+        rows.extend(f"{x:.12f} {y:.12f}" for x, y in lower)
+        raw = ("\n".join(rows) + "\n").encode()
+        replacement = replace(
+            initial,
+            raw_content=raw,
+            checksum=hashlib.sha256(raw).hexdigest(),
+            coordinate_format="lednicer",
+        )
+    provider = Provider(replacement)
+
+    dry_run = import_provider(database, provider, dry_run=True)
+    actual = import_provider(database, provider)
+
+    assert dry_run["new_sources"] == 1
+    assert actual["new_sources"] == 1
+    assert actual["duplicates"] == 1
+
+
+def test_repeated_dry_run_reports_no_new_source_and_does_not_create_database(tmp_path):
+    provider = type(
+        "Provider",
+        (),
+        {
+            "provider_id": "analytical-naca",
+            "dataset_version": "naca-four-digit-generator-2",
+            "records": lambda self: iter([naca_source_record("2412", points=51)]),
+        },
+    )()
+    database = tmp_path / "dry-run.sqlite3"
+
+    absent = import_provider(database, provider, dry_run=True)
+    import_provider(database, provider)
+    present = import_provider(database, provider, dry_run=True)
+
+    assert absent["new_sources"] == 1
+    assert present["new_sources"] == 0
+    assert present["duplicates"] == 1
+
+
 def test_cli_supports_import_validate_sources_and_manifest(tmp_path, capsys):
     directory = tmp_path / "inputs"
     directory.mkdir()
@@ -235,11 +459,109 @@ def test_naca_nominal_parameters_geometry_and_edge_conventions():
     assert geometry.max_thickness == pytest.approx(0.12, abs=0.001)
     assert geometry.max_camber == pytest.approx(0.02, abs=0.001)
     assert geometry.max_camber_x == pytest.approx(0.4, abs=0.01)
-    assert geometry.upper_surface[0][0] == pytest.approx(0.0)
-    assert geometry.lower_surface[0][0] == pytest.approx(0.0)
-    assert geometry.upper_surface[-1][1] == pytest.approx(0.0, abs=1e-10)
-    assert geometry.lower_surface[-1][1] == pytest.approx(0.0, abs=1e-10)
+    for surface in (geometry.upper_surface, geometry.lower_surface):
+        assert any(
+            x == pytest.approx(0.0) and y == pytest.approx(0.0) for x, y in surface
+        )
     assert open_geometry.upper_surface[-1][1] - open_geometry.lower_surface[-1][1] > 0
+
+
+@pytest.mark.parametrize(
+    ("designation", "m", "p", "thickness"),
+    [("0012", 0.0, 0.0, 0.12), ("2412", 0.02, 0.4, 0.12), ("4412", 0.04, 0.4, 0.12)],
+)
+@pytest.mark.parametrize("spacing", ["uniform", "cosine"])
+def test_naca_coordinates_match_independent_reference_equations(
+    designation, m, p, thickness, spacing
+):
+    point_count = 41
+    edge_coefficient = -0.1036
+    chordwise = [
+        (index / (point_count - 1))
+        if spacing == "uniform"
+        else (1 - math.cos(math.pi * index / (point_count - 1))) / 2
+        for index in range(point_count)
+    ]
+
+    def reference_surface(x):
+        yt = (
+            5
+            * thickness
+            * (
+                0.2969 * x**0.5
+                - 0.1260 * x
+                - 0.3516 * x**2
+                + 0.2843 * x**3
+                + edge_coefficient * x**4
+            )
+        )
+        if m == 0:
+            yc, slope = 0.0, 0.0
+        elif x < p:
+            yc = m / p**2 * (2 * p * x - x**2)
+            slope = 2 * m / p**2 * (p - x)
+        else:
+            yc = m / (1 - p) ** 2 * (1 - 2 * p + 2 * p * x - x**2)
+            slope = 2 * m / (1 - p) ** 2 * (p - x)
+        angle = math.atan(slope)
+        return (
+            (x - yt * math.sin(angle), yc + yt * math.cos(angle)),
+            (x + yt * math.sin(angle), yc - yt * math.cos(angle)),
+        )
+
+    expected = [reference_surface(x)[0] for x in reversed(chordwise)]
+    expected.extend(reference_surface(x)[1] for x in chordwise[1:])
+    generated = [
+        tuple(map(float, line.split()))
+        for line in generate_naca_dat(
+            designation, points=point_count, spacing=spacing, trailing_edge="closed"
+        ).splitlines()[1:]
+    ]
+
+    assert len(generated) == len(expected)
+    for actual, reference in zip(generated, expected, strict=True):
+        assert actual == pytest.approx(reference, abs=5e-12)
+    assert parse_dat(
+        generate_naca_dat(
+            designation, points=point_count, spacing=spacing, trailing_edge="closed"
+        )
+    )
+
+
+@pytest.mark.parametrize(
+    ("designation", "upper", "lower"),
+    [
+        ("0012", (0.25, 0.0594075), (0.25, -0.0594075)),
+        (
+            "2412",
+            (0.247773783509, 0.076553273105),
+            (0.252226216491, -0.042178273105),
+        ),
+        (
+            "4412",
+            (0.245556916150, 0.093616118002),
+            (0.254443083850, -0.024866118002),
+        ),
+    ],
+)
+def test_naca_reference_coordinates_at_quarter_chord(designation, upper, lower):
+    rows = generate_naca_dat(
+        designation, points=5, spacing="uniform", trailing_edge="closed"
+    ).splitlines()[1:]
+    coordinates = [tuple(map(float, row.split())) for row in rows]
+
+    assert coordinates[3] == pytest.approx(upper, abs=5e-12)
+    assert coordinates[5] == pytest.approx(lower, abs=5e-12)
+
+
+def test_open_trailing_edge_preserves_normal_offset_endpoints_and_generator_version():
+    record = naca_source_record("2412", points=101, trailing_edge="open")
+    geometry = parse_dat(record.raw_content.decode())
+
+    assert record.dataset_version == "naca-four-digit-generator-2"
+    assert geometry.upper_surface[-1][0] > 1
+    assert geometry.lower_surface[-1][0] < 1
+    assert geometry.upper_surface[-1][1] > geometry.lower_surface[-1][1]
 
 
 @pytest.mark.parametrize(
@@ -324,7 +646,7 @@ def test_analytical_naca_cli_import_is_tagged_as_generated(tmp_path, capsys):
     record = get_airfoil(database, report["items"][0]["airfoil_id"])
     assert record["sources"][0]["provider_id"] == "analytical-naca"
     assert record["sources"][0]["attribution"] == "Generated locally by Project Kutta"
-    assert record["sources"][0]["dataset_version"] == "naca-four-digit-generator-1"
+    assert record["sources"][0]["dataset_version"] == "naca-four-digit-generator-2"
 
 
 def test_interrupted_import_keeps_completed_items_and_marks_session_failed(tmp_path):

@@ -14,9 +14,10 @@ from kutta_core.airfoils.database import (
     _now,
     connect,
     create_import_session,
+    source_fingerprint,
     store_geometry,
 )
-from kutta_core.airfoils.geometry import parse_dat
+from kutta_core.airfoils.geometry import AirfoilGeometry, parse_dat
 from kutta_core.airfoils.providers import SourceProvider, SourceRecord
 
 ProgressCallback = Callable[[int, str], None]
@@ -39,7 +40,17 @@ def import_provider(
     """Validate and store a provider's records, isolating individual failures."""
     if dry_run:
         return _dry_run(
-            database, provider, provider.records(), progress, dataset_version
+            database,
+            provider,
+            provider.records(),
+            progress,
+            dataset_version,
+            source_name=source_name,
+            attribution=attribution,
+            license_name=license_name,
+            display_name=display_name,
+            source_reference=source_reference,
+            source_identifier=source_identifier,
         )
 
     report: dict[str, Any] = {
@@ -183,16 +194,22 @@ def _process_record(
         )
         return result
 
-    reference = source_reference or record.source_reference
+    details = _source_details(
+        geometry,
+        record,
+        source_name=source_name,
+        attribution=attribution,
+        license_name=license_name,
+        dataset_version=dataset_version,
+        display_name=display_name,
+        source_reference=source_reference,
+        source_identifier=source_identifier,
+    )
+    reference = details["source_reference"]
     airfoil_id, duplicate, source_id = store_geometry(
         connection,
         geometry,
-        name=display_name or record.designation or geometry.name,
-        source_name=source_name or record.provider_id,
-        source_reference=reference,
-        source_identifier=source_identifier or record.original_filename,
-        attribution=attribution or record.attribution,
-        license_name=license_name or record.license_name,
+        **details,
         provider_id=record.provider_id,
         original_filename=record.original_filename,
         raw_content=raw_text,
@@ -203,7 +220,6 @@ def _process_record(
         ),
         acquired_at=record.acquired_at or _now(),
         file_checksum=record.checksum,
-        dataset_version=dataset_version or record.dataset_version,
         import_session_id=session_id,
     )
     if source_id is not None:
@@ -233,11 +249,34 @@ def _process_record(
         "original_filename": record.original_filename,
         "status": "accepted",
         "reason": None,
-        "name": display_name or record.designation or geometry.name,
+        "name": details["name"],
         "geometry_id": geometry.geometry_id,
         "airfoil_id": airfoil_id,
         "source_id": source_id,
         "duplicate": duplicate,
+    }
+
+
+def _source_details(
+    geometry: AirfoilGeometry,
+    record: SourceRecord,
+    *,
+    source_name: str | None,
+    attribution: str | None,
+    license_name: str | None,
+    dataset_version: str | None,
+    display_name: str | None,
+    source_reference: str | None,
+    source_identifier: str | None,
+) -> dict[str, str | None]:
+    return {
+        "name": display_name or record.designation or geometry.name,
+        "source_name": source_name or record.provider_id,
+        "source_reference": source_reference or record.source_reference,
+        "source_identifier": source_identifier or record.original_filename,
+        "attribution": attribution or record.attribution,
+        "license_name": license_name or record.license_name,
+        "dataset_version": dataset_version or record.dataset_version,
     }
 
 
@@ -247,11 +286,16 @@ def _dry_run(
     records: Iterable[SourceRecord],
     progress: ProgressCallback | None,
     dataset_version: str | None = None,
+    *,
+    source_name: str | None = None,
+    attribution: str | None = None,
+    license_name: str | None = None,
+    display_name: str | None = None,
+    source_reference: str | None = None,
+    source_identifier: str | None = None,
 ) -> dict[str, Any]:
     existing_geometry_ids: set[str] = set()
-    existing_source_keys: set[tuple[str, str, str | None, str | None, str | None]] = (
-        set()
-    )
+    existing_source_keys: set[tuple[str, str]] = set()
     database_path = Path(database)
     if database_path.exists():
         uri = f"{database_path.resolve().as_uri()}?mode=ro"
@@ -260,11 +304,10 @@ def _dry_run(
                 row[0] for row in connection.execute("SELECT geometry_id FROM airfoils")
             }
             existing_source_keys = {
-                (row[0], row[1], row[2], row[3], row[4])
+                (row[0], row[1])
                 for row in connection.execute(
                     """
-                    SELECT f.geometry_id, s.provider_id, s.file_checksum,
-                           s.original_filename, s.dataset_version
+                    SELECT f.geometry_id, s.source_fingerprint
                     FROM airfoil_sources s JOIN airfoils f ON f.id = s.airfoil_id
                     """
                 )
@@ -284,7 +327,7 @@ def _dry_run(
         "items": [],
     }
     seen_geometry_ids: set[str] = set()
-    seen_source_keys: set[tuple[str, str, str | None, str | None, str | None]] = set()
+    seen_source_keys: set[tuple[str, str]] = set()
     for index, record in enumerate(records):
         error = record.acquisition_error
         geometry_id = None
@@ -298,24 +341,46 @@ def _dry_run(
                 text = record.raw_content.decode("utf-8").removeprefix("\ufeff")
                 geometry = parse_dat(text, record.coordinate_format)
                 geometry_id = geometry.geometry_id
+                details = _source_details(
+                    geometry,
+                    record,
+                    source_name=source_name,
+                    attribution=attribution,
+                    license_name=license_name,
+                    dataset_version=dataset_version,
+                    display_name=display_name,
+                    source_reference=source_reference,
+                    source_identifier=source_identifier,
+                )
+                fingerprint = source_fingerprint(
+                    name=details["name"] or geometry.name,
+                    coordinate_format=geometry.format,
+                    raw_coordinates=geometry.raw_coordinates,
+                    source_name=details["source_name"],
+                    source_reference=details["source_reference"],
+                    source_identifier=details["source_identifier"],
+                    attribution=details["attribution"],
+                    license_name=details["license_name"],
+                    provider_id=record.provider_id,
+                    original_filename=record.original_filename,
+                    file_checksum=record.checksum,
+                    dataset_version=details["dataset_version"],
+                )
                 duplicate = (
                     geometry_id in existing_geometry_ids
                     or geometry_id in seen_geometry_ids
                 )
                 seen_geometry_ids.add(geometry_id)
+                source_key = (geometry_id, fingerprint)
             except ValueError as exception:
                 error = str(exception)
+                source_key = ("", "")
+        else:
+            source_key = ("", "")
         status = "rejected" if error else "accepted"
         report["files_processed"] += 1
         report[status] += 1
         report["duplicates"] += int(status == "accepted" and duplicate)
-        source_key = (
-            geometry_id or "",
-            record.provider_id,
-            record.checksum,
-            record.original_filename,
-            dataset_version or record.dataset_version,
-        )
         is_new_source = (
             status == "accepted"
             and source_key not in existing_source_keys

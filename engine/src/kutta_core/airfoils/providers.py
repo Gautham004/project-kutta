@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import stat
+import struct
 import zipfile
 import zlib
 from collections.abc import Iterator
@@ -177,6 +178,9 @@ class LocalZipProvider:
     dataset_version = None
     max_member_size = 16 * 1024 * 1024
     max_archive_size = 256 * 1024 * 1024
+    max_total_uncompressed_size = 512 * 1024 * 1024
+    max_member_count = 10000
+    max_central_directory_size = 16 * 1024 * 1024
 
     def __init__(self, archive: str | Path):
         self.archive = Path(archive)
@@ -186,6 +190,9 @@ class LocalZipProvider:
         return {
             "max_member_size": self.max_member_size,
             "max_archive_size": self.max_archive_size,
+            "max_total_uncompressed_size": self.max_total_uncompressed_size,
+            "max_member_count": self.max_member_count,
+            "max_central_directory_size": self.max_central_directory_size,
         }
 
     def records(self) -> Iterator[SourceRecord]:
@@ -197,14 +204,71 @@ class LocalZipProvider:
                     b"",
                     str(self.archive),
                     None,
-                    acquisition_error="archive exceeds 256 MiB limit",
+                    acquisition_error=(
+                        f"archive exceeds {self.max_archive_size} byte limit"
+                    ),
+                )
+                return
+            member_count, central_directory_size = self._archive_summary()
+            if member_count > self.max_member_count:
+                yield _record(
+                    self.provider_id,
+                    self.archive.name,
+                    b"",
+                    str(self.archive),
+                    None,
+                    acquisition_error=(
+                        f"archive contains more than {self.max_member_count} members"
+                    ),
+                )
+                return
+            if central_directory_size > self.max_central_directory_size:
+                yield _record(
+                    self.provider_id,
+                    self.archive.name,
+                    b"",
+                    str(self.archive),
+                    None,
+                    acquisition_error=(
+                        "archive central directory exceeds "
+                        f"{self.max_central_directory_size} byte limit"
+                    ),
                 )
                 return
             with zipfile.ZipFile(self.archive) as source:
-                for member in sorted(source.infolist(), key=lambda item: item.filename):
+                members = source.infolist()
+                total_size = sum(
+                    member.file_size for member in members if not member.is_dir()
+                )
+                if total_size > self.max_total_uncompressed_size:
+                    yield _record(
+                        self.provider_id,
+                        self.archive.name,
+                        b"",
+                        str(self.archive),
+                        None,
+                        acquisition_error=(
+                            "archive exceeds "
+                            f"{self.max_total_uncompressed_size} byte total "
+                            "uncompressed size limit"
+                        ),
+                    )
+                    return
+                for member in sorted(members, key=lambda item: item.filename):
                     if member.is_dir() or not member.filename.casefold().endswith(
                         ".dat"
                     ):
+                        if not member.is_dir():
+                            yield _record(
+                                self.provider_id,
+                                member.filename,
+                                b"",
+                                f"{self.archive}!{member.filename}",
+                                None,
+                                acquisition_error=(
+                                    "unsupported archive member type; expected .dat"
+                                ),
+                            )
                         continue
                     unsafe_reason = self._unsafe_member_reason(member)
                     if unsafe_reason:
@@ -223,6 +287,7 @@ class LocalZipProvider:
                         OSError,
                         RuntimeError,
                         EOFError,
+                        NotImplementedError,
                         zlib.error,
                         zipfile.BadZipFile,
                     ) as error:
@@ -242,7 +307,7 @@ class LocalZipProvider:
                         f"{self.archive}!{member.filename}",
                         None,
                     )
-        except (OSError, zipfile.BadZipFile) as error:
+        except (OSError, struct.error, zipfile.BadZipFile) as error:
             yield _record(
                 self.provider_id,
                 self.archive.name,
@@ -266,8 +331,70 @@ class LocalZipProvider:
         if stat.S_ISLNK(member.external_attr >> 16):
             return "symbolic links are not accepted in ZIP archives"
         if member.file_size > self.max_member_size:
-            return "archive member exceeds 16 MiB limit"
+            return f"archive member exceeds {self.max_member_size} byte limit"
         return None
+
+    def _archive_summary(self) -> tuple[int, int]:
+        """Read ZIP footer metadata before ZipFile materializes member objects."""
+        file_size = self.archive.stat().st_size
+        tail_size = min(file_size, 65557)
+        with self.archive.open("rb") as stream:
+            stream.seek(file_size - tail_size)
+            tail = stream.read(tail_size)
+            eocd_index = tail.rfind(b"PK\x05\x06")
+            if eocd_index < 0:
+                raise zipfile.BadZipFile("ZIP end-of-central-directory record missing")
+            eocd = struct.unpack_from("<4s4H2LH", tail, eocd_index)
+            disk_number, central_disk = eocd[1], eocd[2]
+            member_count, central_directory_size, central_offset = (
+                eocd[4],
+                eocd[5],
+                eocd[6],
+            )
+            if member_count > self.max_member_count:
+                return member_count, central_directory_size
+            if disk_number or central_disk:
+                raise zipfile.BadZipFile("multi-disk ZIP archives are unsupported")
+            if central_directory_size == 0xFFFFFFFF:
+                locator_index = eocd_index - 20
+                if (
+                    locator_index < 0
+                    or tail[locator_index : locator_index + 4] != b"PK\x06\x07"
+                ):
+                    raise zipfile.BadZipFile("ZIP64 locator is missing")
+                locator = struct.unpack_from("<4sLQL", tail, locator_index)
+                zip64_offset = locator[2]
+                stream.seek(zip64_offset)
+                zip64 = struct.unpack("<4sQ2H2L4Q", stream.read(56))
+                if zip64[0] != b"PK\x06\x06":
+                    raise zipfile.BadZipFile("ZIP64 end record is invalid")
+                member_count = zip64[7]
+                central_directory_size = zip64[8]
+                central_offset = zip64[9]
+            if central_directory_size > self.max_central_directory_size:
+                return member_count, central_directory_size
+            stream.seek(central_offset)
+            central_directory = stream.read(central_directory_size)
+            if len(central_directory) != central_directory_size:
+                raise zipfile.BadZipFile("ZIP central directory is truncated")
+            actual_count = 0
+            position = 0
+            while position < len(central_directory):
+                if central_directory[position : position + 4] != b"PK\x01\x02":
+                    raise zipfile.BadZipFile("ZIP central directory is malformed")
+                header = struct.unpack_from("<4s6H3L5H2L", central_directory, position)
+                filename_size, extra_size, comment_size = header[10:13]
+                position += 46 + filename_size + extra_size + comment_size
+                if position > len(central_directory):
+                    raise zipfile.BadZipFile("ZIP central directory entry is truncated")
+                actual_count += 1
+                if actual_count > self.max_member_count:
+                    return actual_count, central_directory_size
+            if actual_count != member_count:
+                raise zipfile.BadZipFile(
+                    "ZIP member count does not match central directory"
+                )
+            return actual_count, central_directory_size
 
 
 @dataclass(frozen=True)

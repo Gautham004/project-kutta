@@ -18,7 +18,7 @@ version (3); unversioned Phase 2A databases migrate through schema 2 to schema
 - `airfoils` stores one canonical record per geometry ID and its geometric
   metrics.
 - `normalized_coordinates` stores the canonical upper/lower surfaces once per
-  geometry, ordered leading edge to trailing edge in chord units.
+  geometry, ordered by increasing normalized x in chord units.
 - `airfoil_aliases` stores every associated display/source name.
 - `airfoil_sources` stores one source-specific record, format, provenance,
   license, attribution, provider, original filename, exact decoded raw text,
@@ -49,23 +49,29 @@ The parser accepts:
 coordinate rows; otherwise the file is interpreted as Selig. Blank lines and
 lines beginning with `#`, `;`, or `!` are ignored.
 
-For input chord extrema `x_min` and `x_max`, chord `c = x_max - x_min`, and
-leading-edge ordinate `y_LE` (the mean of the two surface ordinates there), the
-stored coordinates are:
+The parser locates the shared leading-edge point `(x_LE, y_LE)` and uses the
+mean of the two trailing-edge x coordinates, `x_TE`, to define the chord
+`c = x_TE - x_LE`. For a normal-offset analytical profile, the upper/lower
+surface endpoint x coordinates can differ at an open trailing edge, and
+leading-edge-adjacent points can lie slightly ahead of the shared leading
+edge. The parser preserves these real coordinates; it does not clamp the
+surfaces to `x/c = 0` or `1`. Coordinates are:
 
 ```text
-x/c = (x - x_min) / c
+x/c = (x - x_LE) / c
 y/c = (y - y_LE) / c
 ```
 
 Coordinates must be finite. Each surface must contain at least three distinct
-chordwise positions; the chord must be positive; the two surfaces must share
-leading and trailing edge x positions; and the surfaces must not cross or have
-zero thickness. Selig contour sides and Lednicer surface blocks must have
-monotonic x ordering; malformed input is rejected rather than sorted into a
-valid-looking contour. Repeated coincident points at the same x on an
-individual surface are collapsed for normalized geometry, but every input row
-remains in its source's raw coordinates.
+chordwise positions; the chord must be positive; both surfaces must pass
+through the same leading-edge point; and the surfaces must not cross or have
+zero thickness. Selig sides may be monotonic in x or have one negative-to-
+positive x reversal at the leading edge, which is required by some valid
+normal-offset coordinates. Lednicer surface blocks may likewise have one
+negative-to-positive leading-edge reversal; multiple reversals remain invalid.
+Repeated coincident points at the same x on an individual surface are
+collapsed for normalized geometry, but every input row remains in its source's
+raw coordinates.
 
 The supported chord axis is parallel to the input x axis. Coordinates whose
 mean trailing-edge ordinate differs from the mean leading-edge ordinate beyond
@@ -76,12 +82,15 @@ coordinates use the same `1e-5 * c` tolerance, surface crossing allows only
 `1e-8` normalized numerical tolerance, and maximum thickness at or below
 `1e-10` is rejected as zero thickness.
 
-Surface interpolation is piecewise linear.
+Surface interpolation is piecewise linear. Thickness and camber metrics are
+evaluated over the normalized chord interval `[0, 1]`; surface points outside
+that interval are retained in the canonical sampled geometry and checksum but
+are not used as extra metric stations.
 
 ## Geometry equations
 
-At the union of upper/lower surface x/c sample positions, surfaces are linearly
-interpolated:
+At the union of upper/lower surface x/c sample positions within `[0, 1]`
+(including both interval endpoints), surfaces are linearly interpolated:
 
 ```text
 thickness(x/c) = y_upper/c - y_lower/c
@@ -100,6 +109,9 @@ normalized surface coordinates, rounded to 8 decimal places. It is stable
 across Selig/Lednicer representations when the normalized point sets match.
 It is not a resampling-based shape-equivalence test: differently sampled
 versions of the same mathematical curve can receive different IDs.
+Surfaces are canonicalized in increasing normalized x order; normal-offset
+coordinates may include leading-edge-near samples with `x/c < 0` or
+trailing-edge samples with `x/c > 1`.
 
 ## Bulk providers and recovery
 
@@ -107,16 +119,21 @@ The local DAT, directory, and ZIP providers all feed the same Phase 2A parser,
 normalizer, validator, metrics, and storage. Directory traversal is
 non-recursive unless requested. ZIP members are read in memory and never
 extracted; unsafe absolute/traversal paths and symlinks are rejected, with
-16 MiB per-member and 256 MiB per-archive size limits. Mixed valid and invalid
-files produce per-file results without discarding valid neighbors.
+16 MiB per-member, 512 MiB aggregate uncompressed, 256 MiB archive-byte,
+16 MiB central-directory, and 10,000-member limits. The central directory is
+preflighted before member objects are materialized. Unsupported file types,
+compression methods, and damaged members are rejected with reasons. Mixed
+valid and invalid files produce per-file results without discarding valid
+neighbors.
 
 Every stored import has a session ID and per-file outcomes. Each source file
 commits independently. If a process stops unexpectedly, previously committed
 records remain; a session left `running` is not reported as complete. Rerun
 the same import to recover: canonical geometry and identical source records
 are idempotent. A `--dry-run` validates and estimates outcomes without writing
-database files or sessions. A dry-run report is not retrievable later by
-session ID.
+database files or sessions. It invokes the same source-fingerprint function
+and resolves the same display/provenance overrides as the actual importer. A
+dry-run report is not retrievable later by session ID.
 
 Accepted source records retain exact decoded UTF-8 coordinate text and
 SHA-256 file checksums. Rejected files retain their original bytes and
@@ -147,12 +164,31 @@ yc = m/p^2 * (2 p x - x^2)                         when x < p
 yc = m/(1-p)^2 * (1 - 2p + 2p x - x^2)            otherwise
 ```
 
-For symmetric sections `yc = 0`. Samples use either uniform spacing or
-`x_i = (1 - cos(pi*i/(N-1)))/2`. To preserve the engine's existing x-aligned
-chord convention, generated ordinates use `y_upper = yc + yt` and
-`y_lower = yc - yt`; thickness is not rotated along the local camber-line
-normal. The generator is deterministic and stores the generated DAT text and
-checksum as an `analytical-naca` source, not as measured/external geometry.
+For symmetric sections `yc = 0`; otherwise the local camber-line slope is:
+
+```text
+dyc/dx = 2m/p^2 * (p - x)                      when x < p
+dyc/dx = 2m/(1-p)^2 * (p - x)                  otherwise
+theta = atan(dyc/dx)
+x_upper = x - yt sin(theta)    y_upper = yc + yt cos(theta)
+x_lower = x + yt sin(theta)    y_lower = yc - yt cos(theta)
+```
+
+Samples use either uniform spacing or `x_i = (1 - cos(pi*i/(N-1)))/2`.
+Normal offsets may move points slightly outside the nominal chord interval;
+the generator and parser preserve those coordinates. For the closed-edge
+polynomial the two trailing endpoints coincide; for the open-edge polynomial
+they have finite thickness and can have different x coordinates when the
+camber-line slope is nonzero. The parser defines chord from their mean x and
+does not collapse either endpoint.
+
+The polynomial conventions follow NACA's four-digit section equations (see
+Jacobs, Ward, and Pinkerton, *The Characteristics of 78 Related Airfoil
+Sections from Tests in the Variable-Density Wind Tunnel*, NACA Report 460,
+1933) and Abbott and von Doenhoff, *Theory of Wing Sections*, Dover reprint,
+1959, Chapter 4. The generator is deterministic and stores generated DAT text
+and checksum as an `analytical-naca` source, not as measured/external geometry.
+Its dataset provenance version is `naca-four-digit-generator-2`.
 
 Nominal `t`, `m`, and `p` are continuous-equation parameters. The database's
 maximum thickness/camber values and locations are measured from sampled

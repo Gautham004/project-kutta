@@ -10,7 +10,7 @@ from dataclasses import dataclass
 
 from kutta_core.airfoils.providers import SourceRecord
 
-NACA_GENERATOR_VERSION = "1"
+NACA_GENERATOR_VERSION = "2"
 _DESIGNATION = re.compile(r"^(?:NACA\s*)?([0-9]{4})$", re.IGNORECASE)
 
 
@@ -81,8 +81,12 @@ def generate_naca_dat(
             )
         )
         camber = _camber_line(x, parameters.maximum_camber, parameters.camber_position)
-        upper.append((x, camber + thickness))
-        lower.append((x, camber - thickness))
+        slope = _camber_slope(x, parameters.maximum_camber, parameters.camber_position)
+        theta = math.atan(slope)
+        sin_theta = math.sin(theta)
+        cos_theta = math.cos(theta)
+        upper.append((x - thickness * sin_theta, camber + thickness * cos_theta))
+        lower.append((x + thickness * sin_theta, camber - thickness * cos_theta))
 
     contour = list(reversed(upper)) + lower[1:]
     rows = [parameters.designation]
@@ -96,6 +100,14 @@ def _camber_line(x: float, maximum: float, position: float) -> float:
     if x < position:
         return maximum / position**2 * (2 * position * x - x**2)
     return maximum / (1 - position) ** 2 * (1 - 2 * position + 2 * position * x - x**2)
+
+
+def _camber_slope(x: float, maximum: float, position: float) -> float:
+    if maximum == 0:
+        return 0.0
+    if x < position:
+        return 2 * maximum / position**2 * (position - x)
+    return 2 * maximum / (1 - position) ** 2 * (position - x)
 
 
 def naca_source_record(
