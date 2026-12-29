@@ -70,6 +70,8 @@ def parse_dat(text: str, file_format: str = "auto") -> AirfoilGeometry:
         detected_format = "selig"
 
     upper, lower = _normalize_and_validate(upper, lower)
+    if _maximum_thickness(upper, lower) <= 1e-10:
+        raise GeometryError("zero-thickness geometry is not a valid airfoil")
     max_thickness, max_thickness_x, max_camber, max_camber_x = _metrics(upper, lower)
     geometry_id = _geometry_identifier(upper, lower)
     return AirfoilGeometry(
@@ -91,9 +93,15 @@ def _find_lednicer_header(
 ) -> tuple[int | None, tuple[int, int] | None]:
     for index, line in enumerate(lines):
         parts = line.split()
-        if len(parts) != 2 or not all(part.isdigit() for part in parts):
+        if len(parts) != 2:
             continue
-        upper_count, lower_count = (int(part) for part in parts)
+        try:
+            values = tuple(float(part) for part in parts)
+        except ValueError:
+            continue
+        if not all(math.isfinite(value) and value.is_integer() for value in values):
+            continue
+        upper_count, lower_count = (int(value) for value in values)
         if upper_count >= 2 and lower_count >= 2:
             return index, (upper_count, lower_count)
     return None, None
@@ -118,6 +126,8 @@ def _parse_lednicer(
         )
     first = points[:upper_count]
     second = points[upper_count:]
+    _validate_surface_order(first, "first Lednicer")
+    _validate_surface_order(second, "second Lednicer")
     first_mean = sum(y for _, y in first) / len(first)
     second_mean = sum(y for _, y in second) / len(second)
     upper, lower = (first, second) if first_mean >= second_mean else (second, first)
@@ -178,10 +188,35 @@ def _split_selig(points: Sequence[Point]) -> tuple[list[Point], list[Point]]:
         raise GeometryError("Selig contour must pass through the leading edge")
     first = list(points[: leading_index + 1])
     second = list(points[leading_index:])
+    if not _is_monotonic_x(first) or not _is_monotonic_x(second):
+        raise GeometryError(
+            "malformed Selig coordinate ordering: each contour side must be "
+            "monotonic in x from leading to trailing edge"
+        )
+    if not math.isclose(points[0][0], points[-1][0], rel_tol=0, abs_tol=1e-5):
+        raise GeometryError(
+            "Selig contour must start and end at the same trailing edge"
+        )
     first_mean = sum(y for _, y in first) / len(first)
     second_mean = sum(y for _, y in second) / len(second)
     upper, lower = (first, second) if first_mean >= second_mean else (second, first)
     return upper, lower
+
+
+def _is_monotonic_x(points: Sequence[Point]) -> bool:
+    differences = [right[0] - left[0] for left, right in itertools.pairwise(points)]
+    nonzero = [difference for difference in differences if abs(difference) > 1e-12]
+    return bool(nonzero) and (
+        all(difference >= -1e-12 for difference in differences)
+        or all(difference <= 1e-12 for difference in differences)
+    )
+
+
+def _validate_surface_order(points: Sequence[Point], label: str) -> None:
+    if not _is_monotonic_x(points):
+        raise GeometryError(
+            f"malformed {label} Lednicer coordinate ordering: x must be monotonic"
+        )
 
 
 def _normalize_and_validate(
@@ -206,6 +241,12 @@ def _normalize_and_validate(
         raise GeometryError("upper and lower surfaces do not share a trailing edge")
 
     leading_y = (upper[0][1] + lower[0][1]) / 2
+    trailing_y = (upper[-1][1] + lower[-1][1]) / 2
+    if abs(trailing_y - leading_y) > chord * 1e-5:
+        raise GeometryError(
+            "rotated chord geometries are unsupported; rotate coordinates so "
+            "the leading-to-trailing-edge chord is parallel to the x axis"
+        )
     normalized_upper = [
         ((x - x_min) / chord, (y - leading_y) / chord) for x, y in upper
     ]
@@ -263,6 +304,13 @@ def _metrics(
     max_thickness, thickness_x = max(thickness_values)
     max_camber, camber_x = max(camber_values, key=lambda value: abs(value[0]))
     return max_thickness, thickness_x, abs(max_camber), camber_x
+
+
+def _maximum_thickness(upper: Sequence[Point], lower: Sequence[Point]) -> float:
+    return max(
+        _interpolate(upper, x) - _interpolate(lower, x)
+        for x in sorted({x for x, _ in upper + lower})
+    )
 
 
 def _geometry_identifier(upper: Sequence[Point], lower: Sequence[Point]) -> str:

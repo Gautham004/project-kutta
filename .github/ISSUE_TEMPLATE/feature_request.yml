@@ -1,0 +1,39 @@
+name: Feature request
+description: Propose a capability and explain the engineering use case.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem being addressed
+    validations:
+      required: true
+  - type: textarea
+    id: feature
+    attributes:
+      label: Proposed feature
+    validations:
+      required: true
+  - type: textarea
+    id: use-case
+    attributes:
+      label: Engineering use case
+      description: Explain the user, workflow, and relevant assumptions or limitations.
+    validations:
+      required: true
+  - type: textarea
+    id: implementation
+    attributes:
+      label: Suggested implementation
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Applicability
+      multiple: true
+      options:
+        - Project website (demos, tutorials, Learn, docs, downloads)
+        - Kutta Desktop
+        - Shared desktop schemas/data contracts
+    validations:
+      required: true

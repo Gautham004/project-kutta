@@ -1,0 +1,49 @@
+name: Python CI
+
+on:
+  pull_request:
+    paths:
+      - "engine/**"
+      - ".github/workflows/ci.yml"
+  push:
+    paths:
+      - "engine/**"
+      - ".github/workflows/ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: python-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Python 3.11 checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: engine
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: engine/pyproject.toml
+      - name: Install package and development tools
+        run: python -m pip install --editable ".[dev]"
+      - name: Check imports
+        run: python -c "import kutta_core; print(kutta_core.__version__)"
+      - name: Check integrated airfoil CLI
+        run: kutta airfoil --help
+      - name: Lint
+        run: ruff check .
+      - name: Check formatting
+        run: ruff format --check .
+      - name: Run tests
+        run: pytest

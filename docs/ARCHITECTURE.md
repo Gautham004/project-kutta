@@ -1,0 +1,43 @@
+# Architecture
+
+## Boundaries
+
+Project Kutta is planned as one repository with a content-only project website and a local-compute Desktop engineering application. The website presents precomputed demonstrations, tutorials, Learn content, documentation, and download links. It does not execute engineering calculations. All engineering calculations, airfoil ranking, database operations, and simulations run in the desktop application. Engineering logic and data validation belong in testable Python domain modules, not presentation code. The repository contains the Python package foundation and Phase 2A local airfoil geometry database. Desktop UI, shell, solvers, and shared application schemas remain unimplemented.
+
+```text
+Project website                         Kutta Desktop
+precomputed demos/content/downloads     React/TypeScript UI in pywebview
+no engineering execution               local Python engine + SQLite
+                                       local calculations and solver tasks
+            Shared project schemas and verification fixtures
+```
+
+## Website
+
+The website is a static content and distribution surface. It contains fixed precomputed demonstrations, tutorials, the Learn section, documentation, and desktop download links. Demo results are precomputed content, not outputs calculated interactively by website code. The website has no mission calculator, engineering ranking, airfoil database operations, project calculation, or simulation. No backend, account, API key, or cloud database is required.
+
+## Desktop execution
+
+The desktop application owns all engineering behavior. Its UI communicates through a narrow, versioned local interface with the Python engineering engine. The engine owns calculations, ranking, database operations, and simulations, with SQLite persistence. Long-running analyses execute as cancellable background tasks with observable progress and explicit convergence/status metadata. Solver processes and user projects remain on the user's computer.
+
+Desktop packaging and Windows-specific testing are deferred until the project owner has access to their computer. Do not treat packaging or Windows support as available before that work is completed and verified.
+
+## Shared contracts and calculations
+
+Desktop UI and the Python engine must share versioned mission/project schemas, stable airfoil identifiers, geometry definitions, dataset versions, objective definitions, scoring conventions, and verification fixtures. Keep physical calculations in the Python engine; the UI presents inputs/results and does not reimplement engineering calculations. Test the local interface and shared schema behavior against common fixtures.
+
+Internal physical quantities use SI units. Angles of attack use degrees in user-facing/project interchange fields and radians only at numerical API boundaries, with conversion explicit. Airfoil coordinates are normalized x/c and y/c. Two-dimensional section coefficients remain explicitly separate from aircraft-level coefficients.
+
+Future aerodynamic result records should include airfoil ID and geometry hash/version; Reynolds number, Mach number and compressibility treatment; angle of attack; transition assumptions; solver/version; confidence if available; convergence/validity status; source; and predicted/experimental classification.
+
+## Data pipeline and project portability
+
+Ingestion preserves source records and legal provenance before normalization, geometry validation, duplicate detection, stable identity assignment, and dataset generation. Dataset bundles carry schema and dataset versions, units, source/license records, generation recipe, and checksums. Projects refer to compatible identifiers/versions and embed user inputs and analysis assumptions so they can be exchanged without relying on a hosted service.
+
+Small, licensed verification fixtures may live in Git. Large generated datasets should be distributed separately through documented versioned archives/releases if needed; no automated publishing is configured.
+
+## Future solvers and deployment
+
+NeuralFoil is a planned local prediction dependency, not a conversational AI service. XFOIL integration is planned later and must respect its licensing and local installation constraints. Solver adapters will report unsupported conditions and non-convergence explicitly; they must never fabricate successful results.
+
+The content-only website can be hosted as static assets. Desktop builds may be distributed through manually produced GitHub Releases after packaging and licensing checks and once packaging can be tested on the owner's computer. This foundation configures neither deployments nor releases.

@@ -1,4 +1,4 @@
-"""Command-line interface for importing and inspecting local airfoils."""
+"""CLI commands for importing and inspecting local airfoil geometry."""
 
 from __future__ import annotations
 
@@ -8,41 +8,42 @@ import sqlite3
 import sys
 from pathlib import Path
 
-from .database import get_airfoil, import_geometry, list_airfoils
-from .geometry import GeometryError, parse_dat
+from kutta_core.airfoils.database import get_airfoil, import_geometry, list_airfoils
+from kutta_core.airfoils.geometry import GeometryError, parse_dat
 
 
-def _parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="kutta-airfoil")
+def add_parser(subparsers: argparse._SubParsersAction) -> None:
+    """Add the airfoil command and its subcommands to the Kutta CLI."""
+    parser = subparsers.add_parser("airfoil", help="manage local airfoil geometry")
     parser.add_argument("--db", default="airfoils.sqlite3", help="SQLite database path")
-    commands = parser.add_subparsers(dest="command", required=True)
+    commands = parser.add_subparsers(dest="airfoil_command", required=True)
 
-    import_command = commands.add_parser("import", help="import a DAT coordinate file")
-    import_command.add_argument("file", type=Path)
-    import_command.add_argument(
+    import_parser = commands.add_parser("import", help="import a DAT file")
+    import_parser.add_argument("file", type=Path)
+    import_parser.add_argument(
         "--format", choices=("auto", "selig", "lednicer"), default="auto"
     )
-    import_command.add_argument("--name")
-    import_command.add_argument("--source")
-    import_command.add_argument("--source-reference")
-    import_command.add_argument("--attribution")
-    import_command.add_argument("--license", dest="license_name")
+    import_parser.add_argument("--name", help="display name or alias")
+    import_parser.add_argument("--source", help="source/catalog name")
+    import_parser.add_argument("--source-reference")
+    import_parser.add_argument("--source-identifier")
+    import_parser.add_argument("--attribution")
+    import_parser.add_argument("--license", dest="license_name")
 
-    list_command = commands.add_parser("list", help="list or filter database records")
-    list_command.add_argument("--query")
-    list_command.add_argument("--source")
-    list_command.add_argument("--min-thickness", type=float)
-    list_command.add_argument("--max-thickness", type=float)
+    list_parser = commands.add_parser("list", help="list or filter airfoils")
+    list_parser.add_argument("--query", help="case-insensitive name substring")
+    list_parser.add_argument("--source")
+    list_parser.add_argument("--min-thickness", type=float)
+    list_parser.add_argument("--max-thickness", type=float)
 
-    inspect_command = commands.add_parser("inspect", help="show a stored airfoil")
-    inspect_command.add_argument("id", type=int)
-    return parser
+    inspect_parser = commands.add_parser("inspect", help="inspect a stored airfoil")
+    inspect_parser.add_argument("id", type=int)
 
 
-def main(argv: list[str] | None = None) -> int:
-    args = _parser().parse_args(argv)
+def run(args: argparse.Namespace) -> int:
+    """Execute a parsed airfoil subcommand."""
     try:
-        if args.command == "import":
+        if args.airfoil_command == "import":
             text = args.file.read_text(encoding="utf-8")
             geometry = parse_dat(text, args.format)
             airfoil_id, duplicate = import_geometry(
@@ -51,6 +52,7 @@ def main(argv: list[str] | None = None) -> int:
                 name=args.name,
                 source_name=args.source,
                 source_reference=args.source_reference,
+                source_identifier=args.source_identifier,
                 attribution=args.attribution,
                 license_name=args.license_name,
             )
@@ -65,7 +67,7 @@ def main(argv: list[str] | None = None) -> int:
                 )
             )
             return 0
-        if args.command == "list":
+        if args.airfoil_command == "list":
             records = list_airfoils(
                 args.db,
                 query=args.query,
@@ -75,10 +77,10 @@ def main(argv: list[str] | None = None) -> int:
             )
             for record in records:
                 print(
-                    f"{record['id']}\t{record['name']}\t"
+                    f"{record['id']}\t{', '.join(record['aliases'])}\t"
                     f"t/c={record['max_thickness']:.6f}\t"
                     f"camber/c={record['max_camber']:.6f}\t"
-                    f"source={record['source_name'] or '-'}"
+                    f"sources={len(record['sources'])}"
                 )
             return 0
         record = get_airfoil(args.db, args.id)
@@ -90,7 +92,3 @@ def main(argv: list[str] | None = None) -> int:
     except (OSError, UnicodeError, GeometryError, sqlite3.Error) as error:
         print(f"error: {error}", file=sys.stderr)
         return 2
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())

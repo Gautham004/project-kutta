@@ -1,36 +1,45 @@
 # Local airfoil database (Phase 2A)
 
-Phase 2A provides a local-only coordinate foundation. It does not acquire or
-bundle third-party datasets, calculate aerodynamic performance, rank airfoils,
-or integrate with a frontend or desktop shell. Users supply DAT files they are
-allowed to use.
+Phase 2A provides local coordinate processing in `engine/src/kutta_core`.
+It does not acquire or bundle third-party datasets, calculate aerodynamic
+performance, rank airfoils, or integrate with a frontend or desktop shell.
+Users supply DAT files they are permitted to use.
 
-## Database layout
+## Database layout and migrations
 
-The database is an ordinary SQLite file. The CLI creates tables on first use:
+The database is an ordinary SQLite file. The CLI creates/migrates tables when
+first accessed. `schema_metadata.schema_version` records the current schema
+version (2); databases using the earlier unversioned Phase 2A schema are
+migrated while preserving their records and provenance.
 
-- `airfoils` stores the display name, format, stable geometry identifier,
-  thickness/camber metrics, source/provenance fields, and import timestamp.
-- `raw_coordinates` stores every parsed input point in original row order and
-  original coordinate units. It is not replaced by normalized coordinates.
-- `normalized_coordinates` stores separate upper/lower surfaces, ordered from
-  leading edge to trailing edge, with `x_over_c` and `y_over_c`.
+- `airfoils` stores one canonical record per geometry ID and its geometric
+  metrics.
+- `normalized_coordinates` stores the canonical upper/lower surfaces once per
+  geometry, ordered leading edge to trailing edge in chord units.
+- `airfoil_aliases` stores every associated display/source name.
+- `airfoil_sources` stores one source-specific record, format, provenance,
+  license, attribution, stable source fingerprint, and original-data hash.
+- `raw_coordinates` stores each source's original coordinate rows, sequence,
+  and original units.
 
-All coordinate tables reference the airfoil record and are deleted with it.
-`geometry_id` is unique; importing a duplicate returns the existing record and
-does not overwrite its original name or provenance.
+Repeated imports of the same geometry retain all distinct names and source
+records without creating another canonical geometry. Repeating an identical
+source import is idempotent. Raw input is never replaced with normalized data.
+Source/provenance values are caller-provided and are not independently verified.
 
 ## Formats, normalization, and validation
 
 The parser accepts:
 
-- **Selig:** a title followed by one contour, normally trailing edge around the
-  upper surface to leading edge and back along the lower surface.
-- **Lednicer:** a title, two integer surface point counts, then the upper and
-  lower coordinate blocks.
+- **Selig:** a title followed by one contour passing from trailing edge along
+  one side to leading edge and back along the other side to trailing edge.
+- **Lednicer:** a title, two integer surface point counts, then the two surface
+  coordinate blocks. Count tokens may be integers or integer-valued decimals,
+  such as `20 20` or `20.0 20.0`.
 
-`--format auto` detects a Lednicer count header; otherwise it treats the file as
-Selig. Blank lines and lines beginning with `#`, `;`, or `!` are ignored.
+`--format auto` detects a Lednicer count header whose point count matches the
+coordinate rows; otherwise the file is interpreted as Selig. Blank lines and
+lines beginning with `#`, `;`, or `!` are ignored.
 
 For input chord extrema `x_min` and `x_max`, chord `c = x_max - x_min`, and
 leading-edge ordinate `y_LE` (the mean of the two surface ordinates there), the
@@ -41,17 +50,30 @@ x/c = (x - x_min) / c
 y/c = (y - y_LE) / c
 ```
 
-Coordinates must be finite. The parser requires at least three distinct
-chordwise positions on each surface, a positive chord, matching leading and
-trailing edge x positions, and no upper/lower surface crossing. Repeated
-coincident points at the same x on an individual surface are collapsed for
-normalized geometry, but every input row remains in `raw_coordinates`.
+Coordinates must be finite. Each surface must contain at least three distinct
+chordwise positions; the chord must be positive; the two surfaces must share
+leading and trailing edge x positions; and the surfaces must not cross or have
+zero thickness. Selig contour sides and Lednicer surface blocks must have
+monotonic x ordering; malformed input is rejected rather than sorted into a
+valid-looking contour. Repeated coincident points at the same x on an
+individual surface are collapsed for normalized geometry, but every input row
+remains in its source's raw coordinates.
+
+The supported chord axis is parallel to the input x axis. Coordinates whose
+mean trailing-edge ordinate differs from the mean leading-edge ordinate beyond
+`1e-5 * c` are rejected as rotated chord geometry; rotate such input into
+x-aligned chord coordinates before import. This check also means sections with
+an intentionally offset trailing-edge mean are unsupported. Matching edge x
+coordinates use the same `1e-5 * c` tolerance, surface crossing allows only
+`1e-8` normalized numerical tolerance, and maximum thickness at or below
+`1e-10` is rejected as zero thickness.
+
 Surface interpolation is piecewise linear.
 
 ## Geometry equations
 
-At the union of the upper and lower surface x/c sample positions, surfaces are
-linearly interpolated and:
+At the union of upper/lower surface x/c sample positions, surfaces are linearly
+interpolated:
 
 ```text
 thickness(x/c) = y_upper/c - y_lower/c
@@ -60,43 +82,46 @@ maximum thickness = max(thickness)
 maximum camber    = max(abs(camber))
 ```
 
-The database stores each maximum and its x/c location. Metrics are based on the
-piecewise-linear input geometry, not an aerodynamic solver or a fitted analytic
-airfoil model. Maximum camber is reported as a nonnegative magnitude, so a
-negatively cambered section has a meaningful maximum and chordwise location too.
+The database stores each maximum and its x/c location. Metrics are based on
+piecewise-linear input geometry, not an aerodynamic solver or fitted analytic
+airfoil model. Maximum camber is a nonnegative magnitude, so negative camber
+has a meaningful reported location too.
 
-The geometry identifier is SHA-256 over canonical, leading-edge-to-trailing-edge
+The geometry ID is SHA-256 over canonical leading-edge-to-trailing-edge
 normalized surface coordinates, rounded to 8 decimal places. It is stable
-across Selig/Lednicer representation when their coordinate point sets match.
-It is not a resampling-based shape equivalence test: differently sampled
-representations of the same mathematical curve can receive different IDs.
+across Selig/Lednicer representations when the normalized point sets match.
+It is not a resampling-based shape-equivalence test: differently sampled
+versions of the same mathematical curve can receive different IDs.
 
 ## CLI usage
 
-The `kutta-airfoil` entry point is also available as `python -m kutta_airfoils`.
-The default database is `airfoils.sqlite3` in the current directory; use the
-global `--db` option before the command to select another path.
+Install the engine package following [`DEVELOPMENT.md`](DEVELOPMENT.md). The
+diagnostic command remains `kutta` or `python -m kutta_core`; geometry
+operations are subcommands. The default database is `airfoils.sqlite3` in the
+current directory; specify `--db` immediately after `airfoil` to choose another
+path.
 
 ```console
-python -m kutta_airfoils --db local.sqlite3 import section.dat \
+kutta airfoil --db local.sqlite3 import section.dat \
   --source "User supplied" --source-reference "catalog entry" \
   --attribution "Attribution text" --license "License identifier"
-python -m kutta_airfoils --db local.sqlite3 list --query NACA \
+kutta airfoil --db local.sqlite3 list --query NACA \
   --min-thickness 0.08 --max-thickness 0.18
-python -m kutta_airfoils --db local.sqlite3 inspect 1
+kutta airfoil --db local.sqlite3 inspect 1
 ```
 
 Import output is JSON and reports duplicate detection. Listing supports a
-case-insensitive name substring, exact source-name match, and inclusive
-normalized thickness bounds. Inspect returns metadata, raw coordinates, and
-normalized upper/lower coordinates. Provenance values are supplied by the
-caller; this phase does not verify them or fetch source material.
+case-insensitive substring match over aliases, exact source-name match, and
+inclusive normalized thickness bounds. Inspect returns canonical metrics,
+aliases, normalized geometry, and each associated source record with its raw
+coordinates.
 
-## Known limitations and next phase
+## Remaining limitations
 
 Identifiers match rounded sampled coordinates, not arbitrary geometric
 equivalence. The current validator does not repair malformed files or infer
-missing trailing-edge/leading-edge points. Source acquisition, permission
-checks, larger production fixture coverage, aerodynamic predictions, ranking,
-frontend integration, and packaging remain later work. Phase 2B will implement
-source acquisition separately.
+missing edge points. The x-aligned chord assumption excludes rotated geometry
+and intentional offset trailing-edge mean lines. Source acquisition,
+permission verification, aerodynamic predictions, ranking, frontend
+integration, and packaging remain later work. Phase 2B will implement source
+acquisition separately.
