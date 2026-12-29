@@ -38,7 +38,11 @@ python -m pip install --upgrade pip
 python -m pip install --editable ".\engine[dev]"
 ```
 
-The editable install provides the `kutta` diagnostic command and `python -m kutta_core`. These report package/interpreter information only; they do not run aerodynamic analysis.
+The editable install provides the `kutta` command and `python -m kutta_core`.
+Without arguments they print package/interpreter diagnostics. Phase 2A geometry
+operations are available as `kutta airfoil import`, `kutta airfoil list`, and
+`kutta airfoil inspect`; these are local geometry/database operations, not
+aerodynamic analysis.
 
 ## Checks
 
@@ -49,6 +53,7 @@ python -m pytest engine/tests
 python -m ruff check engine
 python -m ruff format --check engine
 python -c "import kutta_core; print(kutta_core.__version__)"
+kutta airfoil --db /tmp/airfoils.sqlite3 list
 ```
 
 If running Ruff as a module, install the development extra first and use `python -m ruff`. CI installs `.[dev]` from `engine/` and runs lint, format, import, and tests.
@@ -63,4 +68,4 @@ Make focused changes, add relevant tests and documentation, then run all checks 
 
 ## Not yet available
 
-There are no frontend build/test commands, solver installation steps, Desktop packaging instructions, database migration process, public installers, or deployment procedures yet. Do not treat planned technology as a currently supported workflow.
+There are no frontend build/test commands, solver installation steps, Desktop packaging instructions, public installers, or deployment procedures yet. The local geometry SQLite schema has versioned migrations; do not treat planned solver or packaging technology as a currently supported workflow.

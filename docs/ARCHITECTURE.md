@@ -2,7 +2,7 @@
 
 ## Boundaries
 
-Project Kutta is planned as one repository with a content-only project website and a local-compute Desktop engineering application. The website presents precomputed demonstrations, tutorials, Learn content, documentation, and download links. It does not execute engineering calculations. All engineering calculations, airfoil ranking, database operations, and simulations run in the desktop application. Engineering logic and data validation belong in testable Python domain modules, not presentation code. The current repository contains only the Python package foundation; desktop UI, shell, database, solvers, and shared schemas are not implemented.
+Project Kutta is planned as one repository with a content-only project website and a local-compute Desktop engineering application. The website presents precomputed demonstrations, tutorials, Learn content, documentation, and download links. It does not execute engineering calculations. All engineering calculations, airfoil ranking, database operations, and simulations run in the desktop application. Engineering logic and data validation belong in testable Python domain modules, not presentation code. The repository contains the Python package foundation and Phase 2A local airfoil geometry database. Desktop UI, shell, solvers, and shared application schemas remain unimplemented.
 
 ```text
 Project website                         Kutta Desktop

@@ -131,7 +131,7 @@ No paid AI API, hosted database, or persistent compute server is planned.
 ## Development roadmap
 
 - [ ] Establish repository structure and development environment.
-- [ ] Build the validated airfoil geometry library.
+- [x] Build the Phase 2A local airfoil database and validated coordinate foundation.
 - [ ] Integrate NeuralFoil and batch polar generation.
 - [ ] Implement mission calculations and multi-objective ranking in Python.
 - [ ] Establish solver and ranking verification tests.
@@ -148,7 +148,7 @@ Future work may include finite-wing aerodynamic analysis, optimization, expanded
 
 ## Installation and usage
 
-The Python package currently provides only a version/environment diagnostic; engineering calculations, the desktop UI source, desktop packaging, and public releases are not present in this repository yet. See [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md) for verified development setup. The project website will provide documentation and desktop download links when releases are available.
+The Python package provides a version/environment diagnostic and Phase 2A local airfoil coordinate database tools; aerodynamic predictions, the desktop UI source, desktop packaging, and public releases are not present yet. See [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md) for verified development setup and [`docs/airfoil-database.md`](docs/airfoil-database.md) for local geometry commands.
 
 Desktop packaging and Windows-specific testing are deferred until the project owner has access to their computer. No platform-specific packaging or test instructions are currently available.
 

@@ -9,10 +9,12 @@ Each phase is a separate scope. A phase is complete only when its acceptance che
 - Acceptance: documented setup works in a clean Python 3.11 environment; lint, format, tests, and CI pass; no application or aerodynamic results are implied.
 
 ## Phase 2 — Airfoil geometry database
-- [ ] Define geometry record and stable ID/version rules.
-- [ ] Implement coordinate parsing, normalization, geometry checks, and duplicate detection.
+- [x] Define canonical geometry records and stable geometry IDs.
+- [x] Implement user-supplied DAT parsing, normalization, geometry checks, and duplicate detection.
+- [x] Preserve aliases, source-specific raw coordinates, and provenance in a versioned SQLite schema.
+- [x] Add local import, search, listing, and inspection commands.
 - [ ] Acquire only permitted source records and preserve provenance.
-- Acceptance: sourced test fixtures cover valid and invalid geometry; every ingested record has license/source metadata and reproducible identity.
+- Acceptance: sourced test fixtures cover valid and invalid geometry; every ingested record has license/source metadata and reproducible identity. The parser/database foundation is implemented; source acquisition is deferred to Phase 2B.
 
 ## Phase 3 — NeuralFoil integration
 - [ ] Evaluate supported Python/runtime versions, model limits, and license.

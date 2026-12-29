@@ -1,12 +1,22 @@
 """Command-line diagnostics for the installed Kutta core package."""
 
+import argparse
 import platform
+from collections.abc import Sequence
 
 from kutta_core import __version__
+from kutta_core.airfoils import cli as airfoil_cli
 
 
-def main() -> None:
-    """Print package and interpreter information without running analysis."""
+def main(argv: Sequence[str] | None = None) -> int | None:
+    """Run local commands or print package diagnostics without arguments."""
+    parser = argparse.ArgumentParser(prog="kutta")
+    subparsers = parser.add_subparsers(dest="command")
+    airfoil_cli.add_parser(subparsers)
+    args = parser.parse_args(argv)
+    if args.command == "airfoil":
+        return airfoil_cli.run(args)
     print(f"Kutta core {__version__}")
     print(f"Python {platform.python_version()}")
     print("Engineering analysis: not implemented")
+    return None
