@@ -26,6 +26,7 @@ from kutta_core.airfoils.providers import (
     LocalDatProvider,
     LocalDirectoryProvider,
     LocalZipProvider,
+    UiucArchiveProvider,
     source_registry,
 )
 
@@ -63,6 +64,12 @@ def add_parser(subparsers: argparse._SubParsersAction) -> None:
     archive_parser.add_argument("archive", type=Path)
     archive_parser.add_argument("--dry-run", action="store_true")
     _add_provenance_arguments(archive_parser)
+
+    uiuc_parser = commands.add_parser(
+        "import-uiuc", help="import a locally downloaded UIUC coordinate ZIP"
+    )
+    uiuc_parser.add_argument("archive", type=Path)
+    uiuc_parser.add_argument("--dry-run", action="store_true")
 
     validate_parser = commands.add_parser(
         "validate", help="validate a DAT file, directory, or ZIP without storing it"
@@ -182,6 +189,16 @@ def run(args: argparse.Namespace) -> int:
             )
             print(report_json(import_provider(args.db, provider)))
             return 0
+        if args.airfoil_command == "import-uiuc":
+            provider = UiucArchiveProvider(args.archive)
+            print(
+                report_json(
+                    import_provider(
+                        args.db, provider, dry_run=args.dry_run, progress=_progress
+                    )
+                )
+            )
+            return 0
         if args.airfoil_command in {"import-directory", "import-archive"}:
             provider = (
                 LocalDirectoryProvider(args.directory, recursive=args.recursive)
@@ -226,7 +243,8 @@ def run(args: argparse.Namespace) -> int:
                     f"{record['id']}\t{', '.join(record['aliases'])}\t"
                     f"t/c={record['max_thickness']:.6f}\t"
                     f"camber/c={record['max_camber']:.6f}\t"
-                    f"sources={len(record['sources'])}"
+                    f"sources={len(record['sources'])}\t"
+                    f"contour={record['contour_status']}"
                 )
             return 0
         record = get_airfoil(args.db, args.id)

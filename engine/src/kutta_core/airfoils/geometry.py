@@ -6,6 +6,7 @@ import hashlib
 import itertools
 import json
 import math
+from bisect import bisect_right
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 
@@ -71,9 +72,11 @@ def parse_dat(text: str, file_format: str = "auto") -> AirfoilGeometry:
         detected_format = "selig"
 
     upper, lower = _normalize_and_validate(upper, lower, leading_point)
-    if _maximum_thickness(upper, lower) <= 1e-10:
+    max_thickness, max_thickness_x, max_camber, max_camber_x = _metrics(
+        _metric_surface(upper), _metric_surface(lower)
+    )
+    if max_thickness <= 1e-10:
         raise GeometryError("zero-thickness geometry is not a valid airfoil")
-    max_thickness, max_thickness_x, max_camber, max_camber_x = _metrics(upper, lower)
     geometry_id = _geometry_identifier(upper, lower)
     return AirfoilGeometry(
         name=title,
@@ -127,11 +130,11 @@ def _parse_lednicer(
         )
     first = points[:upper_count]
     second = points[upper_count:]
+    first = _orient_surface(first)
+    second = _orient_surface(second)
     _validate_surface_order(first, "first Lednicer")
     _validate_surface_order(second, "second Lednicer")
-    first_mean = sum(y for _, y in first) / len(first)
-    second_mean = sum(y for _, y in second) / len(second)
-    upper, lower = (first, second) if first_mean >= second_mean else (second, first)
+    upper, lower = _classify_surfaces(first, second)
     return points, upper, lower
 
 
@@ -186,84 +189,103 @@ def _try_coordinate(line: str) -> Point | None:
 def _split_selig(
     points: Sequence[Point],
 ) -> tuple[list[Point], list[Point], Point]:
+    trailing_x = (points[0][0] + points[-1][0]) / 2
     trailing_y = (points[0][1] + points[-1][1]) / 2
-    leading_index = min(
-        range(1, len(points) - 1),
-        key=lambda index: (abs(points[index][1] - trailing_y), points[index][0]),
-    )
-    first = list(points[: leading_index + 1])
+    foremost = min(range(1, len(points) - 1), key=lambda i: points[i][0])
+    span = trailing_x - points[foremost][0]
+    if not math.isfinite(span) or span <= 1e-12:
+        raise GeometryError("airfoil chord must be positive")
+
+    # Prefer the physical nose unless a nearby chord-aligned datum accounts
+    # for a normal-offset leading-edge overhang. Never search the entire
+    # contour for y == trailing_y: a camber line may cross it farther aft.
+    leading_index = foremost
+    if abs(points[foremost][1] - trailing_y) > span * 1e-5:
+        candidates = [
+            i
+            for i in range(1, len(points) - 1)
+            if points[i][0] <= points[foremost][0] + span * 0.02
+            and abs(points[i][1] - trailing_y) <= span * 1e-5
+            and _valid_surface_order(list(reversed(points[: i + 1])))
+            and _valid_surface_order(points[i:])
+        ]
+        if candidates:
+            leading_index = min(
+                candidates, key=lambda i: (abs(points[i][1] - trailing_y), points[i][0])
+            )
+    first = list(reversed(points[: leading_index + 1]))
     second = list(points[leading_index:])
-    if not _is_monotonic_x(first) and not _has_leading_edge_turn(first):
-        raise GeometryError(
-            "malformed Selig coordinate ordering: contour side has multiple "
-            "chordwise reversals"
-        )
-    if not _is_monotonic_x(second) and not _has_leading_edge_turn(second):
-        raise GeometryError(
-            "malformed Selig coordinate ordering: contour side has multiple "
-            "chordwise reversals"
-        )
-    first_mean = sum(y for _, y in first) / len(first)
-    second_mean = sum(y for _, y in second) / len(second)
-    upper, lower = (first, second) if first_mean >= second_mean else (second, first)
+    _validate_surface_order(first, "Selig first")
+    _validate_surface_order(second, "Selig second")
+    upper, lower = _classify_surfaces(first, second)
     return upper, lower, points[leading_index]
 
 
-def _has_leading_edge_turn(points: Sequence[Point]) -> bool:
-    signs = [
-        1 if right[0] > left[0] else -1
-        for left, right in itertools.pairwise(points)
-        if abs(right[0] - left[0]) > 1e-12
-    ]
-    return (
-        len(signs) >= 2
-        and signs[0] == -1
-        and signs[-1] == 1
-        and sum(left != right for left, right in itertools.pairwise(signs)) == 1
-    )
+def _orient_surface(points: Sequence[Point]) -> list[Point]:
+    """Orient an already ordered block by its endpoints, never by sorting."""
+    if points[0][0] > points[-1][0]:
+        return list(reversed(points))
+    return list(points)
 
 
-def _is_monotonic_x(points: Sequence[Point]) -> bool:
-    differences = [right[0] - left[0] for left, right in itertools.pairwise(points)]
-    nonzero = [difference for difference in differences if abs(difference) > 1e-12]
-    return bool(nonzero) and (
-        all(difference >= -1e-12 for difference in differences)
-        or all(difference <= 1e-12 for difference in differences)
-    )
+def _valid_surface_order(points: Sequence[Point]) -> bool:
+    # LE-to-TE permits only a short initial excursion forward of the datum.
+    # A reversal farther aft or another turnaround is malformed ordering.
+    if len(points) < 3 or points[-1][0] <= points[0][0]:
+        return False
+    span = points[-1][0] - points[0][0]
+    forward = False
+    for left, right in itertools.pairwise(points):
+        delta = right[0] - left[0]
+        if delta > span * 1e-12:
+            forward = True
+        elif delta < -span * 1e-12:
+            if forward or right[0] < points[0][0] - 0.02 * span:
+                return False
+    return forward
 
 
 def _validate_surface_order(points: Sequence[Point], label: str) -> None:
-    if not _is_monotonic_x(points) and not _has_leading_edge_turn(points):
+    if not _valid_surface_order(points):
         raise GeometryError(
-            f"malformed {label} Lednicer coordinate ordering: x must be monotonic "
-            "except for one leading-edge turn"
+            f"malformed {label} coordinate ordering: expected leading-to-trailing "
+            "edge order with at most one small leading-edge turn"
         )
 
 
-def _shared_leading_point(upper: Sequence[Point], lower: Sequence[Point]) -> Point:
-    all_x = [x for x, _ in upper + lower]
-    tolerance = max((max(all_x) - min(all_x)) * 1e-5, 1e-9)
-    shared = [
-        ((upper_x + lower_x) / 2, (upper_y + lower_y) / 2)
-        for upper_x, upper_y in upper
-        for lower_x, lower_y in lower
-        if abs(upper_x - lower_x) <= tolerance and abs(upper_y - lower_y) <= tolerance
-    ]
-    if shared:
-        return min(shared, key=lambda point: point[0])
-    upper_le = min(upper, key=lambda point: point[0])
-    lower_le = min(lower, key=lambda point: point[0])
+def _classify_surfaces(
+    first: Sequence[Point], second: Sequence[Point]
+) -> tuple[list[Point], list[Point]]:
+    # Classify at a common chordwise position rather than comparing averages
+    # that depend on how densely each surface happens to be sampled.
+    shared_start = max(first[0][0], second[0][0])
+    shared_end = min(first[-1][0], second[-1][0])
+    if shared_end <= shared_start:
+        raise GeometryError("surfaces have no common chord interval")
+    mid = (shared_start + shared_end) / 2
+    first_y = _interpolate(_metric_surface(first), mid)
+    second_y = _interpolate(_metric_surface(second), mid)
     return (
-        (upper_le[0] + lower_le[0]) / 2,
-        (upper_le[1] + lower_le[1]) / 2,
+        (list(first), list(second))
+        if first_y >= second_y
+        else (list(second), list(first))
+    )
+
+
+def _shared_leading_point(upper: Sequence[Point], lower: Sequence[Point]) -> Point:
+    # Both Lednicer blocks have already been oriented. Only their leading
+    # endpoints can define a shared datum (not an arbitrary matching row).
+    return (
+        (upper[0][0] + lower[0][0]) / 2,
+        (upper[0][1] + lower[0][1]) / 2,
     )
 
 
 def _normalize_and_validate(
     upper: Sequence[Point], lower: Sequence[Point], leading_point: Point
 ) -> tuple[list[Point], list[Point]]:
-    upper = _unique_sorted_surface(upper, "upper")
-    lower = _unique_sorted_surface(lower, "lower")
+    upper = _unique_ordered_surface(upper, "upper")
+    lower = _unique_ordered_surface(lower, "lower")
     if len(upper) < 3 or len(lower) < 3:
         raise GeometryError(
             "each surface must contain at least three distinct x values"
@@ -276,48 +298,77 @@ def _normalize_and_validate(
         raise GeometryError("airfoil chord must be positive")
     tolerance = max(chord * 1e-5, 1e-9)
     for label, surface in (("upper", upper), ("lower", lower)):
-        edge_distance = min(
-            math.hypot(x - leading_x, y - leading_y) for x, y in surface
-        )
+        edge_distance = math.hypot(surface[0][0] - leading_x, surface[0][1] - leading_y)
         if edge_distance > tolerance:
             raise GeometryError(
                 f"{label} surface does not pass through the leading edge"
             )
     trailing_y = (upper[-1][1] + lower[-1][1]) / 2
-    if abs(trailing_y - leading_y) > chord * 1e-5:
-        raise GeometryError(
-            "rotated chord geometries are unsupported; rotate coordinates so "
-            "the leading-to-trailing-edge chord is parallel to the x axis"
-        )
-    normalized_upper = [
-        ((x - leading_x) / chord, (y - leading_y) / chord) for x, y in upper
-    ]
-    normalized_lower = [
-        ((x - leading_x) / chord, (y - leading_y) / chord) for x, y in lower
-    ]
+    offset = trailing_y - leading_y
+    cosine, sine = 1.0, 0.0
+    # Retain the legacy small-offset tolerance for stable IDs. For a larger
+    # misalignment, a rigid rotation (not a shear or y correction) aligns
+    # the line from the shared datum to the actual trailing-edge midpoint.
+    if abs(offset) > chord * 1e-5:
+        angle = math.atan2(offset, chord)
+        if abs(angle) > math.radians(5):
+            raise GeometryError(
+                "rotated chord exceeds 5 degrees; align the input chord before import"
+            )
+        chord = math.hypot(chord, offset)
+        cosine, sine = math.cos(angle), math.sin(angle)
+
+    def normalize(surface: Sequence[Point]) -> list[Point]:
+        return [
+            (
+                ((x - leading_x) * cosine + (y - leading_y) * sine) / chord,
+                (-(x - leading_x) * sine + (y - leading_y) * cosine) / chord,
+            )
+            for x, y in surface
+        ]
+
+    normalized_upper = _unique_ordered_surface(normalize(upper), "upper normalized")
+    normalized_lower = _unique_ordered_surface(normalize(lower), "lower normalized")
+    metric_upper = _metric_surface(normalized_upper)
+    metric_lower = _metric_surface(normalized_lower)
     for x in sorted(
-        {0.0, 1.0}
-        | {x for x, _ in normalized_upper + normalized_lower if 0.0 <= x <= 1.0}
+        {0.0, 1.0} | {x for x, _ in metric_upper + metric_lower if 0.0 <= x <= 1.0}
     ):
-        top = _interpolate(normalized_upper, x)
-        bottom = _interpolate(normalized_lower, x)
+        top = _interpolate(metric_upper, x)
+        bottom = _interpolate(metric_lower, x)
         if top + 1e-8 < bottom:
             raise GeometryError(f"surfaces cross at x/c={x:.8g}")
     return normalized_upper, normalized_lower
 
 
-def _unique_sorted_surface(points: Sequence[Point], label: str) -> list[Point]:
+def _unique_ordered_surface(points: Sequence[Point], label: str) -> list[Point]:
     if any(not all(math.isfinite(value) for value in point) for point in points):
         raise GeometryError(f"{label} surface has non-finite coordinates")
-    ordered = sorted(points, key=lambda point: point[0])
     result: list[Point] = []
-    for point in ordered:
-        if result and abs(point[0] - result[-1][0]) <= 1e-12:
-            if abs(point[1] - result[-1][1]) > 1e-8:
-                raise GeometryError(f"{label} surface has ambiguous duplicate x values")
+    for point in points:
+        if result and point == result[-1]:
             continue
         result.append(point)
+    _validate_surface_order(result, label)
+    # Distinct points with repeated x are valid on the leading turn. On
+    # the monotone interpolation branch, ambiguous vertical segments remain
+    # unsupported and are rejected rather than silently averaged.
+    branch = _metric_surface(result)
+    for left, right in itertools.pairwise(branch):
+        if right[0] - left[0] <= 1e-12:
+            raise GeometryError(f"{label} surface has ambiguous duplicate x values")
     return result
+
+
+def _metric_surface(surface: Sequence[Point]) -> list[Point]:
+    """Return the monotone outer branch for vertical chordwise metrics.
+
+    The initial forward-facing nose segment is retained in the contour,
+    not shuffled into the outer branch. All metric stations lie at or
+    aft of the shared leading-edge datum.
+    """
+    foremost = min(range(len(surface)), key=lambda i: surface[i][0])
+    return list(surface[foremost:])
 
 
 def _interpolate(surface: Sequence[Point], x: float) -> float:
@@ -325,11 +376,10 @@ def _interpolate(surface: Sequence[Point], x: float) -> float:
         return surface[0][1]
     if x >= surface[-1][0]:
         return surface[-1][1]
-    for left, right in itertools.pairwise(surface):
-        if left[0] <= x <= right[0]:
-            fraction = (x - left[0]) / (right[0] - left[0])
-            return left[1] + fraction * (right[1] - left[1])
-    raise GeometryError(f"cannot interpolate at x/c={x}")
+    index = bisect_right(surface, x, key=lambda point: point[0])
+    left, right = surface[index - 1], surface[index]
+    fraction = (x - left[0]) / (right[0] - left[0])
+    return left[1] + fraction * (right[1] - left[1])
 
 
 def _metrics(
@@ -348,17 +398,12 @@ def _metrics(
     return max_thickness, thickness_x, abs(max_camber), camber_x
 
 
-def _maximum_thickness(upper: Sequence[Point], lower: Sequence[Point]) -> float:
-    return max(
-        _interpolate(upper, x) - _interpolate(lower, x)
-        for x in sorted({0.0, 1.0} | {x for x, _ in upper + lower if 0 <= x <= 1})
-    )
-
-
 def _geometry_identifier(upper: Sequence[Point], lower: Sequence[Point]) -> str:
+    # Preserve Phase 2B point-set identities and references. Sorting is
+    # restricted to the digest, never the geometry used for plotting/solving.
     canonical = {
-        "upper": [[round(x, 8), round(y, 8)] for x, y in upper],
-        "lower": [[round(x, 8), round(y, 8)] for x, y in lower],
+        "upper": [[round(x, 8), round(y, 8)] for x, y in sorted(upper)],
+        "lower": [[round(x, 8), round(y, 8)] for x, y in sorted(lower)],
     }
     encoded = json.dumps(canonical, sort_keys=True, separators=(",", ":")).encode()
     return hashlib.sha256(encoded).hexdigest()

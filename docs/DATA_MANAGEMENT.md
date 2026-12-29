@@ -1,6 +1,6 @@
 # Data management
 
-Phase 2B extends the local Phase 2A SQLite geometry library with offline bulk
+Phases 2B and 2C extend the local Phase 2A SQLite geometry library with offline bulk
 imports, analytical NACA geometry, traceable source records, import sessions,
 and dataset manifests. Processing and database operations run through the
 existing `kutta_core` Python engineering engine. The website remains a
@@ -15,7 +15,7 @@ The local pipeline is:
    bytes, reference, attribution/license when known, acquisition date,
    SHA-256, dataset version, and declared coordinate format.
 2. The importer detects or uses the declared Selig/Lednicer format and invokes
-   the Phase 2A parser, normalizer, validator, and geometry-property extractor.
+   the ordered-contour parser, normalizer, validator, and geometry-property extractor.
 3. Canonical normalized sampled geometry is matched by its existing geometry
    ID. Equivalent sampled geometries share one canonical geometry while
    retaining aliases and distinct source records.
@@ -54,8 +54,11 @@ path but do not grant rights to share them.
 UIUC, AirfoilTools, and NASA NTRS are listed in
 [`AIRFOIL_SOURCES.md`](AIRFOIL_SOURCES.md). Their current automated access and
 redistribution terms were not verifiable in the implementation environment.
-No remote provider is enabled and no external data were downloaded or bundled.
-Only explicitly authorized future sources may be acquired or redistributed.
+UIUC explicitly publishes a local-download ZIP. Phase 2C downloaded and
+tested that archive in an isolated environment; no external records are
+bundled. The local UIUC provider records a SHA-256 archive version and
+per-member provenance. Automated remote acquisition and redistribution are
+not enabled. See [Phase 2C validation](PHASE_2C_VALIDATION.md).
 
 ## Analytical NACA geometry
 
@@ -91,14 +94,16 @@ No aerodynamic coefficients or predictions are generated.
 
 ## Database schema and recovery
 
-Schema version 3 preserves the Phase 2A canonical `airfoils`,
+Schema version 4 preserves the Phase 2A canonical `airfoils`,
 `normalized_coordinates`, `airfoil_aliases`, `airfoil_sources`, and
 `raw_coordinates` model. A migration from schema 2 adds provider, filename,
 raw text, URL, acquisition timestamp, file checksum, dataset version, and
 session linkage columns to source records, plus `import_sessions` and
 `import_session_items`. The existing migration from the unversioned schema
-continues through schema 2 to schema 3 without deleting prior geometry or
-provenance. Legacy records whose original text was not retained keep
+continues through schemas 2 and 3 to schema 4. The last migration
+reparses source records and recovers valid ordered contours whose point-set
+identity matches. Existing IDs and provenance are preserved. Unrecoverable
+records remain marked `legacy_unverified`; exclude them from solver inputs. Legacy records whose original text was not retained keep
 `raw_content` unknown rather than synthesizing a false original file.
 
 Sessions begin as `running`, update counts after each committed file, and end

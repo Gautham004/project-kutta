@@ -371,7 +371,8 @@ def test_unversioned_phase_2a_database_migrates_with_provenance(tmp_path):
             ).fetchone()["value"]
         )
 
-    assert version == SCHEMA_VERSION == 3
+    assert version == SCHEMA_VERSION == 4
+    assert record["contour_status"] == "legacy_unverified"
     assert record["aliases"] == ["Legacy name"]
     assert record["sources"][0]["source_name"] == "Legacy source"
     assert record["sources"][0]["license"] == "CC0"

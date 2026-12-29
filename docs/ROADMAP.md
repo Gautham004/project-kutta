@@ -14,8 +14,9 @@ Each phase is a separate scope. A phase is complete only when its acceptance che
 - [x] Preserve aliases, source-specific raw coordinates, and provenance in a versioned SQLite schema.
 - [x] Add local import, search, listing, and inspection commands.
 - [x] Add local bulk providers, analytical NACA generation, import sessions, and source registry.
-- [ ] Acquire external source records only after permissions and provenance are verified.
-- Acceptance: sourced test fixtures cover valid and invalid geometry; every ingested record has license/source metadata when supplied and reproducible identity. External source acquisition remains separately blocked pending verified permissions.
+- [x] Exercise local ingestion against the publicly offered UIUC coordinate ZIP.
+- [ ] Verify third-party redistribution permission before shipping coordinate datasets.
+- Acceptance: sourced test fixtures cover valid and invalid geometry; every ingested record has license/source metadata when supplied and reproducible identity. External data redistribution remains separately blocked pending verified permissions.
 
 ## Phase 2B — Airfoil data acquisition and bulk ingestion
 - [x] Implement local DAT, directory, ZIP, analytical NACA, and future-provider contracts in the Python engine.
@@ -24,6 +25,15 @@ Each phase is a separate scope. A phase is complete only when its acceptance che
 - [x] Document UIUC, AirfoilTools, NASA NTRS, analytical NACA, and user-provided source status.
 - [ ] Verify current external terms and acquire permitted external datasets; network access was unavailable during implementation.
 - Acceptance: offline local ingestion, NACA geometry, migration, provenance, report, and regression tests pass. No external records are claimed as acquired. This phase implements acquisition infrastructure, not successful acquisition of third-party data.
+
+## Phase 2C — Ordered geometry and real catalog validation
+- [x] Preserve leading-edge contour order and separate topology from metric interpolation.
+- [x] Safely recover existing derived contours in schema 4; flag unresolved legacy records.
+- [x] Verify the official UIUC archive link and implement a local-only, checksum-versioned importer.
+- [x] Validate and ingest the archive in an isolated local SQLite database; report rejected files, identity and repeat-import behavior.
+- [ ] Review the remaining rejected coordinate files before claiming wider coverage.
+- [ ] Verify archive and record-specific terms before any dataset redistribution.
+- Acceptance: regression tests pass, catalog results are reproducible with the recorded archive SHA-256, and no third-party data is bundled. See [Phase 2C verification](PHASE_2C_VALIDATION.md).
 
 ## Phase 3 — NeuralFoil integration
 - [ ] Evaluate supported Python/runtime versions, model limits, and license.

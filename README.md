@@ -170,7 +170,8 @@ I'm aiming to keep Project Kutta completely free to develop, distribute, and use
 - [x] Implement local airfoil database infrastructure
 - [x] Implement airfoil coordinate parsing and geometry validation
 - [x] Implement local bulk ingestion and analytical NACA geometry
-- [ ] Verify rights and acquire permitted external airfoil datasets
+- [x] Validate ingestion against the official UIUC coordinate archive
+- [ ] Verify rights before redistributing external airfoil datasets
 - [ ] Integrate NeuralFoil
 - [ ] Implement mission calculations
 - [ ] Develop multi-objective airfoil ranking
@@ -191,7 +192,7 @@ In the future, I'd like to explore finite-wing aerodynamic analysis, airfoil opt
 
 Project Kutta is still in development and does not currently have a public desktop installer.
 
-I've implemented the Python package, diagnostic CLI, local airfoil database, offline bulk coordinate imports, and analytical NACA geometry generation. Refer to the following documents for setup, source status, and available commands:
+I've implemented the Python package, diagnostic CLI, local airfoil database, offline bulk coordinate imports, analytical NACA geometry generation, and a local UIUC coordinate archive importer. I tested the importer on the official archive without bundling its data. Refer to the following documents for setup, source status, and available commands:
 
 - [Development Guide](docs/DEVELOPMENT.md)
 - [Airfoil Database Documentation](docs/airfoil-database.md)
