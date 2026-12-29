@@ -371,11 +371,13 @@ def test_unversioned_phase_2a_database_migrates_with_provenance(tmp_path):
             ).fetchone()["value"]
         )
 
-    assert version == SCHEMA_VERSION == 2
+    assert version == SCHEMA_VERSION == 3
     assert record["aliases"] == ["Legacy name"]
     assert record["sources"][0]["source_name"] == "Legacy source"
     assert record["sources"][0]["license"] == "CC0"
     assert record["sources"][0]["imported_at"] == "2025-01-02T03:04:05Z"
+    assert record["sources"][0]["provider_id"] == "manual"
+    assert record["sources"][0]["raw_content"] is None
     assert record["sources"][0]["raw_coordinates"] == [[1, 0], [0.5, 0.1], [0, 0]]
 
 

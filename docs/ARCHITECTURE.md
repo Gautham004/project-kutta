@@ -32,7 +32,7 @@ Future aerodynamic result records should include airfoil ID and geometry hash/ve
 
 ## Data pipeline and project portability
 
-Ingestion preserves source records and legal provenance before normalization, geometry validation, duplicate detection, stable identity assignment, and dataset generation. Dataset bundles carry schema and dataset versions, units, source/license records, generation recipe, and checksums. Projects refer to compatible identifiers/versions and embed user inputs and analysis assumptions so they can be exchanged without relying on a hosted service.
+Ingestion runs through providers in the existing Python engine and preserves source records and legal provenance before Phase 2A normalization, geometry validation, duplicate detection, stable identity assignment, and manifest generation. Local DAT, directory, ZIP, and analytical NACA providers are implemented; ZIP entries are processed without extraction. Remote acquisition is disabled unless source-specific automation and redistribution permissions are verified. Dataset manifests carry schema and dataset versions, source/license records, import configuration, validation counts, and checksums. Projects refer to compatible identifiers/versions and embed user inputs and analysis assumptions so they can be exchanged without relying on a hosted service.
 
 Small, licensed verification fixtures may live in Git. Large generated datasets should be distributed separately through documented versioned archives/releases if needed; no automated publishing is configured.
 

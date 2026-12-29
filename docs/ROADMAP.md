@@ -13,8 +13,17 @@ Each phase is a separate scope. A phase is complete only when its acceptance che
 - [x] Implement user-supplied DAT parsing, normalization, geometry checks, and duplicate detection.
 - [x] Preserve aliases, source-specific raw coordinates, and provenance in a versioned SQLite schema.
 - [x] Add local import, search, listing, and inspection commands.
-- [ ] Acquire only permitted source records and preserve provenance.
-- Acceptance: sourced test fixtures cover valid and invalid geometry; every ingested record has license/source metadata and reproducible identity. The parser/database foundation is implemented; source acquisition is deferred to Phase 2B.
+- [x] Add local bulk providers, analytical NACA generation, import sessions, and source registry.
+- [ ] Acquire external source records only after permissions and provenance are verified.
+- Acceptance: sourced test fixtures cover valid and invalid geometry; every ingested record has license/source metadata when supplied and reproducible identity. External source acquisition remains separately blocked pending verified permissions.
+
+## Phase 2B — Airfoil data acquisition and bulk ingestion
+- [x] Implement local DAT, directory, ZIP, analytical NACA, and future-provider contracts in the Python engine.
+- [x] Add dry-run validation, per-file rejection reasons, duplicate/source preservation, import reports, and dataset manifests.
+- [x] Record source metadata and session outcomes in a migrated SQLite schema.
+- [x] Document UIUC, AirfoilTools, NASA NTRS, analytical NACA, and user-provided source status.
+- [ ] Verify current external terms and acquire permitted external datasets; network access was unavailable during implementation.
+- Acceptance: offline local ingestion, NACA geometry, migration, provenance, report, and regression tests pass. No external records are claimed as acquired. This phase implements acquisition infrastructure, not successful acquisition of third-party data.
 
 ## Phase 3 — NeuralFoil integration
 - [ ] Evaluate supported Python/runtime versions, model limits, and license.
