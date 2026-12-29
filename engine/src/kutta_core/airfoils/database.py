@@ -10,9 +10,9 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from kutta_core.airfoils.geometry import AirfoilGeometry
+from kutta_core.airfoils.geometry import AirfoilGeometry, GeometryError, parse_dat
 
-SCHEMA_VERSION = 3
+SCHEMA_VERSION = 4
 
 _V1_SCHEMA = (
     """
@@ -393,6 +393,102 @@ def _migrate_v2_to_v3(connection: sqlite3.Connection) -> None:
         raise
 
 
+def _write_validated_contour(
+    connection: sqlite3.Connection, airfoil_id: int, geometry: AirfoilGeometry
+) -> None:
+    """Replace only derived geometry, preserving IDs and source history."""
+    connection.execute(
+        """
+        UPDATE airfoils SET max_thickness = ?, max_thickness_x = ?,
+            max_camber = ?, max_camber_x = ?, contour_status = 'validated'
+        WHERE id = ?
+        """,
+        (
+            geometry.max_thickness,
+            geometry.max_thickness_x,
+            geometry.max_camber,
+            geometry.max_camber_x,
+            airfoil_id,
+        ),
+    )
+    connection.execute(
+        "DELETE FROM normalized_coordinates WHERE airfoil_id = ?", (airfoil_id,)
+    )
+    for surface, points in (
+        ("upper", geometry.upper_surface),
+        ("lower", geometry.lower_surface),
+    ):
+        connection.executemany(
+            """
+            INSERT INTO normalized_coordinates
+                (airfoil_id, surface, sequence, x_over_c, y_over_c)
+            VALUES (?, ?, ?, ?, ?)
+            """,
+            (
+                (airfoil_id, surface, sequence, x, y)
+                for sequence, (x, y) in enumerate(points)
+            ),
+        )
+
+
+def _source_geometry(
+    connection: sqlite3.Connection, source: sqlite3.Row
+) -> AirfoilGeometry:
+    """Reparse exact text, or reconstruct a legacy DAT from its raw point rows."""
+    text = source["raw_content"]
+    fmt = source["coordinate_format"]
+    if text is not None:
+        return parse_dat(text.removeprefix("\ufeff"), fmt)
+    points = [
+        (row["x"], row["y"])
+        for row in connection.execute(
+            "SELECT x, y FROM raw_coordinates WHERE source_id = ? ORDER BY sequence",
+            (source["id"],),
+        )
+    ]
+    if fmt != "selig":
+        # A legacy Lednicer record lacks its surface-count header. Do not guess.
+        raise GeometryError("legacy source missing explicit contour data")
+    lines = ["Legacy source"]
+    lines.extend(f"{x:.17g} {y:.17g}" for x, y in points)
+    return parse_dat("\n".join(lines), fmt)
+
+
+def _migrate_v3_to_v4(connection: sqlite3.Connection) -> None:
+    """Recover ordered contours from sources without deleting legacy records."""
+    connection.execute("BEGIN IMMEDIATE")
+    try:
+        connection.execute(
+            "ALTER TABLE airfoils ADD COLUMN contour_status "
+            "TEXT NOT NULL DEFAULT 'legacy_unverified' "
+            "CHECK (contour_status IN ('legacy_unverified', 'validated'))"
+        )
+        airfoils = connection.execute(
+            "SELECT id, geometry_id FROM airfoils ORDER BY id"
+        ).fetchall()
+        for airfoil in airfoils:
+            sources = connection.execute(
+                """
+                SELECT id, raw_content, coordinate_format FROM airfoil_sources
+                WHERE airfoil_id = ? ORDER BY id
+                """,
+                (airfoil["id"],),
+            ).fetchall()
+            for source in sources:
+                try:
+                    geometry = _source_geometry(connection, source)
+                except GeometryError:
+                    continue
+                if geometry.geometry_id == airfoil["geometry_id"]:
+                    _write_validated_contour(connection, airfoil["id"], geometry)
+                    break
+        _set_version(connection, 4)
+        connection.commit()
+    except Exception:
+        connection.rollback()
+        raise
+
+
 def _now() -> str:
     return datetime.now(UTC).isoformat(timespec="seconds").replace("+00:00", "Z")
 
@@ -432,6 +528,9 @@ def _initialize(connection: sqlite3.Connection) -> None:
         elif version == 2:
             _migrate_v2_to_v3(connection)
             version = 3
+        elif version == 3:
+            _migrate_v3_to_v4(connection)
+            version = 4
         else:
             raise sqlite3.DatabaseError(
                 f"no migration path from schema version {version}"
@@ -572,11 +671,14 @@ def store_geometry(
     """Store one geometry in the caller's transaction."""
     display_name = name or geometry.name
     existing = connection.execute(
-        "SELECT id FROM airfoils WHERE geometry_id = ?", (geometry.geometry_id,)
+        "SELECT id, contour_status FROM airfoils WHERE geometry_id = ?",
+        (geometry.geometry_id,),
     ).fetchone()
     duplicate = existing is not None
     if existing:
         airfoil_id = int(existing["id"])
+        if existing["contour_status"] != "validated":
+            _write_validated_contour(connection, airfoil_id, geometry)
     else:
         cursor = connection.execute(
             """
@@ -594,21 +696,7 @@ def store_geometry(
             ),
         )
         airfoil_id = int(cursor.lastrowid)
-        for surface, points in (
-            ("upper", geometry.upper_surface),
-            ("lower", geometry.lower_surface),
-        ):
-            connection.executemany(
-                """
-                INSERT INTO normalized_coordinates
-                    (airfoil_id, surface, sequence, x_over_c, y_over_c)
-                VALUES (?, ?, ?, ?, ?)
-                """,
-                (
-                    (airfoil_id, surface, sequence, x, y)
-                    for sequence, (x, y) in enumerate(points)
-                ),
-            )
+        _write_validated_contour(connection, airfoil_id, geometry)
     source_id = _store_source(
         connection,
         airfoil_id,
@@ -743,6 +831,12 @@ def database_stats(database: str | Path) -> dict[str, int | str]:
             counts[label] = int(
                 connection.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
             )
+        counts["validated_geometries"] = connection.execute(
+            "SELECT COUNT(*) FROM airfoils WHERE contour_status = 'validated'"
+        ).fetchone()[0]
+        counts["legacy_unverified_geometries"] = connection.execute(
+            "SELECT COUNT(*) FROM airfoils WHERE contour_status = 'legacy_unverified'"
+        ).fetchone()[0]
         counts["schema_version"] = version
         return counts
 

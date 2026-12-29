@@ -34,6 +34,11 @@ frontend/build/
 *.bl
 *.dump
 
+# Local third-party source data (never bundle without reviewed rights)
+data/raw/*
+!data/raw/README.md
+!data/raw/.gitkeep
+
 # Generated datasets (retain explanatory files and small fixtures)
 data/processed/*
 !data/processed/README.md

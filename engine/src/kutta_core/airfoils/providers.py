@@ -8,7 +8,7 @@ import struct
 import zipfile
 import zlib
 from collections.abc import Iterator
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import UTC, datetime
 from pathlib import Path, PurePosixPath, PureWindowsPath
 from typing import Protocol
@@ -186,7 +186,7 @@ class LocalZipProvider:
         self.archive = Path(archive)
 
     @property
-    def configuration(self) -> dict[str, int]:
+    def configuration(self) -> dict[str, int | str]:
         return {
             "max_member_size": self.max_member_size,
             "max_archive_size": self.max_archive_size,
@@ -397,6 +397,44 @@ class LocalZipProvider:
             return actual_count, central_directory_size
 
 
+UIUC_CATALOG_URL = "https://m-selig.ae.illinois.edu/ads/coord_database.html"
+UIUC_ARCHIVE_URL = "https://m-selig.ae.illinois.edu/ads/archives/coord_seligFmt.zip"
+SOURCE_REGISTRY_VERSION = "2"
+
+
+class UiucArchiveProvider(LocalZipProvider):
+    """User-supplied official UIUC archive; never fetches or redistributes data."""
+
+    provider_id = "uiuc-local-archive"
+
+    def __init__(self, archive: str | Path):
+        super().__init__(archive)
+        if self.archive.stat().st_size > self.max_archive_size:
+            raise ValueError("UIUC archive exceeds local ZIP size limit")
+        with self.archive.open("rb") as stream:
+            self.archive_sha256 = hashlib.file_digest(stream, "sha256").hexdigest()
+        self.dataset_version = f"sha256:{self.archive_sha256}"
+
+    @property
+    def configuration(self) -> dict[str, int | str]:
+        return {
+            **super().configuration,
+            "catalog_url": UIUC_CATALOG_URL,
+            "archive_url": UIUC_ARCHIVE_URL,
+            "archive_sha256": self.archive_sha256,
+            "origin": "user-supplied archive; origin not authenticated",
+        }
+
+    def records(self) -> Iterator[SourceRecord]:
+        for record in super().records():
+            yield replace(
+                record,
+                source_reference=UIUC_ARCHIVE_URL,
+                attribution="UIUC Airfoil Coordinates Database; original authors vary",
+                dataset_version=self.dataset_version,
+            )
+
+
 @dataclass(frozen=True)
 class SourceDescriptor:
     source_id: str
@@ -418,17 +456,17 @@ SOURCE_REGISTRY = (
     SourceDescriptor(
         "uiuc",
         "University of Illinois Urbana-Champaign, UIUC Applied Aerodynamics Group",
-        "https://m-selig.ae.illinois.edu/ads.html",
-        "Coordinate files (DAT variants; exact inventory not checked)",
-        "Not verified",
-        "Website-listed files; bulk mechanism not verified in this environment",
-        "Terms and access conditions not verified",
-        "Unverified; do not bundle or redistribute",
-        "Not verified",
-        "User-contributed files may vary in naming, sampling, and quality",
-        "Not verified; no automated provider enabled",
-        "Not verified; no redistribution",
-        "Geometry collection; associated aerodynamic data not asserted",
+        UIUC_CATALOG_URL,
+        "Official Selig-style DAT ZIP; individual files may vary",
+        "Approximately 1,739 according to catalog (2026-12-29)",
+        f"Official user-downloadable ZIP: {UIUC_ARCHIVE_URL}",
+        "Local import only; origin is user asserted, not authenticated",
+        "Coordinate archive redistribution terms unverified; do not bundle",
+        "Preserve catalog citation and record-specific notices",
+        "Naming, sampling, and coordinate quality vary; validate each file",
+        "No automatic remote acquisition; local archive import enabled",
+        "Unverified for coordinate archive; do not redistribute",
+        "Geometry collection, not verified aerodynamic measurements",
     ),
     SourceDescriptor(
         "airfoiltools",

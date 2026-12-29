@@ -9,8 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from kutta_core.airfoils.database import SCHEMA_VERSION, connect
-
-SOURCE_REGISTRY_VERSION = "1"
+from kutta_core.airfoils.providers import SOURCE_REGISTRY_VERSION
 
 
 def build_manifest(
@@ -24,6 +23,13 @@ def build_manifest(
         geometry_count = connection.execute("SELECT COUNT(*) FROM airfoils").fetchone()[
             0
         ]
+        contour_status_counts = {
+            row["contour_status"]: row["count"]
+            for row in connection.execute(
+                "SELECT contour_status, COUNT(*) AS count FROM airfoils "
+                "GROUP BY contour_status ORDER BY contour_status"
+            )
+        }
         source_count = connection.execute(
             "SELECT COUNT(*) FROM airfoil_sources"
         ).fetchone()[0]
@@ -91,6 +97,7 @@ def build_manifest(
         .replace("+00:00", "Z"),
         "source_registry_version": SOURCE_REGISTRY_VERSION,
         "geometry_count": geometry_count,
+        "contour_status_counts": contour_status_counts,
         "source_record_count": source_count,
         "coordinate_format": coordinate_formats,
         "checksums": [
@@ -117,8 +124,8 @@ def build_manifest(
         "compatible_schema_version": SCHEMA_VERSION,
         "import_configuration": {
             "coordinate_parser": "kutta_core.airfoils.geometry.parse_dat",
-            "normalization": "existing Phase 2A chord normalization",
-            "geometry_validation": "existing Phase 2A validation",
+            "normalization": "Phase 2C ordered contours; x-aligned chord",
+            "geometry_validation": "Phase 2C ordered-contour validation",
             "external_network_access": "disabled unless separately authorized",
             "sessions": sessions,
         },

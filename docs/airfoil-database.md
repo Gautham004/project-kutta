@@ -1,24 +1,35 @@
-# Local airfoil database (Phase 2A and 2B)
+# Local airfoil database (Phase 2A, 2B and 2C)
 
 The existing `kutta_core.airfoils` engine provides coordinate validation,
 offline bulk ingestion, source provenance, analytical NACA generation, and
 local SQLite storage. It does not automatically acquire external datasets,
 calculate aerodynamic performance, rank airfoils, or integrate with a
-frontend or desktop shell. No external airfoil dataset was acquired for Phase
-2B; source permission status is documented in
-[`AIRFOIL_SOURCES.md`](AIRFOIL_SOURCES.md).
+frontend or desktop shell. Phase 2C adds a local UIUC archive importer and
+was tested against the public UIUC coordinate archive. Third-party data is
+not bundled. Source status is documented in
+[`AIRFOIL_SOURCES.md`](AIRFOIL_SOURCES.md); observed import results are in
+[`PHASE_2C_VALIDATION.md`](PHASE_2C_VALIDATION.md).
 
 ## Database layout and migrations
 
 The database is an ordinary SQLite file. The CLI creates/migrates tables when
 first accessed. `schema_metadata.schema_version` records the current schema
-version (3); unversioned Phase 2A databases migrate through schema 2 to schema
-3 while preserving their geometry and provenance.
+version (4); unversioned Phase 2A databases migrate through schemas 2 and 3.
+Schema 4 reparses stored source coordinates to restore contour order and
+recalculate derived metrics only when the recovered point-set ID matches.
+Existing row IDs, geometry IDs, aliases, raw data, sources and import
+history are retained. If recovery is not possible (for example an old
+Lednicer source without a surface-count header), the record is retained with
+`contour_status = legacy_unverified`. Do not send such records to a solver;
+reimport their original DAT file. Back up existing databases before migration.
+New and recovered records have `contour_status = validated`, meaning only
+the parser's geometry checks have passed, not aerodynamic validation.
 
 - `airfoils` stores one canonical record per geometry ID and its geometric
   metrics.
 - `normalized_coordinates` stores the canonical upper/lower surfaces once per
-  geometry, ordered by increasing normalized x in chord units.
+  geometry, ordered along each contour from its shared leading datum to
+  its trailing endpoint in chord units, not sorted by x.
 - `airfoil_aliases` stores every associated display/source name.
 - `airfoil_sources` stores one source-specific record, format, provenance,
   license, attribution, provider, original filename, exact decoded raw text,
@@ -49,43 +60,45 @@ The parser accepts:
 coordinate rows; otherwise the file is interpreted as Selig. Blank lines and
 lines beginning with `#`, `;`, or `!` are ignored.
 
-The parser locates the shared leading-edge point `(x_LE, y_LE)` and uses the
-mean of the two trailing-edge x coordinates, `x_TE`, to define the chord
-`c = x_TE - x_LE`. For a normal-offset analytical profile, the upper/lower
-surface endpoint x coordinates can differ at an open trailing edge, and
-leading-edge-adjacent points can lie slightly ahead of the shared leading
-edge. The parser preserves these real coordinates; it does not clamp the
-surfaces to `x/c = 0` or `1`. Coordinates are:
+The parser locates a shared leading-edge datum near the physical nose;
+an aft crossing of the chord line cannot be selected as the leading edge.
+For an analytical normal-offset section the nominal leading datum can be
+slightly aft of the foremost sample. The parser retains the contour order
+in both directions, including a narrow leading-edge turn (up to 2% chord).
+A reversal after the curve has started moving aft is rejected. Lednicer
+blocks are oriented by their endpoints and upper/lower surfaces are
+classified at a common mid-chord station.
+
+The mean of the two trailing-edge endpoints defines the chord end. An
+x-aligned chord is translated and scaled by its x-span, maintaining the
+legacy tolerance for ordinate offsets of at most `1e-5 * c`. For larger
+offsets with a chord angle up to 5 degrees, use a rigid translation, rotation
+and uniform scaling (not a shear):
 
 ```text
-x/c = (x - x_LE) / c
-y/c = (y - y_LE) / c
+dx = x_TE - x_LE
+dy = y_TE - y_LE
+c = hypot(dx, dy)
+cos(theta) = dx / c; sin(theta) = dy / c
+x/c = ((x - x_LE) cos(theta) + (y - y_LE) sin(theta)) / c
+y/c = (-(x - x_LE) sin(theta) + (y - y_LE) cos(theta)) / c
 ```
 
-Coordinates must be finite. Each surface must contain at least three distinct
-chordwise positions; the chord must be positive; both surfaces must pass
-through the same leading-edge point; and the surfaces must not cross or have
-zero thickness. Selig sides may be monotonic in x or have one negative-to-
-positive x reversal at the leading edge, which is required by some valid
-normal-offset coordinates. Lednicer surface blocks may likewise have one
-negative-to-positive leading-edge reversal; multiple reversals remain invalid.
-Repeated coincident points at the same x on an individual surface are
-collapsed for normalized geometry, but every input row remains in its source's
-raw coordinates.
+Larger chord angles require explicit input preparation. This is a
+conservative supported range, not an aerodynamic limit. Coordinates must be
+finite; both surfaces must share their leading datum, have at least three
+points and positive chord, and pass order and crossing checks. Coincident
+successive samples are collapsed for normalized geometry; raw rows remain
+unchanged. Distinct equal-x samples on the monotone interpolation branch
+are rejected as ambiguous. The normalized surfaces are never x-sorted.
+Samples ahead of the datum and finite-gap trailing endpoints are retained.
 
-The supported chord axis is parallel to the input x axis. Coordinates whose
-mean trailing-edge ordinate differs from the mean leading-edge ordinate beyond
-`1e-5 * c` are rejected as rotated chord geometry; rotate such input into
-x-aligned chord coordinates before import. This check also means sections with
-an intentionally offset trailing-edge mean are unsupported. Matching edge x
-coordinates use the same `1e-5 * c` tolerance, surface crossing allows only
-`1e-8` normalized numerical tolerance, and maximum thickness at or below
-`1e-10` is rejected as zero thickness.
-
-Surface interpolation is piecewise linear. Thickness and camber metrics are
-evaluated over the normalized chord interval `[0, 1]`; surface points outside
-that interval are retained in the canonical sampled geometry and checksum but
-are not used as extra metric stations.
+Thickness and camber use the monotone outer branch beginning at each
+surface's foremost point. The initial nose turn is preserved as contour
+geometry but is not shuffled into an interpolation function. Piecewise-linear
+metrics are evaluated over `[0, 1]`; endpoint clamping covers small gaps in
+the surface x domains. Crossings beyond a normalized numerical tolerance of
+`1e-8` or thickness at or below `1e-10` are rejected.
 
 ## Geometry equations
 
@@ -104,14 +117,13 @@ piecewise-linear input geometry, not an aerodynamic solver or fitted analytic
 airfoil model. Maximum camber is a nonnegative magnitude, so negative camber
 has a meaningful reported location too.
 
-The geometry ID is SHA-256 over canonical leading-edge-to-trailing-edge
-normalized surface coordinates, rounded to 8 decimal places. It is stable
-across Selig/Lednicer representations when the normalized point sets match.
-It is not a resampling-based shape-equivalence test: differently sampled
-versions of the same mathematical curve can receive different IDs.
-Surfaces are canonicalized in increasing normalized x order; normal-offset
-coordinates may include leading-edge-near samples with `x/c < 0` or
-trailing-edge samples with `x/c > 1`.
+The geometry ID is SHA-256 over the upper/lower normalized point sets,
+rounded to 8 decimal places and sorted only for hashing. This preserves
+Phase 2B identities for unchanged point sets; the canonical stored sequence
+is independently validated and remains in contour order. The identifier is
+stable across equivalent Selig/Lednicer representations with the same
+normalized samples, but it is not resampling-based shape equivalence.
+Geometry with changed normalization or sampling can receive a different ID.
 
 ## Bulk providers and recovery
 
@@ -214,6 +226,8 @@ kutta airfoil --db local.sqlite3 inspect 1
 kutta airfoil --db local.sqlite3 import-directory ./coordinates --recursive
 kutta airfoil --db local.sqlite3 import-directory ./coordinates --dry-run
 kutta airfoil --db local.sqlite3 import-archive ./airfoils.zip
+kutta airfoil --db local.sqlite3 import-uiuc ./coord_seligFmt.zip --dry-run
+kutta airfoil --db local.sqlite3 import-uiuc ./coord_seligFmt.zip
 kutta airfoil --db local.sqlite3 generate-naca 2412 --points 401 \
   --spacing cosine --trailing-edge closed
 kutta airfoil --db local.sqlite3 validate ./coordinates
@@ -234,12 +248,27 @@ records, sessions, schema version, and database file size. `manifest` captures
 counts, checksums, source notices, compatible schema version, and an aggregate
 validation summary.
 
+## UIUC local catalog workflow (Phase 2C)
+
+Download the official Selig-format ZIP using the link on the
+[UIUC coordinate catalog](https://m-selig.ae.illinois.edu/ads/coord_database.html).
+Keep the archive and generated SQLite database outside tracked repository
+files. Run the dry-run and import commands above and inspect rejected files
+with the session report. The local provider records the archive SHA-256 as
+its dataset version, each original member name and individual file hash,
+catalog reference, and catalog attribution. It does not authenticate a
+user-supplied archive or claim a license for its contents. No network request
+is made by the provider. Do not distribute the archive, derived database, or
+full per-file manifest until applicable rights have been established.
+
 ## Remaining limitations
 
-Identifiers match rounded sampled coordinates, not arbitrary geometric
-equivalence. The current validator does not repair malformed files or infer
-missing edge points. The x-aligned chord assumption excludes rotated geometry
-and intentional offset trailing-edge mean lines. External-source permissions
-and acquisition remain unverified; no remote provider or external airfoils are
-enabled. Aerodynamic predictions, ranking, frontend integration, and packaging
-remain later work.
+Identifiers match rounded sampled point sets, not arbitrary geometric
+equivalence. Conservative input validation excludes malformed orders,
+ambiguous interpolation branches, crossings and chord angles above 5 degrees.
+The coordinates are not repaired automatically; not every legitimate airfoil
+can be represented by the current geometry assumptions. Phase 2C imported
+the publicly offered coordinate archive in an isolated local database;
+redistribution rights and automated acquisition are still unverified.
+Aerodynamic predictions, ranking, frontend integration, and packaging remain
+later work.

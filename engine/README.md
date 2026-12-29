@@ -1,10 +1,10 @@
 # Python engineering core
 
 `kutta-core` is the installable Python package for local engineering logic.
-Phases 2A/2B provide a local SQLite airfoil geometry database, Selig/Lednicer
+Phases 2A/2B/2C provide a local SQLite airfoil geometry database, Selig/Lednicer
 DAT processing, local DAT/directory/ZIP bulk ingestion, analytical NACA
 four-digit generation, provenance, import sessions, reports, and dataset
-manifests. External acquisition is disabled until permissions are verified.
+manifests, and local UIUC archive ingestion. Remote acquisition and third-party redistribution remain disabled. See [catalog verification](../docs/PHASE_2C_VALIDATION.md).
 Aerodynamic prediction, ranking, desktop integration, and packaging are not
 implemented.
 
@@ -24,6 +24,7 @@ kutta airfoil --db ./airfoils.sqlite3 import ./section.dat \
   --source "User supplied" --license "License identifier"
 kutta airfoil --db ./airfoils.sqlite3 import-directory ./coordinates --dry-run
 kutta airfoil --db ./airfoils.sqlite3 import-archive ./airfoils.zip
+kutta airfoil --db ./airfoils.sqlite3 import-uiuc ./coord_seligFmt.zip --dry-run
 kutta airfoil --db ./airfoils.sqlite3 generate-naca 2412 --points 401
 kutta airfoil --db ./airfoils.sqlite3 list --query section
 kutta airfoil --db ./airfoils.sqlite3 inspect 1

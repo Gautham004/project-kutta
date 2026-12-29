@@ -12,3 +12,6 @@ Notable changes to Project Kutta are documented here.
 - Added schema version 3 provenance fields and import-session tables, plus an external source registry that keeps unverified remote acquisition disabled.
 - Corrected NACA surface coordinates to use local camber-line normal offsets, updated parsing/normalization to preserve distinct normal-offset edge coordinates, and advanced generator provenance to version 2.
 - Unified dry-run and persisted source identity through a shared source-fingerprint function, and bounded ZIP entry count, central-directory allocation, per-member size, and aggregate uncompressed size.
+
+- Added Phase 2C ordered contour normalization and schema 4 recovery of legacy geometry.
+- Added checksum-versioned local UIUC archive import and recorded real catalog validation results; no third-party data bundled.
