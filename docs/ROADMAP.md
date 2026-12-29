@@ -38,29 +38,31 @@ Each phase is a separate scope. A phase is complete only when its acceptance che
 - [ ] Compare predictions to evidence without conflating verification and validation.
 - Acceptance: reports identify data provenance, method, operating envelope, discrepancies, and limitations; no validation claim exceeds evidence.
 
-## Phase 7 — Precomputed Web dataset
-- [ ] Define versioned export schema and supported analysis envelope.
-- [ ] Build deterministic generation, compression, checksums, and coverage metadata.
-- [ ] Document separate distribution for large data bundles.
-- Acceptance: Web can identify source/version/range and refuses unsupported interpolation; no generated results are fabricated.
+## Phase 7 — Local desktop datasets and website demonstrations
+- [ ] Define versioned desktop dataset schemas and supported analysis envelopes.
+- [ ] Build deterministic local dataset generation, compression, checksums, and coverage metadata.
+- [ ] Prepare separately curated, precomputed website demonstrations with provenance and clear illustrative labeling.
+- [ ] Document separate distribution for large desktop data bundles.
+- Acceptance: Desktop identifies source/version/range and refuses unsupported interpolation; website demos are fixed precomputed content and do not calculate, rank, or access an engineering database.
 
-## Phase 8 — Guided mode and frontend integration
-- [ ] Import the existing prototype and record its dependencies/licenses.
-- [ ] Define deterministic guided questionnaire rules and shared TypeScript schemas.
-- [ ] Connect mission inputs to browser calculations and errors/limitations.
-- Acceptance: existing prototype functionality is preserved; no language-model API or paid service is required.
+## Phase 8 — Desktop guided mode and UI integration
+- [ ] Import the existing desktop UI prototype, if available, and record its dependencies/licenses.
+- [ ] Define deterministic guided questionnaire rules and versioned UI/engine contracts.
+- [ ] Connect desktop mission inputs to Python calculations and explicit errors/limitations.
+- Acceptance: the UI delegates engineering behavior to the local Python engine; no language-model API or paid service is required.
 
-## Phase 9 — Kutta Web release
-- [ ] Complete searchable library, filtering, comparison, visualization, import/export, and education flows.
-- [ ] Test static hosting, browser storage, accessibility, and dataset compatibility.
-- [ ] Publish user-facing limitations and data provenance.
-- Acceptance: production build works without an application backend and has reviewed browser compatibility and engineering disclosures.
+## Phase 9 — Project website
+- [ ] Publish precomputed demonstrations, tutorials, the Learn section, documentation, and desktop download links.
+- [ ] Test static hosting, accessibility, and links/content.
+- [ ] Label demonstrations as fixed precomputed examples and publish applicable data provenance and limitations.
+- Acceptance: the website contains no functional engineering application, browser-side engineering calculations, ranking, database operations, or simulations.
 
-## Phase 10 — Desktop packaging
-- [ ] Integrate shared frontend with pywebview and local Python interface.
+## Phase 10 — Desktop packaging (deferred)
+- [ ] Wait until the project owner has access to their computer before beginning packaging or platform-specific testing.
+- [ ] Integrate the desktop UI with pywebview and the local Python interface.
 - [ ] Implement local project storage and versioned SQLite migrations.
-- [ ] Prototype Windows packaging and offline operation.
-- Acceptance: install/uninstall, data persistence, import/export, and local-only behavior are tested on supported Windows.
+- [ ] Test packaging, persistence, import/export, and offline operation on the owner's available platform.
+- Acceptance: packaging and platform-specific behavior are tested on the owner's computer and documented. Do not claim Windows support or release readiness before Windows testing has actually been completed.
 
 ## Phase 11 — Live aerodynamic solvers
 - [ ] Integrate local NeuralFoil and later XFOIL through explicit adapters.
@@ -80,11 +82,11 @@ Each phase is a separate scope. A phase is complete only when its acceptance che
 - [ ] Clearly separate sectional analysis from finite-wing performance.
 - Acceptance: output is labeled as section-level unless a separately verified finite-wing method is implemented.
 
-## Phase 14 — Desktop release
+## Phase 14 — Desktop release (after packaging access)
 - [ ] Complete platform packaging, signing/distribution decisions, and user documentation.
 - [ ] Review dependency and solver licenses and offline behavior.
 - [ ] Publish manually after explicit release approval.
-- Acceptance: supported platforms and limitations are clear; reproducible release artifacts and verification evidence are available.
+- Acceptance: supported platforms have been tested on available hardware; limitations, reproducible release artifacts, and verification evidence are available. This phase remains deferred until the project owner can perform packaging and platform-specific testing.
 
 ## Future — Finite-wing analysis and optimization
 - [ ] Define a separate validated finite-wing method and required inputs.

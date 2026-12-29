@@ -11,7 +11,7 @@ No aerodynamic calculations or validation studies are implemented in Phase 1. Th
 - **NeuralFoil/XFOIL:** record exact software/model version, geometry, operating conditions, transition and compressibility assumptions; compare only overlapping supported cases and capture convergence/status. Agreement is not itself validation.
 - **Published experimental data:** preserve publication/source, geometry, conditions, uncertainty, and license. Define tolerances before comparison and report discrepancies and applicability.
 - **Ranking:** test deterministic output, hard-constraint exclusions, tie-breaking, missing coverage, weight normalization, and explanation consistency using reviewed synthetic fixtures (not invented aerodynamic coefficients).
-- **Python/TypeScript parity:** execute common versioned fixtures through both implementations and compare results within explicit tolerances, including invalid/unsupported behavior.
+- **Desktop UI/engine contract:** execute shared versioned fixtures through the UI-to-Python interface and verify serialization, units, status/error propagation, and project compatibility. Engineering calculations remain in Python; do not implement a second calculation path in the UI.
 - **Invalid inputs and unsupported conditions:** cover type/range errors, incomplete metadata, invalid geometry, out-of-envelope operating points, solver failure, and data gaps. Fail explicitly; do not return success-shaped defaults.
 - **Confidence and convergence:** define evidence and calibration before exposing confidence; test that failed or unconverged solver results cannot be mistaken for valid predictions.
 

@@ -1,5 +1,5 @@
-# Frontend
+# Desktop application UI
 
-The current repository does not contain the frontend prototype referenced in the root README. No replacement application has been generated. Import the existing React/TypeScript source here when it is available, preserving its functionality and recording its dependencies and license.
+The current repository does not contain the frontend prototype referenced in the root README. No replacement application has been generated. This directory is reserved for the desktop application's React/TypeScript UI, if the existing prototype is available; preserve its functionality and record dependencies and licenses when importing it.
 
-The eventual web build should remain static-host compatible and use browser-side calculations plus versioned precomputed data. Do not add a required compute service or duplicate the shared frontend for Desktop.
+This UI will be packaged with the desktop application and communicate with the local Python engineering engine. It must not duplicate engineering calculations. The separate project website is content-only: precomputed demonstrations, tutorials, Learn content, documentation, and desktop download links.

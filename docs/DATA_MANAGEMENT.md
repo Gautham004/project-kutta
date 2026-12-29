@@ -12,9 +12,11 @@ No airfoil database or external dataset is included in this foundation. Data ing
 6. Assign a stable identifier independent of display name.
 7. Store validated records and their provenance.
 8. Generate polars only with identified methods, versions, conditions, and status.
-9. Export compressed browser datasets with schema/dataset versions, coverage, checksums, and provenance.
+9. Export versioned, compressed datasets for local desktop use with coverage, checksums, and provenance.
 
 Potential sources for future assessment: UIUC Airfoil Coordinates Database, AirfoilTools (subject to use/redistribution terms), analytical NACA definitions, published experiments, NASA technical reports, and user-imported coordinates. Public access alone does not grant redistribution rights. Do not scrape or download bulk data during Phase 1.
+
+The desktop application owns database operations and engineering data use. Website demonstrations are curated, precomputed content and must not require browser-side engineering calculations or an operational airfoil database.
 
 ## Storage and distribution
 

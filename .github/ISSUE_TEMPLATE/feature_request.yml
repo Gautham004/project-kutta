@@ -32,8 +32,8 @@ body:
       label: Applicability
       multiple: true
       options:
-        - Kutta Web
+        - Project website (demos, tutorials, Learn, docs, downloads)
         - Kutta Desktop
-        - Shared engineering core
+        - Shared desktop schemas/data contracts
     validations:
       required: true

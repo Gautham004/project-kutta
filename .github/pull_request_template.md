@@ -22,9 +22,10 @@
 
 <!-- Describe provenance, attribution, redistribution permissions, or write "None". -->
 
-## Web/Desktop compatibility
+## Website/Desktop architecture compatibility
 
-- [ ] Shared schemas, fixtures, and formats remain compatible.
+- [ ] Website remains content-only; engineering behavior stays in Desktop.
+- [ ] Shared desktop schemas, fixtures, and formats remain compatible.
 - [ ] Not applicable (explain below).
 
 <!-- Note compatibility implications. -->

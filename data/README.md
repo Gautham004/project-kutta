@@ -10,6 +10,6 @@ Future ingestion must:
 4. Detect duplicate geometries and extract properties.
 5. Assign stable identifiers and store validated records.
 6. Generate aerodynamic datasets with solver, version, conditions, provenance, and predicted/experimental classification.
-7. Export compressed, versioned browser-compatible datasets.
+7. Export compressed, versioned datasets for local desktop use.
 
-Keep large generated polars and processed datasets out of Git. If they outgrow the repository, distribute versioned archives through a documented, free release/download mechanism with checksums and licensing metadata. Do not scrape sources or assume public availability permits redistribution.
+Keep large generated polars and processed datasets out of Git. If they outgrow the repository, distribute versioned archives for the desktop application through a documented, free release/download mechanism with checksums and licensing metadata. Website demonstrations are separately curated, precomputed content; they are not browser-side analysis datasets or an interactive engineering database. Do not scrape sources or assume public availability permits redistribution.

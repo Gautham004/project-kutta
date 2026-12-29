@@ -2,29 +2,29 @@
 
 ## Boundaries
 
-Project Kutta is planned as one repository with shared domain contracts, a browser-first Web environment, and a local-compute Desktop environment. Engineering calculations and data validation belong in testable domain modules, not presentation code. The current repository contains only the Python package foundation; frontend, desktop shell, database, solvers, and shared schemas are not implemented.
+Project Kutta is planned as one repository with a content-only project website and a local-compute Desktop engineering application. The website presents precomputed demonstrations, tutorials, Learn content, documentation, and download links. It does not execute engineering calculations. All engineering calculations, airfoil ranking, database operations, and simulations run in the desktop application. Engineering logic and data validation belong in testable Python domain modules, not presentation code. The current repository contains only the Python package foundation; desktop UI, shell, database, solvers, and shared schemas are not implemented.
 
 ```text
-Mission/project schemas and verification fixtures
-        |                                  |
-Kutta Web (static React/TypeScript)   Kutta Desktop (same frontend)
-browser calculations + stored data       pywebview + local Python engine
-precomputed polars + local storage         local SQLite + live solver tasks
+Project website                         Kutta Desktop
+precomputed demos/content/downloads     React/TypeScript UI in pywebview
+no engineering execution               local Python engine + SQLite
+                                       local calculations and solver tasks
+            Shared project schemas and verification fixtures
 ```
 
-## Web execution
+## Website
 
-Web should build to static files for ordinary static hosting. Mission calculations, hard-constraint filtering, supported-range interpolation, and ranking run in the browser against versioned precomputed aerodynamic data. Persist user work locally in the browser and export/import versioned project files. No persistent compute server, paid backend, mandatory account, API key, or cloud database is required.
-
-Interpolation is only valid inside documented data coverage. The web client must make missing coverage explicit rather than silently extrapolating or substituting fabricated values.
+The website is a static content and distribution surface. It contains fixed precomputed demonstrations, tutorials, the Learn section, documentation, and desktop download links. Demo results are precomputed content, not outputs calculated interactively by website code. The website has no mission calculator, engineering ranking, airfoil database operations, project calculation, or simulation. No backend, account, API key, or cloud database is required.
 
 ## Desktop execution
 
-Desktop should package the same frontend in pywebview and expose a narrow, versioned interface to a local Python engineering engine. The engine owns local calculations and SQLite persistence. Long-running analyses execute as cancellable background tasks with observable progress and explicit convergence/status metadata. Solver processes and user projects remain on the user's computer; future packaging initially targets Windows.
+The desktop application owns all engineering behavior. Its UI communicates through a narrow, versioned local interface with the Python engineering engine. The engine owns calculations, ranking, database operations, and simulations, with SQLite persistence. Long-running analyses execute as cancellable background tasks with observable progress and explicit convergence/status metadata. Solver processes and user projects remain on the user's computer.
+
+Desktop packaging and Windows-specific testing are deferred until the project owner has access to their computer. Do not treat packaging or Windows support as available before that work is completed and verified.
 
 ## Shared contracts and calculations
 
-Web and Desktop must share versioned mission/project schemas, stable airfoil identifiers, geometry definitions, dataset versions, objective definitions, scoring conventions, and verification fixtures. Avoid maintaining a second frontend. Cross-engine tests will feed identical inputs and datasets to Python and TypeScript and check agreed tolerances and behavior.
+Desktop UI and the Python engine must share versioned mission/project schemas, stable airfoil identifiers, geometry definitions, dataset versions, objective definitions, scoring conventions, and verification fixtures. Keep physical calculations in the Python engine; the UI presents inputs/results and does not reimplement engineering calculations. Test the local interface and shared schema behavior against common fixtures.
 
 Internal physical quantities use SI units. Angles of attack use degrees in user-facing/project interchange fields and radians only at numerical API boundaries, with conversion explicit. Airfoil coordinates are normalized x/c and y/c. Two-dimensional section coefficients remain explicitly separate from aircraft-level coefficients.
 
@@ -40,4 +40,4 @@ Small, licensed verification fixtures may live in Git. Large generated datasets 
 
 NeuralFoil is a planned local prediction dependency, not a conversational AI service. XFOIL integration is planned later and must respect its licensing and local installation constraints. Solver adapters will report unsupported conditions and non-convergence explicitly; they must never fabricate successful results.
 
-The website can be hosted as static assets. Desktop builds can be distributed as manually produced GitHub Releases after licensing and packaging checks. This foundation configures neither deployments nor releases.
+The content-only website can be hosted as static assets. Desktop builds may be distributed through manually produced GitHub Releases after packaging and licensing checks and once packaging can be tested on the owner's computer. This foundation configures neither deployments nor releases.

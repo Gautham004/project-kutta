@@ -12,6 +12,8 @@
 - Update documentation when behavior, assumptions, or interfaces change.
 - Avoid unnecessary dependencies and paid services; keep functionality offline where practical.
 - Respect software, dataset, geometry, font, and visual-asset licenses.
-- Use shared schemas and verification fixtures across Web and Desktop; do not duplicate the frontend.
+- Keep the website limited to precomputed demonstrations, tutorials, Learn content, documentation, and download links.
+- Keep all engineering calculations, ranking, database operations, and simulations in the desktop application; share schemas and verification fixtures between its UI and Python engine rather than duplicating calculations.
+- Defer desktop packaging and Windows-specific testing until the project owner has access to their computer.
 - Do not describe illustrative airflow as CFD or 2D section analysis as full-aircraft performance.
 - Never merge or deploy changes automatically; obtain explicit authorization.
