@@ -6,12 +6,13 @@ import hashlib
 import json
 import sqlite3
 from contextlib import closing
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
 from kutta_core.airfoils.geometry import AirfoilGeometry
 
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 
 _V1_SCHEMA = (
     """
@@ -119,6 +120,41 @@ _V2_SCHEMA = (
     "CREATE INDEX idx_airfoils_thickness ON airfoils(max_thickness)",
 )
 
+_V3_SCHEMA = (
+    """
+    CREATE TABLE import_sessions (
+        id TEXT PRIMARY KEY,
+        provider_id TEXT NOT NULL,
+        imported_at TEXT NOT NULL,
+        dataset_version TEXT,
+        files_processed INTEGER NOT NULL DEFAULT 0,
+        accepted INTEGER NOT NULL DEFAULT 0,
+        rejected INTEGER NOT NULL DEFAULT 0,
+        duplicates INTEGER NOT NULL DEFAULT 0,
+        new_sources INTEGER NOT NULL DEFAULT 0,
+        status TEXT NOT NULL,
+        configuration_json TEXT NOT NULL DEFAULT '{}'
+    )
+    """,
+    """
+    CREATE TABLE import_session_items (
+        session_id TEXT NOT NULL REFERENCES import_sessions(id) ON DELETE CASCADE,
+        item_index INTEGER NOT NULL,
+        original_filename TEXT NOT NULL,
+        status TEXT NOT NULL,
+        reason TEXT,
+        geometry_id TEXT,
+        airfoil_id INTEGER REFERENCES airfoils(id),
+        source_id INTEGER REFERENCES airfoil_sources(id),
+        file_checksum TEXT,
+        raw_content BLOB,
+        PRIMARY KEY (session_id, item_index)
+    )
+    """,
+    "CREATE INDEX idx_import_sessions_date ON import_sessions(imported_at)",
+    "CREATE INDEX idx_import_session_items_status ON import_session_items(status)",
+)
+
 
 def _raw_hash(raw_coordinates: tuple[tuple[float, float], ...]) -> str:
     encoded = json.dumps(raw_coordinates, separators=(",", ":")).encode()
@@ -134,6 +170,10 @@ def _source_fingerprint(
     source_identifier: str | None,
     attribution: str | None,
     license_name: str | None,
+    provider_id: str = "manual",
+    original_filename: str | None = None,
+    file_checksum: str | None = None,
+    dataset_version: str | None = None,
 ) -> str:
     values = [
         name,
@@ -145,9 +185,48 @@ def _source_fingerprint(
         attribution,
         license_name,
     ]
+    if (provider_id, original_filename, file_checksum, dataset_version) != (
+        "manual",
+        None,
+        None,
+        None,
+    ):
+        values.extend((provider_id, original_filename, file_checksum, dataset_version))
     return hashlib.sha256(
         json.dumps(values, separators=(",", ":")).encode()
     ).hexdigest()
+
+
+def source_fingerprint(
+    *,
+    name: str,
+    coordinate_format: str,
+    raw_coordinates: tuple[tuple[float, float], ...],
+    source_name: str | None,
+    source_reference: str | None,
+    source_identifier: str | None,
+    attribution: str | None,
+    license_name: str | None,
+    provider_id: str,
+    original_filename: str | None,
+    file_checksum: str | None,
+    dataset_version: str | None,
+) -> str:
+    """Build the exact fingerprint used to identify a stored source record."""
+    return _source_fingerprint(
+        name,
+        coordinate_format,
+        _raw_hash(raw_coordinates),
+        source_name,
+        source_reference,
+        source_identifier,
+        attribution,
+        license_name,
+        provider_id,
+        original_filename,
+        file_checksum,
+        dataset_version,
+    )
 
 
 def _create_v1(connection: sqlite3.Connection) -> None:
@@ -285,6 +364,39 @@ def _migrate_v1_to_v2(connection: sqlite3.Connection) -> None:
         connection.execute("PRAGMA foreign_keys = ON")
 
 
+def _migrate_v2_to_v3(connection: sqlite3.Connection) -> None:
+    connection.execute("BEGIN IMMEDIATE")
+    try:
+        for statement in _V3_SCHEMA:
+            connection.execute(statement)
+        additions = (
+            ("provider_id", "TEXT NOT NULL DEFAULT 'manual'"),
+            ("original_filename", "TEXT"),
+            ("raw_content", "TEXT"),
+            ("source_url", "TEXT"),
+            ("acquired_at", "TEXT"),
+            ("file_checksum", "TEXT"),
+            ("dataset_version", "TEXT"),
+            ("import_session_id", "TEXT REFERENCES import_sessions(id)"),
+        )
+        for column, declaration in additions:
+            connection.execute(
+                f"ALTER TABLE airfoil_sources ADD COLUMN {column} {declaration}"
+            )
+        connection.execute(
+            "CREATE INDEX idx_airfoil_sources_provider ON airfoil_sources(provider_id)"
+        )
+        _set_version(connection, 3)
+        connection.commit()
+    except Exception:
+        connection.rollback()
+        raise
+
+
+def _now() -> str:
+    return datetime.now(UTC).isoformat(timespec="seconds").replace("+00:00", "Z")
+
+
 def _initialize(connection: sqlite3.Connection) -> None:
     connection.execute("PRAGMA foreign_keys = ON")
     tables = {
@@ -317,6 +429,9 @@ def _initialize(connection: sqlite3.Connection) -> None:
         if version == 1:
             _migrate_v1_to_v2(connection)
             version = 2
+        elif version == 2:
+            _migrate_v2_to_v3(connection)
+            version = 3
         else:
             raise sqlite3.DatabaseError(
                 f"no migration path from schema version {version}"
@@ -349,7 +464,15 @@ def _store_source(
     source_identifier: str | None,
     attribution: str | None,
     license_name: str | None,
-) -> None:
+    provider_id: str = "manual",
+    original_filename: str | None = None,
+    raw_content: str | None = None,
+    source_url: str | None = None,
+    acquired_at: str | None = None,
+    file_checksum: str | None = None,
+    dataset_version: str | None = None,
+    import_session_id: str | None = None,
+) -> int | None:
     connection.execute(
         """
         INSERT INTO airfoil_aliases (airfoil_id, name) VALUES (?, ?)
@@ -363,15 +486,19 @@ def _store_source(
         (airfoil_id, name),
     ).fetchone()
     raw_digest = _raw_hash(raw_coordinates)
-    fingerprint = _source_fingerprint(
-        name,
-        coordinate_format,
-        raw_digest,
-        source_name,
-        source_reference,
-        source_identifier,
-        attribution,
-        license_name,
+    fingerprint = source_fingerprint(
+        name=name,
+        coordinate_format=coordinate_format,
+        raw_coordinates=raw_coordinates,
+        source_name=source_name,
+        source_reference=source_reference,
+        source_identifier=source_identifier,
+        attribution=attribution,
+        license_name=license_name,
+        provider_id=provider_id,
+        original_filename=original_filename,
+        file_checksum=file_checksum,
+        dataset_version=dataset_version,
     )
     existing = connection.execute(
         """
@@ -381,14 +508,16 @@ def _store_source(
         (airfoil_id, fingerprint),
     ).fetchone()
     if existing is not None:
-        return
+        return None
     cursor = connection.execute(
         """
         INSERT INTO airfoil_sources (
             airfoil_id, alias_id, coordinate_format, source_name,
             source_reference, source_identifier, attribution, license, raw_hash,
-            source_fingerprint
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            source_fingerprint, provider_id, original_filename, raw_content,
+            source_url, acquired_at, file_checksum, dataset_version,
+            import_session_id
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """,
         (
             airfoil_id,
@@ -401,6 +530,14 @@ def _store_source(
             license_name,
             raw_digest,
             fingerprint,
+            provider_id,
+            original_filename,
+            raw_content,
+            source_url,
+            acquired_at or _now(),
+            file_checksum,
+            dataset_version,
+            import_session_id,
         ),
     )
     connection.executemany(
@@ -410,6 +547,89 @@ def _store_source(
             for sequence, (x, y) in enumerate(raw_coordinates)
         ),
     )
+    return int(cursor.lastrowid)
+
+
+def store_geometry(
+    connection: sqlite3.Connection,
+    geometry: AirfoilGeometry,
+    *,
+    name: str | None = None,
+    source_name: str | None = None,
+    source_reference: str | None = None,
+    source_identifier: str | None = None,
+    attribution: str | None = None,
+    license_name: str | None = None,
+    provider_id: str = "manual",
+    original_filename: str | None = None,
+    raw_content: str | None = None,
+    source_url: str | None = None,
+    acquired_at: str | None = None,
+    file_checksum: str | None = None,
+    dataset_version: str | None = None,
+    import_session_id: str | None = None,
+) -> tuple[int, bool, int | None]:
+    """Store one geometry in the caller's transaction."""
+    display_name = name or geometry.name
+    existing = connection.execute(
+        "SELECT id FROM airfoils WHERE geometry_id = ?", (geometry.geometry_id,)
+    ).fetchone()
+    duplicate = existing is not None
+    if existing:
+        airfoil_id = int(existing["id"])
+    else:
+        cursor = connection.execute(
+            """
+            INSERT INTO airfoils (
+                geometry_id, max_thickness, max_thickness_x,
+                max_camber, max_camber_x
+            ) VALUES (?, ?, ?, ?, ?)
+            """,
+            (
+                geometry.geometry_id,
+                geometry.max_thickness,
+                geometry.max_thickness_x,
+                geometry.max_camber,
+                geometry.max_camber_x,
+            ),
+        )
+        airfoil_id = int(cursor.lastrowid)
+        for surface, points in (
+            ("upper", geometry.upper_surface),
+            ("lower", geometry.lower_surface),
+        ):
+            connection.executemany(
+                """
+                INSERT INTO normalized_coordinates
+                    (airfoil_id, surface, sequence, x_over_c, y_over_c)
+                VALUES (?, ?, ?, ?, ?)
+                """,
+                (
+                    (airfoil_id, surface, sequence, x, y)
+                    for sequence, (x, y) in enumerate(points)
+                ),
+            )
+    source_id = _store_source(
+        connection,
+        airfoil_id,
+        display_name,
+        geometry.format,
+        geometry.raw_coordinates,
+        source_name=source_name,
+        source_reference=source_reference,
+        source_identifier=source_identifier,
+        attribution=attribution,
+        license_name=license_name,
+        provider_id=provider_id,
+        original_filename=original_filename,
+        raw_content=raw_content,
+        source_url=source_url,
+        acquired_at=acquired_at,
+        file_checksum=file_checksum,
+        dataset_version=dataset_version,
+        import_session_id=import_session_id,
+    )
+    return airfoil_id, duplicate, source_id
 
 
 def import_geometry(
@@ -422,61 +642,109 @@ def import_geometry(
     source_identifier: str | None = None,
     attribution: str | None = None,
     license_name: str | None = None,
+    provider_id: str = "manual",
+    original_filename: str | None = None,
+    raw_content: str | None = None,
+    source_url: str | None = None,
+    acquired_at: str | None = None,
+    file_checksum: str | None = None,
+    dataset_version: str | None = None,
+    import_session_id: str | None = None,
 ) -> tuple[int, bool]:
     """Store canonical geometry and provenance; return id and duplicate flag."""
-    display_name = name or geometry.name
     with closing(connect(database)) as connection, connection:
-        existing = connection.execute(
-            "SELECT id FROM airfoils WHERE geometry_id = ?", (geometry.geometry_id,)
-        ).fetchone()
-        duplicate = existing is not None
-        if existing:
-            airfoil_id = int(existing["id"])
-        else:
-            cursor = connection.execute(
-                """
-                INSERT INTO airfoils (
-                    geometry_id, max_thickness, max_thickness_x,
-                    max_camber, max_camber_x
-                ) VALUES (?, ?, ?, ?, ?)
-                """,
-                (
-                    geometry.geometry_id,
-                    geometry.max_thickness,
-                    geometry.max_thickness_x,
-                    geometry.max_camber,
-                    geometry.max_camber_x,
-                ),
-            )
-            airfoil_id = int(cursor.lastrowid)
-            for surface, points in (
-                ("upper", geometry.upper_surface),
-                ("lower", geometry.lower_surface),
-            ):
-                connection.executemany(
-                    """
-                    INSERT INTO normalized_coordinates
-                        (airfoil_id, surface, sequence, x_over_c, y_over_c)
-                    VALUES (?, ?, ?, ?, ?)
-                    """,
-                    (
-                        (airfoil_id, surface, sequence, x, y)
-                        for sequence, (x, y) in enumerate(points)
-                    ),
-                )
-        _store_source(
+        airfoil_id, duplicate, _ = store_geometry(
             connection,
-            airfoil_id,
-            display_name,
-            geometry.format,
-            geometry.raw_coordinates,
+            geometry,
+            name=name,
             source_name=source_name,
             source_reference=source_reference,
             source_identifier=source_identifier,
             attribution=attribution,
             license_name=license_name,
+            provider_id=provider_id,
+            original_filename=original_filename,
+            raw_content=raw_content,
+            source_url=source_url,
+            acquired_at=acquired_at,
+            file_checksum=file_checksum,
+            dataset_version=dataset_version,
+            import_session_id=import_session_id,
         )
         return airfoil_id, duplicate
+
+
+def create_import_session(
+    connection: sqlite3.Connection,
+    provider_id: str,
+    dataset_version: str | None,
+    configuration: dict[str, Any],
+) -> str:
+    """Create a durable session before processing files."""
+    import uuid
+
+    session_id = str(uuid.uuid4())
+    connection.execute(
+        """
+        INSERT INTO import_sessions (
+            id, provider_id, imported_at, dataset_version, status,
+            configuration_json
+        ) VALUES (?, ?, ?, ?, 'running', ?)
+        """,
+        (
+            session_id,
+            provider_id,
+            _now(),
+            dataset_version,
+            json.dumps(configuration, sort_keys=True),
+        ),
+    )
+    connection.commit()
+    return session_id
+
+
+def get_import_report(database: str | Path, session_id: str) -> dict[str, Any] | None:
+    """Return a session summary and its per-file outcomes."""
+    with closing(connect(database)) as connection:
+        row = connection.execute(
+            "SELECT * FROM import_sessions WHERE id = ?", (session_id,)
+        ).fetchone()
+        if row is None:
+            return None
+        report = dict(row)
+        report["configuration"] = json.loads(report.pop("configuration_json"))
+        report["items"] = [
+            dict(item)
+            for item in connection.execute(
+                """
+                SELECT item_index, original_filename, status, reason, geometry_id,
+                       airfoil_id, source_id, file_checksum
+                FROM import_session_items WHERE session_id = ? ORDER BY item_index
+                """,
+                (session_id,),
+            )
+        ]
+        return report
+
+
+def database_stats(database: str | Path) -> dict[str, int | str]:
+    """Return local database counts and its schema version."""
+    with closing(connect(database)) as connection:
+        version = connection.execute(
+            "SELECT value FROM schema_metadata WHERE key = 'schema_version'"
+        ).fetchone()["value"]
+        counts = {}
+        for label, table in (
+            ("geometries", "airfoils"),
+            ("source_records", "airfoil_sources"),
+            ("aliases", "airfoil_aliases"),
+            ("import_sessions", "import_sessions"),
+        ):
+            counts[label] = int(
+                connection.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
+            )
+        counts["schema_version"] = version
+        return counts
 
 
 def list_airfoils(
@@ -534,7 +802,10 @@ def list_airfoils(
                     """
                     SELECT s.id, a.name AS airfoil_name, s.source_name,
                            s.source_reference, s.source_identifier, s.attribution,
-                           s.license, s.raw_hash, s.imported_at
+                           s.license, s.raw_hash, s.imported_at, s.provider_id,
+                           s.original_filename, s.source_url, s.acquired_at,
+                           s.file_checksum, s.dataset_version,
+                           s.coordinate_format
                     FROM airfoil_sources s JOIN airfoil_aliases a ON a.id = s.alias_id
                     WHERE s.airfoil_id = ? ORDER BY s.id
                     """,

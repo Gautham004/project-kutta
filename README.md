@@ -11,7 +11,7 @@ With Kutta, I want to automate much of that process while giving users full cont
 
 I named the project after the **Kutta condition**, a fundamental concept in aerodynamics and circulation theory.
 
-> **Development status:** Currently in early development. I've established the Python package and implemented the initial airfoil geometry database. Aerodynamic solvers, the ranking engine, desktop interface, and public releases are still in development.
+> **Development status:** Currently in early development. The Python engine supports local airfoil geometry imports, bulk ingestion, and analytical NACA four-digit geometry. External dataset permissions have not yet been verified, so no third-party airfoils are bundled or automatically downloaded. Aerodynamic solvers, the ranking engine, desktop interface, and public releases are still in development.
 
 ## Why Kutta?
 
@@ -119,9 +119,9 @@ I'm building a local airfoil library using traceable geometry data, analytical d
 
 | Source or Tool | Intended Use |
 |---|---|
-| [UIUC Airfoil Coordinates Database](https://m-selig.ae.illinois.edu/ads.html) | Airfoil geometry |
-| [AirfoilTools](https://airfoiltools.com/) | Airfoil references and permitted datasets |
-| Analytical NACA definitions | Geometry generation and verification |
+| [UIUC Airfoil Coordinates Database](https://m-selig.ae.illinois.edu/ads.html) | Candidate geometry source; acquisition and redistribution terms unverified |
+| [AirfoilTools](https://airfoiltools.com/) | Candidate reference; automated access and redistribution terms unverified |
+| Analytical NACA definitions | Local geometry generation using documented equations |
 | Published wind-tunnel studies | Experimental validation |
 | [NeuralFoil](https://github.com/peterdsharpe/NeuralFoil) | Rapid aerodynamic predictions |
 | [XFOIL](https://web.mit.edu/drela/Public/web/xfoil/) | Local aerodynamic analysis and solver comparison |
@@ -169,7 +169,8 @@ I'm aiming to keep Project Kutta completely free to develop, distribute, and use
 - [x] Establish repository structure and development environment
 - [x] Implement local airfoil database infrastructure
 - [x] Implement airfoil coordinate parsing and geometry validation
-- [ ] Acquire and integrate permitted airfoil datasets
+- [x] Implement local bulk ingestion and analytical NACA geometry
+- [ ] Verify rights and acquire permitted external airfoil datasets
 - [ ] Integrate NeuralFoil
 - [ ] Implement mission calculations
 - [ ] Develop multi-objective airfoil ranking
@@ -190,10 +191,11 @@ In the future, I'd like to explore finite-wing aerodynamic analysis, airfoil opt
 
 Project Kutta is still in development and does not currently have a public desktop installer.
 
-I've implemented the initial Python package, diagnostic CLI, and local airfoil database tools. Refer to the following documents for the current development setup and available commands:
+I've implemented the Python package, diagnostic CLI, local airfoil database, offline bulk coordinate imports, and analytical NACA geometry generation. Refer to the following documents for setup, source status, and available commands:
 
 - [Development Guide](docs/DEVELOPMENT.md)
 - [Airfoil Database Documentation](docs/airfoil-database.md)
+- [Airfoil Source Registry](docs/AIRFOIL_SOURCES.md)
 
 I plan to target Windows for the first desktop release and evaluate macOS and Linux support after platform-specific testing.
 

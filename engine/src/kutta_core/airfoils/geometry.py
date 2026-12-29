@@ -64,12 +64,13 @@ def parse_dat(text: str, file_format: str = "auto") -> AirfoilGeometry:
             raise GeometryError("Lednicer format requires two surface point counts")
         raw, upper, lower = _parse_lednicer(lines, header_index, counts)
         detected_format = "lednicer"
+        leading_point = _shared_leading_point(upper, lower)
     else:
         raw = _parse_selig_points(lines)
-        upper, lower = _split_selig(raw)
+        upper, lower, leading_point = _split_selig(raw)
         detected_format = "selig"
 
-    upper, lower = _normalize_and_validate(upper, lower)
+    upper, lower = _normalize_and_validate(upper, lower, leading_point)
     if _maximum_thickness(upper, lower) <= 1e-10:
         raise GeometryError("zero-thickness geometry is not a valid airfoil")
     max_thickness, max_thickness_x, max_camber, max_camber_x = _metrics(upper, lower)
@@ -182,25 +183,44 @@ def _try_coordinate(line: str) -> Point | None:
     return point
 
 
-def _split_selig(points: Sequence[Point]) -> tuple[list[Point], list[Point]]:
-    leading_index = min(range(len(points)), key=lambda index: points[index][0])
-    if leading_index == 0 or leading_index == len(points) - 1:
-        raise GeometryError("Selig contour must pass through the leading edge")
+def _split_selig(
+    points: Sequence[Point],
+) -> tuple[list[Point], list[Point], Point]:
+    trailing_y = (points[0][1] + points[-1][1]) / 2
+    leading_index = min(
+        range(1, len(points) - 1),
+        key=lambda index: (abs(points[index][1] - trailing_y), points[index][0]),
+    )
     first = list(points[: leading_index + 1])
     second = list(points[leading_index:])
-    if not _is_monotonic_x(first) or not _is_monotonic_x(second):
+    if not _is_monotonic_x(first) and not _has_leading_edge_turn(first):
         raise GeometryError(
-            "malformed Selig coordinate ordering: each contour side must be "
-            "monotonic in x from leading to trailing edge"
+            "malformed Selig coordinate ordering: contour side has multiple "
+            "chordwise reversals"
         )
-    if not math.isclose(points[0][0], points[-1][0], rel_tol=0, abs_tol=1e-5):
+    if not _is_monotonic_x(second) and not _has_leading_edge_turn(second):
         raise GeometryError(
-            "Selig contour must start and end at the same trailing edge"
+            "malformed Selig coordinate ordering: contour side has multiple "
+            "chordwise reversals"
         )
     first_mean = sum(y for _, y in first) / len(first)
     second_mean = sum(y for _, y in second) / len(second)
     upper, lower = (first, second) if first_mean >= second_mean else (second, first)
-    return upper, lower
+    return upper, lower, points[leading_index]
+
+
+def _has_leading_edge_turn(points: Sequence[Point]) -> bool:
+    signs = [
+        1 if right[0] > left[0] else -1
+        for left, right in itertools.pairwise(points)
+        if abs(right[0] - left[0]) > 1e-12
+    ]
+    return (
+        len(signs) >= 2
+        and signs[0] == -1
+        and signs[-1] == 1
+        and sum(left != right for left, right in itertools.pairwise(signs)) == 1
+    )
 
 
 def _is_monotonic_x(points: Sequence[Point]) -> bool:
@@ -213,14 +233,34 @@ def _is_monotonic_x(points: Sequence[Point]) -> bool:
 
 
 def _validate_surface_order(points: Sequence[Point], label: str) -> None:
-    if not _is_monotonic_x(points):
+    if not _is_monotonic_x(points) and not _has_leading_edge_turn(points):
         raise GeometryError(
-            f"malformed {label} Lednicer coordinate ordering: x must be monotonic"
+            f"malformed {label} Lednicer coordinate ordering: x must be monotonic "
+            "except for one leading-edge turn"
         )
 
 
+def _shared_leading_point(upper: Sequence[Point], lower: Sequence[Point]) -> Point:
+    all_x = [x for x, _ in upper + lower]
+    tolerance = max((max(all_x) - min(all_x)) * 1e-5, 1e-9)
+    shared = [
+        ((upper_x + lower_x) / 2, (upper_y + lower_y) / 2)
+        for upper_x, upper_y in upper
+        for lower_x, lower_y in lower
+        if abs(upper_x - lower_x) <= tolerance and abs(upper_y - lower_y) <= tolerance
+    ]
+    if shared:
+        return min(shared, key=lambda point: point[0])
+    upper_le = min(upper, key=lambda point: point[0])
+    lower_le = min(lower, key=lambda point: point[0])
+    return (
+        (upper_le[0] + lower_le[0]) / 2,
+        (upper_le[1] + lower_le[1]) / 2,
+    )
+
+
 def _normalize_and_validate(
-    upper: Sequence[Point], lower: Sequence[Point]
+    upper: Sequence[Point], lower: Sequence[Point], leading_point: Point
 ) -> tuple[list[Point], list[Point]]:
     upper = _unique_sorted_surface(upper, "upper")
     lower = _unique_sorted_surface(lower, "lower")
@@ -229,18 +269,20 @@ def _normalize_and_validate(
             "each surface must contain at least three distinct x values"
         )
 
-    x_min = min(upper[0][0], lower[0][0])
-    x_max = max(upper[-1][0], lower[-1][0])
-    chord = x_max - x_min
+    leading_x, leading_y = leading_point
+    trailing_x = (upper[-1][0] + lower[-1][0]) / 2
+    chord = trailing_x - leading_x
     if not math.isfinite(chord) or chord <= 1e-12:
         raise GeometryError("airfoil chord must be positive")
     tolerance = max(chord * 1e-5, 1e-9)
-    if abs(upper[0][0] - lower[0][0]) > tolerance:
-        raise GeometryError("upper and lower surfaces do not share a leading edge")
-    if abs(upper[-1][0] - lower[-1][0]) > tolerance:
-        raise GeometryError("upper and lower surfaces do not share a trailing edge")
-
-    leading_y = (upper[0][1] + lower[0][1]) / 2
+    for label, surface in (("upper", upper), ("lower", lower)):
+        edge_distance = min(
+            math.hypot(x - leading_x, y - leading_y) for x, y in surface
+        )
+        if edge_distance > tolerance:
+            raise GeometryError(
+                f"{label} surface does not pass through the leading edge"
+            )
     trailing_y = (upper[-1][1] + lower[-1][1]) / 2
     if abs(trailing_y - leading_y) > chord * 1e-5:
         raise GeometryError(
@@ -248,15 +290,15 @@ def _normalize_and_validate(
             "the leading-to-trailing-edge chord is parallel to the x axis"
         )
     normalized_upper = [
-        ((x - x_min) / chord, (y - leading_y) / chord) for x, y in upper
+        ((x - leading_x) / chord, (y - leading_y) / chord) for x, y in upper
     ]
     normalized_lower = [
-        ((x - x_min) / chord, (y - leading_y) / chord) for x, y in lower
+        ((x - leading_x) / chord, (y - leading_y) / chord) for x, y in lower
     ]
-    for surface in (normalized_upper, normalized_lower):
-        surface[0] = (0.0, surface[0][1])
-        surface[-1] = (1.0, surface[-1][1])
-    for x in sorted({x for x, _ in normalized_upper + normalized_lower}):
+    for x in sorted(
+        {0.0, 1.0}
+        | {x for x, _ in normalized_upper + normalized_lower if 0.0 <= x <= 1.0}
+    ):
         top = _interpolate(normalized_upper, x)
         bottom = _interpolate(normalized_lower, x)
         if top + 1e-8 < bottom:
@@ -293,7 +335,7 @@ def _interpolate(surface: Sequence[Point], x: float) -> float:
 def _metrics(
     upper: Sequence[Point], lower: Sequence[Point]
 ) -> tuple[float, float, float, float]:
-    sample_x = sorted({x for x, _ in upper + lower})
+    sample_x = sorted({0.0, 1.0} | {x for x, _ in upper + lower if 0.0 <= x <= 1.0})
     thickness_values: list[tuple[float, float]] = []
     camber_values: list[tuple[float, float]] = []
     for x in sample_x:
@@ -309,7 +351,7 @@ def _metrics(
 def _maximum_thickness(upper: Sequence[Point], lower: Sequence[Point]) -> float:
     return max(
         _interpolate(upper, x) - _interpolate(lower, x)
-        for x in sorted({x for x, _ in upper + lower})
+        for x in sorted({0.0, 1.0} | {x for x, _ in upper + lower if 0 <= x <= 1})
     )
 
 
