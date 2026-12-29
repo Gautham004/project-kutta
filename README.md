@@ -8,7 +8,7 @@ Rather than manually searching through hundreds of airfoils and comparing indivi
 
 The project takes its name from the **Kutta condition**, a fundamental concept in aerodynamics and circulation theory.
 
-> **Development status:** Early development. An interactive frontend prototype and demonstration ranking engine exist. The production Python engine, expanded airfoil library, and downloadable desktop application are planned or under development. No production solver validation or public desktop release is claimed.
+> **Development status:** Early development. The repository currently contains no frontend prototype or engineering engine. The production Python engine and desktop engineering application are planned. Desktop packaging and Windows-specific testing are deferred until the project owner has access to their computer. No production solver validation or public desktop release is claimed.
 
 ## Why Kutta?
 
@@ -18,47 +18,43 @@ Kutta is intended to reduce the repetitive work involved in comparing these comp
 
 The goal is not to replace aerodynamic judgment, but to make the preliminary selection process more efficient, accessible, and reproducible.
 
-## Two ways to use Kutta
+## Project website and desktop application
 
-Kutta is designed around a free, local-first architecture.
+Kutta is designed around a free, local-first architecture. The website is informational and educational; it does not perform engineering calculations.
 
-### Kutta Web
+### Project website
 
-A lightweight browser-based application for preliminary airfoil discovery and education. It will use precomputed, versioned aerodynamic datasets and browser-side calculations rather than requiring a continuously running analysis server.
+The website will contain precomputed demonstrations, tutorials, the Learn section, documentation, and desktop download links. Demonstrations are fixed, precomputed examples; the website will not provide mission setup, airfoil search/ranking, project calculations, database operations, or simulations.
 
 ### Kutta Desktop
 
-A downloadable engineering application that will run Python-based aerodynamic analyses on the user's computer. It will extend the web experience with on-demand solver execution, custom geometry, detailed studies, and interactive engineering visualization.
+A downloadable engineering application that will run all engineering calculations, airfoil ranking, database operations, and simulations locally on the user's computer. Planned capabilities include mission setup, custom geometry, solver execution, detailed studies, and interactive engineering visualization.
 
-| Planned capability | Web | Desktop |
+| Planned capability | Website | Desktop |
 |---|---|---|
-| Fully guided and semi-guided mission setup | Yes | Yes |
-| Engineering mode | Supported dataset range | Extended solver controls |
-| Mission templates and constraint filtering | Yes | Yes |
-| Airfoil discovery and multi-objective ranking | Yes | Yes |
-| Searchable airfoil library | Yes | Yes |
-| Performance plots and comparison | Yes | Yes |
-| Pareto analysis and sensitivity studies | Limited to stored data | Extended |
-| Interactive learning tools | Yes | Yes |
-| Basic geometry and airflow preview | Yes | Yes |
-| Full aerodynamic workbench | No | Yes |
-| Custom airfoil analysis | Geometry preview | Yes |
-| Live NeuralFoil and XFOIL analyses | No | Yes |
-| Independent spanwise section selection | No | Yes |
-| Project import and export | Yes | Yes |
-| Offline operation | Limited | Yes |
+| Precomputed demonstrations, tutorials, Learn content, and documentation | Yes | Not applicable |
+| Desktop download links | Yes | Not applicable |
+| Mission setup and engineering inputs | No | Yes |
+| Engineering calculations and constraint filtering | No | Yes |
+| Airfoil database operations, search, and ranking | No | Yes |
+| Performance evaluation, comparison, and project operations | No | Yes |
+| Pareto and sensitivity studies | No | Yes |
+| Geometry analysis and simulations | No | Yes |
+| Live NeuralFoil and XFOIL analyses | No | Planned |
+| Independent spanwise section selection | No | Planned |
+| Offline engineering operation | No | Planned |
 
 All listed production capabilities are targets, not a claim that they have already shipped.
 
-## Engineering workflow
+## Planned desktop engineering workflow
 
-1. **Define the mission** — Specify the aircraft type, flight conditions, geometric constraints, and primary performance objectives.
-2. **Establish operating points** — Calculate or enter Reynolds number, Mach number, and section lift targets for the relevant mission phases.
+1. **Define the mission** — Specify aircraft type, flight conditions, geometric constraints, and objectives.
+2. **Establish operating points** — Calculate or enter Reynolds number, Mach number, and section lift targets.
 3. **Filter candidates** — Eliminate airfoils that fail mandatory geometric or aerodynamic requirements.
-4. **Evaluate performance** — Retrieve supported precomputed polars in Web, or generate new predictions locally in Desktop.
-5. **Rank airfoils** — Apply configurable multi-objective scoring and report trade-offs, rejected candidates, and prediction limitations.
-6. **Compare and refine** — Examine performance curves, adjust priorities, and evaluate candidate sensitivity.
-7. **Export the study** — Retain the mission inputs, scoring assumptions, geometry, solver settings, and dataset versions.
+4. **Evaluate performance** — Run local analyses or use supported precomputed data within the desktop application.
+5. **Rank airfoils** — Apply configurable multi-objective scoring and report trade-offs, rejected candidates, and limitations.
+6. **Compare and refine** — Examine performance, adjust priorities, and evaluate sensitivity.
+7. **Export the study** — Retain mission inputs, scoring assumptions, geometry, solver settings, and dataset versions.
 
 ### Analysis modes
 
@@ -66,11 +62,11 @@ All listed production capabilities are targets, not a claim that they have alrea
 - **Semi-Guided:** Simplified inputs and suggested assumptions for users with a basic understanding of their aircraft.
 - **Engineering:** Direct control over operating conditions, geometric limits, solver settings, and objective weights.
 
-Guided mode is intended to use deterministic rules rather than a paid language-model API.
+Guided mode in the desktop application is intended to use deterministic rules rather than a paid language-model API.
 
 ## Analysis methodology
 
-Kutta's planned ranking engine separates **mandatory constraints** from **weighted preferences**. Candidates that fail hard constraints are not simply assigned a low score; they are excluded with an explanation. Remaining candidates are compared using normalized performance metrics and configurable mission-phase weights.
+The desktop application's planned ranking engine separates **mandatory constraints** from **weighted preferences**. Candidates that fail hard constraints are not simply assigned a low score; they are excluded with an explanation. Remaining candidates are compared using normalized performance metrics and configurable mission-phase weights.
 
 Potential metrics include:
 
@@ -106,32 +102,31 @@ flowchart TD
     D[Source datasets and geometry] --> P[Python ingestion and validation]
     P --> L[Versioned airfoil library]
     L --> G[Local batch aerodynamic predictions]
-    G --> W[Kutta Web: browser ranking and comparison]
-    L --> A[Kutta Desktop: local SQLite library]
+    L --> A[Kutta Desktop: local airfoil database]
     A --> E[Python mission and aerodynamic engine]
     E --> S[NeuralFoil / XFOIL]
-    S --> R[Workbench and ranked results]
-    W <--> F[Shared versioned project format]
-    R <--> F
+    S --> R[Desktop workbench and ranked results]
+    R <--> F[Shared versioned project format]
 ```
+
+The project website is separate from the engineering execution path. It presents curated precomputed demonstrations and educational/documentation content, with download links to the desktop application; it does not consume engineering datasets to calculate or rank results.
 
 ### Technology stack
 
 | Layer | Planned technology |
 |---|---|
-| Shared frontend | React, TypeScript, Tailwind CSS, shadcn/ui |
-| Engineering engine | Python, NumPy, SciPy |
-| Web analysis | TypeScript, static versioned datasets |
+| Desktop application UI | React, TypeScript, Tailwind CSS, shadcn-compatible components |
+| Desktop engineering engine | Python, NumPy, SciPy |
 | Desktop shell | pywebview |
 | Local database | SQLite |
 | Aerodynamic solvers | NeuralFoil and XFOIL |
 | Visualization | Three.js and Canvas |
-| Verification | Pytest and frontend tests |
-| Distribution | Static website and GitHub Releases |
+| Verification | Pytest and desktop UI tests |
+| Website and distribution | Static informational site and manually published GitHub Releases |
 
-The web and desktop implementations will share data definitions, project schemas, scoring specifications, and verification fixtures. Equivalent calculations must be checked for agreement when given the same inputs and data.
+The desktop UI and Python engine will share versioned data definitions, project schemas, scoring specifications, and verification fixtures. Engineering calculations, ranking, database operations, and simulations run in the local Python engine. The website is not a second implementation of that engine.
 
-No paid AI API, hosted database, or persistent compute server is planned for the initial release.
+No paid AI API, hosted database, or persistent compute server is planned.
 
 ## Development roadmap
 
@@ -140,21 +135,22 @@ No paid AI API, hosted database, or persistent compute server is planned for the
 - [ ] Integrate NeuralFoil and batch polar generation.
 - [ ] Implement mission calculations and multi-objective ranking in Python.
 - [ ] Establish solver and ranking verification tests.
-- [ ] Generate versioned precomputed datasets for the browser.
-- [ ] Implement browser ranking and deterministic guided mode.
-- [ ] Integrate the existing frontend and release Kutta Web.
-- [ ] Package the desktop application and local project storage.
+- [ ] Generate versioned local datasets for the desktop application and precomputed website demonstrations.
+- [ ] Implement desktop ranking and deterministic guided mode.
+- [ ] Publish the informational project website with demonstrations, tutorials, Learn content, documentation, and download links.
+- [ ] Integrate the existing desktop UI prototype, if available, and local project storage.
+- [ ] Defer desktop packaging and Windows-specific testing until the project owner has access to their computer.
 - [ ] Implement live NeuralFoil and XFOIL analysis.
 - [ ] Build the full Workbench and independent Wing Sections workflows.
-- [ ] Complete initial engineering validation and release Kutta Desktop.
+- [ ] Complete initial engineering validation and release Kutta Desktop after packaging/testing can be performed.
 
 Future work may include finite-wing aerodynamic analysis, optimization, expanded experimental data, and additional aerodynamic solvers.
 
 ## Installation and usage
 
-Public installers, web deployment links, and verified installation instructions will be added when the first releases are available.
+The Python package currently provides only a version/environment diagnostic; engineering calculations, the desktop UI source, desktop packaging, and public releases are not present in this repository yet. See [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md) for verified development setup. The project website will provide documentation and desktop download links when releases are available.
 
-The initial desktop release is planned for Windows, with other operating systems to be considered after platform-specific packaging and testing.
+Desktop packaging and Windows-specific testing are deferred until the project owner has access to their computer. No platform-specific packaging or test instructions are currently available.
 
 ## Validation and limitations
 
@@ -162,7 +158,7 @@ Kutta is intended for **preliminary engineering analysis and educational use**. 
 
 - Predicted coefficients are not equivalent to wind-tunnel measurements.
 - Solver validity, convergence, surface transition, and Reynolds and Mach number limits must be respected.
-- Illustrative airflow animations are not CFD solutions unless explicitly identified as solver-derived.
+- Website demonstrations are precomputed illustrations/examples and are not live engineering calculations; illustrative airflow is not CFD unless explicitly identified as solver-derived.
 - Independent section rankings do not establish whole-wing performance, induced drag, stability, structural integrity, or airworthiness.
 - Results should be independently verified using appropriate analysis and physical testing before use in real aircraft designs.
 
@@ -176,9 +172,9 @@ Contributions should document assumptions, preserve data provenance, include rel
 
 ## License
 
-Project Kutta's original source code is intended to be released under the **GNU General Public License v3.0 (GPLv3)**. The repository's `LICENSE` file governs the terms once it is added.
+The repository currently contains the GNU General Public License, version 2 text in [`LICENSE`](LICENSE). Confirm the project's intended license policy before changing or distributing under a different version.
 
-Third-party software, datasets, and other assets remain subject to their respective licenses and redistribution terms.
+Third-party software, datasets, and other assets remain subject to their respective licenses and redistribution terms; see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
 ---
 

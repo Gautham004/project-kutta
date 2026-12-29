@@ -1,0 +1,95 @@
+# Roadmap
+
+Each phase is a separate scope. A phase is complete only when its acceptance checks are met and limitations are documented. No later phase should be assumed implemented because it appears below.
+
+## Phase 1 — Repository and development environment
+- [x] Establish repository layout, package metadata, CI, templates, and development guidance.
+- [x] Add an import/diagnostic smoke test.
+- [ ] Resolve the repository's GPL-2.0 license text versus the intended GPLv3 policy.
+- Acceptance: documented setup works in a clean Python 3.11 environment; lint, format, tests, and CI pass; no application or aerodynamic results are implied.
+
+## Phase 2 — Airfoil geometry database
+- [ ] Define geometry record and stable ID/version rules.
+- [ ] Implement coordinate parsing, normalization, geometry checks, and duplicate detection.
+- [ ] Acquire only permitted source records and preserve provenance.
+- Acceptance: sourced test fixtures cover valid and invalid geometry; every ingested record has license/source metadata and reproducible identity.
+
+## Phase 3 — NeuralFoil integration
+- [ ] Evaluate supported Python/runtime versions, model limits, and license.
+- [ ] Implement an explicit solver adapter and status-rich result schema.
+- [ ] Test input validation, operating limits, convergence/status, and repeatability.
+- Acceptance: predictions identify model/version, geometry, conditions, limitations, and predicted-data classification; no unsupported extrapolation.
+
+## Phase 4 — Mission calculator
+- [ ] Define mission phases and operating-point inputs with SI units.
+- [ ] Implement atmosphere, Reynolds, Mach, and local section target calculations.
+- [ ] Keep aircraft and 2D section coefficients distinct.
+- Acceptance: analytical/reference cases, invalid inputs, units, and domain limits are tested and documented.
+
+## Phase 5 — Multi-objective ranking
+- [ ] Define hard constraints separately from preferences.
+- [ ] Specify metric normalization, weights, missing-data policy, tie-breaking, and explanations.
+- [ ] Add deterministic ranking and candidate comparison.
+- Acceptance: reproducible ranking fixtures include rejected candidates and explain score/coverage effects without presenting a universal airfoil score.
+
+## Phase 6 — Engineering verification and validation
+- [ ] Assemble sourced analytical and published experimental reference cases.
+- [ ] Define tolerances, applicability, uncertainty, and review requirements.
+- [ ] Compare predictions to evidence without conflating verification and validation.
+- Acceptance: reports identify data provenance, method, operating envelope, discrepancies, and limitations; no validation claim exceeds evidence.
+
+## Phase 7 — Local desktop datasets and website demonstrations
+- [ ] Define versioned desktop dataset schemas and supported analysis envelopes.
+- [ ] Build deterministic local dataset generation, compression, checksums, and coverage metadata.
+- [ ] Prepare separately curated, precomputed website demonstrations with provenance and clear illustrative labeling.
+- [ ] Document separate distribution for large desktop data bundles.
+- Acceptance: Desktop identifies source/version/range and refuses unsupported interpolation; website demos are fixed precomputed content and do not calculate, rank, or access an engineering database.
+
+## Phase 8 — Desktop guided mode and UI integration
+- [ ] Import the existing desktop UI prototype, if available, and record its dependencies/licenses.
+- [ ] Define deterministic guided questionnaire rules and versioned UI/engine contracts.
+- [ ] Connect desktop mission inputs to Python calculations and explicit errors/limitations.
+- Acceptance: the UI delegates engineering behavior to the local Python engine; no language-model API or paid service is required.
+
+## Phase 9 — Project website
+- [ ] Publish precomputed demonstrations, tutorials, the Learn section, documentation, and desktop download links.
+- [ ] Test static hosting, accessibility, and links/content.
+- [ ] Label demonstrations as fixed precomputed examples and publish applicable data provenance and limitations.
+- Acceptance: the website contains no functional engineering application, browser-side engineering calculations, ranking, database operations, or simulations.
+
+## Phase 10 — Desktop packaging (deferred)
+- [ ] Wait until the project owner has access to their computer before beginning packaging or platform-specific testing.
+- [ ] Integrate the desktop UI with pywebview and the local Python interface.
+- [ ] Implement local project storage and versioned SQLite migrations.
+- [ ] Test packaging, persistence, import/export, and offline operation on the owner's available platform.
+- Acceptance: packaging and platform-specific behavior are tested on the owner's computer and documented. Do not claim Windows support or release readiness before Windows testing has actually been completed.
+
+## Phase 11 — Live aerodynamic solvers
+- [ ] Integrate local NeuralFoil and later XFOIL through explicit adapters.
+- [ ] Add cancellable background tasks, progress, logs, status, and error handling.
+- [ ] Verify solver licenses, availability, and supported conditions.
+- Acceptance: no false success on failure; results contain complete metadata and reproducible settings.
+
+## Phase 12 — Full Workbench
+- [ ] Add advanced operating-condition and solver controls.
+- [ ] Add detailed polar/results inspection and project reproducibility.
+- [ ] Test large or long-running local analyses without blocking the interface.
+- Acceptance: advanced workflows retain provenance, status, and range warnings; no unsupported analysis is represented as valid.
+
+## Phase 13 — Wing Sections
+- [ ] Define independent spanwise section inputs and geometry references.
+- [ ] Visualize sections and compare local candidate choices.
+- [ ] Clearly separate sectional analysis from finite-wing performance.
+- Acceptance: output is labeled as section-level unless a separately verified finite-wing method is implemented.
+
+## Phase 14 — Desktop release (after packaging access)
+- [ ] Complete platform packaging, signing/distribution decisions, and user documentation.
+- [ ] Review dependency and solver licenses and offline behavior.
+- [ ] Publish manually after explicit release approval.
+- Acceptance: supported platforms have been tested on available hardware; limitations, reproducible release artifacts, and verification evidence are available. This phase remains deferred until the project owner can perform packaging and platform-specific testing.
+
+## Future — Finite-wing analysis and optimization
+- [ ] Define a separate validated finite-wing method and required inputs.
+- [ ] Establish reference cases before presenting predictions.
+- [ ] Add constrained optimization only after verification and reproducibility requirements are met.
+- Acceptance: distinct from 2D section ranking, with published method, applicability, and validation evidence.

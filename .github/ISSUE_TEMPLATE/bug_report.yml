@@ -1,0 +1,51 @@
+name: Bug report
+description: Report a reproducible problem in Project Kutta.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Include enough detail to reproduce the issue. Do not treat preliminary analysis as safety-critical engineering advice.
+  - type: input
+    id: version
+    attributes:
+      label: Application version
+      description: Include the release, commit, or development version.
+    validations:
+      required: true
+  - type: input
+    id: operating-system
+    attributes:
+      label: Operating system
+      placeholder: Windows 11, Ubuntu 24.04, macOS 15
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Open ...\n2. Enter ...\n3. Select ..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: solver-data
+    attributes:
+      label: Solver or dataset information
+      description: If applicable, include solver/version, dataset/source/version, and analysis conditions.
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Supporting screenshots or logs
+      description: Remove secrets and personal data before attaching.
