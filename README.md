@@ -152,7 +152,7 @@ Future work may include finite-wing aerodynamic analysis, optimization, expanded
 
 ## Installation and usage
 
-Public installers, web deployment links, and verified installation instructions will be added when the first releases are available.
+The Python package currently provides only a version/environment diagnostic; engineering calculations, the frontend source, desktop packaging, and public releases are not present in this repository yet. See [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md) for verified development setup. Public installers and web deployment links will be added when releases are available.
 
 The initial desktop release is planned for Windows, with other operating systems to be considered after platform-specific packaging and testing.
 
@@ -176,9 +176,9 @@ Contributions should document assumptions, preserve data provenance, include rel
 
 ## License
 
-Project Kutta's original source code is intended to be released under the **GNU General Public License v3.0 (GPLv3)**. The repository's `LICENSE` file governs the terms once it is added.
+The repository currently contains the GNU General Public License, version 2 text in [`LICENSE`](LICENSE). Confirm the project's intended license policy before changing or distributing under a different version.
 
-Third-party software, datasets, and other assets remain subject to their respective licenses and redistribution terms.
+Third-party software, datasets, and other assets remain subject to their respective licenses and redistribution terms; see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
 ---
 

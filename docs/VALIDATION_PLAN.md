@@ -1,0 +1,22 @@
+# Verification and validation plan
+
+No aerodynamic calculations or validation studies are implemented in Phase 1. This plan defines evidence required before future engineering claims. Software verification (correctly implementing a specification) is distinct from validation (adequacy against physical evidence).
+
+## Required test areas
+
+- **Analytical NACA geometry:** compare selected, documented analytic definitions; test coordinate ordering, normalization, trailing-edge convention, invalid parameters, and geometry hashes.
+- **Atmosphere:** compare against cited standard-atmosphere cases across a declared domain; test units, boundaries, and unsupported altitudes.
+- **Reynolds and Mach:** use dimensional/reference cases with documented fluid properties and characteristic length; test zero/negative inputs and unit conversions.
+- **Interpolation:** verify exact nodes, interior behavior, monotonic/range handling as appropriate, missing values, dataset coverage, and explicit rejection outside supported ranges.
+- **NeuralFoil/XFOIL:** record exact software/model version, geometry, operating conditions, transition and compressibility assumptions; compare only overlapping supported cases and capture convergence/status. Agreement is not itself validation.
+- **Published experimental data:** preserve publication/source, geometry, conditions, uncertainty, and license. Define tolerances before comparison and report discrepancies and applicability.
+- **Ranking:** test deterministic output, hard-constraint exclusions, tie-breaking, missing coverage, weight normalization, and explanation consistency using reviewed synthetic fixtures (not invented aerodynamic coefficients).
+- **Python/TypeScript parity:** execute common versioned fixtures through both implementations and compare results within explicit tolerances, including invalid/unsupported behavior.
+- **Invalid inputs and unsupported conditions:** cover type/range errors, incomplete metadata, invalid geometry, out-of-envelope operating points, solver failure, and data gaps. Fail explicitly; do not return success-shaped defaults.
+- **Confidence and convergence:** define evidence and calibration before exposing confidence; test that failed or unconverged solver results cannot be mistaken for valid predictions.
+
+## Test evidence requirements
+
+Each reference case must include units, expected value/source, conditions, applicable range, tolerance rationale, and attribution/license metadata. Keep minimal redistributable fixtures in version control. Link larger data bundles by immutable version and checksum only after permission is established.
+
+Review tests whenever an algorithm, dependency/model version, schema, dataset, or supported range changes. Publish what was tested and what remains unknown. Do not call a result experimentally validated without relevant, documented comparison evidence.
