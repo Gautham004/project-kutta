@@ -7,6 +7,7 @@ from collections.abc import Sequence
 from kutta_core import __version__
 from kutta_core.aero import cli as aero_cli
 from kutta_core.airfoils import cli as airfoil_cli
+from kutta_core.mission import cli as mission_cli
 
 
 def main(argv: Sequence[str] | None = None) -> int | None:
@@ -15,13 +16,17 @@ def main(argv: Sequence[str] | None = None) -> int | None:
     subparsers = parser.add_subparsers(dest="command")
     airfoil_cli.add_parser(subparsers)
     aero_cli.add_parser(subparsers)
+    mission_cli.add_parser(subparsers)
     args = parser.parse_args(argv)
     if args.command == "airfoil":
         return airfoil_cli.run(args)
     if args.command == "aero":
         return aero_cli.run(args)
+    if args.command == "mission":
+        return mission_cli.run(args)
     print(f"Kutta core {__version__}")
     print(f"Python {platform.python_version()}")
     print("Section aerodynamics: optional, see 'kutta aero status'")
-    print("Mission analysis and ranking: not implemented")
+    print("Mission conditions: implemented, see 'kutta mission --help'")
+    print("Airfoil ranking: not implemented")
     return None

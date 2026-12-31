@@ -50,3 +50,13 @@ SciPy, pandas, Matplotlib, seaborn, dill, tqdm, and their dependencies are also 
 The project metadata says `GPL-2.0-only`. MIT and BSD code can be combined with it. The Free Software Foundation considers LGPL-3.0, Apache-2.0, and EPL incompatible with GPL-2.0-only when code is combined into one program.
 
 Kutta calls a NeuralFoil function that loads neither CasADi nor sortedcontainers, and a test checks that CasADi and AeroSandbox stay unloaded. The question becomes relevant if a desktop build ships these packages. Options for the owner include leaving them out of the build, or changing the project license, for example to GPL-3.0-or-later. EPL would still need review in the second case. This note is not legal advice, and `LICENSE` has not been changed.
+
+## Phase 4 development dependency
+
+[`jsonschema`](https://github.com/python-jsonschema/jsonschema) 4.26.0 (MIT;
+installed metadata) is a development-only dependency used to check the shared
+mission JSON Schema and fixture. Its transitive validation dependencies are
+not bundled. No new runtime package is required for the mission calculator.
+The atmosphere reference fixture contains only a few published reference
+constants from US Government technical reports, with source links and
+permission notes in `verification/reference_cases/mission-atmosphere-v1.json`.

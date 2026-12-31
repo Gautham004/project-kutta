@@ -1,0 +1,217 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Gautham004/project-kutta/blob/main/schemas/mission-v1.schema.json",
+  "title": "Kutta mission input v1",
+  "description": "Structural input contract. Dimensional fields use SI units. Physical ranges, duplicate phase names, and cross-field constraints are checked by kutta_core.mission.",
+  "type": "object",
+  "properties": {
+    "mission_schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "phases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/phase"
+      }
+    }
+  },
+  "required": [
+    "mission_schema_version",
+    "name",
+    "phases"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "phase": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "true_airspeed_m_s": {
+          "type": "number"
+        },
+        "section_chord_m": {
+          "type": "number"
+        },
+        "atmosphere": {
+          "$ref": "#/$defs/atmosphere"
+        },
+        "aircraft_lift": {
+          "$ref": "#/$defs/aircraft_lift"
+        },
+        "section_target": {
+          "$ref": "#/$defs/section_target"
+        }
+      },
+      "required": [
+        "name",
+        "true_airspeed_m_s",
+        "section_chord_m",
+        "atmosphere"
+      ],
+      "additionalProperties": false
+    },
+    "atmosphere": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "model": {
+              "const": "standard_1976"
+            },
+            "geopotential_altitude_m": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "model",
+            "geopotential_altitude_m"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "model": {
+              "const": "specified"
+            },
+            "density_kg_m3": {
+              "type": "number"
+            },
+            "dynamic_viscosity_pa_s": {
+              "type": "number"
+            },
+            "speed_of_sound_m_s": {
+              "type": "number"
+            },
+            "source": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "model",
+            "density_kg_m3",
+            "dynamic_viscosity_pa_s",
+            "speed_of_sound_m_s",
+            "source"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "aircraft_lift": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "method": {
+              "const": "mass_load_factor"
+            },
+            "mass_kg": {
+              "type": "number"
+            },
+            "reference_area_m2": {
+              "type": "number"
+            },
+            "load_factor": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "method",
+            "mass_kg",
+            "reference_area_m2",
+            "load_factor"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "method": {
+              "const": "specified_force"
+            },
+            "lift_n": {
+              "type": "number"
+            },
+            "reference_area_m2": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "method",
+            "lift_n",
+            "reference_area_m2"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "section_target": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "method": {
+              "const": "specified_cl"
+            },
+            "cl": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "method",
+            "cl"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "method": {
+              "const": "specified_line_load"
+            },
+            "lift_per_span_n_m": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "method",
+            "lift_per_span_n_m"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "method": {
+              "const": "aircraft_cl_approximation"
+            }
+          },
+          "required": [
+            "method"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

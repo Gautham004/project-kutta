@@ -42,7 +42,9 @@ The editable install provides the `kutta` command and `python -m kutta_core`.
 Without arguments they print package/interpreter diagnostics. Phase 2A geometry
 operations are available as `kutta airfoil import`, `kutta airfoil list`, and
 `kutta airfoil inspect`; these are local geometry/database operations, not
-aerodynamic analysis.
+aerodynamic analysis. Phase 4 exposes `kutta mission atmosphere` and
+`kutta mission calculate` for local operating-point calculations, including
+strict JSON input and output; see [mission calculator](MISSION_CALCULATOR.md).
 
 ## Checks
 
@@ -54,6 +56,7 @@ python -m ruff check engine
 python -m ruff format --check engine
 python -c "import kutta_core; print(kutta_core.__version__)"
 kutta airfoil --db /tmp/airfoils.sqlite3 list
+kutta mission calculate verification/fixtures/mission-example-v1.json
 ```
 
 If running Ruff as a module, install the development extra first and use `python -m ruff`. CI installs `.[dev]` from `engine/` and runs lint, format, import, and tests.

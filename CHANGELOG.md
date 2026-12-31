@@ -19,3 +19,5 @@ Notable changes to Project Kutta are documented here.
 - Added checks for operating limits, contour status, and NeuralFoil's shape-fit deviation, with explicit failure statuses.
 - Changed the `kutta` diagnostic text, which now reports section aerodynamics separately from unimplemented mission analysis and ranking.
 - Rebuilt the static website in the original interface design: landing scene, two fixed demonstrations, interactive Learn section, desktop tutorial, and release page. The stored studies use analytical NACA sections, the NeuralFoil adapter, and the design's grading method, run offline. Replaced the previous geometry-art script with the generators in `website/scripts/`.
+
+- Added Phase 4 deterministic mission conditions, versioned JSON input, standard and specified atmosphere, Reynolds/Mach and dynamic pressure, separate aircraft/section lift targets, solver limits screening, and `kutta mission` CLI. Added reference fixtures and tests; fixed the module entry point to return command exit codes.

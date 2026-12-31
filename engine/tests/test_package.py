@@ -18,4 +18,5 @@ def test_module_cli_reports_diagnostic_without_analysis() -> None:
 
     assert "Kutta core 0.1.0.dev0" in result.stdout
     assert "Section aerodynamics: optional" in result.stdout
-    assert "Mission analysis and ranking: not implemented" in result.stdout
+    assert "Mission conditions: implemented" in result.stdout
+    assert "Airfoil ranking: not implemented" in result.stdout
