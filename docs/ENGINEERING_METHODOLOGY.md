@@ -1,6 +1,6 @@
 # Engineering methodology
 
-Most of this document is a proposal for future implementation. Section analysis and mission operating-point calculations are implemented. Ranking, filtering, and full aircraft performance analysis are not. None of it has been validated against measurements.
+Most of this document is a proposal for future implementation. Section analysis, mission operating-point calculations, and deterministic section filtering/ranking are implemented. Full aircraft performance analysis is not. None of it has been validated against measurements.
 
 ## Implemented: section analysis (Phase 3)
 
@@ -22,11 +22,13 @@ Apply hard constraints first and report each exclusion with the input, limit, an
 
 Every result should identify airfoil ID and geometry hash/version; Reynolds number, Mach number and compressibility correction; angle of attack; transition assumptions; solver/version; confidence if available; convergence/validity; source; and whether data is predicted or experimental.
 
-## Metrics, ranking, and trade-offs
+## Metrics, ranking, and trade-offs (Phase 5 implemented)
+
+Phase 5 matches the local section lift target by an initial rising-branch grid and bounded solver refinement. It excludes any candidate with missing phase coverage or unmet hard constraints. Explicit fixed good/bad bounds and normalized metric and phase weights produce reproducible scores with per-metric contributions. See [ranking methodology](RANKING_ENGINE.md). No universal score or physical validation is implied.
 
 Define each metric's engineering meaning, units, direction, applicable range, and missing-data behavior before normalization. Normalize only across a defined mission/candidate context; preserve raw values and coverage. Keep mandatory constraints separate from soft objectives.
 
-Weights should be user-visible and normalized by a documented deterministic rule. Explain score contributions, trade-offs, rejected candidates, data coverage, and sensitivity to weights. Scores are relative to the selected mission, candidate set, dataset, and method; they are not universal airfoil quality measures.
+Weights should be user-visible and normalized by a documented deterministic rule. Explain score contributions, trade-offs, rejected candidates, data coverage, and sensitivity to weights. Scores depend on the selected mission, policy, dataset and method; adding another candidate does not change existing fixed-anchor scores, though ranks can change. They are not universal airfoil quality measures.
 
 Pareto analysis should identify non-dominated candidates for declared objectives without hiding constraints or uncertainty. Sensitivity analysis should report which input/weight changes alter recommendations and within what tested scope.
 
@@ -34,4 +36,4 @@ Pareto analysis should identify non-dominated candidates for declared objectives
 
 Confidence is not a fabricated scalar. If introduced, it must be calibrated or otherwise justified using documented data/model evidence and include its scope. Separate model uncertainty, data coverage, convergence, and validation evidence.
 
-Recommendation explanations should cite inputs and result metadata, identify assumptions and missing evidence, and avoid claims beyond 2D section analysis. This methodology remains proposed until implemented and verified.
+Recommendation explanations should cite inputs and result metadata, identify assumptions and missing evidence, and avoid claims beyond 2D section analysis. Pareto analysis, automatic sensitivity analysis, and physical validation remain future work.

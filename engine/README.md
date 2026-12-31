@@ -8,8 +8,9 @@ manifests, and local UIUC archive ingestion. Remote acquisition and third-party 
 Phase 3 adds optional two-dimensional section predictions through NeuralFoil. See
 [NeuralFoil integration](../docs/NEURALFOIL_INTEGRATION.md). Phase 4 adds a
 local mission operating-point calculator; see
-[Mission calculator](../docs/MISSION_CALCULATOR.md). Ranking, full mission
-performance analysis, desktop integration, and packaging are not implemented.
+[Mission calculator](../docs/MISSION_CALCULATOR.md). Phase 5 adds local target-lift
+matching, constraints and weighted section ranking; see [Ranking engine](../docs/RANKING_ENGINE.md).
+Full mission performance analysis, desktop integration, and packaging are not implemented.
 
 Use Python 3.11 or 3.12. To install for development from the repository root:
 
@@ -34,6 +35,8 @@ kutta airfoil --db ./airfoils.sqlite3 inspect 1
 kutta airfoil --db ./airfoils.sqlite3 import-report SESSION_ID
 kutta mission atmosphere --altitude-m 500
 kutta mission calculate verification/fixtures/mission-example-v1.json
+kutta rank evaluate verification/fixtures/mission-example-v1.json \
+  verification/fixtures/ranking-policy-example-v1.json --naca 0012 2412 4412
 kutta aero status
 kutta aero --db ./airfoils.sqlite3 analyze --airfoil-id 1 --reynolds 1e6 --alpha 4
 ```
