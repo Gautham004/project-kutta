@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Refine until the answer stops caring about the mesh.">
+<meta name="theme-color" content="#08090C">
+<title>Mesh independence | Project Kutta</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preload" href="../assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/learn/learn.css">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/learn/physics.js" defer></script>
+<script src="../assets/learn/draw.js" defer></script>
+<script src="../assets/learn/player.js" defer></script>
+<script src="../assets/learn/figures/refine.js" defer></script>
+<script src="../assets/learn/terms.js" defer></script>
+<script src="../assets/learn/store.js" defer></script>
+<script src="../assets/learn/lesson.js" defer></script>
+</head>
+<body class="pk">
+<!-- static:header -->
+<a class="skip" href="#main">Skip to content</a>
+<div class="hd" data-l="0" data-sc="0"><header class="fh">
+<a class="lg" href="../index.html" aria-label="Project Kutta home"><svg viewBox="0 0 34 14" width="34" height="14" aria-hidden="true"><path d="M1.5 8.2C2.4 3.4 8.6 1.4 15 2.2C21.6 3 27.6 5.8 32.5 9.4C24 10.6 5 12.6 1.5 8.2Z" fill="none" stroke="#ECEEF4" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Project Kutta</span></a>
+<nav class="nl" aria-label="Main"><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a></nav>
+<div class="ac"><a class="od" href="../download.html">Get the desktop app</a><span class="dv" aria-hidden="true"></span><a class="ib tx" href="https://github.com/Gautham004/project-kutta" aria-label="Project Kutta on GitHub"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.61-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1.01.07 1.54 1.03 1.54 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.52 9.52 0 0 1 5 0c1.9-1.29 2.74-1.02 2.74-1.02.55 1.38.2 2.4.1 2.65a3.85 3.85 0 0 1 1.03 2.68c0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.86v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg><span>GitHub</span></a><button type="button" class="ib mb" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6H17M3 10H17M3 14H17"/></svg></button></div>
+<nav class="pn mn" id="menu" aria-label="Menu" hidden><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a><a class="ni" href="../download.html">Get the desktop app</a></nav>
+</header></div>
+<!-- /static:header -->
+<main id="main" class="wrap lesson-page" data-lesson="mesh-independence">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../learn.html">Learn</a><a href="../learn.html#cfd">CFD fundamentals</a></nav>
+<div class="lesson-grid">
+<article>
+<header class="lesson-head">
+<h1>Mesh independence</h1>
+<p class="facts"><span>Intermediate</span><span>About 4 min</span><button type="button" class="x js-only" data-bookmark aria-pressed="false">Bookmark</button></p>
+<p class="question">How do you know that your cells are small enough?</p>
+<p>Measure a coastline with a meter stick and then with a ruler, and you get different lengths. For a flow the answer should settle down as the ruler gets finer. If it does not, keep going.</p>
+</header>
+<figure class="fig" id="animation" data-figure="refine" data-params="{}">
+<div class="stage"><img src="../assets/learn/posters/mesh-independence.webp" alt="A calculated curve approaching the exact solution as the number of cells grows, beside a plot of falling error." width="960" height="500"></div>
+</figure>
+<section>
+<h2>What to watch</h2>
+<p>Add cells one step at a time. The pink line closes in on the gray exact solution, and the dot slides down the error plot.</p>
+</section>
+<section>
+<h2>What is going on</h2>
+<p>Every mesh blurs the flow a little, because each cell can hold only a simple picture of what happens inside it. Smaller cells blur less.</p>
+<p>To find out how much is left, solve the same problem on at least three meshes, each clearly finer than the last. If the result changes by less and less, you can estimate where it is heading, and how far off you still are.</p>
+<p>Good schemes reward refinement. With a second-order scheme, halving the cell size cuts the error to about a quarter. With a first-order scheme, only to about half.</p>
+</section>
+<section>
+<h2>Try it</h2>
+<ul class="tasks">
+<li>Go from 13 to 100 cells with each scheme and compare the readouts.</li>
+<li>With 6 cells and the second-order scheme the curve dips below zero. That wiggle comes from the mesh and is not in the physics.</li>
+</ul>
+</section>
+<section>
+<h2>Why engineers care</h2>
+<p>Report the result from each mesh and the estimated remaining error, not only the finest value. The <em>grid convergence index</em> is a common way to state it. Refine the regions that matter for the quantity you need.</p>
+</section>
+<section>
+<h2>Easy to get wrong</h2>
+<dl class="myths">
+<div><dt>If two meshes agree, the answer is right.</dt><dd>They may agree because both are too coarse, or because both share the same modeling error. Mesh independence covers only one kind of error.</dd></div>
+</dl>
+</section>
+<div class="level js-only" role="group" aria-label="Level of detail"><button type="button" class="g" data-level="intuitive" aria-pressed="true">Intuitive</button><button type="button" class="g" data-level="engineering" aria-pressed="false">Engineering</button><span class="s">Engineering opens the equations below in every lesson.</span></div>
+<details class="math" id="engineering">
+<summary>Equations, assumptions and units</summary>
+<div>
+<div class="equation"><div class="w"><math display="block"><mrow><mi>p</mi><mo>=</mo><mfrac><mrow><mspace width="0.15em"/><mi>ln</mi><mspace width="0.15em"/><mrow><mo>(</mo><mfrac><mrow><msub><mi>f</mi><mn>3</mn></msub><mo>−</mo><msub><mi>f</mi><mn>2</mn></msub></mrow><mrow><msub><mi>f</mi><mn>2</mn></msub><mo>−</mo><msub><mi>f</mi><mn>1</mn></msub></mrow></mfrac><mo>)</mo></mrow></mrow><mrow><mspace width="0.15em"/><mi>ln</mi><mspace width="0.15em"/><mi>r</mi></mrow></mfrac></mrow></math></div><p>Observed order of accuracy from three meshes.</p></div>
+<div class="equation"><div class="w"><math display="block"><mrow><msub><mi>f</mi><mrow><mtext>exact</mtext></mrow></msub><mo>≈</mo><msub><mi>f</mi><mn>1</mn></msub><mo>+</mo><mfrac><mrow><msub><mi>f</mi><mn>1</mn></msub><mo>−</mo><msub><mi>f</mi><mn>2</mn></msub></mrow><mrow><msup><mi>r</mi><mi>p</mi></msup><mo>−</mo><mn>1</mn></mrow></mfrac></mrow></math></div><p>Richardson extrapolation: an estimate of the value on an infinitely fine mesh.</p></div>
+<h3>Symbols</h3>
+<div class="w"><table class="t"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Unit</th></tr></thead><tbody>
+<tr><td><math><mrow><msub><mi>f</mi><mn>1</mn></msub><mo>,</mo><msub><mi>f</mi><mn>2</mn></msub><mo>,</mo><msub><mi>f</mi><mn>3</mn></msub></mrow></math></td><td>Results on fine, medium and coarse meshes</td><td>varies</td></tr>
+<tr><td><math><mrow><mi>r</mi></mrow></math></td><td>Refinement ratio between meshes</td><td>none</td></tr>
+<tr><td><math><mrow><mi>p</mi></mrow></math></td><td>Observed order of accuracy</td><td>none</td></tr>
+</tbody></table></div>
+<h3>Assumptions</h3>
+<ul class="tasks">
+<li>The same refinement ratio between meshes, and results that change steadily.</li>
+<li>The animated problem is steady one-dimensional convection and diffusion with a Péclet number of 20, chosen because its exact solution is known.</li>
+</ul>
+</div>
+</details>
+<section class="quiz">
+<h2>Check yourself</h2>
+<p>Halving the cell size cuts the error from 8% to 2%. What order is the scheme?</p>
+<ol>
+<li><button type="button" class="answer" data-right="false">First</button></li>
+<li><button type="button" class="answer" data-right="true">Second</button></li>
+<li><button type="button" class="answer" data-right="false">Fourth</button></li>
+</ol>
+<p class="why" role="status">Half the size gave a quarter of the error, and (1/2)² = 1/4.</p>
+</section>
+<section>
+<h2>Related lessons</h2>
+<ul class="related">
+<li><a href="meshes.html">Structured and unstructured meshes</a><span>Two ways to divide space, and why most real meshes mix them.</span></li>
+<li><a href="verification-and-validation.html">Verification and validation</a><span>Solving the equations right, and solving the right equations.</span></li>
+<li><a href="residuals.html">Residuals and convergence</a><span>How a solver shows that it has finished its homework, and what it does not show.</span></li>
+</ul>
+</section>
+<section>
+<h2>References</h2>
+<ul class="references">
+<li><a class="x" href="https://www.grc.nasa.gov/WWW/wind/valid/tutorial/spatconv.html">Examining spatial (grid) convergence</a><span>NPARC Alliance, hosted by NASA Glenn Research Center</span></li>
+<li><a class="x" href="https://www.grc.nasa.gov/WWW/wind/valid/tutorial/verassess.html">Verification assessment</a><span>NPARC Alliance, hosted by NASA Glenn Research Center</span></li>
+<li><a class="x" href="https://www.grc.nasa.gov/WWW/wind/valid/tutorial/errors.html">Uncertainty and error in CFD simulations</a><span>NPARC Alliance, hosted by NASA Glenn Research Center</span></li>
+</ul>
+</section>
+<nav class="step" aria-label="Lessons"><a class="q" href="residuals.html" rel="prev">Previous: Residuals and convergence</a><a class="b" href="verification-and-validation.html" rel="next">Next: Verification and validation</a></nav>
+</article>
+<aside><nav aria-label="CFD fundamentals"><h2>CFD fundamentals</h2><ul>
+<li><a href="what-cfd-does.html" data-lesson="what-cfd-does">What CFD actually does</a></li>
+<li><a href="domains.html" data-lesson="domains">Computational domains</a></li>
+<li><a href="meshes.html" data-lesson="meshes">Structured and unstructured meshes</a></li>
+<li><a href="cell-types.html" data-lesson="cell-types">Mesh cell types</a></li>
+<li><a href="boundary-conditions.html" data-lesson="boundary-conditions">Boundary conditions</a></li>
+<li><a href="turbulence-modeling.html" data-lesson="turbulence-modeling">Turbulence modeling</a></li>
+<li><a href="residuals.html" data-lesson="residuals">Residuals and convergence</a></li>
+<li><a href="mesh-independence.html" data-lesson="mesh-independence" aria-current="page">Mesh independence</a></li>
+<li><a href="verification-and-validation.html" data-lesson="verification-and-validation">Verification and validation</a></li>
+</ul></nav></aside>
+</div>
+</main>
+<!-- static:footer -->
+<footer class="wrap"><div class="s" style="border-top: 1px solid #272933; margin-top: 12px; padding: 18px 0 40px; display: flex; flex-wrap: wrap; gap: 8px 40px"><span style="flex: 1 1 420px">Lessons teach principles with simplified models and sketches. They are not CFD, and they are not design data. Verify before any design decision.</span><span>Geometry: NACA four-digit equations</span><span style="display: flex; flex-wrap: wrap; gap: 0 20px"><a class="x" href="https://github.com/Gautham004/project-kutta">Source</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/docs/ENGINEERING_METHODOLOGY.md">Methodology</a><a class="x" href="https://github.com/Gautham004/project-kutta/issues">Feedback</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/LICENSE">License</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/THIRD_PARTY_NOTICES.md">Third-party notices</a></span></div></footer>
+<!-- /static:footer -->
+</body>
+</html>

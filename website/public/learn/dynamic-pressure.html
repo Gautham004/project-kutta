@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How hard moving air can push, and the scale for every aerodynamic force.">
+<meta name="theme-color" content="#08090C">
+<title>Dynamic pressure | Project Kutta</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preload" href="../assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/learn/learn.css">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/learn/physics.js" defer></script>
+<script src="../assets/learn/draw.js" defer></script>
+<script src="../assets/learn/player.js" defer></script>
+<script src="../assets/learn/figures/pitot.js" defer></script>
+<script src="../assets/learn/terms.js" defer></script>
+<script src="../assets/learn/store.js" defer></script>
+<script src="../assets/learn/lesson.js" defer></script>
+</head>
+<body class="pk">
+<!-- static:header -->
+<a class="skip" href="#main">Skip to content</a>
+<div class="hd" data-l="0" data-sc="0"><header class="fh">
+<a class="lg" href="../index.html" aria-label="Project Kutta home"><svg viewBox="0 0 34 14" width="34" height="14" aria-hidden="true"><path d="M1.5 8.2C2.4 3.4 8.6 1.4 15 2.2C21.6 3 27.6 5.8 32.5 9.4C24 10.6 5 12.6 1.5 8.2Z" fill="none" stroke="#ECEEF4" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Project Kutta</span></a>
+<nav class="nl" aria-label="Main"><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a></nav>
+<div class="ac"><a class="od" href="../download.html">Get the desktop app</a><span class="dv" aria-hidden="true"></span><a class="ib tx" href="https://github.com/Gautham004/project-kutta" aria-label="Project Kutta on GitHub"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.61-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1.01.07 1.54 1.03 1.54 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.52 9.52 0 0 1 5 0c1.9-1.29 2.74-1.02 2.74-1.02.55 1.38.2 2.4.1 2.65a3.85 3.85 0 0 1 1.03 2.68c0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.86v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg><span>GitHub</span></a><button type="button" class="ib mb" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6H17M3 10H17M3 14H17"/></svg></button></div>
+<nav class="pn mn" id="menu" aria-label="Menu" hidden><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a><a class="ni" href="../download.html">Get the desktop app</a></nav>
+</header></div>
+<!-- /static:header -->
+<main id="main" class="wrap lesson-page" data-lesson="dynamic-pressure">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../learn.html">Learn</a><a href="../learn.html#forces">Aerodynamic forces</a></nav>
+<div class="lesson-grid">
+<article>
+<header class="lesson-head">
+<h1>Dynamic pressure</h1>
+<p class="facts"><span>Beginner</span><span>About 3 min</span><button type="button" class="x js-only" data-bookmark aria-pressed="false">Bookmark</button></p>
+<p class="question">Why does a storm at 100 km/h do so much more than twice the damage of one at 50?</p>
+<p>Hold your hand out of a car window at 50 km/h, then at 100. The force is not twice as strong. It is about four times as strong.</p>
+</header>
+<figure class="fig" id="animation" data-figure="pitot" data-params="{}">
+<div class="stage"><img src="../assets/learn/posters/dynamic-pressure.webp" alt="Air striking a tilting paddle, beside a curve of dynamic pressure that rises with the square of speed." width="960" height="480"></div>
+</figure>
+<section>
+<h2>What to watch</h2>
+<p>The dot climbs the curve as you add speed. The curve bends upward, so each extra step costs more than the last.</p>
+</section>
+<section>
+<h2>What is going on</h2>
+<p>When moving air is stopped, its motion turns into extra pressure. The most it can produce by stopping smoothly at low speed is called the dynamic pressure.</p>
+<p>It grows with the <em>square</em> of speed. Air moving twice as fast brings twice as much mass each second, and each kilogram arrives with twice the momentum. Two times two is four.</p>
+<p>It also needs air to be there. High up, where the air is thin, you must fly faster to get the same push.</p>
+</section>
+<section>
+<h2>Try it</h2>
+<ul class="tasks">
+<li>Note the value at 40 m/s, then double the speed.</li>
+<li>Climb to 11 km and find the speed that brings the dynamic pressure back.</li>
+</ul>
+</section>
+<section>
+<h2>Why engineers care</h2>
+<p>Lift, drag and moment all scale with dynamic pressure, so dividing by it leaves <a href="lift-and-drag-coefficients.html">coefficients</a> that describe shape alone. Airspeed indicators really measure it, which is why indicated airspeed falls behind true airspeed as you climb. Structures are sized for the highest value they will meet.</p>
+</section>
+<section>
+<h2>Easy to get wrong</h2>
+<dl class="myths">
+<div><dt>Dynamic pressure pushes on everything in the flow.</dt><dd>It is a scale and not a pressure a gauge moving with the air would show. Only where the air is stopped does it appear as extra static pressure.</dd></div>
+</dl>
+</section>
+<div class="level js-only" role="group" aria-label="Level of detail"><button type="button" class="g" data-level="intuitive" aria-pressed="true">Intuitive</button><button type="button" class="g" data-level="engineering" aria-pressed="false">Engineering</button><span class="s">Engineering opens the equations below in every lesson.</span></div>
+<details class="math" id="engineering">
+<summary>Equations, assumptions and units</summary>
+<div>
+<div class="equation"><div class="w"><math display="block"><mrow><mi>q</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>ρ</mi><msup><mi>V</mi><mn>2</mn></msup></mrow></math></div><p>The definition. It is also the kinetic energy in each cubic meter of air.</p></div>
+<div class="equation"><div class="w"><math display="block"><mrow><mi>q</mi><mo>=</mo><mfrac><mrow><mi>γ</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mi>p</mi><msup><mi>M</mi><mn>2</mn></msup></mrow></math></div><p>The same quantity written with pressure and Mach number, which is handy at high speed.</p></div>
+<h3>Symbols</h3>
+<div class="w"><table class="t"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Unit</th></tr></thead><tbody>
+<tr><td><math><mrow><mi>q</mi></mrow></math></td><td>Dynamic pressure</td><td>Pa</td></tr>
+<tr><td><math><mrow><mi>ρ</mi></mrow></math></td><td>Air density</td><td>kg/m³</td></tr>
+<tr><td><math><mrow><mi>V</mi></mrow></math></td><td>Airspeed</td><td>m/s</td></tr>
+<tr><td><math><mrow><mi>p</mi></mrow></math></td><td>Static pressure</td><td>Pa</td></tr>
+<tr><td><math><mrow><mi>M</mi></mrow></math></td><td>Mach number</td><td>none</td></tr>
+<tr><td><math><mrow><mi>γ</mi></mrow></math></td><td>Ratio of specific heats, 1.4 for air</td><td>none</td></tr>
+</tbody></table></div>
+<h3>Assumptions</h3>
+<ul class="tasks">
+<li>The definition always holds. The rise in pressure at a stagnation point equals q only at low speed, and it is larger once the air compresses.</li>
+</ul>
+</div>
+</details>
+<section class="quiz">
+<h2>Check yourself</h2>
+<p>At 10 km the air has about a third of its sea-level density. How much faster must you fly for the same dynamic pressure?</p>
+<ol>
+<li><button type="button" class="answer" data-right="true">About 1.7 times</button></li>
+<li><button type="button" class="answer" data-right="false">3 times</button></li>
+<li><button type="button" class="answer" data-right="false">9 times</button></li>
+</ol>
+<p class="why" role="status">Speed must grow by the square root of three, which is about 1.7.</p>
+</section>
+<section>
+<h2>Related lessons</h2>
+<ul class="related">
+<li><a href="bernoulli.html">Bernoulli and its limits</a><span>Speed up air smoothly and its pressure falls, but only under certain conditions.</span></li>
+<li><a href="lift-and-drag-coefficients.html">Lift and drag coefficients</a><span>Forces with speed, size and air density taken out, so that shapes can be compared.</span></li>
+<li><a href="pressure-and-density.html">Pressure and density</a><span>Pressure is a push from every direction, and density is how much air is there to push.</span></li>
+</ul>
+</section>
+<section>
+<h2>References</h2>
+<ul class="references">
+<li><a class="x" href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/dynamic-pressure/">Dynamic pressure</a><span>NASA Glenn Research Center, Beginners Guide to Aeronautics</span></li>
+<li><a class="x" href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/lift-equation/">The lift equation</a><span>NASA Glenn Research Center, Beginners Guide to Aeronautics</span></li>
+<li><a class="x" href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/drag-equation/">The drag equation</a><span>NASA Glenn Research Center, Beginners Guide to Aeronautics</span></li>
+</ul>
+</section>
+<nav class="step" aria-label="Lessons"><a class="q" href="interference-drag.html" rel="prev">Previous: Interference drag</a><a class="b" href="lift-to-drag-ratio.html" rel="next">Next: Lift-to-drag ratio</a></nav>
+</article>
+<aside><nav aria-label="Aerodynamic forces"><h2>Aerodynamic forces</h2><ul>
+<li><a href="lift.html" data-lesson="lift">Lift</a></li>
+<li><a href="drag.html" data-lesson="drag">Drag and its kinds</a></li>
+<li><a href="skin-friction.html" data-lesson="skin-friction">Skin friction</a></li>
+<li><a href="pressure-drag.html" data-lesson="pressure-drag">Pressure drag</a></li>
+<li><a href="induced-drag.html" data-lesson="induced-drag">Induced drag</a></li>
+<li><a href="interference-drag.html" data-lesson="interference-drag">Interference drag</a></li>
+<li><a href="dynamic-pressure.html" data-lesson="dynamic-pressure" aria-current="page">Dynamic pressure</a></li>
+<li><a href="lift-to-drag-ratio.html" data-lesson="lift-to-drag-ratio">Lift-to-drag ratio</a></li>
+<li><a href="downforce.html" data-lesson="downforce">Downforce</a></li>
+<li><a href="airfoils-for-endurance.html" data-lesson="airfoils-for-endurance">Airfoils for endurance</a></li>
+</ul></nav></aside>
+</div>
+</main>
+<!-- static:footer -->
+<footer class="wrap"><div class="s" style="border-top: 1px solid #272933; margin-top: 12px; padding: 18px 0 40px; display: flex; flex-wrap: wrap; gap: 8px 40px"><span style="flex: 1 1 420px">Lessons teach principles with simplified models and sketches. They are not CFD, and they are not design data. Verify before any design decision.</span><span>Geometry: NACA four-digit equations</span><span style="display: flex; flex-wrap: wrap; gap: 0 20px"><a class="x" href="https://github.com/Gautham004/project-kutta">Source</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/docs/ENGINEERING_METHODOLOGY.md">Methodology</a><a class="x" href="https://github.com/Gautham004/project-kutta/issues">Feedback</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/LICENSE">License</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/THIRD_PARTY_NOTICES.md">Third-party notices</a></span></div></footer>
+<!-- /static:footer -->
+</body>
+</html>

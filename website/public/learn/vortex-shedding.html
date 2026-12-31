@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Why a steady wind can make things hum, sway and shake.">
+<meta name="theme-color" content="#08090C">
+<title>Vortex shedding | Project Kutta</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preload" href="../assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/learn/learn.css">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/learn/physics.js" defer></script>
+<script src="../assets/learn/draw.js" defer></script>
+<script src="../assets/learn/player.js" defer></script>
+<script src="../assets/learn/figures/street.js" defer></script>
+<script src="../assets/learn/terms.js" defer></script>
+<script src="../assets/learn/store.js" defer></script>
+<script src="../assets/learn/lesson.js" defer></script>
+</head>
+<body class="pk">
+<!-- static:header -->
+<a class="skip" href="#main">Skip to content</a>
+<div class="hd" data-l="0" data-sc="0"><header class="fh">
+<a class="lg" href="../index.html" aria-label="Project Kutta home"><svg viewBox="0 0 34 14" width="34" height="14" aria-hidden="true"><path d="M1.5 8.2C2.4 3.4 8.6 1.4 15 2.2C21.6 3 27.6 5.8 32.5 9.4C24 10.6 5 12.6 1.5 8.2Z" fill="none" stroke="#ECEEF4" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Project Kutta</span></a>
+<nav class="nl" aria-label="Main"><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a></nav>
+<div class="ac"><a class="od" href="../download.html">Get the desktop app</a><span class="dv" aria-hidden="true"></span><a class="ib tx" href="https://github.com/Gautham004/project-kutta" aria-label="Project Kutta on GitHub"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.61-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1.01.07 1.54 1.03 1.54 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.52 9.52 0 0 1 5 0c1.9-1.29 2.74-1.02 2.74-1.02.55 1.38.2 2.4.1 2.65a3.85 3.85 0 0 1 1.03 2.68c0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.86v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg><span>GitHub</span></a><button type="button" class="ib mb" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6H17M3 10H17M3 14H17"/></svg></button></div>
+<nav class="pn mn" id="menu" aria-label="Menu" hidden><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a><a class="ni" href="../download.html">Get the desktop app</a></nav>
+</header></div>
+<!-- /static:header -->
+<main id="main" class="wrap lesson-page" data-lesson="vortex-shedding">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../learn.html">Learn</a><a href="../learn.html#vortices">Vortices and wakes</a></nav>
+<div class="lesson-grid">
+<article>
+<header class="lesson-head">
+<h1>Vortex shedding</h1>
+<p class="facts"><span>Intermediate</span><span>About 3 min</span><button type="button" class="x js-only" data-bookmark aria-pressed="false">Bookmark</button></p>
+<p class="question">The wind is steady. So why does the power line hum?</p>
+<p>Flags flap, cables sing and tall chimneys sway in a wind that does not change at all. The rhythm comes from the wake.</p>
+</header>
+<figure class="fig" id="animation" data-figure="street" data-params="{}">
+<div class="stage"><img src="../assets/learn/posters/vortex-shedding.webp" alt="Air flowing past a cylinder that releases vortices from its upper and lower sides in turn." width="960" height="442"></div>
+</figure>
+<section>
+<h2>What to watch</h2>
+<p>Count the vortices leaving from the top and from the bottom. They take turns, and the pattern has a regular beat.</p>
+</section>
+<section>
+<h2>What is going on</h2>
+<p>Behind a round body the flow <a href="flow-separation.html">separates</a> on both sides. Each side forms a vortex that grows as it is fed with air. When one becomes strong enough it draws air across the wake, which cuts off its own supply. It breaks away, and the other side takes over.</p>
+<p>So the wake swings from side to side, and the body feels a small sideways push that reverses each time.</p>
+<p>The beat is remarkably predictable. Faster wind gives a faster beat, and a thicker body gives a slower one.</p>
+</section>
+<section>
+<h2>Try it</h2>
+<ul class="tasks">
+<li>Start with the slowest wind. The flow closes neatly behind the cylinder and nothing sheds.</li>
+<li>Speed up slowly and find where the wake starts to swing.</li>
+</ul>
+</section>
+<section>
+<h2>Why engineers care</h2>
+<p>If that beat matches a structure’s own frequency, small pushes add up. Chimneys carry spiral strakes to break the vortices up, and power lines carry dampers. Some flow meters make use of the effect by counting vortices.</p>
+</section>
+<section>
+<h2>Easy to get wrong</h2>
+<dl class="myths">
+<div><dt>The Tacoma Narrows Bridge fell because of simple vortex shedding.</dt><dd>Its final twisting motion was a different effect called flutter, in which the motion of the deck itself fed the vibration.</dd></div>
+</dl>
+</section>
+<div class="level js-only" role="group" aria-label="Level of detail"><button type="button" class="g" data-level="intuitive" aria-pressed="true">Intuitive</button><button type="button" class="g" data-level="engineering" aria-pressed="false">Engineering</button><span class="s">Engineering opens the equations below in every lesson.</span></div>
+<details class="math" id="engineering">
+<summary>Equations, assumptions and units</summary>
+<div>
+<div class="equation"><div class="w"><math display="block"><mrow><mtext>St</mtext><mo>=</mo><mfrac><mrow><mi>f</mi><mi>D</mi></mrow><mrow><mi>V</mi></mrow></mfrac></mrow></math></div><p>The Strouhal number. For a round cylinder it is close to 0.2 over a wide range of speeds.</p></div>
+<div class="equation"><div class="w"><math display="block"><mrow><mtext>St</mtext><mo>=</mo><mn>0.212</mn><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mn>21.2</mn></mrow><mrow><mtext>Re</mtext></mrow></mfrac><mo>)</mo></mrow></mrow></math></div><p>Roshko’s fit to wind-tunnel data for Reynolds numbers from 50 to 150.</p></div>
+<h3>Symbols</h3>
+<div class="w"><table class="t"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Unit</th></tr></thead><tbody>
+<tr><td><math><mrow><mtext>St</mtext></mrow></math></td><td>Strouhal number</td><td>none</td></tr>
+<tr><td><math><mrow><mi>f</mi></mrow></math></td><td>Shedding frequency from one side</td><td>Hz</td></tr>
+<tr><td><math><mrow><mi>D</mi></mrow></math></td><td>Diameter</td><td>m</td></tr>
+<tr><td><math><mrow><mi>V</mi></mrow></math></td><td>Wind speed</td><td>m/s</td></tr>
+<tr><td><math><mrow><mtext>Re</mtext></mrow></math></td><td>Reynolds number based on diameter</td><td>none</td></tr>
+</tbody></table></div>
+<h3>Assumptions</h3>
+<ul class="tasks">
+<li>A long, smooth, round cylinder in a steady, uniform stream.</li>
+<li>The readout uses measured fits. The moving pattern is an illustration, and it plays far slower than life.</li>
+</ul>
+</div>
+</details>
+<section class="quiz">
+<h2>Check yourself</h2>
+<p>A 10 mm cable hums in a 10 m/s wind. Using St = 0.2, at what frequency?</p>
+<ol>
+<li><button type="button" class="answer" data-right="false">2 Hz</button></li>
+<li><button type="button" class="answer" data-right="false">20 Hz</button></li>
+<li><button type="button" class="answer" data-right="true">200 Hz</button></li>
+</ol>
+<p class="why" role="status">f = St × V / D = 0.2 × 10 / 0.01 = 200 Hz, an audible hum.</p>
+</section>
+<section>
+<h2>Related lessons</h2>
+<ul class="related">
+<li><a href="karman-street.html">The von Kármán vortex street</a><span>Two staggered rows of vortices, seen behind wires, chimneys and islands.</span></li>
+<li><a href="pressure-drag.html">Pressure drag</a><span>A blunt back leaves a low-pressure wake that pulls the body backward.</span></li>
+<li><a href="reynolds-number.html">Reynolds number</a><span>One number that says whether friction or inertia is in charge.</span></li>
+</ul>
+</section>
+<section>
+<h2>References</h2>
+<ul class="references">
+<li><a class="x" href="https://ntrs.nasa.gov/citations/19930092207">On the development of turbulent wakes from vortex streets</a><span>A. Roshko, NACA Report 1191, 1954</span></li>
+<li>An Album of Fluid Motion<span>M. Van Dyke, Parabolic Press</span></li>
+<li><a class="x" href="https://web.mit.edu/hml/ncfmf.html">National Committee for Fluid Mechanics Films</a><span>MIT, films and notes</span></li>
+</ul>
+</section>
+<nav class="step" aria-label="Lessons"><a class="q" href="circulation.html" rel="prev">Previous: Circulation</a><a class="b" href="karman-street.html" rel="next">Next: The von Kármán vortex street</a></nav>
+</article>
+<aside><nav aria-label="Vortices and wakes"><h2>Vortices and wakes</h2><ul>
+<li><a href="vorticity.html" data-lesson="vorticity">Vortices and vorticity</a></li>
+<li><a href="circulation.html" data-lesson="circulation">Circulation</a></li>
+<li><a href="vortex-shedding.html" data-lesson="vortex-shedding" aria-current="page">Vortex shedding</a></li>
+<li><a href="karman-street.html" data-lesson="karman-street">The von Kármán vortex street</a></li>
+<li><a href="wingtip-vortices.html" data-lesson="wingtip-vortices">Wingtip vortices</a></li>
+<li><a href="downwash.html" data-lesson="downwash">Downwash</a></li>
+<li><a href="wake-turbulence.html" data-lesson="wake-turbulence">Wake turbulence</a></li>
+<li><a href="ground-effect.html" data-lesson="ground-effect">Ground effect</a></li>
+</ul></nav></aside>
+</div>
+</main>
+<!-- static:footer -->
+<footer class="wrap"><div class="s" style="border-top: 1px solid #272933; margin-top: 12px; padding: 18px 0 40px; display: flex; flex-wrap: wrap; gap: 8px 40px"><span style="flex: 1 1 420px">Lessons teach principles with simplified models and sketches. They are not CFD, and they are not design data. Verify before any design decision.</span><span>Geometry: NACA four-digit equations</span><span style="display: flex; flex-wrap: wrap; gap: 0 20px"><a class="x" href="https://github.com/Gautham004/project-kutta">Source</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/docs/ENGINEERING_METHODOLOGY.md">Methodology</a><a class="x" href="https://github.com/Gautham004/project-kutta/issues">Feedback</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/LICENSE">License</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/THIRD_PARTY_NOTICES.md">Third-party notices</a></span></div></footer>
+<!-- /static:footer -->
+</body>
+</html>

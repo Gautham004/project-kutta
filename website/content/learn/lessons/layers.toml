@@ -1,0 +1,262 @@
+# Boundary layers
+
+[[lesson]]
+id = "no-slip"
+title = "The no-slip condition"
+level = "Beginner"
+summary = "Air touching a surface sticks to it, however fast the rest is moving."
+question = "Why can’t you blow all the dust off a table?"
+example = "Fan blades push air all day and still collect dust. The finest grains sit in air that is hardly moving relative to the blade, so nothing carries them away."
+figure = "plate"
+params = { show = "noslip" }
+alt = "Air flowing along a flat plate, with arrows that shrink to zero at the surface."
+watch = "The dots right at the surface do not move at all. A little higher the air creeps, and higher still it streams along at full speed."
+intuition = """
+Air molecules that strike a surface do not bounce off like billiard balls. They linger, collide with the wall’s own jiggling molecules and leave in random directions. On average they lose all their forward motion.
+
+So the air touching a wing moves with the wing, even at 900 km/h. This is the *no-slip condition*.
+
+Everything else about boundary layers follows from it. If the air is still at the wall and fast a few millimeters away, the speed must change in between, and changing speed across layers means [friction](viscosity).
+"""
+engineering = "Simulations impose no-slip on every solid wall. To capture the steep change next to it, their meshes need very thin cells at the surface. See [meshes](meshes)."
+try = ["Switch to turbulent. The speed at the wall is still zero, but it recovers in a much shorter distance."]
+misconceptions = [["Very smooth surfaces let air slip past.", "Even a mirror-smooth surface holds the air at the wall. Slip appears only in very thin gas, such as at the edge of space, or in tiny channels."]]
+equations = [{ math = 'u \left( y = 0 \right) = U_{\text{wall}}', note = "The fluid at the wall has the velocity of the wall. For a fixed surface that is zero." }]
+definitions = [['u', "Speed along the surface", "m/s"], ['y', "Distance from the surface", "m"], ['U_{\text{wall}}', "Speed of the wall itself", "m/s"]]
+assumptions = ["The gas is dense enough to act as a [continuum](fluid-properties).", "Heights in the picture are stretched. A real layer is far thinner than it looks here."]
+quiz = { q = "A car drives at 100 km/h through still air. How fast is the air touching its roof moving over the ground?", options = ["0 km/h", "50 km/h", "100 km/h"], answer = 2, why = "The air at the roof sticks to it and is carried along at the speed of the car." }
+refs = ["nasa-layer", "white", "films"]
+related = ["viscosity", "boundary-layer", "skin-friction"]
+
+[[lesson]]
+id = "boundary-layer"
+title = "How a boundary layer forms"
+level = "Beginner"
+summary = "Friction spreads outward from the surface as air travels along it."
+question = "How far out from a wing can the air tell that the wing is rough or smooth?"
+example = "Stand on the deck of a ship. Near the bow the wind at your feet is fresh. Far back along the same deck, the air near the floor is sluggish, because it has been rubbing along the ship for longer."
+figure = "plate"
+still = { type = "turbulent" }
+params = { show = "noslip" }
+alt = "A slow layer of air starting at the front edge of a plate and growing thicker along it."
+watch = "Follow the dashed edge from left to right. It starts at nothing and grows, because more and more air has been slowed."
+intuition = """
+At the front edge of a plate only the air touching it is slowed. That slow air then drags on the layer above, which drags on the next. The effect spreads outward while the air moves downstream, so the slow region grows.
+
+Outside this [[boundary layer]] the air behaves almost as if it had no friction. Inside, friction rules. That split is why aerodynamics is manageable at all.
+
+On an airliner wing the layer is only a few millimeters thick near the front and a few centimeters near the back. Yet it produces all of the friction and decides whether the wing stalls.
+"""
+engineering = "Most of the differences between good sections come from how they manage this thin layer. Vortex generators, trip strips and suction all work on it directly."
+try = ["Compare the profile near the front with the one near the back.", "Switch to turbulent and see how much faster the layer grows."]
+misconceptions = [["The boundary layer has a sharp edge.", "Speed approaches the outer value gradually. The edge is a convention, usually the height where the air reaches 99% of the outer speed."]]
+equations = [{ math = '\delta \approx \frac{5 x}{\sqrt{\text{Re}_x}}', note = "Thickness of a laminar layer on a flat plate. It grows with the square root of distance." }, { math = 'u \frac{\partial u}{\partial x} + v \frac{\partial u}{\partial y} = -\frac{1}{\rho} \frac{dp}{dx} + \nu \frac{\partial^2 u}{\partial y^2}', note = "Prandtl’s boundary-layer equation: inertia is balanced by pressure and friction." }]
+definitions = [['\delta', "Boundary-layer thickness", "m"], ['x', "Distance from the leading edge", "m"], ['\text{Re}_x', "Reynolds number based on x", "none"], ['u, v', "Speeds along and away from the surface", "m/s"], ['\nu', "Kinematic viscosity", "m²/s"]]
+assumptions = ["The layer is thin compared with its length.", "Pressure is the same through the layer at each station.", "Steady flow with constant density."]
+quiz = { q = "Why does a boundary layer grow along a surface?", options = ["Air is sucked out of the surface", "Friction keeps slowing more of the air above", "Gravity pulls slow air down"], answer = 1, why = "Each slowed layer drags on the next one out, so the effect spreads as the air travels." }
+refs = ["nasa-layer", "schlichting", "films"]
+related = ["no-slip", "boundary-layer-thickness", "pressure-gradients"]
+
+[[lesson]]
+id = "boundary-layer-thickness"
+title = "Boundary-layer thickness"
+level = "Intermediate"
+summary = "How thick the slow layer is, and what makes it thinner."
+question = "Fly faster and friction gets stronger. So why does the friction layer get *thinner*?"
+example = "On a windy beach you can lie down out of the wind. The slow air near the sand is only so deep, and lying down puts you inside it."
+figure = "plate"
+params = { show = "thickness" }
+alt = "A flat plate with a growing boundary layer and readouts for its thickness and Reynolds number."
+watch = "The drawing exaggerates the height, so read the numbers. Raise the speed and the calculated thickness falls."
+intuition = """
+Friction spreads outward at a rate set by viscosity. Meanwhile the flow carries the slowed air downstream. Faster flow gives friction less time to spread before the air has left, so the layer stays thinner.
+
+Longer surfaces give it more time, so the layer thickens. More viscous fluids spread it faster.
+
+Turbulent layers grow much more quickly, because swirls carry slow air outward far better than viscosity alone.
+"""
+engineering = "Thickness tells you how tall a [vortex generator](vortex-generators) must be, how far an engine inlet should stand off the fuselage, and how small the first mesh cell in a simulation must be."
+try = ["Go from 3 to 6 m/s in air. The thickness falls by about 30%, not by half.", "Switch from air to water at the same speed."]
+misconceptions = [["A thinner layer means less friction.", "Often the opposite. A thin layer squeezes the same change of speed into less height, so the friction at the wall is stronger."]]
+equations = [{ math = '\delta = \frac{5 x}{\sqrt{\text{Re}_x}}', note = "Laminar flat plate, 99% thickness from the Blasius solution." }, { math = '\delta \approx \frac{0.37 x}{\text{Re}_x^{0.2}}', note = "Turbulent flat plate, from the one-seventh power law." }, { math = '\delta^* = \int \left( 1 - \frac{u}{U} \right) dy', note = "Displacement thickness: how far the slow layer pushes the outer flow away." }]
+definitions = [['\delta', "Thickness where u reaches 99% of U", "m"], ['\delta^*', "Displacement thickness", "m"], ['x', "Distance from the front", "m"], ['U', "Speed outside the layer", "m/s"]]
+assumptions = ["Flat plate with no pressure gradient.", "Each formula treats the layer as laminar, or turbulent, from the very front."]
+quiz = { q = "A laminar layer is 2 mm thick 0.5 m from the front. How thick is it at 2 m, if it stays laminar?", options = ["4 mm", "8 mm", "2 mm"], answer = 0, why = "Thickness grows with the square root of distance. Four times the distance gives twice the thickness." }
+refs = ["schlichting", "white", "nasa-layer"]
+related = ["boundary-layer", "reynolds-number", "laminar-turbulent-layers"]
+
+[[lesson]]
+id = "laminar-turbulent-layers"
+title = "Laminar and turbulent boundary layers"
+level = "Intermediate"
+summary = "One rubs less, the other holds on better."
+question = "If turbulence adds friction, why do engineers sometimes trigger it on purpose?"
+example = "Racing sailplanes have zigzag tape on their wings, a deliberate roughness thinner than a coin. It makes the flow turbulent just where a laminar layer would otherwise lift off the surface."
+figure = "plate"
+still = { type = "turbulent" }
+params = { show = "friction" }
+alt = "Speed profiles through a boundary layer that can be switched between laminar and turbulent."
+watch = "Look at the shape of each profile. The turbulent one is fuller: it carries fast air much closer to the wall."
+intuition = """
+Laminar layers slide smoothly and have less friction. Turbulent layers mix. Swirls keep bringing fast air down to the surface and carrying slow air away.
+
+That mixing has a cost and a benefit. The cost is stronger rubbing. The benefit is energy near the wall, and energy is what air needs to push on when [pressure rises](pressure-gradients) toward the back of a wing.
+
+So a laminar layer is cheap but fragile. A turbulent one is expensive but tough.
+"""
+engineering = "Natural-laminar sections pay off only if the wing stays smooth and clean. Check them with fixed [transition](transition) before you rely on the gain. On small, slow aircraft it can be better to trip the layer than to let a laminar one separate."
+try = ["Switch back and forth and watch the arrows nearest the wall."]
+explore = "bl"
+explore_note = "The same two profiles as curves. The slider bends the laminar one with a pressure gradient."
+misconceptions = [["A laminar wing is always more efficient.", "Only if the layer stays attached and the surface stays clean. A separated laminar layer can cost more than a turbulent one ever would."]]
+equations = [{ math = '\frac{u}{U} = 2 \eta - 2 \eta^3 + \eta^4', note = "Pohlhausen’s approximation of a laminar flat-plate profile." }, { math = '\frac{u}{U} = \eta^{1/7}', note = "One-seventh power law, a simple description of a turbulent profile away from the wall." }]
+definitions = [['u', "Local speed", "m/s"], ['U', "Speed outside the layer", "m/s"], ['\eta', "Height divided by layer thickness", "none"]]
+assumptions = ["Both profiles are averages for a smooth flat plate.", "The power law gives an infinite slope at the wall, so friction is taken from a separate formula."]
+quiz = { q = "Which layer resists separation better, and why?", options = ["Laminar, because it is smoother", "Turbulent, because it carries more momentum near the wall", "Both are the same"], answer = 1, why = "Mixing keeps the air near the wall moving faster, so it can push further into rising pressure." }
+refs = ["schlichting", "white", "nasa-layer"]
+related = ["transition", "skin-friction", "flow-separation"]
+
+[[lesson]]
+id = "pressure-gradients"
+title = "Favorable and adverse pressure gradients"
+level = "Intermediate"
+summary = "Falling pressure helps slow air along. Rising pressure can stop it."
+question = "Coasting on a bike, you can roll through a dip and most of the way up the far side. Why not all the way?"
+example = "Friction takes some of your speed, so you stop short of the height you started from. Air next to a wing faces the same problem on its way to the trailing edge."
+figure = "gradient"
+alt = "A velocity profile next to a surface that becomes fuller when pressure falls along the wall and reverses near the wall when pressure rises too strongly."
+watch = "Drag the slider from positive to negative. The profile near the wall goes from full, to thin, to standing still, and then backward."
+intuition = """
+Air is pushed from high pressure toward low pressure. If pressure falls along a surface, that push helps, and even the slow air near the wall is carried along. This is a *favorable* gradient, and it is found toward the front of a wing.
+
+Toward the back, pressure must rise again. Now the air is moving uphill. Fast air has momentum to spare. The slow air near the wall does not. This is an *adverse* gradient.
+
+If the climb is too steep, the slowest air stops and then turns around. That is the start of [separation](flow-separation).
+"""
+engineering = "Airfoil design is largely the art of arranging pressure. A steep rise after the suction peak pushes the layer toward separation. A gentle recovery usually means a gentler stall."
+try = ["Set Λ to −12, where this theory predicts separation. The profile leaves the wall straight up.", "Make it positive and look at how the friction readout rises."]
+misconceptions = [["Low pressure is where separation happens.", "Separation happens where pressure is *rising*, usually some way after its lowest point."]]
+equations = [{ math = '\Lambda = \frac{\delta^2}{\nu} \frac{dU}{dx}', note = "Pohlhausen’s parameter compares the pressure gradient with friction. Positive is favorable." }, { math = '\frac{u}{U} = 2 \eta - 2 \eta^3 + \eta^4 + \frac{\Lambda}{6} \eta \left( 1 - \eta \right)^3', note = "The family of profiles drawn in the animation." }, { math = '\frac{dp}{dx} = -\rho U \frac{dU}{dx}', note = "Outside the layer, pressure rises where the flow slows." }]
+definitions = [['\Lambda', "Pressure-gradient parameter", "none"], ['\delta', "Boundary-layer thickness", "m"], ['\nu', "Kinematic viscosity", "m²/s"], ['U', "Speed outside the layer", "m/s"], ['\eta', "Height divided by thickness", "none"]]
+assumptions = ["Laminar, steady flow with constant density.", "The fourth-order profile is an approximation. More exact methods predict laminar separation somewhat earlier."]
+quiz = { q = "Where does a wing usually have an adverse pressure gradient on its upper surface?", options = ["At the very front", "From the suction peak back to the trailing edge", "Nowhere, if it makes lift"], answer = 1, why = "Pressure is lowest near the front and has to climb back to about the free-stream value at the trailing edge." }
+refs = ["schlichting", "white-viscous", "films"]
+related = ["flow-separation", "pressure-coefficient", "stall"]
+
+[[lesson]]
+id = "flow-separation"
+title = "Flow separation"
+level = "Intermediate"
+summary = "When the slowest air gives up, the flow leaves the surface."
+question = "Why doesn’t air simply follow the back of a curved surface all the way round?"
+example = "Pour tea slowly from a pot and it runs down the spout. Pour faster and it leaves cleanly. Liquids and air both have a limit to how sharply they will follow a surface, though the details differ."
+figure = "stall"
+params = { start = 0.62 }
+alt = "Flow over the top of an airfoil. Partway back it leaves the surface, with slow swirling air beneath it."
+watch = "Find the orange dot, where the flow lets go. Behind it, the air next to the surface moves slowly and even forward, toward the nose."
+intuition = """
+Air near a surface has lost speed to friction. When [pressure rises](pressure-gradients) along the surface, that slow air can stop and reverse. The main flow then has nowhere to go but away from the wall.
+
+Behind that point is a region of slow, swirling air. The outer flow passes over it as if the body had a different, fatter shape. Pressure no longer recovers, so drag rises and lift suffers.
+
+Separation does not have to be permanent. At low Reynolds number a laminar layer can lift off, become turbulent and settle back down. The pocket in between is called a *separation bubble*.
+"""
+engineering = "Separation sets cl,max and the character of a [stall](stall). At low Reynolds number a bubble can add drag well before stall. Fixes include gentler curvature, [vortex generators](vortex-generators), slots and flaps that feed fresh air to the surface."
+try = ["Increase the angle slowly and watch the orange dot move toward the nose.", "Reduce it again. The flow comes back."]
+explore = "bl"
+explore_note = "Lower Λ below −12 and the laminar profile runs backward at the wall."
+misconceptions = [["Separated flow is the same as turbulent flow.", "They are different things. A turbulent layer can be firmly attached, and a laminar layer can separate."]]
+equations = [{ math = '\left( \frac{\partial u}{\partial y} \right)_{y=0} = 0', note = "In steady two-dimensional flow, separation begins where the profile leaves the wall with zero slope, so friction there is zero." }]
+definitions = [['u', "Speed along the surface", "m/s"], ['y', "Distance from the surface", "m"]]
+assumptions = ["The zero-friction rule holds for steady, two-dimensional flow. In three dimensions separation is more complicated.", "The position of the dot in the animation is illustrative."]
+quiz = { q = "What two things together cause separation?", options = ["High speed and cold air", "Friction near the wall and rising pressure", "Low density and high lift"], answer = 1, why = "Without friction the air would have the energy to climb back to high pressure. Without rising pressure there would be nothing to stop it." }
+refs = ["nasa-inclination", "schlichting", "films", "vandyke"]
+related = ["pressure-gradients", "stall", "pressure-drag"]
+
+[[lesson]]
+id = "stall"
+title = "Stall"
+level = "Beginner"
+summary = "Past a certain angle the flow lets go, and more angle no longer means more lift."
+question = "Why can an aircraft stall at any speed, even a high one?"
+example = "Tilt your hand further and further out of a car window. It lifts, lifts more, and then suddenly just gets pushed back. You have stalled your hand."
+figure = "stall"
+still = { angle = 0.86 }
+alt = "An airfoil at growing angle of attack with flow separating from its upper surface, beside curves of lift and drag."
+watch = "Move the slider slowly. At first lift climbs steadily. Near the top of the curve the orange dot moves forward, and then lift stops growing while drag shoots up."
+intuition = """
+Raising the [angle of attack](angle-of-attack) makes the wing turn the air harder. It also makes the pressure rise over the back of the upper surface steeper.
+
+At some angle the slow air near the surface cannot manage that rise and the flow [separates](flow-separation). As the separated region spreads forward, the wing turns less air and lift stops rising. That is stall.
+
+What counts is the *angle*, not the speed. Slow flight needs a large angle, so stalls often happen then. A hard pull at high speed can reach the same angle.
+"""
+engineering = "A rounded lift peak means a gradual stall, and a sharp one means a sudden loss. For trainers and hand-launched models, a gradual loss can matter more than a high peak. Predicted cl,max is less certain than values in attached flow, and anything beyond it is only indicative."
+demo = ["demos.html#ga/rankings", "Check cl,max in a ranking"]
+try = ["Find the top of the lift curve, then go one step further.", "Watch the drag curve during the same step."]
+explore = "c:0"
+explore_note = "Stored lift curves. Compare how rounded the peaks are."
+misconceptions = [["A stall means the engine has stopped.", "It has nothing to do with the engine. It is the wing that stops working well."], ["Every wing stalls at the same angle.", "It depends on the section, the Reynolds number, the surface and the wing shape. The animation gives no number for that reason."]]
+equations = [{ math = 'V_s = \sqrt{\frac{2 W}{\rho S C_{L,\text{max}}}}', note = "Stall speed in level flight. A heavier aircraft stalls at a higher speed." }, { math = 'V_{s,n} = V_s \sqrt{n}', note = "In a turn or pull-up with load factor n, the stall speed rises." }]
+definitions = [['V_s', "Stall speed in level flight", "m/s"], ['W', "Weight", "N"], ['S', "Wing area", "m²"], ['C_{L,\text{max}}', "Largest lift coefficient of the wing", "none"], ['n', "Load factor", "none"]]
+assumptions = ["Lift equals weight times load factor.", "The curves beside the animation show the usual trend and carry no scale."]
+quiz = { q = "In a level 60° banked turn the load factor is 2. What happens to stall speed?", options = ["It stays the same", "It rises by about 41%", "It doubles"], answer = 1, why = "Stall speed grows with the square root of the load factor, and the square root of 2 is about 1.41." }
+refs = ["nasa-inclination", "nasa-liftfactors", "aoa-book", "neuralfoil"]
+related = ["angle-of-attack", "flow-separation", "washout"]
+
+[[lesson]]
+id = "surface-roughness"
+title = "Surface roughness"
+level = "Intermediate"
+summary = "When bumps matter, and when the air never notices them."
+question = "Can a thin layer of frost really keep an aircraft on the ground?"
+example = "Frost no rougher than sandpaper can noticeably reduce the lift of a wing. That is why aircraft are de-iced even when the ice looks harmless."
+figure = "plate"
+params = { show = "rough" }
+alt = "Air flowing over a rough plate, with a turbulent boundary layer that thickens faster than over a smooth one."
+watch = "Raise the roughness. Once the bumps reach out of the slowest air near the wall, the layer grows thicker and the profile loses speed."
+intuition = """
+Right at a wall there is a very thin sleeve of sluggish air. If the bumps are buried inside it, the outer flow never meets them and the surface counts as smooth.
+
+Taller bumps poke through. Each one leaves a tiny wake and has its own little pressure drag, so friction rises. Roughness can also trip a laminar layer into turbulence.
+
+The faster the flow, the thinner that sleeve. A finish that is smooth enough for a slow aircraft may be too rough for a fast one.
+"""
+engineering = "The front part of a wing matters most, because the layer there is thinnest. That is where ice, insects, rivets and paint edges do the most harm. Compare sections with fixed transition to get a feeling for how they behave when they are not clean."
+try = ["Slide the roughness from smooth to rough and watch the edge of the layer.", "Compare the profile near the wall before and after."]
+misconceptions = [["Ice is dangerous because it is heavy.", "The weight is usually the smaller problem. The changed shape and rough surface cost lift and add drag at a lower angle of attack."]]
+equations = [{ math = 'k^+ = \frac{k u_\tau}{\nu}', note = "Roughness height in wall units. Below about 5 the surface acts as smooth, and above about 70 it is fully rough." }, { math = 'u_\tau = \sqrt{\frac{\tau_w}{\rho}}', note = "The friction velocity turns wall friction into a speed." }]
+definitions = [['k', "Equivalent sand-grain roughness height", "m"], ['u_\tau', "Friction velocity", "m/s"], ['\nu', "Kinematic viscosity", "m²/s"], ['\tau_w', "Wall shear stress", "Pa"]]
+assumptions = ["The limits come from experiments with uniform sand grains. Other kinds of roughness need an equivalent height."]
+quiz = { q = "Why does the same roughness matter more at higher speed?", options = ["The slow air near the wall becomes thinner, so bumps reach out of it", "The bumps grow", "The air becomes denser"], answer = 0, why = "What counts is roughness compared with the thickness of the slowest layer, and that shrinks as speed rises." }
+refs = ["schlichting", "white-viscous", "nasa-layer"]
+related = ["transition", "skin-friction", "stall"]
+keywords = ["ice", "frost", "insects"]
+
+[[lesson]]
+id = "vortex-generators"
+title = "Vortex generators"
+level = "Intermediate"
+summary = "Small fins that stir fast air into a tired boundary layer."
+question = "Why would anyone glue rows of little fins onto a clean wing?"
+example = "Look out of the window of many airliners and you will see short metal tabs standing on the wing. Some cars have them along the back of the roof."
+figure = "stall"
+params = { show = "vg", start = 0.62 }
+alt = "Flow over an airfoil that separates partway back, and stays attached longer once small fins are added."
+watch = "Turn the fins on. The purple region shrinks and the point where the flow lets go moves back."
+intuition = """
+Each fin is a tiny wing standing on end, set at an angle to the flow. It makes lift sideways, so it sheds a small [tip vortex](wingtip-vortices).
+
+That vortex trails along the surface like a corkscrew. It pulls fast air down from outside the boundary layer and lifts slow air away from the wall.
+
+With fresh energy near the surface, the flow can push further into rising pressure before it [separates](flow-separation).
+"""
+engineering = "They are often about as tall as the boundary layer, so they cost little drag in cruise. They buy a lower stall speed or better control at high angles. Because they always cost something, they are frequently a repair for a problem found in flight tests."
+try = ["Set an angle where the flow separates, then switch the fins on and off.", "Push the angle further. The fins delay stall, but they do not prevent it."]
+misconceptions = [["They work by making the flow turbulent.", "The boundary layer is usually turbulent already. They add organized swirls that bring down fast air from outside the layer."]]
+equations = [{ math = '\frac{h}{\delta} \approx 0.2 \; \text{to} \, 1', note = "A usual range for fin height compared with the thickness of the local boundary layer." }]
+definitions = [['h', "Height of the fin", "m"], ['\delta', "Local boundary-layer thickness", "m"]]
+assumptions = ["The amount of improvement in the animation is illustrative. Real gains depend on size, spacing, angle and position."]
+quiz = { q = "What do vortex generators bring to the surface?", options = ["Warmer air", "Faster air from outside the boundary layer", "Extra air from inside the wing"], answer = 1, why = "The small vortices swap slow air near the wall for faster air above it." }
+refs = ["schlichting", "nasa-layer", "anderson"]
+related = ["flow-separation", "stall", "wingtip-vortices"]

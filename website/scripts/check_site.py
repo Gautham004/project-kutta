@@ -43,7 +43,9 @@ class Page(HTMLParser):
             self.errors.append(f"unexpected application element: {tag}")
         if tag in {"input", "select", "textarea"} and not self.templates:
             self.errors.append(f"control outside a template: {tag}")
-        if tag == "img" and not attr.get("alt", "").strip():
+        # Lesson previews repeat the title beside them, so they are marked as decorative.
+        decorative = attr.get("class") == "preview" and attr.get("alt") == ""
+        if tag == "img" and not decorative and not (attr.get("alt") or "").strip():
             self.errors.append("missing image alt text")
         for key in ("src", "href"):
             if key in attr:
@@ -100,17 +102,36 @@ def check_data():
     return issues
 
 
+def check_lessons(lessons):
+    """Every lesson has its still pictures, and the formulas match published tables."""
+    issues = []
+    posters = ROOT / "assets" / "learn" / "posters"
+    names = {f.stem for f in lessons} - {"glossary"}
+    wanted = {f"{name}{size}.webp" for name in names for size in ("", "-s")}
+    found = {picture.name for picture in posters.glob("*")}
+    for name in sorted(wanted ^ found):
+        state = "missing" if name in wanted else "unused"
+        issues.append(f"{name}: {state} lesson picture; run capture_figures.py")
+    if shutil.which("node"):
+        command = ["node", str(SCRIPTS / "test_learn.cjs")]
+        result = subprocess.run(command, capture_output=True, text=True)
+        if result.returncode:
+            issues.append(f"test_learn.cjs: {(result.stdout + result.stderr)[-400:]}")
+    return issues
+
+
 def check():
     issues = []
     pages = {}
-    for f in sorted(ROOT.glob("*.html")):
+    for f in sorted(ROOT.rglob("*.html")):
         page = Page()
         page.feed(f.read_text(encoding="utf-8"))
         pages[f] = page
         if page.h1 != 1 or page.main != 1:
             page.errors.append("expected exactly one h1 and one main")
         issues.extend(f"{f.name}: {err}" for err in page.errors)
-    if {f.name for f in pages} != EXPECTED:
+    lessons = {f for f in pages if f.parent == ROOT / "learn"}
+    if {f.name for f in pages if f not in lessons} != EXPECTED or not lessons:
         issues.append("unexpected page set")
     if not (ROOT / ".nojekyll").exists():
         issues.append(".nojekyll missing")
@@ -138,27 +159,41 @@ def check():
             ):
                 issues.append(f"{f.name}: missing anchor {value}")
     network = r"\b(fetch|XMLHttpRequest|WebSocket|Worker|indexedDB|localStorage|eval)\b"
-    for script in sorted((ROOT / "assets").glob("*.js")):
-        if re.search(network, script.read_text(encoding="utf-8")):
+    storage = ROOT / "assets" / "learn" / "store.js"  # keeps learning progress
+    scripts = [
+        script
+        for folder in ("", "learn", "learn/figures")
+        for script in sorted((ROOT / "assets" / folder).glob("*.js"))
+    ]
+    for script in scripts:
+        text = script.read_text(encoding="utf-8")
+        if script == storage:
+            text = text.replace("localStorage", "")
+        if re.search(network, text):
             issues.append(f"{script.name}: network, execution or persistence API")
         if shutil.which("node"):
             command = ["node", "--check", str(script)]
             if subprocess.run(command, capture_output=True).returncode:
                 issues.append(f"{script.name}: syntax error")
     issues.extend(check_data())
-    static = [sys.executable, str(SCRIPTS / "build_static.py"), "--check"]
-    if subprocess.run(static, capture_output=True).returncode:
-        issues.append("static blocks are out of date; run build_static.py")
-    css = (ROOT / "assets" / "styles.css").read_text(encoding="utf-8")
-    if re.search(r"@import|url\s*\(\s*['\"]?(?:https?:)?//", css, re.I):
-        issues.append("unexpected external stylesheet asset")
+    for builder in ("build_static.py", "build_learn.py"):
+        command = [sys.executable, str(SCRIPTS / builder), "--check"]
+        result = subprocess.run(command, capture_output=True, text=True)
+        if result.returncode:
+            reason = result.stderr.strip().splitlines()[-1:] or ["failed"]
+            issues.append(f"{builder} --check: {reason[0]}")
+    for sheet in ("styles.css", "learn/learn.css"):
+        css = (ROOT / "assets" / sheet).read_text(encoding="utf-8")
+        if re.search(r"@import|url\s*\(\s*['\"]?(?:https?:)?//", css, re.I):
+            issues.append(f"{sheet}: unexpected external stylesheet asset")
+    issues.extend(check_lessons(lessons))
     if issues:
         print("\n".join(issues), file=sys.stderr)
         return 1
     count = sum(len(page.links) for page in pages.values())
     print(
-        f"PASS: {len(pages)} pages, {count} checked link/asset references, two frozen "
-        "studies; no external runtime dependencies."
+        f"PASS: {len(pages)} pages with {len(lessons) - 1} lessons, {count} checked "
+        "link/asset references, two frozen studies; no external runtime dependencies."
     )
     return 0
 

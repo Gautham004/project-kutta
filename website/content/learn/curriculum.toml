@@ -1,0 +1,36 @@
+# Categories in the order they appear. Each has a lesson file in lessons/<id>.toml.
+
+[[category]]
+id = "flow"
+title = "Flow fundamentals"
+summary = "What air is, how it moves, and the few rules that every other lesson builds on."
+
+[[category]]
+id = "forces"
+title = "Aerodynamic forces"
+summary = "Where lift and each kind of drag come from, and how to compare them fairly."
+
+[[category]]
+id = "layers"
+title = "Boundary layers"
+summary = "The thin region next to a surface that decides friction, separation and stall."
+
+[[category]]
+id = "vortices"
+title = "Vortices and wakes"
+summary = "Spinning air, from coffee cups and chimneys to the wakes behind aircraft."
+
+[[category]]
+id = "wings"
+title = "Airfoils and wings"
+summary = "How shape becomes lift, how to read airfoil data, and how to choose a section."
+
+[[category]]
+id = "supersonic"
+title = "Compressible and supersonic flow"
+summary = "What changes when air no longer has time to move out of the way."
+
+[[category]]
+id = "cfd"
+title = "CFD fundamentals"
+summary = "How computers calculate flow, and how to tell a good answer from a colorful one."

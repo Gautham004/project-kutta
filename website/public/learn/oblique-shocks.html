@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A slanted shock turns supersonic flow and slows it less.">
+<meta name="theme-color" content="#08090C">
+<title>Oblique shocks | Project Kutta</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preload" href="../assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/learn/learn.css">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/learn/physics.js" defer></script>
+<script src="../assets/learn/draw.js" defer></script>
+<script src="../assets/learn/player.js" defer></script>
+<script src="../assets/learn/figures/wedge.js" defer></script>
+<script src="../assets/learn/terms.js" defer></script>
+<script src="../assets/learn/store.js" defer></script>
+<script src="../assets/learn/lesson.js" defer></script>
+</head>
+<body class="pk">
+<!-- static:header -->
+<a class="skip" href="#main">Skip to content</a>
+<div class="hd" data-l="0" data-sc="0"><header class="fh">
+<a class="lg" href="../index.html" aria-label="Project Kutta home"><svg viewBox="0 0 34 14" width="34" height="14" aria-hidden="true"><path d="M1.5 8.2C2.4 3.4 8.6 1.4 15 2.2C21.6 3 27.6 5.8 32.5 9.4C24 10.6 5 12.6 1.5 8.2Z" fill="none" stroke="#ECEEF4" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Project Kutta</span></a>
+<nav class="nl" aria-label="Main"><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a></nav>
+<div class="ac"><a class="od" href="../download.html">Get the desktop app</a><span class="dv" aria-hidden="true"></span><a class="ib tx" href="https://github.com/Gautham004/project-kutta" aria-label="Project Kutta on GitHub"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.61-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1.01.07 1.54 1.03 1.54 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.52 9.52 0 0 1 5 0c1.9-1.29 2.74-1.02 2.74-1.02.55 1.38.2 2.4.1 2.65a3.85 3.85 0 0 1 1.03 2.68c0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.86v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg><span>GitHub</span></a><button type="button" class="ib mb" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6H17M3 10H17M3 14H17"/></svg></button></div>
+<nav class="pn mn" id="menu" aria-label="Menu" hidden><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a><a class="ni" href="../download.html">Get the desktop app</a></nav>
+</header></div>
+<!-- /static:header -->
+<main id="main" class="wrap lesson-page" data-lesson="oblique-shocks">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../learn.html">Learn</a><a href="../learn.html#supersonic">Compressible and supersonic flow</a></nav>
+<div class="lesson-grid">
+<article>
+<header class="lesson-head">
+<h1>Oblique shocks</h1>
+<p class="facts"><span>Intermediate</span><span>About 4 min</span><button type="button" class="x js-only" data-bookmark aria-pressed="false">Bookmark</button></p>
+<p class="question">Why are supersonic aircraft and engine inlets so full of sharp wedges?</p>
+<p>Look at the inlets of a supersonic fighter. Sharp ramps stand ahead of the opening. Each ramp is placed there to make a slanted shock on purpose.</p>
+</header>
+<figure class="fig" id="animation" data-figure="wedge" data-params="{}">
+<div class="stage"><img src="../assets/learn/posters/oblique-shocks.webp" alt="Supersonic flow meeting a wedge, with a slanted orange shock, the shock angle β and the smaller wedge angle θ marked." width="960" height="518"></div>
+</figure>
+<section>
+<h2>What to watch</h2>
+<p>Two angles matter. Green θ is how much the wall turns the flow. Purple β is where the shock stands, and it is always larger than θ.</p>
+</section>
+<section>
+<h2>What is going on</h2>
+<p>When supersonic air meets a wedge it has to turn, and it does so all at once at a slanted shock. Behind the shock the air runs parallel to the wedge.</p>
+<p>Only the part of the motion that crosses the shock at right angles is slowed. The part along the shock passes unchanged. So a slanted shock is gentler than a <a href="normal-shocks.html">normal one</a>, and the flow behind it often remains supersonic.</p>
+<p>Make the wedge steeper and the shock gets steeper and stronger. Beyond a certain angle no straight, attached shock can turn the flow that far. The shock then lets go of the corner and becomes a <a href="bow-shocks.html">curved bow shock</a>.</p>
+</section>
+<section>
+<h2>Try it</h2>
+<ul class="tasks">
+<li>At Mach 2, increase the wedge angle to 23° and just beyond. The shock detaches.</li>
+<li>Now raise the Mach number. The shock attaches again.</li>
+</ul>
+</section>
+<section>
+<h2>Why engineers care</h2>
+<p>Two or three gentle oblique shocks lose far less total pressure than one normal shock at the same Mach number. This is the idea behind ramps in supersonic inlets, and behind sharp leading edges.</p>
+</section>
+<section>
+<h2>Easy to get wrong</h2>
+<dl class="myths">
+<div><dt>The shock lies along the wedge.</dt><dd>It stands at the steeper angle β. The flow direction behind it is what follows the wedge.</dd></div>
+<div><dt>For each wedge there is one possible shock angle.</dt><dd>The equation has two answers, weak and strong. Flow over a simple wedge almost always takes the weak one, and that is the one shown.</dd></div>
+</dl>
+</section>
+<div class="level js-only" role="group" aria-label="Level of detail"><button type="button" class="g" data-level="intuitive" aria-pressed="true">Intuitive</button><button type="button" class="g" data-level="engineering" aria-pressed="false">Engineering</button><span class="s">Engineering opens the equations below in every lesson.</span></div>
+<details class="math" id="engineering">
+<summary>Equations, assumptions and units</summary>
+<div>
+<div class="equation"><div class="w"><math display="block"><mrow><mspace width="0.15em"/><mi>tan</mi><mspace width="0.15em"/><mi>θ</mi><mo>=</mo><mn>2</mn><mspace width="0.15em"/><mi>cot</mi><mspace width="0.15em"/><mi>β</mi><mspace width="0.3em"/><mfrac><mrow><msubsup><mi>M</mi><mn>1</mn><mn>2</mn></msubsup><mspace width="0.15em"/><msup><mi>sin</mi><mn>2</mn></msup><mspace width="0.15em"/><mi>β</mi><mo>−</mo><mn>1</mn></mrow><mrow><msubsup><mi>M</mi><mn>1</mn><mn>2</mn></msubsup><mrow><mo>(</mo><mi>γ</mi><mo>+</mo><mspace width="0.15em"/><mi>cos</mi><mspace width="0.15em"/><mn>2</mn><mi>β</mi><mo>)</mo></mrow><mo>+</mo><mn>2</mn></mrow></mfrac></mrow></math></div><p>The θ-β-M relation. It is solved numerically for the smaller β.</p></div>
+<div class="equation"><div class="w"><math display="block"><mrow><msub><mi>M</mi><mrow><mi>n</mi><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>M</mi><mn>1</mn></msub><mspace width="0.15em"/><mi>sin</mi><mspace width="0.15em"/><mi>β</mi></mrow></math></div><p>Put this normal part into the normal-shock formulas to get pressure, density and temperature.</p></div>
+<div class="equation"><div class="w"><math display="block"><mrow><msub><mi>M</mi><mn>2</mn></msub><mo>=</mo><mfrac><mrow><msub><mi>M</mi><mrow><mi>n</mi><mn>2</mn></mrow></msub></mrow><mrow><mspace width="0.15em"/><mi>sin</mi><mspace width="0.15em"/><mrow><mo>(</mo><mi>β</mi><mo>−</mo><mi>θ</mi><mo>)</mo></mrow></mrow></mfrac></mrow></math></div><p>Mach number behind the shock.</p></div>
+<h3>Symbols</h3>
+<div class="w"><table class="t"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Unit</th></tr></thead><tbody>
+<tr><td><math><mrow><mi>θ</mi></mrow></math></td><td>Flow-deflection angle, equal to the wedge angle</td><td>rad</td></tr>
+<tr><td><math><mrow><mi>β</mi></mrow></math></td><td>Shock angle, from the original flow direction</td><td>rad</td></tr>
+<tr><td><math><mrow><msub><mi>M</mi><mn>1</mn></msub><mo>,</mo><msub><mi>M</mi><mn>2</mn></msub></mrow></math></td><td>Mach number before and after</td><td>none</td></tr>
+<tr><td><math><mrow><msub><mi>M</mi><mrow><mi>n</mi><mn>1</mn></mrow></msub><mo>,</mo><msub><mi>M</mi><mrow><mi>n</mi><mn>2</mn></mrow></msub></mrow></math></td><td>Parts of the Mach number across the shock</td><td>none</td></tr>
+<tr><td><math><mrow><mi>γ</mi></mrow></math></td><td>Ratio of specific heats, 1.4</td><td>none</td></tr>
+</tbody></table></div>
+<h3>Assumptions</h3>
+<ul class="tasks">
+<li>Two-dimensional flow over a sharp wedge. A cone has a weaker shock.</li>
+<li>Perfect gas without friction.</li>
+<li>Weak solution.</li>
+</ul>
+</div>
+</details>
+<section class="quiz">
+<h2>Check yourself</h2>
+<p>At Mach 2 a wedge turns the flow by 10°. Where is the shock?</p>
+<ol>
+<li><button type="button" class="answer" data-right="false">At exactly 10°</button></li>
+<li><button type="button" class="answer" data-right="true">At a larger angle, about 39°</button></li>
+<li><button type="button" class="answer" data-right="false">At 90°</button></li>
+</ol>
+<p class="why" role="status">The shock angle is always larger than both the turning angle and the Mach angle, which is 30° here.</p>
+</section>
+<section>
+<h2>Related lessons</h2>
+<ul class="related">
+<li><a href="normal-shocks.html">Normal shocks</a><span>Supersonic flow slams on the brakes in less than a thousandth of a millimeter.</span></li>
+<li><a href="bow-shocks.html">Detached bow shocks</a><span>A blunt body pushes its shock out in front.</span></li>
+<li><a href="expansion-fans.html">Prandtl–Meyer expansion fans</a><span>Turn supersonic flow away and it speeds up smoothly.</span></li>
+</ul>
+</section>
+<section>
+<h2>References</h2>
+<ul class="references">
+<li><a class="x" href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/shock/">Oblique shock waves</a><span>NASA Glenn Research Center, Beginners Guide to Aeronautics</span></li>
+<li><a class="x" href="https://ntrs.nasa.gov/citations/19930091059">Equations, tables, and charts for compressible flow</a><span>Ames Research Staff, NACA Report 1135, 1953</span></li>
+<li><a class="x" href="https://www.nasa.gov/guide-to-compressible-aerodynamics/">Guide to compressible aerodynamics</a><span>NASA</span></li>
+</ul>
+</section>
+<nav class="step" aria-label="Lessons"><a class="q" href="normal-shocks.html" rel="prev">Previous: Normal shocks</a><a class="b" href="bow-shocks.html" rel="next">Next: Detached bow shocks</a></nav>
+</article>
+<aside><nav aria-label="Compressible and supersonic flow"><h2>Compressible and supersonic flow</h2><ul>
+<li><a href="speed-of-sound.html" data-lesson="speed-of-sound">Speed of sound</a></li>
+<li><a href="mach-number.html" data-lesson="mach-number">Mach number</a></li>
+<li><a href="compressibility.html" data-lesson="compressibility">Compressibility</a></li>
+<li><a href="flow-regimes.html" data-lesson="flow-regimes">Subsonic to hypersonic</a></li>
+<li><a href="critical-mach.html" data-lesson="critical-mach">Critical Mach number</a></li>
+<li><a href="drag-divergence.html" data-lesson="drag-divergence">Drag divergence</a></li>
+<li><a href="mach-waves.html" data-lesson="mach-waves">Mach waves and Mach cones</a></li>
+<li><a href="normal-shocks.html" data-lesson="normal-shocks">Normal shocks</a></li>
+<li><a href="oblique-shocks.html" data-lesson="oblique-shocks" aria-current="page">Oblique shocks</a></li>
+<li><a href="bow-shocks.html" data-lesson="bow-shocks">Detached bow shocks</a></li>
+<li><a href="expansion-fans.html" data-lesson="expansion-fans">Prandtl–Meyer expansion fans</a></li>
+<li><a href="sonic-booms.html" data-lesson="sonic-booms">Sonic booms</a></li>
+<li><a href="wave-drag.html" data-lesson="wave-drag">Wave drag</a></li>
+<li><a href="swept-wings.html" data-lesson="swept-wings">Swept wings</a></li>
+<li><a href="area-rule.html" data-lesson="area-rule">The area rule</a></li>
+<li><a href="shock-boundary-layer.html" data-lesson="shock-boundary-layer">Shock–boundary-layer interaction</a></li>
+<li><a href="aerodynamic-heating.html" data-lesson="aerodynamic-heating">Aerodynamic heating</a></li>
+</ul></nav></aside>
+</div>
+</main>
+<!-- static:footer -->
+<footer class="wrap"><div class="s" style="border-top: 1px solid #272933; margin-top: 12px; padding: 18px 0 40px; display: flex; flex-wrap: wrap; gap: 8px 40px"><span style="flex: 1 1 420px">Lessons teach principles with simplified models and sketches. They are not CFD, and they are not design data. Verify before any design decision.</span><span>Geometry: NACA four-digit equations</span><span style="display: flex; flex-wrap: wrap; gap: 0 20px"><a class="x" href="https://github.com/Gautham004/project-kutta">Source</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/docs/ENGINEERING_METHODOLOGY.md">Methodology</a><a class="x" href="https://github.com/Gautham004/project-kutta/issues">Feedback</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/LICENSE">License</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/THIRD_PARTY_NOTICES.md">Third-party notices</a></span></div></footer>
+<!-- /static:footer -->
+</body>
+</html>

@@ -1,4 +1,4 @@
-/* Lesson and glossary text. website/scripts/build_static.py copies it into learn.html. */
+/* Short topic and glossary text shown beside the demonstrations. `page` is the matching lesson in learn/. */
 window.KUTTA_TOPICS={
  "groups": [
   "Airfoil fundamentals",
@@ -9,6 +9,7 @@ window.KUTTA_TOPICS={
  "topics": [
   {
    "id": "lift",
+   "page": "lift",
    "group": 0,
    "name": "Lift and drag",
    "model": "flow",
@@ -21,6 +22,7 @@ window.KUTTA_TOPICS={
   },
   {
    "id": "alpha",
+   "page": "angle-of-attack",
    "group": 0,
    "name": "Angle of attack",
    "model": "flow",
@@ -33,6 +35,7 @@ window.KUTTA_TOPICS={
   },
   {
    "id": "camber",
+   "page": "camber",
    "group": 0,
    "name": "Camber",
    "model": "flow",
@@ -45,6 +48,7 @@ window.KUTTA_TOPICS={
   },
   {
    "id": "thick",
+   "page": "thickness",
    "group": 0,
    "name": "Thickness",
    "model": "flow",
@@ -57,6 +61,7 @@ window.KUTTA_TOPICS={
   },
   {
    "id": "chord",
+   "page": "airfoil-geometry",
    "group": 0,
    "name": "Chord length",
    "model": "re",
@@ -65,6 +70,7 @@ window.KUTTA_TOPICS={
   },
   {
    "id": "cp",
+   "page": "pressure-coefficient",
    "group": 0,
    "name": "Pressure distribution",
    "model": "flow",
@@ -73,6 +79,7 @@ window.KUTTA_TOPICS={
   },
   {
    "id": "cl",
+   "page": "lift-and-drag-coefficients",
    "group": 1,
    "name": "Lift coefficient",
    "model": "c:0",
@@ -85,6 +92,7 @@ window.KUTTA_TOPICS={
   },
   {
    "id": "clcl",
+   "page": "aircraft-and-section",
    "group": 1,
    "name": "Aircraft CL and section cl",
    "model": "c:0",
@@ -97,6 +105,7 @@ window.KUTTA_TOPICS={
   },
   {
    "id": "cd",
+   "page": "lift-and-drag-coefficients",
    "group": 1,
    "name": "Drag coefficient",
    "model": "c:1",
@@ -109,6 +118,7 @@ window.KUTTA_TOPICS={
   },
   {
    "id": "ld",
+   "page": "lift-to-drag-ratio",
    "group": 1,
    "name": "Lift-to-drag ratio",
    "model": "c:3",
@@ -121,6 +131,7 @@ window.KUTTA_TOPICS={
   },
   {
    "id": "cm",
+   "page": "pitching-moment",
    "group": 1,
    "name": "Pitching moment",
    "model": "c:4",
@@ -133,6 +144,7 @@ window.KUTTA_TOPICS={
   },
   {
    "id": "polar",
+   "page": "drag-polar",
    "group": 1,
    "name": "Drag polar",
    "model": "c:2",
@@ -145,6 +157,7 @@ window.KUTTA_TOPICS={
   },
   {
    "id": "stall",
+   "page": "stall",
    "group": 1,
    "name": "Stall",
    "model": "c:0",
@@ -157,6 +170,7 @@ window.KUTTA_TOPICS={
   },
   {
    "id": "re",
+   "page": "reynolds-number",
    "group": 2,
    "name": "Reynolds number",
    "model": "re",
@@ -169,6 +183,7 @@ window.KUTTA_TOPICS={
   },
   {
    "id": "mach",
+   "page": "mach-number",
    "group": 2,
    "name": "Mach number",
    "model": "mach",
@@ -177,6 +192,7 @@ window.KUTTA_TOPICS={
   },
   {
    "id": "bl",
+   "page": "boundary-layer",
    "group": 2,
    "name": "Boundary layers",
    "model": "bl",
@@ -185,6 +201,7 @@ window.KUTTA_TOPICS={
   },
   {
    "id": "sep",
+   "page": "flow-separation",
    "group": 2,
    "name": "Flow separation",
    "model": "bl",
@@ -193,6 +210,7 @@ window.KUTTA_TOPICS={
   },
   {
    "id": "lam",
+   "page": "laminar-turbulent-layers",
    "group": 2,
    "name": "Laminar and turbulent flow",
    "model": "bl",
@@ -201,6 +219,7 @@ window.KUTTA_TOPICS={
   },
   {
    "id": "trans",
+   "page": "transition",
    "group": 2,
    "name": "Transition and Ncrit",
    "model": "tr",
@@ -213,6 +232,7 @@ window.KUTTA_TOPICS={
   },
   {
    "id": "endurance",
+   "page": "airfoils-for-endurance",
    "group": 3,
    "name": "Airfoils for endurance",
    "model": "sel",
@@ -225,6 +245,7 @@ window.KUTTA_TOPICS={
   },
   {
    "id": "highlift",
+   "page": "high-lift",
    "group": 3,
    "name": "Airfoils for high lift",
    "model": "sel",
@@ -237,6 +258,7 @@ window.KUTTA_TOPICS={
   },
   {
    "id": "stability",
+   "page": "airfoils-for-stability",
    "group": 3,
    "name": "Airfoils for stability",
    "model": "sel",
@@ -249,6 +271,7 @@ window.KUTTA_TOPICS={
   },
   {
    "id": "tradeoffs",
+   "page": "structural-trade-offs",
    "group": 3,
    "name": "Structural and aerodynamic trade-offs",
    "model": "sel",

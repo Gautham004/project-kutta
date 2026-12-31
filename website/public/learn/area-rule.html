@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Near Mach 1, the air cares about the total cross-section and not about which part it belongs to.">
+<meta name="theme-color" content="#08090C">
+<title>The area rule | Project Kutta</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preload" href="../assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/learn/learn.css">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/learn/physics.js" defer></script>
+<script src="../assets/learn/draw.js" defer></script>
+<script src="../assets/learn/player.js" defer></script>
+<script src="../assets/learn/figures/area.js" defer></script>
+<script src="../assets/learn/terms.js" defer></script>
+<script src="../assets/learn/store.js" defer></script>
+<script src="../assets/learn/lesson.js" defer></script>
+</head>
+<body class="pk">
+<!-- static:header -->
+<a class="skip" href="#main">Skip to content</a>
+<div class="hd" data-l="0" data-sc="0"><header class="fh">
+<a class="lg" href="../index.html" aria-label="Project Kutta home"><svg viewBox="0 0 34 14" width="34" height="14" aria-hidden="true"><path d="M1.5 8.2C2.4 3.4 8.6 1.4 15 2.2C21.6 3 27.6 5.8 32.5 9.4C24 10.6 5 12.6 1.5 8.2Z" fill="none" stroke="#ECEEF4" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Project Kutta</span></a>
+<nav class="nl" aria-label="Main"><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a></nav>
+<div class="ac"><a class="od" href="../download.html">Get the desktop app</a><span class="dv" aria-hidden="true"></span><a class="ib tx" href="https://github.com/Gautham004/project-kutta" aria-label="Project Kutta on GitHub"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.61-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1.01.07 1.54 1.03 1.54 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.52 9.52 0 0 1 5 0c1.9-1.29 2.74-1.02 2.74-1.02.55 1.38.2 2.4.1 2.65a3.85 3.85 0 0 1 1.03 2.68c0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.86v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg><span>GitHub</span></a><button type="button" class="ib mb" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6H17M3 10H17M3 14H17"/></svg></button></div>
+<nav class="pn mn" id="menu" aria-label="Menu" hidden><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a><a class="ni" href="../download.html">Get the desktop app</a></nav>
+</header></div>
+<!-- /static:header -->
+<main id="main" class="wrap lesson-page" data-lesson="area-rule">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../learn.html">Learn</a><a href="../learn.html#supersonic">Compressible and supersonic flow</a></nav>
+<div class="lesson-grid">
+<article>
+<header class="lesson-head">
+<h1>The area rule</h1>
+<p class="facts"><span>Intermediate</span><span>About 3 min</span><button type="button" class="x js-only" data-bookmark aria-pressed="false">Bookmark</button></p>
+<p class="question">Why do some fast jets have a waist like a cola bottle?</p>
+<p>In the early 1950s a new American fighter could not get past Mach 1. Engineers pinched in the fuselage where the wings joined it, and it did.</p>
+</header>
+<figure class="fig" id="animation" data-figure="area" data-params="{}">
+<div class="stage"><img src="../assets/learn/posters/area-rule.webp" alt="An aircraft from above with a plot of its cross-section area along its length, compared with a smooth reference curve." width="960" height="595"></div>
+</figure>
+<section>
+<h2>What to watch</h2>
+<p>The pink line scans along the aircraft and the dot follows its area below. Without a waist there is a bump at the wing. Slide the waist in and the bump melts away.</p>
+</section>
+<section>
+<h2>What is going on</h2>
+<p>Near the speed of sound disturbances spread almost straight out to the side. Far from the aircraft the air cannot tell a wing from a fuselage. It only feels how the <em>total</em> cross-section grows and shrinks along the length.</p>
+<p>A smooth change pushes the air aside gently. A sudden bump pushes it hard and makes stronger shocks.</p>
+<p>So where the wing adds area, take some away from the body. The waist is not there to help the air squeeze past the wing. It is there to keep the sum smooth.</p>
+</section>
+<section>
+<h2>Try it</h2>
+<ul class="tasks">
+<li>Set the waist to zero and find the two places with orange lines.</li>
+<li>Slide it to full and compare the white curve with the green one.</li>
+</ul>
+</section>
+<section>
+<h2>Why engineers care</h2>
+<p>Richard Whitcomb of NACA showed this in wind-tunnel tests. You can see it in fuselage waists, in bumps added behind a wing, and in the placement of engines. At supersonic speed the slices must be tilted along the Mach angle, which makes the bookkeeping harder.</p>
+</section>
+<section>
+<h2>Easy to get wrong</h2>
+<dl class="myths">
+<div><dt>The pinched waist reduces frontal area.</dt><dd>The largest cross-section matters, but the <em>smoothness</em> of the whole curve matters just as much.</dd></div>
+</dl>
+</section>
+<div class="level js-only" role="group" aria-label="Level of detail"><button type="button" class="g" data-level="intuitive" aria-pressed="true">Intuitive</button><button type="button" class="g" data-level="engineering" aria-pressed="false">Engineering</button><span class="s">Engineering opens the equations below in every lesson.</span></div>
+<details class="math" id="engineering">
+<summary>Equations, assumptions and units</summary>
+<div>
+<div class="equation"><div class="w"><math display="block"><mrow><msub><mi>D</mi><mi>w</mi></msub><mo>=</mo><mo>−</mo><mfrac><mrow><mi>ρ</mi><msup><mi>V</mi><mn>2</mn></msup></mrow><mrow><mn>4</mn><mi>π</mi></mrow></mfrac><msubsup><mo>∫</mo><mn>0</mn><mi>l</mi></msubsup><msubsup><mo>∫</mo><mn>0</mn><mi>l</mi></msubsup><mi>S</mi><mo>″</mo><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mi>S</mi><mo>″</mo><mrow><mo>(</mo><mi>ξ</mi><mo>)</mo></mrow><mspace width="0.15em"/><mi>ln</mi><mspace width="0.15em"/><mrow><mo>|</mo><mi>x</mi><mo>−</mo><mi>ξ</mi><mo>|</mo></mrow><mspace width="0.3em"/><mi>d</mi><mi>x</mi><mspace width="0.3em"/><mi>d</mi><mi>ξ</mi></mrow></math></div><p>Wave drag of a slender body depends on the second derivative of its area: how abruptly it changes.</p></div>
+<div class="equation"><div class="w"><math display="block"><mrow><mi>S</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><msub><mi>S</mi><mrow><mtext>max</mtext></mrow></msub><msup><mrow><mo>[</mo><mn>4</mn><mfrac><mrow><mi>x</mi></mrow><mrow><mi>l</mi></mrow></mfrac><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mi>x</mi></mrow><mrow><mi>l</mi></mrow></mfrac><mo>)</mo></mrow><mo>]</mo></mrow><mrow><mn>3</mn><mo>/</mo><mn>2</mn></mrow></msup></mrow></math></div><p>The Sears–Haack shape, which has the least wave drag for a given length and volume. It is the dashed curve.</p></div>
+<h3>Symbols</h3>
+<div class="w"><table class="t"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Unit</th></tr></thead><tbody>
+<tr><td><math><mrow><msub><mi>D</mi><mi>w</mi></msub></mrow></math></td><td>Wave drag</td><td>N</td></tr>
+<tr><td><math><mrow><mi>S</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow></math></td><td>Cross-section area</td><td>m²</td></tr>
+<tr><td><math><mrow><mi>S</mi><mo>″</mo></mrow></math></td><td>Its second derivative along the length</td><td>none</td></tr>
+<tr><td><math><mrow><mi>l</mi></mrow></math></td><td>Length</td><td>m</td></tr>
+<tr><td><math><mrow><mi>x</mi><mo>,</mo><mi>ξ</mi></mrow></math></td><td>Positions along the body</td><td>m</td></tr>
+</tbody></table></div>
+<h3>Assumptions</h3>
+<ul class="tasks">
+<li>Slender body close to Mach 1.</li>
+<li>The aircraft is a generic drawing. Areas are measured from it, and no drag value or percentage is claimed.</li>
+</ul>
+</div>
+</details>
+<section class="quiz">
+<h2>Check yourself</h2>
+<p>What does the area rule ask a designer to keep smooth?</p>
+<ol>
+<li><button type="button" class="answer" data-right="false">The surface finish</button></li>
+<li><button type="button" class="answer" data-right="true">The total cross-section area along the length</button></li>
+<li><button type="button" class="answer" data-right="false">The wing’s upper surface</button></li>
+</ol>
+<p class="why" role="status">Wing, body, tail and engines all count toward one curve, and that curve should have no sudden bumps.</p>
+</section>
+<section>
+<h2>Related lessons</h2>
+<ul class="related">
+<li><a href="wave-drag.html">Wave drag</a><span>The energy a body spends on making shock waves.</span></li>
+<li><a href="drag-divergence.html">Drag divergence</a><span>The narrow range of speed in which drag suddenly takes off.</span></li>
+<li><a href="interference-drag.html">Interference drag</a><span>Put two good shapes together and the whole can drag more than the sum of its parts.</span></li>
+</ul>
+</section>
+<section>
+<h2>References</h2>
+<ul class="references">
+<li><a class="x" href="https://ntrs.nasa.gov/citations/19930092271">A study of the zero-lift drag-rise characteristics of wing-body combinations near the speed of sound</a><span>R. T. Whitcomb, NACA Report 1273, 1956</span></li>
+<li>Fundamentals of Aerodynamics<span>J. D. Anderson, McGraw-Hill</span></li>
+<li><a class="x" href="https://www.nasa.gov/guide-to-compressible-aerodynamics/">Guide to compressible aerodynamics</a><span>NASA</span></li>
+</ul>
+</section>
+<nav class="step" aria-label="Lessons"><a class="q" href="swept-wings.html" rel="prev">Previous: Swept wings</a><a class="b" href="shock-boundary-layer.html" rel="next">Next: Shock–boundary-layer interaction</a></nav>
+</article>
+<aside><nav aria-label="Compressible and supersonic flow"><h2>Compressible and supersonic flow</h2><ul>
+<li><a href="speed-of-sound.html" data-lesson="speed-of-sound">Speed of sound</a></li>
+<li><a href="mach-number.html" data-lesson="mach-number">Mach number</a></li>
+<li><a href="compressibility.html" data-lesson="compressibility">Compressibility</a></li>
+<li><a href="flow-regimes.html" data-lesson="flow-regimes">Subsonic to hypersonic</a></li>
+<li><a href="critical-mach.html" data-lesson="critical-mach">Critical Mach number</a></li>
+<li><a href="drag-divergence.html" data-lesson="drag-divergence">Drag divergence</a></li>
+<li><a href="mach-waves.html" data-lesson="mach-waves">Mach waves and Mach cones</a></li>
+<li><a href="normal-shocks.html" data-lesson="normal-shocks">Normal shocks</a></li>
+<li><a href="oblique-shocks.html" data-lesson="oblique-shocks">Oblique shocks</a></li>
+<li><a href="bow-shocks.html" data-lesson="bow-shocks">Detached bow shocks</a></li>
+<li><a href="expansion-fans.html" data-lesson="expansion-fans">Prandtl–Meyer expansion fans</a></li>
+<li><a href="sonic-booms.html" data-lesson="sonic-booms">Sonic booms</a></li>
+<li><a href="wave-drag.html" data-lesson="wave-drag">Wave drag</a></li>
+<li><a href="swept-wings.html" data-lesson="swept-wings">Swept wings</a></li>
+<li><a href="area-rule.html" data-lesson="area-rule" aria-current="page">The area rule</a></li>
+<li><a href="shock-boundary-layer.html" data-lesson="shock-boundary-layer">Shock–boundary-layer interaction</a></li>
+<li><a href="aerodynamic-heating.html" data-lesson="aerodynamic-heating">Aerodynamic heating</a></li>
+</ul></nav></aside>
+</div>
+</main>
+<!-- static:footer -->
+<footer class="wrap"><div class="s" style="border-top: 1px solid #272933; margin-top: 12px; padding: 18px 0 40px; display: flex; flex-wrap: wrap; gap: 8px 40px"><span style="flex: 1 1 420px">Lessons teach principles with simplified models and sketches. They are not CFD, and they are not design data. Verify before any design decision.</span><span>Geometry: NACA four-digit equations</span><span style="display: flex; flex-wrap: wrap; gap: 0 20px"><a class="x" href="https://github.com/Gautham004/project-kutta">Source</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/docs/ENGINEERING_METHODOLOGY.md">Methodology</a><a class="x" href="https://github.com/Gautham004/project-kutta/issues">Feedback</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/LICENSE">License</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/THIRD_PARTY_NOTICES.md">Third-party notices</a></span></div></footer>
+<!-- /static:footer -->
+</body>
+</html>

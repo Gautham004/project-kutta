@@ -1,0 +1,254 @@
+# Flow fundamentals
+
+[[lesson]]
+id = "fluid-properties"
+title = "What makes a fluid"
+level = "Beginner"
+summary = "Air is billions of molecules in constant motion, described by a few averages."
+question = "Air is almost entirely empty space. How can it hold up an aircraft?"
+example = "A bicycle tire is full of nothing but air, yet it carries you, your bag and the bike. The air inside pushes on the rubber hard enough to hold everything up."
+figure = "gas"
+alt = "Molecules bouncing around a closed box, with small arrows where they strike the walls and a pressure gauge beside it."
+watch = "Follow one dot. It flies straight until it hits a wall, and each hit gives the wall a tiny push. The orange arrows mark those pushes."
+intuition = """
+A [[fluid]] is anything that keeps moving for as long as you push it sideways. Steel bends a little and then resists. Water and air never settle: they flow. That is why gases and liquids share the same rules.
+
+Air molecules move at hundreds of meters per second and hit each other billions of times every second. Nobody can track them, and nobody needs to. Over any region larger than a speck of dust their behavior averages out into a few steady numbers: [[pressure]], [[density]], temperature and velocity.
+
+Treating air as a smooth substance with those four properties at every point is called the *continuum* view. Nearly all of aerodynamics rests on it.
+"""
+engineering = "Those four numbers are the whole vocabulary of flow. An airspeed indicator, a wind tunnel and a simulation all report pressure, density, temperature or velocity. The continuum view breaks down only when molecules rarely meet, such as around a satellite or inside very small channels."
+try = ["Raise the temperature. The molecules move faster, so they hit harder and more often.", "Halve the amount of air. There are half as many hits, and the gauge drops by half."]
+misconceptions = [["Air has no weight worth counting.", "The air in a cubic meter at sea level has a mass of about 1.2 kg. A large classroom holds a few hundred kilograms of it."]]
+equations = [{ math = 'p = \rho R T', note = "The ideal-gas law ties the three thermal properties together. Know any two and you know the third." }, { math = '\text{Kn} = \frac{\lambda}{L}', note = "The Knudsen number compares the average distance between collisions with the size of the body. Below about 0.01 the continuum view is safe." }]
+definitions = [['p', "Static pressure", "Pa"], ['\rho', "Density", "kg/m³"], ['T', "Absolute temperature", "K"], ['R', "Gas constant of air, 287", "J/(kg·K)"], ['\lambda', "Mean free path, about 0.07 µm at sea level", "m"], ['L', "Length of the body", "m"]]
+assumptions = ["The gas is ideal, which is an excellent approximation for air at everyday pressures.", "The region is much larger than the mean free path."]
+quiz = { q = "You heat a sealed, rigid container of air. What happens to the pressure?", options = ["It rises, because molecules hit the walls harder and more often", "It stays the same, because no air was added", "It falls, because hot air is thinner"], answer = 0, why = "With volume and mass fixed, density cannot change, so pressure rises in step with absolute temperature." }
+refs = ["nasa-air", "nasa-gaspressure", "nasa-state", "white"]
+related = ["pressure-and-density", "viscosity", "speed-of-sound"]
+
+[[lesson]]
+id = "pressure-and-density"
+title = "Pressure and density"
+level = "Beginner"
+summary = "Pressure is a push from every direction, and density is how much air is there to push."
+question = "The atmosphere presses on your open hand with more than the weight of two adults. Why don’t you notice?"
+example = "Seal an empty water bottle at the top of a mountain and drive down. The bottle crumples. Nothing sucked it in: the denser air in the valley simply pushes harder on the outside than the thin mountain air pushes on the inside."
+figure = "gas"
+still = { amount = 180 }
+alt = "Molecules bouncing in a box while a pressure gauge compares the result with sea level."
+watch = "Watch the arrows on all four walls. They appear on every side about equally, because pressure in a gas at rest pushes the same in every direction."
+intuition = """
+Pressure at sea level is about 101,000 newtons on every square meter. You do not feel it because it acts on both sides of your hand and inside your body as well. Only a *difference* in pressure produces a net force.
+
+That is the key to aerodynamics. A wing does not need enormous pressure. It needs slightly less pressure above than below, spread over a large area.
+
+Density says how much air is present. More molecules mean more hits, so at a given temperature pressure and density rise and fall together. Climb to about 5.5 km and roughly half of the atmosphere's mass is below you.
+"""
+engineering = "Thin air is why jets cruise high, where [drag](drag) is lower, and why aircraft need longer runways at hot, high airports. Lower density means less lift, less engine air and a higher true speed for the same [dynamic pressure](dynamic-pressure)."
+try = ["Set the air to 0.55 × sea level and −20 °C. That is close to conditions near 5.5 km.", "Find two different settings that give sea-level pressure."]
+misconceptions = [["Low pressure sucks things in.", "Pressure can only push. Things move toward low pressure because higher pressure on the other side pushes them."]]
+equations = [{ math = 'p = \rho R T', note = "Pressure follows density and absolute temperature." }, { math = 'F = \int \left( p_1 - p_2 \right) dA', note = "Force comes from a pressure difference added up over an area." }, { math = '\frac{dp}{dh} = -\rho g', note = "Pressure falls with height because each layer carries the weight of the air above it." }]
+definitions = [['p', "Static pressure", "Pa"], ['\rho', "Density, 1.225 at sea level", "kg/m³"], ['T', "Absolute temperature", "K"], ['A', "Area", "m²"], ['h', "Height", "m"], ['g', "Gravity, 9.81", "m/s²"]]
+assumptions = ["Ideal gas.", "For the last equation, the air is at rest."]
+quiz = { q = "A flat panel has 100 kPa on one side and 99 kPa on the other. Its area is 2 m². What is the net force?", options = ["2,000 N toward the lower pressure", "398,000 N toward the lower pressure", "Zero, because both sides are under pressure"], answer = 0, why = "Only the 1 kPa difference counts: 1,000 Pa × 2 m² = 2,000 N." }
+refs = ["nasa-airpressure", "nasa-density", "nasa-state"]
+related = ["fluid-properties", "dynamic-pressure", "bernoulli"]
+
+[[lesson]]
+id = "viscosity"
+title = "Viscosity"
+level = "Beginner"
+summary = "Friction inside a fluid, which lets a moving surface drag the fluid along."
+question = "Why does honey crawl off a spoon while water runs off at once?"
+example = "Slide a wet glass across a table and it glides on a film of water. Replace the water with syrup and you have to push much harder, even though nothing solid is touching."
+figure = "couette"
+alt = "Fluid between two plates. The top plate moves, and arrows show fluid speed growing evenly from zero at the bottom to the plate speed at the top."
+watch = "The dots at the bottom stay still, and those at the top keep up with the plate. Every layer in between moves a little faster than the one below it."
+intuition = """
+Viscosity is a fluid’s reluctance to let neighboring layers slide past each other. Each layer tugs on the next. The fast one is held back, and the slow one is pulled along.
+
+Air has viscosity too. It is about fifty times less viscous than water, so it feels slippery, but near a surface even that small tug matters. It is the reason a wing has [skin friction](skin-friction) and a [[boundary layer]].
+
+Temperature works in opposite directions. Warm honey runs more easily, because its molecules let go of each other. Warm air becomes slightly *more* viscous, because faster molecules carry more momentum between layers.
+"""
+engineering = "Viscosity sets the size of friction drag, how thick the slow layer next to a surface becomes, and how much a small model behaves like a full-size aircraft. It does so mostly through the [Reynolds number](reynolds-number)."
+try = ["Switch from water to oil. The motion looks the same, but the pull needed is a hundred times larger.", "Double the plate speed and watch the drag double."]
+misconceptions = [["A thicker fluid is a denser fluid.", "They are separate properties. Many oils float on water, so they are less dense, and yet they are far more viscous."]]
+equations = [{ math = '\tau = \mu \frac{\partial u}{\partial y}', note = "Newton’s law of viscosity: friction per area equals viscosity times how quickly speed changes across the layers." }, { math = '\nu = \frac{\mu}{\rho}', note = "Kinematic viscosity compares friction with inertia. It is the version that appears in the Reynolds number." }]
+definitions = [['\tau', "Shear stress", "Pa"], ['\mu', "Dynamic viscosity, 1.8 × 10⁻⁵ for air", "Pa·s"], ['u', "Speed along the surface", "m/s"], ['y', "Distance from the surface", "m"], ['\nu', "Kinematic viscosity, 1.5 × 10⁻⁵ for air", "m²/s"]]
+assumptions = ["The fluid is Newtonian: friction grows in proportion to the shearing. Air, water and light oils qualify, while paint and ketchup do not.", "The flow between the plates is steady and laminar."]
+quiz = { q = "In the animation, what is the fluid touching the bottom plate doing?", options = ["Sliding slowly along the plate", "Not moving at all", "Moving at half the plate speed"], answer = 1, why = "Fluid sticks to a solid surface. This no-slip condition is the starting point for every boundary layer." }
+refs = ["nasa-air", "white", "films"]
+related = ["no-slip", "reynolds-number", "skin-friction"]
+
+[[lesson]]
+id = "laminar-and-turbulent-flow"
+title = "Laminar and turbulent flow"
+level = "Beginner"
+summary = "Smooth layers or tumbling swirls: the two characters of moving air."
+question = "Why does candle smoke rise as a neat ribbon and then suddenly break into swirls?"
+example = "Blow out a candle in a still room and watch. For a while the smoke climbs in a smooth thread. Then it wavers, curls and falls apart, with nothing there to disturb it."
+figure = "candle"
+alt = "Smoke rising from a candle as a smooth thread, then wavering, then breaking into irregular swirls."
+watch = "The lower smoke moves in smooth layers. Higher up the thread starts to wave, and the waves grow until they roll up and tumble. Slow the animation to a quarter speed to see the first waves form."
+intuition = """
+In [[laminar flow]] neighboring layers slide along without mixing much. In [[turbulent flow]] the air is full of swirls of many sizes that throw it up, down and sideways while it travels.
+
+The smoke starts smooth because it is slow and thin, so viscosity calms any wobble. As the warm air speeds up and the plume grows wider, viscosity loses that contest. Small disturbances that used to fade now grow instead.
+
+There is no fixed height where this happens. A draft, a person walking past or an unsteady flame starts it sooner. Turbulence is irregular but it is not random noise: it still obeys the same laws of motion.
+"""
+engineering = "Turbulent air mixes well. That adds friction to a wing, but it also cools an engine, blends fuel with air and helps flow [stay attached](flow-separation) to a surface. Engineers sometimes work hard to avoid it and sometimes cause it on purpose."
+try = ["Turn the disturbance up and see where the smooth part ends.", "Turn it down as far as it goes. The smoke still becomes turbulent, only later."]
+misconceptions = [["Laminar flow is good and turbulent flow is bad.", "Laminar flow has less friction. Turbulent flow resists separation. A golf ball flies farther because its dimples make the air next to it turbulent."]]
+equations = [{ math = '\text{Re} = \frac{V L}{\nu}', note = "The Reynolds number says which side is winning. Low values favor laminar flow, and high values allow turbulence." }, { math = 'u = \bar{u} + u′', note = "Engineers often split a turbulent speed into a steady average and a fluctuation around it." }]
+definitions = [['\text{Re}', "Reynolds number", "none"], ['V', "Typical speed", "m/s"], ['L', "Typical length", "m"], ['\nu', "Kinematic viscosity", "m²/s"], ['\bar{u}', "Average speed", "m/s"], ['u′', "Fluctuation", "m/s"]]
+assumptions = ["The animation is a sketch of what you would see. It does not solve the equations of a real plume.", "The height of transition depends on the flame and the room, so none is given."]
+quiz = { q = "What mainly makes smoke change from smooth to swirling?", options = ["It runs out of heat", "Small disturbances grow once viscosity can no longer calm them", "Smoke particles stick together"], answer = 1, why = "The disturbances are always present. What changes is whether viscosity can damp them out." }
+refs = ["nasa-layer", "vandyke", "films"]
+related = ["transition", "reynolds-number", "laminar-turbulent-layers"]
+keywords = ["smoke", "candle"]
+
+[[lesson]]
+id = "transition"
+title = "Transition"
+level = "Intermediate"
+summary = "How a smooth layer becomes turbulent, step by step."
+question = "If a wing starts with smooth flow at the nose, what makes it turn turbulent further back?"
+example = "Sailplane pilots wipe insects off the front of their wings before a contest. Each dead fly leaves a wedge of turbulent air behind it, and enough of them can noticeably shorten a glide."
+figure = "onset"
+alt = "Flow over a plate seen from above, passing through smooth lines, growing waves, spreading spots and finally full turbulence."
+watch = "Read it from left to right: smooth lines, small waves, isolated spots that spread as they travel, and then turbulence everywhere."
+intuition = """
+Transition is a process with several stages. In calm air it begins with faint waves inside the [[boundary layer]]. Most are too weak to matter, but some feed on the flow and grow as they move downstream.
+
+Once the waves are large enough they break down, first in a few places. Each breakdown makes a turbulent spot that travels with the flow and spreads sideways. When the spots merge, the layer is fully turbulent.
+
+A rough surface, noise, vibration or gusty air gives the process a head start. A strong bump can skip the early stages altogether, which is called *bypass* transition.
+"""
+engineering = "Section solvers need to know where transition happens, because it changes drag a great deal. They often use a number called [[Ncrit]] for how quiet the air is: about 9 for an average wind tunnel, 12 and above for a sailplane in calm air, and 4 to 8 for turbulent air. Compare a section with free and fixed transition before you trust its laminar drag. Fixing transition stands in for a disturbed surface, but it does not model a particular roughness."
+demo = ["demos.html#uav/sensitivity", "Compare transition cases"]
+try = ["Raise the airspeed and watch every stage move toward the front.", "Keep the speed low and roughen the surface instead."]
+explore = "tr"
+explore_note = "Four transition assumptions for the same section at a Reynolds number of 500,000. The gap between the curves is what a clean surface is worth on paper."
+misconceptions = [["The flow becomes turbulent at a Reynolds number of exactly 500,000.", "That is a common classroom value for a flat plate. In real flows transition has been seen well below and well above it, depending on the surface and the air."]]
+equations = [{ math = '\text{Re}_x = \frac{V x}{\nu}', note = "The local Reynolds number grows with distance from the front, which is why transition appears partway along a surface." }, { math = 'N = \ln \left( \frac{A}{A_0} \right)', note = "The e^N method follows how much a wave has grown. Transition is assumed when N reaches a chosen Ncrit." }]
+definitions = [['\text{Re}_x', "Reynolds number based on distance", "none"], ['x', "Distance from the leading edge", "m"], ['A', "Amplitude of a wave", "m/s"], ['A_0', "Amplitude where the wave first grows", "m/s"], ['N', "Logarithmic growth", "none"]]
+assumptions = ["The e^N method covers natural transition in fairly quiet air. It does not cover bypass transition.", "Ncrit is a calibrated number and not a law of nature."]
+quiz = { q = "Why do insects on a leading edge matter?", options = ["Their weight reduces lift", "They disturb the layer and start turbulence early", "They block the pressure sensors"], answer = 1, why = "A small bump at the front disturbs the thin laminar layer, and everything behind it becomes turbulent sooner, with more friction." }
+refs = ["schlichting", "white-viscous", "films", "neuralfoil"]
+related = ["laminar-turbulent-layers", "surface-roughness", "skin-friction"]
+
+[[lesson]]
+id = "reynolds-number"
+title = "Reynolds number"
+level = "Beginner"
+summary = "One number that says whether friction or inertia is in charge."
+question = "To a fruit fly, air feels almost like syrup. Why doesn’t it feel that way to us?"
+example = "A paper airplane, a gull and an airliner all fly through the same air, yet they need very different wings. Their size and speed change how much viscosity matters."
+figure = "reynolds"
+alt = "Flow past an airfoil above a logarithmic ruler that marks typical Reynolds numbers from a fruit fly to an airliner."
+watch = "The purple band is air slowed by viscosity. Move the sliders and see it thicken at low Reynolds number and shrink to a thread at high values, while the pink dot travels along the ruler."
+intuition = """
+Air has inertia, so it wants to keep going, and [[viscosity]], so its layers drag on each other. The [[Reynolds number]] compares the two.
+
+A small, slow flyer has a low Reynolds number. Friction reaches far into the flow, and gliding is hard work. A large, fast aircraft has a high one. Friction is squeezed into a thin layer near the skin.
+
+The number has no units, and that makes it powerful. If two flows have the same shape and the same Reynolds number, and compressibility does not matter, they behave alike, even if one is a small model in water and the other a full-size wing in air.
+"""
+engineering = "Pick airfoils from data at your own Reynolds number. A section that shines at 3 million can be mediocre at 150,000, because below roughly 500,000 many sections lose a good deal of L/D. Chord, speed and altitude all move the number."
+demo = ["demos.html#uav/sensitivity", "See Reynolds number move a ranking"]
+try = ["Set 1 m/s and 10 mm in air, roughly a small insect, and look at the band.", "Find a speed in water that gives the same Reynolds number as 15 m/s in air for the same length."]
+explore = "re"
+explore_note = "Enter a speed, chord and altitude to find your Reynolds number, and compare the nearest stored section curve with the same section at 3 million."
+misconceptions = [["Reynolds number tells you directly whether flow is laminar or turbulent.", "It tells you which is more likely. The changeover also depends on shape, surface and how disturbed the air already is."]]
+equations = [{ math = '\text{Re} = \frac{\rho V L}{\mu} = \frac{V L}{\nu}', note = "Any length can be used as long as everyone uses the same one. For airfoils it is the chord." }]
+definitions = [['\rho', "Density", "kg/m³"], ['V', "Airspeed", "m/s"], ['L', "Reference length, often the chord", "m"], ['\mu', "Dynamic viscosity", "Pa·s"], ['\nu', "Kinematic viscosity", "m²/s"]]
+assumptions = ["Two flows match only if their shapes, angles and surface finish match too.", "At higher speeds the Mach number must match as well."]
+quiz = { q = "You test a half-size model in the same air. What speed gives the full-size Reynolds number?", options = ["Half the speed", "The same speed", "Twice the speed"], answer = 2, why = "Re is proportional to speed times length. Halving the length means doubling the speed, which is one reason model testing is difficult." }
+refs = ["nasa-reynolds", "nasa-similarity", "nasa-layer"]
+related = ["viscosity", "laminar-and-turbulent-flow", "drag-polar"]
+keywords = ["scale", "insect", "model"]
+
+[[lesson]]
+id = "streamlines"
+title = "Streamlines, pathlines and streaklines"
+level = "Intermediate"
+summary = "Three ways to draw a flow, and why they differ when the wind is unsteady."
+question = "Smoke from a chimney makes a wavy line on a gusty day. Did any puff of smoke actually travel along that wave?"
+example = "Look at a plume on a day when the wind keeps changing. The curve you see is a row of many puffs, each released at a different moment and carried by a different wind."
+figure = "lines"
+alt = "Three curves leaving a smoke nozzle in a swinging wind: a straight streamline, a dashed pathline and a wavy streakline."
+watch = "Follow the orange particle: its dashed track is a pathline. The purple line is all the smoke released so far. The blue line shows only where the wind points right now."
+intuition = """
+A *streamline* is a snapshot of direction. At one instant it runs along the flow everywhere, like a line of tiny weather vanes.
+
+A *pathline* is a history: the route one particle has taken. A *streakline* joins every particle that came through the same point, which is what smoke in a wind tunnel shows.
+
+In steady flow all three fall on top of each other, so people mix the names up without harm. When the flow changes with time they separate, and then it matters a lot which one a picture shows.
+"""
+engineering = "Wind-tunnel smoke and dye are streaklines. Simulation software usually draws streamlines from one saved instant. Compare the two in an unsteady wake and they will not match, even if both are right."
+try = ["Set the swing to zero. The three lines merge into one.", "Set it to strong, pause, and compare the slope of all three at the nozzle."]
+misconceptions = [["Air flows along the smoke line you see.", "Only in steady flow. In a changing wind each puff moves its own way, and the line is only where they all are now."]]
+equations = [{ math = '\frac{dy}{dx} = \frac{v}{u}', note = "Streamline: at a fixed instant, its slope is the direction of the flow." }, { math = '\frac{d\vec{x}}{dt} = \vec{V} \left( \vec{x}, t \right)', note = "Pathline: follow one particle through time." }]
+definitions = [['u, v', "Velocity along x and y", "m/s"], ['\vec{x}', "Position of a particle", "m"], ['t', "Time", "s"]]
+assumptions = ["The animated wind has a constant forward speed and an up-and-down speed that is the same everywhere at a given moment."]
+quiz = { q = "When do streamlines, pathlines and streaklines look the same?", options = ["When the flow is slow", "When the flow does not change with time", "When the flow is turbulent"], answer = 1, why = "In steady flow every particle through a point follows the same route, and that route is the streamline." }
+refs = ["nasa-streamlines", "films", "white"]
+related = ["continuity", "vortex-shedding", "what-cfd-does"]
+
+[[lesson]]
+id = "continuity"
+title = "Continuity: what goes in must come out"
+level = "Beginner"
+summary = "Air speeds up through a narrow passage because none of it can vanish."
+question = "Why is it so windy in the gap between two tall buildings?"
+example = "Put your thumb over the end of a garden hose. The tap has not changed, but the water leaves much faster through the smaller opening."
+figure = "duct"
+alt = "Air moving through a duct that narrows in the middle, with longer speed arrows at the narrow part."
+watch = "The dots are evenly spread, so the same number must pass each point every second. In the throat there is less room, so they hurry."
+intuition = """
+Air is neither created nor destroyed on its way through a duct. If one kilogram enters each second, one kilogram leaves each second, and one kilogram passes every station in between.
+
+If the density stays the same, the only way to push the same air through half the area is to double its speed. That simple bookkeeping is called *continuity*.
+
+It works without walls too. Air between two [streamlines](streamlines) cannot cross them, so where streamlines crowd together the flow is faster. That is a quick way to read any flow picture.
+"""
+engineering = "Continuity sizes engine intakes, wind-tunnel sections and pipes. A wind tunnel uses a wide, slow room with a smooth contraction to feed a small, fast test section."
+try = ["Set the throat to half of the inlet and check that the speed doubles.", "Take it to 30% and work out the speed before you look."]
+misconceptions = [["Narrowing a passage always speeds up air in proportion.", "Only while density stays constant. In [supersonic flow](mach-number) a narrowing passage slows the air, because its density changes faster than the area."]]
+equations = [{ math = '\dot{m} = \rho A V', note = "Mass flow is density times area times speed, and it is the same at every station in steady flow." }, { math = 'A_1 V_1 = A_2 V_2', note = "With constant density only area and speed remain." }]
+definitions = [['\rho', "Density", "kg/m³"], ['A', "Cross-section area", "m²"], ['V', "Average speed", "m/s"]]
+assumptions = ["The flow is steady.", "The second form needs constant density, which is fair for air below about Mach 0.3.", "Speed is averaged over the cross-section."]
+quiz = { q = "A duct shrinks to one quarter of its area. Air enters at 10 m/s, at low speed. How fast is it in the narrow part?", options = ["20 m/s", "40 m/s", "2.5 m/s"], answer = 1, why = "One quarter of the area needs four times the speed: 10 × 4 = 40 m/s." }
+refs = ["nasa-mass", "nasa-massflow", "nasa-venturi"]
+related = ["bernoulli", "streamlines", "mach-number"]
+
+[[lesson]]
+id = "bernoulli"
+title = "Bernoulli and its limits"
+level = "Intermediate"
+summary = "Speed up air smoothly and its pressure falls, but only under certain conditions."
+question = "Does fast air have low pressure, or does low pressure make air fast?"
+example = "Hold two sheets of paper a finger’s width apart and blow between them. They move together, not apart, because the pressure in the moving air between them drops below the still air outside."
+figure = "duct"
+params = { show = "pressure" }
+alt = "Air moving through a narrowing duct with five pressure columns above it. The column at the narrow part is the shortest."
+watch = "Compare the columns. The shortest one stands over the throat, where the air is fastest."
+intuition = """
+Air speeds up only if something pushes it. In a narrowing duct that push is a drop in pressure from the wide part to the throat. So the pressure difference and the speed change belong together, and neither comes first.
+
+Bernoulli’s equation is the energy account for this. Along a [[streamline]], [[static pressure]] and [[dynamic pressure]] trade places while their sum stays the same. Spend pressure and you gain speed. Slow down again and the pressure comes back.
+
+The account balances only if nothing drains it. Friction, heating, fans and [shock waves](normal-shocks) all break the deal, so you cannot use it through a boundary layer, across a propeller or between two unrelated streams.
+"""
+engineering = "A pitot tube turns a pressure difference into airspeed with this equation. It also links the speed around an airfoil to its [pressure distribution](pressure-coefficient), as long as you stay outside the boundary layer."
+try = ["Narrow the throat and watch the pressure drop grow faster and faster, because it follows the speed squared.", "Compare the last column with the first. In this frictionless model all of the pressure returns, while in a real duct some is lost."]
+misconceptions = [["Air over the top of a wing goes faster because it must meet the air from below at the back.", "Nothing makes the two meet. In fact the upper air usually arrives first. The equal-transit story gives the wrong speeds and the wrong lift."], ["Any fast air has lower pressure than any slow air.", "Bernoulli compares points in the same stream. The jet from a hair dryer is fast and still at about room pressure, because the dryer added energy to it."]]
+equations = [{ math = 'p + \frac{1}{2} \rho V^2 = p_0', note = "Static plus dynamic pressure equals total pressure, which stays constant along a streamline." }, { math = 'V = \sqrt{\frac{2 \left( p_0 - p \right)}{\rho}}', note = "Rearranged, it is how a pitot tube reads airspeed." }]
+definitions = [['p', "Static pressure", "Pa"], ['\rho', "Density", "kg/m³"], ['V', "Speed", "m/s"], ['p_0', "Total pressure", "Pa"]]
+assumptions = ["Steady flow along one streamline.", "No friction, heat transfer or added work.", "Constant density, so speeds below about Mach 0.3. Faster flow needs the isentropic relations.", "Height changes are too small to matter."]
+quiz = { q = "Where is Bernoulli’s equation *not* valid?", options = ["Along a streamline outside the boundary layer of a slow wing", "In a smooth duct with little friction", "From just ahead of a propeller to just behind it"], answer = 2, why = "The propeller adds energy, so total pressure rises across it and the two sides cannot share one constant." }
+refs = ["nasa-bernoulli", "nasa-newton", "nasa-equaltransit", "nasa-venturi"]
+related = ["continuity", "dynamic-pressure", "lift"]

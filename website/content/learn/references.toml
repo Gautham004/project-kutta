@@ -1,0 +1,340 @@
+# Sources that lessons cite by key. `url` is optional, for books.
+
+[nasa-forces]
+title = "Aerodynamic forces"
+by = "NASA Glenn Research Center, Beginners Guide to Aeronautics"
+url = "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/aerodynamic-forces/"
+
+[nasa-dynamic]
+title = "Dynamic pressure"
+by = "NASA Glenn Research Center, Beginners Guide to Aeronautics"
+url = "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/dynamic-pressure/"
+
+[nasa-cop]
+title = "Center of pressure"
+by = "NASA Glenn Research Center, Beginners Guide to Aeronautics"
+url = "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/center-of-pressure/"
+
+[nasa-ac]
+title = "Aerodynamic center"
+by = "NASA Glenn Research Center, Beginners Guide to Aeronautics"
+url = "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/aerodynamic-center/"
+
+[nasa-reynolds]
+title = "Reynolds number calculator"
+by = "NASA Glenn Research Center, Beginners Guide to Aeronautics"
+url = "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/spcal/"
+
+[nasa-layer]
+title = "Boundary layer"
+by = "NASA Glenn Research Center, Beginners Guide to Aeronautics"
+url = "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/boundary-layer/"
+
+[nasa-massflow]
+title = "Mass flow rate"
+by = "NASA Glenn Research Center, Beginners Guide to Aeronautics"
+url = "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/mass-flow-rate/"
+
+[nasa-streamlines]
+title = "Definition of streamlines"
+by = "NASA Glenn Research Center, Beginners Guide to Aeronautics"
+url = "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/definition-of-streamlines/"
+
+[nasa-bernoulli]
+title = "Bernoulli’s equation"
+by = "NASA Glenn Research Center, Beginners Guide to Aeronautics"
+url = "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/bernoullis-equation/"
+
+[nasa-newton]
+title = "Bernoulli and Newton"
+by = "NASA Glenn Research Center, Beginners Guide to Aeronautics"
+url = "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/bernoulli-and-newton/"
+
+[nasa-mass]
+title = "Conservation of mass"
+by = "NASA Glenn Research Center, Beginners Guide to Aeronautics"
+url = "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/conservation-of-mass/"
+
+[nasa-similarity]
+title = "Similarity parameters"
+by = "NASA Glenn Research Center, Beginners Guide to Aeronautics"
+url = "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/similarity-parameters/"
+
+[nasa-airpressure]
+title = "Air pressure"
+by = "NASA Glenn Research Center, Beginners Guide to Aeronautics"
+url = "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/air-pressure/"
+
+[nasa-gaspressure]
+title = "Gas pressure"
+by = "NASA Glenn Research Center, Beginners Guide to Aeronautics"
+url = "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/gas-pressure/"
+
+[nasa-density]
+title = "Gas density"
+by = "NASA Glenn Research Center, Beginners Guide to Aeronautics"
+url = "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/gas-density/"
+
+[nasa-air]
+title = "Air properties definitions"
+by = "NASA Glenn Research Center, Beginners Guide to Aeronautics"
+url = "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/air-properties-definitions/"
+
+[nasa-state]
+title = "Equation of state"
+by = "NASA Glenn Research Center, Beginners Guide to Aeronautics"
+url = "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/equation-of-state/"
+
+[nasa-lift]
+title = "What is lift?"
+by = "NASA Glenn Research Center, Beginners Guide to Aeronautics"
+url = "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/what-is-lift/"
+
+[nasa-drag]
+title = "What is drag?"
+by = "NASA Glenn Research Center, Beginners Guide to Aeronautics"
+url = "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/what-is-drag/"
+
+[nasa-liftequation]
+title = "The lift equation"
+by = "NASA Glenn Research Center, Beginners Guide to Aeronautics"
+url = "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/lift-equation/"
+
+[nasa-liftcoefficient]
+title = "The lift coefficient"
+by = "NASA Glenn Research Center, Beginners Guide to Aeronautics"
+url = "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/lift-coefficient/"
+
+[nasa-dragequation]
+title = "The drag equation"
+by = "NASA Glenn Research Center, Beginners Guide to Aeronautics"
+url = "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/drag-equation/"
+
+[nasa-dragcoefficient]
+title = "The drag coefficient"
+by = "NASA Glenn Research Center, Beginners Guide to Aeronautics"
+url = "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/drag-coefficient/"
+
+[nasa-liftfactors]
+title = "Factors that affect lift"
+by = "NASA Glenn Research Center, Beginners Guide to Aeronautics"
+url = "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/factors-that-affect-lift/"
+
+[nasa-dragfactors]
+title = "Factors that affect drag"
+by = "NASA Glenn Research Center, Beginners Guide to Aeronautics"
+url = "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/factors-that-affect-drag/"
+
+[nasa-shape]
+title = "Shape effects on drag"
+by = "NASA Glenn Research Center, Beginners Guide to Aeronautics"
+url = "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/shape-effects-on-drag/"
+
+[nasa-sphere]
+title = "Drag of a sphere"
+by = "NASA Glenn Research Center, Beginners Guide to Aeronautics"
+url = "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/drag-of-a-sphere/"
+
+[nasa-inclination]
+title = "Inclination effects on drag"
+by = "NASA Glenn Research Center, Beginners Guide to Aeronautics"
+url = "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/inclination-effects-on-drag/"
+
+[nasa-induced]
+title = "Induced drag coefficient"
+by = "NASA Glenn Research Center, Beginners Guide to Aeronautics"
+url = "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/induced-drag-coefficient/"
+
+[nasa-downwash]
+title = "Downwash effects on lift"
+by = "NASA Glenn Research Center, Beginners Guide to Aeronautics"
+url = "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/downwash-effects-on-lift/"
+
+[nasa-winglets]
+title = "Winglets"
+by = "NASA Glenn Research Center, Beginners Guide to Aeronautics"
+url = "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/winglets/"
+
+[nasa-geometry]
+title = "Wing geometry interactive"
+by = "NASA Glenn Research Center, Beginners Guide to Aeronautics"
+url = "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/wing-geometry-interactive/"
+
+[nasa-shed]
+title = "Shed vorticity"
+by = "NASA Glenn Research Center, Beginners Guide to Aeronautics"
+url = "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/shed-vorticity/"
+
+[nasa-venturi]
+title = "Venturi theory"
+by = "NASA Glenn Research Center, Beginners Guide to Aeronautics"
+url = "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/venturi-theory/"
+
+[nasa-equaltransit]
+title = "Incorrect lift theory: equal transit"
+by = "NASA Glenn Research Center, Beginners Guide to Aeronautics"
+url = "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/foilw1/"
+
+[nasa-ld]
+title = "Lift-to-drag ratio"
+by = "NASA Glenn Research Center, Beginners Guide to Aeronautics"
+url = "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/lift-to-drag-ratio/"
+
+[nasa-foilsim]
+title = "FoilSim student"
+by = "NASA Glenn Research Center, Beginners Guide to Aeronautics"
+url = "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/foilsimstudent/"
+
+[nasa-mach]
+title = "Role of the Mach number"
+by = "NASA Glenn Research Center, Beginners Guide to Aeronautics"
+url = "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/role-of-the-mach-number/"
+
+[nasa-isentropic]
+title = "Isentropic flow equations"
+by = "NASA Glenn Research Center, Beginners Guide to Aeronautics"
+url = "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/isentrop/"
+
+[nasa-normal]
+title = "Normal shock wave equations"
+by = "NASA Glenn Research Center, Beginners Guide to Aeronautics"
+url = "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/normal/"
+
+[nasa-oblique]
+title = "Oblique shock waves"
+by = "NASA Glenn Research Center, Beginners Guide to Aeronautics"
+url = "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/shock/"
+
+[nasa-fan]
+title = "Prandtl–Meyer angle"
+by = "NASA Glenn Research Center, Beginners Guide to Aeronautics"
+url = "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/prandtl-meyer-angle/"
+
+[nasa-centered]
+title = "Centered expansion fan"
+by = "NASA Glenn Research Center, Beginners Guide to Aeronautics"
+url = "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/centered-expansion-fan/"
+
+[nasa-crossed]
+title = "Crossed shock waves"
+by = "NASA Glenn Research Center, Beginners Guide to Aeronautics"
+url = "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/crossed-shock-waves/"
+
+[nasa-sound]
+title = "Speed of sound"
+by = "NASA Glenn Research Center, Beginners Guide to Aeronautics"
+url = "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/sound/"
+
+[nasa-soundcalc]
+title = "Speed of sound interactive"
+by = "NASA Glenn Research Center, Beginners Guide to Aeronautics"
+url = "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/speed-of-sound-interactive/"
+
+[nasa-euler]
+title = "Euler equations"
+by = "NASA Glenn Research Center, Beginners Guide to Aeronautics"
+url = "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/euler-equations-2/"
+
+[nasa-energy]
+title = "Conservation of energy"
+by = "NASA Glenn Research Center, Beginners Guide to Aeronautics"
+url = "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/conservation-of-energy/"
+
+[nasa-compressible]
+title = "Guide to compressible aerodynamics"
+by = "NASA"
+url = "https://www.nasa.gov/guide-to-compressible-aerodynamics/"
+
+[nasa-hypersonics]
+title = "Guide to hypersonics"
+by = "NASA"
+url = "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/guide-to-hypersonics/"
+
+[naca-1135]
+title = "Equations, tables, and charts for compressible flow"
+by = "Ames Research Staff, NACA Report 1135, 1953"
+url = "https://ntrs.nasa.gov/citations/19930091059"
+
+[naca-1273]
+title = "A study of the zero-lift drag-rise characteristics of wing-body combinations near the speed of sound"
+by = "R. T. Whitcomb, NACA Report 1273, 1956"
+url = "https://ntrs.nasa.gov/citations/19930092271"
+
+[naca-1191]
+title = "On the development of turbulent wakes from vortex streets"
+by = "A. Roshko, NACA Report 1191, 1954"
+url = "https://ntrs.nasa.gov/citations/19930092207"
+
+[films]
+title = "National Committee for Fluid Mechanics Films"
+by = "MIT, films and notes"
+url = "https://web.mit.edu/hml/ncfmf.html"
+
+[boom]
+title = "Sonic booms fact sheet"
+by = "NASA Dryden Flight Research Center, FS-016"
+url = "https://www.nasa.gov/centers/dryden/pdf/120274main_FS-016-DFRC.pdf"
+
+[x59]
+title = "The science of sonic booms"
+by = "NASA Quesst mission"
+url = "https://www.nasa.gov/blogs/quesst/2026/08/10/nasa-x-59-explainer-science-of-sonic-booms/"
+
+[vv]
+title = "Tutorial on CFD verification and validation"
+by = "NPARC Alliance, hosted by NASA Glenn Research Center"
+url = "https://www.grc.nasa.gov/www/wind/valid/tutorial/tutorial.html"
+
+[vv-grid]
+title = "Examining spatial (grid) convergence"
+by = "NPARC Alliance, hosted by NASA Glenn Research Center"
+url = "https://www.grc.nasa.gov/WWW/wind/valid/tutorial/spatconv.html"
+
+[vv-verify]
+title = "Verification assessment"
+by = "NPARC Alliance, hosted by NASA Glenn Research Center"
+url = "https://www.grc.nasa.gov/WWW/wind/valid/tutorial/verassess.html"
+
+[vv-validate]
+title = "Validation assessment"
+by = "NPARC Alliance, hosted by NASA Glenn Research Center"
+url = "https://www.grc.nasa.gov/WWW/wind/valid/tutorial/valassess.html"
+
+[vv-errors]
+title = "Uncertainty and error in CFD simulations"
+by = "NPARC Alliance, hosted by NASA Glenn Research Center"
+url = "https://www.grc.nasa.gov/WWW/wind/valid/tutorial/errors.html"
+
+[vv-process]
+title = "The CFD analysis process"
+by = "NPARC Alliance, hosted by NASA Glenn Research Center"
+url = "https://www.grc.nasa.gov/WWW/wind/valid/tutorial/process.html"
+
+[anderson]
+title = "Fundamentals of Aerodynamics"
+by = "J. D. Anderson, McGraw-Hill"
+
+[white]
+title = "Fluid Mechanics"
+by = "F. M. White, McGraw-Hill"
+
+[white-viscous]
+title = "Viscous Fluid Flow"
+by = "F. M. White, McGraw-Hill"
+
+[schlichting]
+title = "Boundary-Layer Theory"
+by = "H. Schlichting and K. Gersten, Springer"
+
+[vandyke]
+title = "An Album of Fluid Motion"
+by = "M. Van Dyke, Parabolic Press"
+
+[neuralfoil]
+title = "NeuralFoil: source of the stored section predictions"
+by = "P. Sharpe, open-source software"
+url = "https://github.com/peterdsharpe/NeuralFoil"
+
+[aoa-book]
+title = "Theory of Wing Sections"
+by = "I. H. Abbott and A. E. von Doenhoff, Dover"

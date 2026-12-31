@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The price every real wing pays for making lift.">
+<meta name="theme-color" content="#08090C">
+<title>Induced drag | Project Kutta</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preload" href="../assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/learn/learn.css">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/learn/physics.js" defer></script>
+<script src="../assets/learn/draw.js" defer></script>
+<script src="../assets/learn/player.js" defer></script>
+<script src="../assets/learn/figures/wingtip.js" defer></script>
+<script src="../assets/learn/terms.js" defer></script>
+<script src="../assets/learn/store.js" defer></script>
+<script src="../assets/learn/lesson.js" defer></script>
+</head>
+<body class="pk">
+<!-- static:header -->
+<a class="skip" href="#main">Skip to content</a>
+<div class="hd" data-l="0" data-sc="0"><header class="fh">
+<a class="lg" href="../index.html" aria-label="Project Kutta home"><svg viewBox="0 0 34 14" width="34" height="14" aria-hidden="true"><path d="M1.5 8.2C2.4 3.4 8.6 1.4 15 2.2C21.6 3 27.6 5.8 32.5 9.4C24 10.6 5 12.6 1.5 8.2Z" fill="none" stroke="#ECEEF4" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Project Kutta</span></a>
+<nav class="nl" aria-label="Main"><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a></nav>
+<div class="ac"><a class="od" href="../download.html">Get the desktop app</a><span class="dv" aria-hidden="true"></span><a class="ib tx" href="https://github.com/Gautham004/project-kutta" aria-label="Project Kutta on GitHub"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.61-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1.01.07 1.54 1.03 1.54 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.52 9.52 0 0 1 5 0c1.9-1.29 2.74-1.02 2.74-1.02.55 1.38.2 2.4.1 2.65a3.85 3.85 0 0 1 1.03 2.68c0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.86v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg><span>GitHub</span></a><button type="button" class="ib mb" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6H17M3 10H17M3 14H17"/></svg></button></div>
+<nav class="pn mn" id="menu" aria-label="Menu" hidden><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a><a class="ni" href="../download.html">Get the desktop app</a></nav>
+</header></div>
+<!-- /static:header -->
+<main id="main" class="wrap lesson-page" data-lesson="induced-drag">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../learn.html">Learn</a><a href="../learn.html#forces">Aerodynamic forces</a></nav>
+<div class="lesson-grid">
+<article>
+<header class="lesson-head">
+<h1>Induced drag</h1>
+<p class="facts"><span>Intermediate</span><span>About 4 min</span><button type="button" class="x js-only" data-bookmark aria-pressed="false">Bookmark</button></p>
+<p class="question">A perfectly smooth wing in frictionless air would still have drag. Where does it come from?</p>
+<p>Gliders have wings like rulers and airliners grow upturned tips. Both are ways to lose less energy to the swirling air that a lifting wing leaves behind.</p>
+</header>
+<figure class="fig" id="animation" data-figure="wingtip" data-params="{}">
+<div class="stage"><img src="../assets/learn/posters/induced-drag.webp" alt="A lifting wing seen from behind and above, with swirling air trailing from both tips and an inset showing the lift force tilted backward." width="960" height="538"></div>
+</figure>
+<section>
+<h2>What to watch</h2>
+<p>Raise the angle of attack. The tip vortices tighten and strengthen, and in the inset the local wind tilts further, so the force on the wing leans back.</p>
+</section>
+<section>
+<h2>What is going on</h2>
+<p>A wing of limited length has ends. High pressure below and low pressure above meet at the tips, and air curls around them. The result is a pair of long <a href="wingtip-vortices.html">vortices</a> and a sheet of air pushed down behind the wing.</p>
+<p>That downward motion also reaches the wing itself. Each part of the wing flies through air that is sinking slightly, so its lift is tilted a little backward. The backward part is induced drag.</p>
+<p>You can also see it as energy. The wing leaves swirling air behind, and that energy has to come from somewhere. An endless wing would have no tips and no induced drag.</p>
+</section>
+<section>
+<h2>Try it</h2>
+<ul class="tasks">
+<li>Set the angle to zero lift. The vortices fade away.</li>
+<li>Double the angle and compare the size of the orange arrow in the inset. It grows faster than the lift.</li>
+</ul>
+</section>
+<section>
+<h2>Why engineers care</h2>
+<p>Induced drag is largest when flying slowly, because the wing works hard at a high lift coefficient. It falls with more <a href="aspect-ratio.html">span</a> and a smooth spread of lift. Winglets help when span is limited by structure or by the airport gate.</p>
+</section>
+<section>
+<h2>Easy to get wrong</h2>
+<dl class="myths">
+<div><dt>Induced drag is the friction of the tip vortices.</dt><dd>It is a pressure force on the wing, caused by the downwash that comes with lift. Friction is not needed.</dd></div>
+<div><dt>Winglets destroy the vortices.</dt><dd>They spread and weaken them. Any wing that makes lift leaves vortices behind.</dd></div>
+</dl>
+</section>
+<div class="level js-only" role="group" aria-label="Level of detail"><button type="button" class="g" data-level="intuitive" aria-pressed="true">Intuitive</button><button type="button" class="g" data-level="engineering" aria-pressed="false">Engineering</button><span class="s">Engineering opens the equations below in every lesson.</span></div>
+<details class="math" id="engineering">
+<summary>Equations, assumptions and units</summary>
+<div>
+<div class="equation"><div class="w"><math display="block"><mrow><msub><mi>C</mi><mrow><mi>D</mi><mi>i</mi></mrow></msub><mo>=</mo><mfrac><mrow><msubsup><mi>C</mi><mi>L</mi><mn>2</mn></msubsup></mrow><mrow><mi>π</mi><mi>e</mi><mtext>AR</mtext></mrow></mfrac></mrow></math></div><p>Twice the lift coefficient means four times the induced drag.</p></div>
+<div class="equation"><div class="w"><math display="block"><mrow><msub><mi>α</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>C</mi><mi>L</mi></msub></mrow><mrow><mi>π</mi><mtext>AR</mtext></mrow></mfrac></mrow></math></div><p>The angle by which the downwash tilts the local wind, for an ideal elliptical spread of lift.</p></div>
+<h3>Symbols</h3>
+<div class="w"><table class="t"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Unit</th></tr></thead><tbody>
+<tr><td><math><mrow><msub><mi>C</mi><mrow><mi>D</mi><mi>i</mi></mrow></msub></mrow></math></td><td>Induced drag coefficient</td><td>none</td></tr>
+<tr><td><math><mrow><msub><mi>C</mi><mi>L</mi></msub></mrow></math></td><td>Wing lift coefficient</td><td>none</td></tr>
+<tr><td><math><mrow><mi>e</mi></mrow></math></td><td>Span efficiency, at most 1 for a flat wing</td><td>none</td></tr>
+<tr><td><math><mrow><mtext>AR</mtext></mrow></math></td><td>Aspect ratio</td><td>none</td></tr>
+<tr><td><math><mrow><msub><mi>α</mi><mi>i</mi></msub></mrow></math></td><td>Induced angle</td><td>rad</td></tr>
+</tbody></table></div>
+<h3>Assumptions</h3>
+<ul class="tasks">
+<li>Lifting-line theory: a straight wing of moderate or high aspect ratio, at low speed.</li>
+<li>The vortex paths in the animation are simplified. The sheet behind a real wing takes some distance to roll up.</li>
+</ul>
+</div>
+</details>
+<section class="quiz">
+<h2>Check yourself</h2>
+<p>At which moment is induced drag likely to be the largest part of the total?</p>
+<ol>
+<li><button type="button" class="answer" data-right="true">During a slow climb after takeoff</button></li>
+<li><button type="button" class="answer" data-right="false">In fast cruise</button></li>
+<li><button type="button" class="answer" data-right="false">In a steep dive</button></li>
+</ol>
+<p class="why" role="status">Slow flight needs a high lift coefficient, and induced drag grows with its square.</p>
+</section>
+<section>
+<h2>Related lessons</h2>
+<ul class="related">
+<li><a href="wingtip-vortices.html">Wingtip vortices</a><span>Air slips around the ends of a wing and winds up into long spirals.</span></li>
+<li><a href="aspect-ratio.html">Aspect ratio</a><span>Long, narrow wings lose less to the tips.</span></li>
+<li><a href="downwash.html">Downwash</a><span>The sinking air behind a wing, and how it changes the wing that made it.</span></li>
+</ul>
+</section>
+<section>
+<h2>References</h2>
+<ul class="references">
+<li><a class="x" href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/induced-drag-coefficient/">Induced drag coefficient</a><span>NASA Glenn Research Center, Beginners Guide to Aeronautics</span></li>
+<li><a class="x" href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/downwash-effects-on-lift/">Downwash effects on lift</a><span>NASA Glenn Research Center, Beginners Guide to Aeronautics</span></li>
+<li><a class="x" href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/winglets/">Winglets</a><span>NASA Glenn Research Center, Beginners Guide to Aeronautics</span></li>
+<li>Fundamentals of Aerodynamics<span>J. D. Anderson, McGraw-Hill</span></li>
+</ul>
+</section>
+<nav class="step" aria-label="Lessons"><a class="q" href="pressure-drag.html" rel="prev">Previous: Pressure drag</a><a class="b" href="interference-drag.html" rel="next">Next: Interference drag</a></nav>
+</article>
+<aside><nav aria-label="Aerodynamic forces"><h2>Aerodynamic forces</h2><ul>
+<li><a href="lift.html" data-lesson="lift">Lift</a></li>
+<li><a href="drag.html" data-lesson="drag">Drag and its kinds</a></li>
+<li><a href="skin-friction.html" data-lesson="skin-friction">Skin friction</a></li>
+<li><a href="pressure-drag.html" data-lesson="pressure-drag">Pressure drag</a></li>
+<li><a href="induced-drag.html" data-lesson="induced-drag" aria-current="page">Induced drag</a></li>
+<li><a href="interference-drag.html" data-lesson="interference-drag">Interference drag</a></li>
+<li><a href="dynamic-pressure.html" data-lesson="dynamic-pressure">Dynamic pressure</a></li>
+<li><a href="lift-to-drag-ratio.html" data-lesson="lift-to-drag-ratio">Lift-to-drag ratio</a></li>
+<li><a href="downforce.html" data-lesson="downforce">Downforce</a></li>
+<li><a href="airfoils-for-endurance.html" data-lesson="airfoils-for-endurance">Airfoils for endurance</a></li>
+</ul></nav></aside>
+</div>
+</main>
+<!-- static:footer -->
+<footer class="wrap"><div class="s" style="border-top: 1px solid #272933; margin-top: 12px; padding: 18px 0 40px; display: flex; flex-wrap: wrap; gap: 8px 40px"><span style="flex: 1 1 420px">Lessons teach principles with simplified models and sketches. They are not CFD, and they are not design data. Verify before any design decision.</span><span>Geometry: NACA four-digit equations</span><span style="display: flex; flex-wrap: wrap; gap: 0 20px"><a class="x" href="https://github.com/Gautham004/project-kutta">Source</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/docs/ENGINEERING_METHODOLOGY.md">Methodology</a><a class="x" href="https://github.com/Gautham004/project-kutta/issues">Feedback</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/LICENSE">License</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/THIRD_PARTY_NOTICES.md">Third-party notices</a></span></div></footer>
+<!-- /static:footer -->
+</body>
+</html>

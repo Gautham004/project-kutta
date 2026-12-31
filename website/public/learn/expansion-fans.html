@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Turn supersonic flow away and it speeds up smoothly.">
+<meta name="theme-color" content="#08090C">
+<title>Prandtl–Meyer expansion fans | Project Kutta</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preload" href="../assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/learn/learn.css">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/learn/physics.js" defer></script>
+<script src="../assets/learn/draw.js" defer></script>
+<script src="../assets/learn/player.js" defer></script>
+<script src="../assets/learn/figures/fan.js" defer></script>
+<script src="../assets/learn/terms.js" defer></script>
+<script src="../assets/learn/store.js" defer></script>
+<script src="../assets/learn/lesson.js" defer></script>
+</head>
+<body class="pk">
+<!-- static:header -->
+<a class="skip" href="#main">Skip to content</a>
+<div class="hd" data-l="0" data-sc="0"><header class="fh">
+<a class="lg" href="../index.html" aria-label="Project Kutta home"><svg viewBox="0 0 34 14" width="34" height="14" aria-hidden="true"><path d="M1.5 8.2C2.4 3.4 8.6 1.4 15 2.2C21.6 3 27.6 5.8 32.5 9.4C24 10.6 5 12.6 1.5 8.2Z" fill="none" stroke="#ECEEF4" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Project Kutta</span></a>
+<nav class="nl" aria-label="Main"><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a></nav>
+<div class="ac"><a class="od" href="../download.html">Get the desktop app</a><span class="dv" aria-hidden="true"></span><a class="ib tx" href="https://github.com/Gautham004/project-kutta" aria-label="Project Kutta on GitHub"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.61-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1.01.07 1.54 1.03 1.54 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.52 9.52 0 0 1 5 0c1.9-1.29 2.74-1.02 2.74-1.02.55 1.38.2 2.4.1 2.65a3.85 3.85 0 0 1 1.03 2.68c0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.86v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg><span>GitHub</span></a><button type="button" class="ib mb" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6H17M3 10H17M3 14H17"/></svg></button></div>
+<nav class="pn mn" id="menu" aria-label="Menu" hidden><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a><a class="ni" href="../download.html">Get the desktop app</a></nav>
+</header></div>
+<!-- /static:header -->
+<main id="main" class="wrap lesson-page" data-lesson="expansion-fans">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../learn.html">Learn</a><a href="../learn.html#supersonic">Compressible and supersonic flow</a></nav>
+<div class="lesson-grid">
+<article>
+<header class="lesson-head">
+<h1>Prandtl–Meyer expansion fans</h1>
+<p class="facts"><span>Intermediate</span><span>About 3 min</span><button type="button" class="x js-only" data-bookmark aria-pressed="false">Bookmark</button></p>
+<p class="question">What happens when a supersonic flow reaches a corner that opens up instead of blocking it?</p>
+<p>Fast cars leaving a tollbooth spread out as the road opens ahead of them. Supersonic air at an outward corner does the same: it spreads, speeds up and thins out.</p>
+</header>
+<figure class="fig" id="animation" data-figure="fan" data-params="{}">
+<div class="stage"><img src="../assets/learn/posters/expansion-fans.webp" alt="Supersonic flow turning around an outward corner through a fan of green waves." width="960" height="518"></div>
+</figure>
+<section>
+<h2>What to watch</h2>
+<p>Follow a streak through the green lines. It bends a little at each one, and it moves faster when it comes out.</p>
+</section>
+<section>
+<h2>What is going on</h2>
+<p>At an inward corner the waves run into each other and merge into a shock. At an outward corner they spread apart. So the flow changes gradually, across a fan of many weak waves.</p>
+<p>Each wave turns the air slightly, speeds it up slightly and lowers its pressure slightly. Together they do what a shock does, but in reverse: Mach number rises, while pressure, density and temperature fall.</p>
+<p>Because the change is gentle, nothing is wasted. <a class="term" href="glossary.html#total-pressure">Total pressure</a> stays the same, which is never true of a shock.</p>
+</section>
+<section>
+<h2>Try it</h2>
+<ul class="tasks">
+<li>Make the turn larger and watch the fan open.</li>
+<li>Start at Mach 1.05 and compare with Mach 3 for the same turn.</li>
+</ul>
+</section>
+<section>
+<h2>Why engineers care</h2>
+<p>Fans form at the shoulder of a supersonic wing and at the lip of a rocket nozzle. A shock on the front and a fan over the back of a thin section are what create both supersonic lift and <a href="wave-drag.html">wave drag</a>.</p>
+</section>
+<section>
+<h2>Easy to get wrong</h2>
+<dl class="myths">
+<div><dt>Air always slows down when it has more room.</dt><dd>Subsonic air does. Supersonic air speeds up, because its density falls faster than its space grows.</dd></div>
+</dl>
+</section>
+<div class="level js-only" role="group" aria-label="Level of detail"><button type="button" class="g" data-level="intuitive" aria-pressed="true">Intuitive</button><button type="button" class="g" data-level="engineering" aria-pressed="false">Engineering</button><span class="s">Engineering opens the equations below in every lesson.</span></div>
+<details class="math" id="engineering">
+<summary>Equations, assumptions and units</summary>
+<div>
+<div class="equation"><div class="w"><math display="block"><mrow><mi>ν</mi><mrow><mo>(</mo><mi>M</mi><mo>)</mo></mrow><mo>=</mo><msqrt><mrow><mfrac><mrow><mi>γ</mi><mo>+</mo><mn>1</mn></mrow><mrow><mi>γ</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mrow></msqrt><mspace width="0.15em"/><mi>arctan</mi><mspace width="0.15em"/><msqrt><mrow><mfrac><mrow><mi>γ</mi><mo>−</mo><mn>1</mn></mrow><mrow><mi>γ</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mrow><mo>(</mo><msup><mi>M</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn><mo>)</mo></mrow></mrow></msqrt><mo>−</mo><mspace width="0.15em"/><mi>arctan</mi><mspace width="0.15em"/><msqrt><mrow><msup><mi>M</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow></msqrt></mrow></math></div><p>The Prandtl–Meyer function: the angle a sonic flow must turn to reach Mach M.</p></div>
+<div class="equation"><div class="w"><math display="block"><mrow><mi>ν</mi><mrow><mo>(</mo><msub><mi>M</mi><mn>2</mn></msub><mo>)</mo></mrow><mo>=</mo><mi>ν</mi><mrow><mo>(</mo><msub><mi>M</mi><mn>1</mn></msub><mo>)</mo></mrow><mo>+</mo><mi>θ</mi></mrow></math></div><p>Add the turn, then look up the new Mach number.</p></div>
+<div class="equation"><div class="w"><math display="block"><mrow><mfrac><mrow><msub><mi>p</mi><mn>2</mn></msub></mrow><mrow><msub><mi>p</mi><mn>1</mn></msub></mrow></mfrac><mo>=</mo><msup><mrow><mo>(</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mfrac><mrow><mi>γ</mi><mo>−</mo><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><msubsup><mi>M</mi><mn>1</mn><mn>2</mn></msubsup></mrow><mrow><mn>1</mn><mo>+</mo><mfrac><mrow><mi>γ</mi><mo>−</mo><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><msubsup><mi>M</mi><mn>2</mn><mn>2</mn></msubsup></mrow></mfrac><mo>)</mo></mrow><mrow><mfrac><mrow><mi>γ</mi></mrow><mrow><mi>γ</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mrow></msup></mrow></math></div><p>Pressure follows from the isentropic relations.</p></div>
+<h3>Symbols</h3>
+<div class="w"><table class="t"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Unit</th></tr></thead><tbody>
+<tr><td><math><mrow><mi>ν</mi></mrow></math></td><td>Prandtl–Meyer angle (not viscosity here)</td><td>rad</td></tr>
+<tr><td><math><mrow><mi>θ</mi></mrow></math></td><td>Turn away from the flow</td><td>rad</td></tr>
+<tr><td><math><mrow><msub><mi>M</mi><mn>1</mn></msub><mo>,</mo><msub><mi>M</mi><mn>2</mn></msub></mrow></math></td><td>Mach number before and after</td><td>none</td></tr>
+<tr><td><math><mrow><mi>p</mi></mrow></math></td><td>Static pressure</td><td>Pa</td></tr>
+<tr><td><math><mrow><mi>γ</mi></mrow></math></td><td>Ratio of specific heats, 1.4</td><td>none</td></tr>
+</tbody></table></div>
+<h3>Assumptions</h3>
+<ul class="tasks">
+<li>Two-dimensional, isentropic flow of a perfect gas around a sharp corner.</li>
+<li>The boundary layer is ignored.</li>
+</ul>
+</div>
+</details>
+<section class="quiz">
+<h2>Check yourself</h2>
+<p>Which quantity stays the same through an expansion fan?</p>
+<ol>
+<li><button type="button" class="answer" data-right="false">Static pressure</button></li>
+<li><button type="button" class="answer" data-right="true">Total pressure</button></li>
+<li><button type="button" class="answer" data-right="false">Temperature</button></li>
+</ol>
+<p class="why" role="status">The process is smooth and without losses, so total pressure is kept.</p>
+</section>
+<section>
+<h2>Related lessons</h2>
+<ul class="related">
+<li><a href="oblique-shocks.html">Oblique shocks</a><span>A slanted shock turns supersonic flow and slows it less.</span></li>
+<li><a href="wave-drag.html">Wave drag</a><span>The energy a body spends on making shock waves.</span></li>
+<li><a href="mach-waves.html">Mach waves and Mach cones</a><span>The edge of what a supersonic body can influence.</span></li>
+</ul>
+</section>
+<section>
+<h2>References</h2>
+<ul class="references">
+<li><a class="x" href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/prandtl-meyer-angle/">Prandtl–Meyer angle</a><span>NASA Glenn Research Center, Beginners Guide to Aeronautics</span></li>
+<li><a class="x" href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/centered-expansion-fan/">Centered expansion fan</a><span>NASA Glenn Research Center, Beginners Guide to Aeronautics</span></li>
+<li><a class="x" href="https://ntrs.nasa.gov/citations/19930091059">Equations, tables, and charts for compressible flow</a><span>Ames Research Staff, NACA Report 1135, 1953</span></li>
+</ul>
+</section>
+<nav class="step" aria-label="Lessons"><a class="q" href="bow-shocks.html" rel="prev">Previous: Detached bow shocks</a><a class="b" href="sonic-booms.html" rel="next">Next: Sonic booms</a></nav>
+</article>
+<aside><nav aria-label="Compressible and supersonic flow"><h2>Compressible and supersonic flow</h2><ul>
+<li><a href="speed-of-sound.html" data-lesson="speed-of-sound">Speed of sound</a></li>
+<li><a href="mach-number.html" data-lesson="mach-number">Mach number</a></li>
+<li><a href="compressibility.html" data-lesson="compressibility">Compressibility</a></li>
+<li><a href="flow-regimes.html" data-lesson="flow-regimes">Subsonic to hypersonic</a></li>
+<li><a href="critical-mach.html" data-lesson="critical-mach">Critical Mach number</a></li>
+<li><a href="drag-divergence.html" data-lesson="drag-divergence">Drag divergence</a></li>
+<li><a href="mach-waves.html" data-lesson="mach-waves">Mach waves and Mach cones</a></li>
+<li><a href="normal-shocks.html" data-lesson="normal-shocks">Normal shocks</a></li>
+<li><a href="oblique-shocks.html" data-lesson="oblique-shocks">Oblique shocks</a></li>
+<li><a href="bow-shocks.html" data-lesson="bow-shocks">Detached bow shocks</a></li>
+<li><a href="expansion-fans.html" data-lesson="expansion-fans" aria-current="page">Prandtl–Meyer expansion fans</a></li>
+<li><a href="sonic-booms.html" data-lesson="sonic-booms">Sonic booms</a></li>
+<li><a href="wave-drag.html" data-lesson="wave-drag">Wave drag</a></li>
+<li><a href="swept-wings.html" data-lesson="swept-wings">Swept wings</a></li>
+<li><a href="area-rule.html" data-lesson="area-rule">The area rule</a></li>
+<li><a href="shock-boundary-layer.html" data-lesson="shock-boundary-layer">Shock–boundary-layer interaction</a></li>
+<li><a href="aerodynamic-heating.html" data-lesson="aerodynamic-heating">Aerodynamic heating</a></li>
+</ul></nav></aside>
+</div>
+</main>
+<!-- static:footer -->
+<footer class="wrap"><div class="s" style="border-top: 1px solid #272933; margin-top: 12px; padding: 18px 0 40px; display: flex; flex-wrap: wrap; gap: 8px 40px"><span style="flex: 1 1 420px">Lessons teach principles with simplified models and sketches. They are not CFD, and they are not design data. Verify before any design decision.</span><span>Geometry: NACA four-digit equations</span><span style="display: flex; flex-wrap: wrap; gap: 0 20px"><a class="x" href="https://github.com/Gautham004/project-kutta">Source</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/docs/ENGINEERING_METHODOLOGY.md">Methodology</a><a class="x" href="https://github.com/Gautham004/project-kutta/issues">Feedback</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/LICENSE">License</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/THIRD_PARTY_NOTICES.md">Third-party notices</a></span></div></footer>
+<!-- /static:footer -->
+</body>
+</html>

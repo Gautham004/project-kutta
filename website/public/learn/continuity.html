@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Air speeds up through a narrow passage because none of it can vanish.">
+<meta name="theme-color" content="#08090C">
+<title>Continuity: what goes in must come out | Project Kutta</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preload" href="../assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/learn/learn.css">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/learn/physics.js" defer></script>
+<script src="../assets/learn/draw.js" defer></script>
+<script src="../assets/learn/player.js" defer></script>
+<script src="../assets/learn/figures/duct.js" defer></script>
+<script src="../assets/learn/terms.js" defer></script>
+<script src="../assets/learn/store.js" defer></script>
+<script src="../assets/learn/lesson.js" defer></script>
+</head>
+<body class="pk">
+<!-- static:header -->
+<a class="skip" href="#main">Skip to content</a>
+<div class="hd" data-l="0" data-sc="0"><header class="fh">
+<a class="lg" href="../index.html" aria-label="Project Kutta home"><svg viewBox="0 0 34 14" width="34" height="14" aria-hidden="true"><path d="M1.5 8.2C2.4 3.4 8.6 1.4 15 2.2C21.6 3 27.6 5.8 32.5 9.4C24 10.6 5 12.6 1.5 8.2Z" fill="none" stroke="#ECEEF4" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Project Kutta</span></a>
+<nav class="nl" aria-label="Main"><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a></nav>
+<div class="ac"><a class="od" href="../download.html">Get the desktop app</a><span class="dv" aria-hidden="true"></span><a class="ib tx" href="https://github.com/Gautham004/project-kutta" aria-label="Project Kutta on GitHub"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.61-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1.01.07 1.54 1.03 1.54 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.52 9.52 0 0 1 5 0c1.9-1.29 2.74-1.02 2.74-1.02.55 1.38.2 2.4.1 2.65a3.85 3.85 0 0 1 1.03 2.68c0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.86v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg><span>GitHub</span></a><button type="button" class="ib mb" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6H17M3 10H17M3 14H17"/></svg></button></div>
+<nav class="pn mn" id="menu" aria-label="Menu" hidden><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a><a class="ni" href="../download.html">Get the desktop app</a></nav>
+</header></div>
+<!-- /static:header -->
+<main id="main" class="wrap lesson-page" data-lesson="continuity">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../learn.html">Learn</a><a href="../learn.html#flow">Flow fundamentals</a></nav>
+<div class="lesson-grid">
+<article>
+<header class="lesson-head">
+<h1>Continuity: what goes in must come out</h1>
+<p class="facts"><span>Beginner</span><span>About 3 min</span><button type="button" class="x js-only" data-bookmark aria-pressed="false">Bookmark</button></p>
+<p class="question">Why is it so windy in the gap between two tall buildings?</p>
+<p>Put your thumb over the end of a garden hose. The tap has not changed, but the water leaves much faster through the smaller opening.</p>
+</header>
+<figure class="fig" id="animation" data-figure="duct" data-params="{}">
+<div class="stage"><img src="../assets/learn/posters/continuity.webp" alt="Air moving through a duct that narrows in the middle, with longer speed arrows at the narrow part." width="960" height="500"></div>
+</figure>
+<section>
+<h2>What to watch</h2>
+<p>The dots are evenly spread, so the same number must pass each point every second. In the throat there is less room, so they hurry.</p>
+</section>
+<section>
+<h2>What is going on</h2>
+<p>Air is neither created nor destroyed on its way through a duct. If one kilogram enters each second, one kilogram leaves each second, and one kilogram passes every station in between.</p>
+<p>If the density stays the same, the only way to push the same air through half the area is to double its speed. That simple bookkeeping is called <em>continuity</em>.</p>
+<p>It works without walls too. Air between two <a href="streamlines.html">streamlines</a> cannot cross them, so where streamlines crowd together the flow is faster. That is a quick way to read any flow picture.</p>
+</section>
+<section>
+<h2>Try it</h2>
+<ul class="tasks">
+<li>Set the throat to half of the inlet and check that the speed doubles.</li>
+<li>Take it to 30% and work out the speed before you look.</li>
+</ul>
+</section>
+<section>
+<h2>Why engineers care</h2>
+<p>Continuity sizes engine intakes, wind-tunnel sections and pipes. A wind tunnel uses a wide, slow room with a smooth contraction to feed a small, fast test section.</p>
+</section>
+<section>
+<h2>Easy to get wrong</h2>
+<dl class="myths">
+<div><dt>Narrowing a passage always speeds up air in proportion.</dt><dd>Only while density stays constant. In <a href="mach-number.html">supersonic flow</a> a narrowing passage slows the air, because its density changes faster than the area.</dd></div>
+</dl>
+</section>
+<div class="level js-only" role="group" aria-label="Level of detail"><button type="button" class="g" data-level="intuitive" aria-pressed="true">Intuitive</button><button type="button" class="g" data-level="engineering" aria-pressed="false">Engineering</button><span class="s">Engineering opens the equations below in every lesson.</span></div>
+<details class="math" id="engineering">
+<summary>Equations, assumptions and units</summary>
+<div>
+<div class="equation"><div class="w"><math display="block"><mrow><mover accent="true"><mrow><mi>m</mi></mrow><mo stretchy="true">˙</mo></mover><mo>=</mo><mi>ρ</mi><mi>A</mi><mi>V</mi></mrow></math></div><p>Mass flow is density times area times speed, and it is the same at every station in steady flow.</p></div>
+<div class="equation"><div class="w"><math display="block"><mrow><msub><mi>A</mi><mn>1</mn></msub><msub><mi>V</mi><mn>1</mn></msub><mo>=</mo><msub><mi>A</mi><mn>2</mn></msub><msub><mi>V</mi><mn>2</mn></msub></mrow></math></div><p>With constant density only area and speed remain.</p></div>
+<h3>Symbols</h3>
+<div class="w"><table class="t"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Unit</th></tr></thead><tbody>
+<tr><td><math><mrow><mi>ρ</mi></mrow></math></td><td>Density</td><td>kg/m³</td></tr>
+<tr><td><math><mrow><mi>A</mi></mrow></math></td><td>Cross-section area</td><td>m²</td></tr>
+<tr><td><math><mrow><mi>V</mi></mrow></math></td><td>Average speed</td><td>m/s</td></tr>
+</tbody></table></div>
+<h3>Assumptions</h3>
+<ul class="tasks">
+<li>The flow is steady.</li>
+<li>The second form needs constant density, which is fair for air below about Mach 0.3.</li>
+<li>Speed is averaged over the cross-section.</li>
+</ul>
+</div>
+</details>
+<section class="quiz">
+<h2>Check yourself</h2>
+<p>A duct shrinks to one quarter of its area. Air enters at 10 m/s, at low speed. How fast is it in the narrow part?</p>
+<ol>
+<li><button type="button" class="answer" data-right="false">20 m/s</button></li>
+<li><button type="button" class="answer" data-right="true">40 m/s</button></li>
+<li><button type="button" class="answer" data-right="false">2.5 m/s</button></li>
+</ol>
+<p class="why" role="status">One quarter of the area needs four times the speed: 10 × 4 = 40 m/s.</p>
+</section>
+<section>
+<h2>Related lessons</h2>
+<ul class="related">
+<li><a href="bernoulli.html">Bernoulli and its limits</a><span>Speed up air smoothly and its pressure falls, but only under certain conditions.</span></li>
+<li><a href="streamlines.html">Streamlines, pathlines and streaklines</a><span>Three ways to draw a flow, and why they differ when the wind is unsteady.</span></li>
+<li><a href="mach-number.html">Mach number</a><span>Speed compared with sound, the number that decides how air behaves.</span></li>
+</ul>
+</section>
+<section>
+<h2>References</h2>
+<ul class="references">
+<li><a class="x" href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/conservation-of-mass/">Conservation of mass</a><span>NASA Glenn Research Center, Beginners Guide to Aeronautics</span></li>
+<li><a class="x" href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/mass-flow-rate/">Mass flow rate</a><span>NASA Glenn Research Center, Beginners Guide to Aeronautics</span></li>
+<li><a class="x" href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/venturi-theory/">Venturi theory</a><span>NASA Glenn Research Center, Beginners Guide to Aeronautics</span></li>
+</ul>
+</section>
+<nav class="step" aria-label="Lessons"><a class="q" href="streamlines.html" rel="prev">Previous: Streamlines, pathlines and streaklines</a><a class="b" href="bernoulli.html" rel="next">Next: Bernoulli and its limits</a></nav>
+</article>
+<aside><nav aria-label="Flow fundamentals"><h2>Flow fundamentals</h2><ul>
+<li><a href="fluid-properties.html" data-lesson="fluid-properties">What makes a fluid</a></li>
+<li><a href="pressure-and-density.html" data-lesson="pressure-and-density">Pressure and density</a></li>
+<li><a href="viscosity.html" data-lesson="viscosity">Viscosity</a></li>
+<li><a href="laminar-and-turbulent-flow.html" data-lesson="laminar-and-turbulent-flow">Laminar and turbulent flow</a></li>
+<li><a href="transition.html" data-lesson="transition">Transition</a></li>
+<li><a href="reynolds-number.html" data-lesson="reynolds-number">Reynolds number</a></li>
+<li><a href="streamlines.html" data-lesson="streamlines">Streamlines, pathlines and streaklines</a></li>
+<li><a href="continuity.html" data-lesson="continuity" aria-current="page">Continuity: what goes in must come out</a></li>
+<li><a href="bernoulli.html" data-lesson="bernoulli">Bernoulli and its limits</a></li>
+</ul></nav></aside>
+</div>
+</main>
+<!-- static:footer -->
+<footer class="wrap"><div class="s" style="border-top: 1px solid #272933; margin-top: 12px; padding: 18px 0 40px; display: flex; flex-wrap: wrap; gap: 8px 40px"><span style="flex: 1 1 420px">Lessons teach principles with simplified models and sketches. They are not CFD, and they are not design data. Verify before any design decision.</span><span>Geometry: NACA four-digit equations</span><span style="display: flex; flex-wrap: wrap; gap: 0 20px"><a class="x" href="https://github.com/Gautham004/project-kutta">Source</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/docs/ENGINEERING_METHODOLOGY.md">Methodology</a><a class="x" href="https://github.com/Gautham004/project-kutta/issues">Feedback</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/LICENSE">License</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/THIRD_PARTY_NOTICES.md">Third-party notices</a></span></div></footer>
+<!-- /static:footer -->
+</body>
+</html>

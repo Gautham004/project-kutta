@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How a smooth layer becomes turbulent, step by step.">
+<meta name="theme-color" content="#08090C">
+<title>Transition | Project Kutta</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preload" href="../assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/learn/learn.css">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/learn/physics.js" defer></script>
+<script src="../assets/learn/draw.js" defer></script>
+<script src="../assets/learn/player.js" defer></script>
+<script src="../assets/learn/figures/onset.js" defer></script>
+<script src="../assets/data/sections.js" defer></script>
+<script src="../assets/data/learn.js" defer></script>
+<script src="../assets/view.js" defer></script>
+<script src="../assets/chart.js" defer></script>
+<script src="../assets/core.js" defer></script>
+<script src="../assets/teaching.js" defer></script>
+<script src="../assets/learn/explore.js" defer></script>
+<script src="../assets/learn/terms.js" defer></script>
+<script src="../assets/learn/store.js" defer></script>
+<script src="../assets/learn/lesson.js" defer></script>
+</head>
+<body class="pk">
+<!-- static:header -->
+<a class="skip" href="#main">Skip to content</a>
+<div class="hd" data-l="0" data-sc="0"><header class="fh">
+<a class="lg" href="../index.html" aria-label="Project Kutta home"><svg viewBox="0 0 34 14" width="34" height="14" aria-hidden="true"><path d="M1.5 8.2C2.4 3.4 8.6 1.4 15 2.2C21.6 3 27.6 5.8 32.5 9.4C24 10.6 5 12.6 1.5 8.2Z" fill="none" stroke="#ECEEF4" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Project Kutta</span></a>
+<nav class="nl" aria-label="Main"><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a></nav>
+<div class="ac"><a class="od" href="../download.html">Get the desktop app</a><span class="dv" aria-hidden="true"></span><a class="ib tx" href="https://github.com/Gautham004/project-kutta" aria-label="Project Kutta on GitHub"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.61-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1.01.07 1.54 1.03 1.54 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.52 9.52 0 0 1 5 0c1.9-1.29 2.74-1.02 2.74-1.02.55 1.38.2 2.4.1 2.65a3.85 3.85 0 0 1 1.03 2.68c0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.86v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg><span>GitHub</span></a><button type="button" class="ib mb" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6H17M3 10H17M3 14H17"/></svg></button></div>
+<nav class="pn mn" id="menu" aria-label="Menu" hidden><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a><a class="ni" href="../download.html">Get the desktop app</a></nav>
+</header></div>
+<!-- /static:header -->
+<main id="main" class="wrap lesson-page" data-lesson="transition">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../learn.html">Learn</a><a href="../learn.html#flow">Flow fundamentals</a></nav>
+<div class="lesson-grid">
+<article>
+<header class="lesson-head">
+<h1>Transition</h1>
+<p class="facts"><span>Intermediate</span><span>About 4 min</span><button type="button" class="x js-only" data-bookmark aria-pressed="false">Bookmark</button></p>
+<p class="question">If a wing starts with smooth flow at the nose, what makes it turn turbulent further back?</p>
+<p>Sailplane pilots wipe insects off the front of their wings before a contest. Each dead fly leaves a wedge of turbulent air behind it, and enough of them can noticeably shorten a glide.</p>
+</header>
+<figure class="fig" id="animation" data-figure="onset" data-params="{}">
+<div class="stage"><img src="../assets/learn/posters/transition.webp" alt="Flow over a plate seen from above, passing through smooth lines, growing waves, spreading spots and finally full turbulence." width="960" height="480"></div>
+</figure>
+<section>
+<h2>What to watch</h2>
+<p>Read it from left to right: smooth lines, small waves, isolated spots that spread as they travel, and then turbulence everywhere.</p>
+</section>
+<section>
+<h2>What is going on</h2>
+<p>Transition is a process with several stages. In calm air it begins with faint waves inside the <a class="term" href="glossary.html#boundary-layer">boundary layer</a>. Most are too weak to matter, but some feed on the flow and grow as they move downstream.</p>
+<p>Once the waves are large enough they break down, first in a few places. Each breakdown makes a turbulent spot that travels with the flow and spreads sideways. When the spots merge, the layer is fully turbulent.</p>
+<p>A rough surface, noise, vibration or gusty air gives the process a head start. A strong bump can skip the early stages altogether, which is called <em>bypass</em> transition.</p>
+</section>
+<section>
+<h2>Try it</h2>
+<ul class="tasks">
+<li>Raise the airspeed and watch every stage move toward the front.</li>
+<li>Keep the speed low and roughen the surface instead.</li>
+</ul>
+</section>
+<section>
+<h2>Why engineers care</h2>
+<p>Section solvers need to know where transition happens, because it changes drag a great deal. They often use a number called <a class="term" href="glossary.html#ncrit">Ncrit</a> for how quiet the air is: about 9 for an average wind tunnel, 12 and above for a sailplane in calm air, and 4 to 8 for turbulent air. Compare a section with free and fixed transition before you trust its laminar drag. Fixing transition stands in for a disturbed surface, but it does not model a particular roughness.</p>
+<p><a class="q demo" href="../demos.html#uav/sensitivity">Compare transition cases</a></p>
+</section>
+<section class="js-only">
+<h2>Explore the data</h2>
+<p>Four transition assumptions for the same section at a Reynolds number of 500,000. The gap between the curves is what a clean surface is worth on paper.</p>
+<div class="visual" data-model="tr"></div>
+</section>
+<section>
+<h2>Easy to get wrong</h2>
+<dl class="myths">
+<div><dt>The flow becomes turbulent at a Reynolds number of exactly 500,000.</dt><dd>That is a common classroom value for a flat plate. In real flows transition has been seen well below and well above it, depending on the surface and the air.</dd></div>
+</dl>
+</section>
+<div class="level js-only" role="group" aria-label="Level of detail"><button type="button" class="g" data-level="intuitive" aria-pressed="true">Intuitive</button><button type="button" class="g" data-level="engineering" aria-pressed="false">Engineering</button><span class="s">Engineering opens the equations below in every lesson.</span></div>
+<details class="math" id="engineering">
+<summary>Equations, assumptions and units</summary>
+<div>
+<div class="equation"><div class="w"><math display="block"><mrow><msub><mtext>Re</mtext><mi>x</mi></msub><mo>=</mo><mfrac><mrow><mi>V</mi><mi>x</mi></mrow><mrow><mi>ν</mi></mrow></mfrac></mrow></math></div><p>The local Reynolds number grows with distance from the front, which is why transition appears partway along a surface.</p></div>
+<div class="equation"><div class="w"><math display="block"><mrow><mi>N</mi><mo>=</mo><mspace width="0.15em"/><mi>ln</mi><mspace width="0.15em"/><mrow><mo>(</mo><mfrac><mrow><mi>A</mi></mrow><mrow><msub><mi>A</mi><mn>0</mn></msub></mrow></mfrac><mo>)</mo></mrow></mrow></math></div><p>The e^N method follows how much a wave has grown. Transition is assumed when N reaches a chosen Ncrit.</p></div>
+<h3>Symbols</h3>
+<div class="w"><table class="t"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Unit</th></tr></thead><tbody>
+<tr><td><math><mrow><msub><mtext>Re</mtext><mi>x</mi></msub></mrow></math></td><td>Reynolds number based on distance</td><td>none</td></tr>
+<tr><td><math><mrow><mi>x</mi></mrow></math></td><td>Distance from the leading edge</td><td>m</td></tr>
+<tr><td><math><mrow><mi>A</mi></mrow></math></td><td>Amplitude of a wave</td><td>m/s</td></tr>
+<tr><td><math><mrow><msub><mi>A</mi><mn>0</mn></msub></mrow></math></td><td>Amplitude where the wave first grows</td><td>m/s</td></tr>
+<tr><td><math><mrow><mi>N</mi></mrow></math></td><td>Logarithmic growth</td><td>none</td></tr>
+</tbody></table></div>
+<h3>Assumptions</h3>
+<ul class="tasks">
+<li>The e^N method covers natural transition in fairly quiet air. It does not cover bypass transition.</li>
+<li>Ncrit is a calibrated number and not a law of nature.</li>
+</ul>
+</div>
+</details>
+<section class="quiz">
+<h2>Check yourself</h2>
+<p>Why do insects on a leading edge matter?</p>
+<ol>
+<li><button type="button" class="answer" data-right="false">Their weight reduces lift</button></li>
+<li><button type="button" class="answer" data-right="true">They disturb the layer and start turbulence early</button></li>
+<li><button type="button" class="answer" data-right="false">They block the pressure sensors</button></li>
+</ol>
+<p class="why" role="status">A small bump at the front disturbs the thin laminar layer, and everything behind it becomes turbulent sooner, with more friction.</p>
+</section>
+<section>
+<h2>Related lessons</h2>
+<ul class="related">
+<li><a href="laminar-turbulent-layers.html">Laminar and turbulent boundary layers</a><span>One rubs less, the other holds on better.</span></li>
+<li><a href="surface-roughness.html">Surface roughness</a><span>When bumps matter, and when the air never notices them.</span></li>
+<li><a href="skin-friction.html">Skin friction</a><span>Air rubs along every surface it touches, and turbulent air rubs harder.</span></li>
+</ul>
+</section>
+<section>
+<h2>References</h2>
+<ul class="references">
+<li>Boundary-Layer Theory<span>H. Schlichting and K. Gersten, Springer</span></li>
+<li>Viscous Fluid Flow<span>F. M. White, McGraw-Hill</span></li>
+<li><a class="x" href="https://web.mit.edu/hml/ncfmf.html">National Committee for Fluid Mechanics Films</a><span>MIT, films and notes</span></li>
+<li><a class="x" href="https://github.com/peterdsharpe/NeuralFoil">NeuralFoil: source of the stored section predictions</a><span>P. Sharpe, open-source software</span></li>
+</ul>
+</section>
+<nav class="step" aria-label="Lessons"><a class="q" href="laminar-and-turbulent-flow.html" rel="prev">Previous: Laminar and turbulent flow</a><a class="b" href="reynolds-number.html" rel="next">Next: Reynolds number</a></nav>
+</article>
+<aside><nav aria-label="Flow fundamentals"><h2>Flow fundamentals</h2><ul>
+<li><a href="fluid-properties.html" data-lesson="fluid-properties">What makes a fluid</a></li>
+<li><a href="pressure-and-density.html" data-lesson="pressure-and-density">Pressure and density</a></li>
+<li><a href="viscosity.html" data-lesson="viscosity">Viscosity</a></li>
+<li><a href="laminar-and-turbulent-flow.html" data-lesson="laminar-and-turbulent-flow">Laminar and turbulent flow</a></li>
+<li><a href="transition.html" data-lesson="transition" aria-current="page">Transition</a></li>
+<li><a href="reynolds-number.html" data-lesson="reynolds-number">Reynolds number</a></li>
+<li><a href="streamlines.html" data-lesson="streamlines">Streamlines, pathlines and streaklines</a></li>
+<li><a href="continuity.html" data-lesson="continuity">Continuity: what goes in must come out</a></li>
+<li><a href="bernoulli.html" data-lesson="bernoulli">Bernoulli and its limits</a></li>
+</ul></nav></aside>
+</div>
+</main>
+<!-- static:footer -->
+<footer class="wrap"><div class="s" style="border-top: 1px solid #272933; margin-top: 12px; padding: 18px 0 40px; display: flex; flex-wrap: wrap; gap: 8px 40px"><span style="flex: 1 1 420px">Lessons teach principles with simplified models and sketches. They are not CFD, and they are not design data. Verify before any design decision.</span><span>Geometry: NACA four-digit equations</span><span style="display: flex; flex-wrap: wrap; gap: 0 20px"><a class="x" href="https://github.com/Gautham004/project-kutta">Source</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/docs/ENGINEERING_METHODOLOGY.md">Methodology</a><a class="x" href="https://github.com/Gautham004/project-kutta/issues">Feedback</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/LICENSE">License</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/THIRD_PARTY_NOTICES.md">Third-party notices</a></span></div></footer>
+<!-- /static:footer -->
+<template id="visual-template">
+<template data-if="reyn">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 12px 32px"><label style="display: flex; flex-direction: column; gap: 6px"><span>Airspeed: <span class="m">{{ vL }}</span></span><input type="range" min="5" max="80" step="1" value="{{ v }}" data-on-input="setV"></label><label style="display: flex; flex-direction: column; gap: 6px"><span>Chord: <span class="m">{{ chL }}</span></span><input type="range" min="0.1" max="2" step="0.05" value="{{ ch }}" data-on-input="setCh"></label><label style="display: flex; flex-direction: column; gap: 6px"><span>Altitude: <span class="m">{{ hL }}</span></span><input type="range" min="0" max="6000" step="100" value="{{ h }}" data-on-input="setH"></label></div>
+<dl style="display: flex; flex-wrap: wrap; gap: 14px 56px"><div><dt class="s">Reynolds number, ρVc/μ</dt><dd class="m" style="font-size: 24px">{{ re }}</dd></div><div><dt class="s">Mach number, V/a</dt><dd class="m" style="font-size: 24px">{{ ma }}</dd></div></dl>
+</template>
+<template data-if="pohl"><div style="max-width: 420px"><label style="display: flex; flex-direction: column; gap: 6px"><span>Pressure gradient parameter Λ: <span class="m">{{ lL }}</span></span><input type="range" min="-20" max="12" step="1" value="{{ l }}" data-on-input="setL"></label></div><p style="font-weight: 500">{{ pState }}</p></template>
+<template data-if="machm"><div style="max-width: 420px"><label style="display: flex; flex-direction: column; gap: 6px"><span>Mach number: <span class="m">{{ mL }}</span></span><input type="range" min="0" max="0.75" step="0.01" value="{{ mv }}" data-on-input="setM"></label></div></template>
+<template data-if="pick"><label style="display: flex; flex-direction: column; gap: 6px; max-width: 300px"><span class="s">Section shown</span><select class="f" value="{{ lf }}" data-on-input="setF"><template data-for="o in foils"><option value="{{ o.id }}">{{ o.name }}</option></template></select></label></template>
+<template data-if="hasChart"><div class="p" style="max-width: 760px"><div data-chart="chart"></div></div><p class="s" style="max-width: 74ch">{{ src }}</p></template>
+</template>
+</body>
+</html>

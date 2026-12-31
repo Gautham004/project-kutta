@@ -751,7 +751,7 @@
       on: !!term,
       term,
       lesson: !!topic,
-      link: topic && "learn.html#" + topic.id,
+      link: topic && "learn/" + topic.page + ".html",
       close: closeTerm,
     });
   }

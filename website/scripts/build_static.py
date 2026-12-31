@@ -5,7 +5,7 @@
 
 Pages stay plain HTML files that need no build step to host. Blocks between
 <!-- static:name --> and <!-- /static:name --> are owned by this script: the header,
-the footer, the lesson text, and the figures and tables taken from the frozen studies.
+the footer, and the figures and tables taken from the frozen studies.
 They keep the content readable without JavaScript. Standard library only.
 """
 
@@ -58,7 +58,6 @@ def load(name: str):
 SECTIONS = {s["id"]: s for s in load("sections.js")["sections"]}
 STUDIES = {s["id"]: s for s in load("studies.js")}
 LEARN = load("learn.js")
-TOPICS = load("topics.js")
 PLANS = json.loads((Path(__file__).parent / "plan_views.json").read_text())
 
 
@@ -80,11 +79,22 @@ def outline(section, width: float, left: float, middle: float) -> str:
     return f"M{text}Z"
 
 
+def root_of(page: str) -> str:
+    """Relative path from a page to the site root."""
+    return "../" * page.count("/")
+
+
 def header(page: str) -> str:
+    root = root_of(page)
+    section = "learn.html" if page.startswith("learn/") else page
+
     def links() -> str:
         items = []
         for target, label in NAVIGATION:
-            current = ' aria-current="page"' if target == page else ""
+            current = ' aria-current="page"' if target == section else ""
+            if section != page and current:
+                current = ' aria-current="true"'
+            target = target if ":" in target else root + target
             items.append(f'<a class="ni" href="{target}"{current}>{label}</a>')
         return "".join(items)
 
@@ -92,17 +102,20 @@ def header(page: str) -> str:
     download = ' aria-current="page"' if page == "download.html" else ""
     return f"""<a class="skip" href="#main">Skip to content</a>
 <div class="hd" data-l="{landing}" data-sc="0"><header class="fh">
-<a class="lg" href="index.html" aria-label="Project Kutta home">{MARK}<span>Project Kutta</span></a>
+<a class="lg" href="{root}index.html" aria-label="Project Kutta home">{MARK}<span>Project Kutta</span></a>
 <nav class="nl" aria-label="Main">{links()}</nav>
-<div class="ac"><a class="od" href="download.html"{download}>Get the desktop app</a><span class="dv" aria-hidden="true"></span><a class="ib tx" href="{REPOSITORY}" aria-label="Project Kutta on GitHub">{GITHUB}<span>GitHub</span></a><button type="button" class="ib mb" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6H17M3 10H17M3 14H17"/></svg></button></div>
-<nav class="pn mn" id="menu" aria-label="Menu" hidden>{links()}<a class="ni" href="download.html"{download}>Get the desktop app</a></nav>
+<div class="ac"><a class="od" href="{root}download.html"{download}>Get the desktop app</a><span class="dv" aria-hidden="true"></span><a class="ib tx" href="{REPOSITORY}" aria-label="Project Kutta on GitHub">{GITHUB}<span>GitHub</span></a><button type="button" class="ib mb" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6H17M3 10H17M3 14H17"/></svg></button></div>
+<nav class="pn mn" id="menu" aria-label="Menu" hidden>{links()}<a class="ni" href="{root}download.html"{download}>Get the desktop app</a></nav>
 </header></div>"""
 
 
 def footer(page: str) -> str:
     solver = load("sections.js")["meta"]["solver"]
     width = "wrap wide" if page == "demos.html" else "wrap"
-    return f"""<footer class="{width}"><div class="s" style="border-top: 1px solid #272933; margin-top: 12px; padding: 18px 0 40px; display: flex; flex-wrap: wrap; gap: 8px 40px"><span style="flex: 1 1 420px">Demonstration data. Coefficients are precomputed {solver["name"]} {solver["version"]} predictions, not wind-tunnel measurements. Verify before any design decision.</span><span>Geometry: NACA four-digit equations</span><span style="display: flex; flex-wrap: wrap; gap: 0 20px"><a class="x" href="{REPOSITORY}">Source</a><a class="x" href="{DOCUMENTS}/ENGINEERING_METHODOLOGY.md">Methodology</a><a class="x" href="{REPOSITORY}/issues">Feedback</a><a class="x" href="{REPOSITORY}/blob/main/LICENSE">License</a><a class="x" href="{REPOSITORY}/blob/main/THIRD_PARTY_NOTICES.md">Third-party notices</a></span></div></footer>"""
+    note = f"Demonstration data. Coefficients are precomputed {solver['name']} {solver['version']} predictions, not wind-tunnel measurements. Verify before any design decision."
+    if page.startswith("learn"):
+        note = "Lessons teach principles with simplified models and sketches. They are not CFD, and they are not design data. Verify before any design decision."
+    return f"""<footer class="{width}"><div class="s" style="border-top: 1px solid #272933; margin-top: 12px; padding: 18px 0 40px; display: flex; flex-wrap: wrap; gap: 8px 40px"><span style="flex: 1 1 420px">{note}</span><span>Geometry: NACA four-digit equations</span><span style="display: flex; flex-wrap: wrap; gap: 0 20px"><a class="x" href="{REPOSITORY}">Source</a><a class="x" href="{DOCUMENTS}/ENGINEERING_METHODOLOGY.md">Methodology</a><a class="x" href="{REPOSITORY}/issues">Feedback</a><a class="x" href="{REPOSITORY}/blob/main/LICENSE">License</a><a class="x" href="{REPOSITORY}/blob/main/THIRD_PARTY_NOTICES.md">Third-party notices</a></span></div></footer>"""
 
 
 def plan(name: str, fill: str = "#1D2029", stroke: str = "#ECEEF4", detail=True) -> str:
@@ -303,47 +316,6 @@ def aircraft(page: str) -> str:
     return "\n".join(cards)
 
 
-def topics(page: str) -> str:
-    columns = []
-    for index, group in enumerate(TOPICS["groups"]):
-        rows = "".join(
-            f'<li><a href="#{t["id"]}">{t["name"]}</a></li>'
-            for t in TOPICS["topics"]
-            if t["group"] == index
-        )
-        columns.append(
-            '<div><h2 style="font-size: 16px; font-weight: 600; padding-bottom: 4px">'
-            f"{group}</h2><ul>{rows}</ul></div>"
-        )
-    return "\n".join(columns)
-
-
-def lessons(page: str) -> str:
-    articles, rows = [], TOPICS["topics"]
-    for i, topic in enumerate(rows):
-        following = rows[(i + 1) % len(rows)]
-        use = ""
-        if "link" in topic:
-            target, label = topic["link"]
-            use = f'<a class="q" href="{target}">{label}</a>'
-        articles.append(
-            f'<article class="lesson" id="{topic["id"]}" style="min-width: 0; display: '
-            'flex; flex-direction: column; gap: 20px">\n<h2 style="font-size: 28px; '
-            'font-weight: 500; letter-spacing: -0.01em; line-height: 1.2">'
-            f'{topic["name"]}</h2>\n<p style="font-size: 17px; max-width: 66ch">'
-            f'{topic["text"]}</p>\n<div class="visual js-only" data-model="{topic["model"]}" '
-            'style="display: flex; flex-direction: column; gap: 20px"></div>\n<div '
-            'style="border-top: 1px solid #272933; padding-top: 14px; display: flex; '
-            'flex-direction: column; gap: 8px; align-items: flex-start"><h3 '
-            'style="font-size: 17px; font-weight: 600">What it means when choosing a '
-            f'section</h3><p style="max-width: 66ch">{topic["takeaway"]}</p><div '
-            'style="display: flex; flex-wrap: wrap; gap: 10px; padding-top: 6px">'
-            f'{use}<a class="q" href="#{following["id"]}">Next: {following["name"]}</a>'
-            "</div></div>\n</article>"
-        )
-    return "\n".join(articles)
-
-
 def studies(page: str) -> str:
     """Plain summary of both studies, shown when JavaScript is unavailable."""
     blocks = []
@@ -378,8 +350,6 @@ BLOCKS = {
     "strip": strip,
     "how": how,
     "aircraft": aircraft,
-    "topics": topics,
-    "lessons": lessons,
     "studies": studies,
 }
 
@@ -395,7 +365,7 @@ def render(page: str, text: str) -> str:
 
 def main() -> int:
     stale = []
-    for path in sorted(PUBLIC.glob("*.html")):
+    for path in sorted(PUBLIC.glob("*.html")):  # build_learn.py writes learn/*.html
         text = path.read_text(encoding="utf-8")
         updated = render(path.name, text)
         if updated != text:

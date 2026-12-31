@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A wing turns air downward, and the air pushes the wing up.">
+<meta name="theme-color" content="#08090C">
+<title>Lift | Project Kutta</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preload" href="../assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/learn/learn.css">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/learn/physics.js" defer></script>
+<script src="../assets/learn/draw.js" defer></script>
+<script src="../assets/learn/player.js" defer></script>
+<script src="../assets/learn/figures/section.js" defer></script>
+<script src="../assets/learn/terms.js" defer></script>
+<script src="../assets/learn/store.js" defer></script>
+<script src="../assets/learn/lesson.js" defer></script>
+</head>
+<body class="pk">
+<!-- static:header -->
+<a class="skip" href="#main">Skip to content</a>
+<div class="hd" data-l="0" data-sc="0"><header class="fh">
+<a class="lg" href="../index.html" aria-label="Project Kutta home"><svg viewBox="0 0 34 14" width="34" height="14" aria-hidden="true"><path d="M1.5 8.2C2.4 3.4 8.6 1.4 15 2.2C21.6 3 27.6 5.8 32.5 9.4C24 10.6 5 12.6 1.5 8.2Z" fill="none" stroke="#ECEEF4" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Project Kutta</span></a>
+<nav class="nl" aria-label="Main"><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a></nav>
+<div class="ac"><a class="od" href="../download.html">Get the desktop app</a><span class="dv" aria-hidden="true"></span><a class="ib tx" href="https://github.com/Gautham004/project-kutta" aria-label="Project Kutta on GitHub"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.61-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1.01.07 1.54 1.03 1.54 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.52 9.52 0 0 1 5 0c1.9-1.29 2.74-1.02 2.74-1.02.55 1.38.2 2.4.1 2.65a3.85 3.85 0 0 1 1.03 2.68c0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.86v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg><span>GitHub</span></a><button type="button" class="ib mb" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6H17M3 10H17M3 14H17"/></svg></button></div>
+<nav class="pn mn" id="menu" aria-label="Menu" hidden><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a><a class="ni" href="../download.html">Get the desktop app</a></nav>
+</header></div>
+<!-- /static:header -->
+<main id="main" class="wrap lesson-page" data-lesson="lift">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../learn.html">Learn</a><a href="../learn.html#forces">Aerodynamic forces</a></nav>
+<div class="lesson-grid">
+<article>
+<header class="lesson-head">
+<h1>Lift</h1>
+<p class="facts"><span>Beginner</span><span>About 4 min</span><button type="button" class="x js-only" data-bookmark aria-pressed="false">Bookmark</button></p>
+<p class="question">What actually holds an airplane up?</p>
+<p>Hold your hand out of a car window and tilt it slightly. The air pushes it up. You can feel yourself deflecting the air down, and that is the same thing a wing does with more care.</p>
+</header>
+<figure class="fig" id="animation" data-figure="section" data-params="{&quot;show&quot;: &quot;pressure&quot;}">
+<div class="stage"><img src="../assets/learn/posters/lift.webp" alt="Air flowing past an airfoil. Green arrows pull away from the upper surface, orange arrows push on the lower surface, and a pink arrow shows lift." width="960" height="500"></div>
+</figure>
+<section>
+<h2>What to watch</h2>
+<p>The green arrows show where pressure is lower than in the surrounding air, mostly over the front of the upper surface. The orange ones show where it is higher. Their sum is the pink arrow.</p>
+</section>
+<section>
+<h2>What is going on</h2>
+<p>Look at the flow as a whole first. Air arrives level and leaves the wing angled slightly downward. To push air down, the wing must be pushed up. That is Newton’s third law.</p>
+<p>Now look at the surface. The curved flow over the top goes with lower pressure there, while the pressure underneath is higher. Add up those pressures over the whole wing and you get the same force.</p>
+<p>These are not two competing theories. Turning the air and the pressure difference are two views of one event, and each requires the other.</p>
+</section>
+<section>
+<h2>Try it</h2>
+<ul class="tasks">
+<li>Lower the angle until lift disappears. With camber, that happens below zero.</li>
+<li>Set camber to zero and the angle to zero. The flow is symmetric and there is no lift.</li>
+</ul>
+</section>
+<section>
+<h2>Why engineers care</h2>
+<p>Lift has to equal weight in level flight, so the needed <a href="lift-and-drag-coefficients.html">lift coefficient</a> follows from weight, speed and wing area. A section that makes that lift with less drag lets the aircraft fly farther, or longer, on the same energy.</p>
+<p><a class="q demo" href="../demos.html#uav">Open a mission demonstration</a></p>
+</section>
+<section>
+<h2>Easy to get wrong</h2>
+<dl class="myths">
+<div><dt>The upper air has farther to go, so it speeds up to catch the lower air.</dt><dd>No law makes the two meet again at the back. A flat plate has equal distances and still lifts, and aircraft fly upside down.</dd></div>
+<div><dt>Lift is all suction from above.</dt><dd>Both surfaces contribute. The upper one usually does more, but the pressure below matters too.</dd></div>
+</dl>
+</section>
+<div class="level js-only" role="group" aria-label="Level of detail"><button type="button" class="g" data-level="intuitive" aria-pressed="true">Intuitive</button><button type="button" class="g" data-level="engineering" aria-pressed="false">Engineering</button><span class="s">Engineering opens the equations below in every lesson.</span></div>
+<details class="math" id="engineering">
+<summary>Equations, assumptions and units</summary>
+<div>
+<div class="equation"><div class="w"><math display="block"><mrow><mi>L</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>ρ</mi><msup><mi>V</mi><mn>2</mn></msup><mi>S</mi><msub><mi>C</mi><mi>L</mi></msub></mrow></math></div><p>Lift grows with density, wing area and the square of speed. Shape and angle are collected in the coefficient.</p></div>
+<div class="equation"><div class="w"><math display="block"><mrow><mi>L</mi><mo>′</mo><mo>=</mo><mi>ρ</mi><mi>V</mi><mi>Γ</mi></mrow></math></div><p>The Kutta–Joukowski theorem: lift per meter of span equals density times speed times <a href="circulation.html">circulation</a>.</p></div>
+<h3>Symbols</h3>
+<div class="w"><table class="t"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Unit</th></tr></thead><tbody>
+<tr><td><math><mrow><mi>L</mi></mrow></math></td><td>Lift</td><td>N</td></tr>
+<tr><td><math><mrow><mi>ρ</mi></mrow></math></td><td>Air density</td><td>kg/m³</td></tr>
+<tr><td><math><mrow><mi>V</mi></mrow></math></td><td>Airspeed</td><td>m/s</td></tr>
+<tr><td><math><mrow><mi>S</mi></mrow></math></td><td>Wing area</td><td>m²</td></tr>
+<tr><td><math><mrow><msub><mi>C</mi><mi>L</mi></msub></mrow></math></td><td>Lift coefficient of the wing</td><td>none</td></tr>
+<tr><td><math><mrow><mi>L</mi><mo>′</mo></mrow></math></td><td>Lift per unit span</td><td>N/m</td></tr>
+<tr><td><math><mrow><mi>Γ</mi></mrow></math></td><td>Circulation</td><td>m²/s</td></tr>
+</tbody></table></div>
+<h3>Assumptions</h3>
+<ul class="tasks">
+<li>The animation uses ideal flow, with no friction and no stall.</li>
+<li>The Kutta condition is applied: air leaves the sharp trailing edge smoothly.</li>
+<li>The section is two-dimensional, like a slice of an endless wing.</li>
+</ul>
+</div>
+</details>
+<section class="quiz">
+<h2>Check yourself</h2>
+<p>An aircraft slows to half its speed in level flight. What must happen to its lift coefficient?</p>
+<ol>
+<li><button type="button" class="answer" data-right="false">It must double</button></li>
+<li><button type="button" class="answer" data-right="true">It must become four times larger</button></li>
+<li><button type="button" class="answer" data-right="false">It stays the same</button></li>
+</ol>
+<p class="why" role="status">Lift depends on speed squared. Half the speed gives a quarter of the dynamic pressure, so the coefficient has to be four times larger.</p>
+</section>
+<section>
+<h2>Related lessons</h2>
+<ul class="related">
+<li><a href="angle-of-attack.html">Angle of attack</a><span>The tilt between wing and wind, and the main control over lift.</span></li>
+<li><a href="circulation.html">Circulation</a><span>One number for how strongly air turns around something, and the link to lift.</span></li>
+<li><a href="pressure-coefficient.html">Pressure coefficient</a><span>A map of where the air pushes and where it lets go.</span></li>
+</ul>
+</section>
+<section>
+<h2>References</h2>
+<ul class="references">
+<li><a class="x" href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/what-is-lift/">What is lift?</a><span>NASA Glenn Research Center, Beginners Guide to Aeronautics</span></li>
+<li><a class="x" href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/bernoulli-and-newton/">Bernoulli and Newton</a><span>NASA Glenn Research Center, Beginners Guide to Aeronautics</span></li>
+<li><a class="x" href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/foilw1/">Incorrect lift theory: equal transit</a><span>NASA Glenn Research Center, Beginners Guide to Aeronautics</span></li>
+<li><a class="x" href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/lift-equation/">The lift equation</a><span>NASA Glenn Research Center, Beginners Guide to Aeronautics</span></li>
+</ul>
+</section>
+<nav class="step" aria-label="Lessons"><a class="q" href="bernoulli.html" rel="prev">Previous: Bernoulli and its limits</a><a class="b" href="drag.html" rel="next">Next: Drag and its kinds</a></nav>
+</article>
+<aside><nav aria-label="Aerodynamic forces"><h2>Aerodynamic forces</h2><ul>
+<li><a href="lift.html" data-lesson="lift" aria-current="page">Lift</a></li>
+<li><a href="drag.html" data-lesson="drag">Drag and its kinds</a></li>
+<li><a href="skin-friction.html" data-lesson="skin-friction">Skin friction</a></li>
+<li><a href="pressure-drag.html" data-lesson="pressure-drag">Pressure drag</a></li>
+<li><a href="induced-drag.html" data-lesson="induced-drag">Induced drag</a></li>
+<li><a href="interference-drag.html" data-lesson="interference-drag">Interference drag</a></li>
+<li><a href="dynamic-pressure.html" data-lesson="dynamic-pressure">Dynamic pressure</a></li>
+<li><a href="lift-to-drag-ratio.html" data-lesson="lift-to-drag-ratio">Lift-to-drag ratio</a></li>
+<li><a href="downforce.html" data-lesson="downforce">Downforce</a></li>
+<li><a href="airfoils-for-endurance.html" data-lesson="airfoils-for-endurance">Airfoils for endurance</a></li>
+</ul></nav></aside>
+</div>
+</main>
+<!-- static:footer -->
+<footer class="wrap"><div class="s" style="border-top: 1px solid #272933; margin-top: 12px; padding: 18px 0 40px; display: flex; flex-wrap: wrap; gap: 8px 40px"><span style="flex: 1 1 420px">Lessons teach principles with simplified models and sketches. They are not CFD, and they are not design data. Verify before any design decision.</span><span>Geometry: NACA four-digit equations</span><span style="display: flex; flex-wrap: wrap; gap: 0 20px"><a class="x" href="https://github.com/Gautham004/project-kutta">Source</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/docs/ENGINEERING_METHODOLOGY.md">Methodology</a><a class="x" href="https://github.com/Gautham004/project-kutta/issues">Feedback</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/LICENSE">License</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/THIRD_PARTY_NOTICES.md">Third-party notices</a></span></div></footer>
+<!-- /static:footer -->
+</body>
+</html>
