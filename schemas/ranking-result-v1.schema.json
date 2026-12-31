@@ -1,0 +1,463 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Kutta ranking result v1",
+  "description": "Versioned local result, including explicit rejection or invalid-input outcomes. Embedded mission and solver objects retain their own contracts.",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "ranking_result_schema_version",
+        "ranking_policy_schema_version",
+        "classification",
+        "status",
+        "mission",
+        "policy",
+        "normalized_phase_weights",
+        "normalized_metric_weights",
+        "solver",
+        "candidate_count",
+        "eligible_count",
+        "mission_issues",
+        "candidates",
+        "limitations"
+      ],
+      "properties": {
+        "ranking_result_schema_version": {
+          "const": 1
+        },
+        "ranking_policy_schema_version": {
+          "const": 1
+        },
+        "classification": {
+          "const": "mission_specific_predicted_section_ranking"
+        },
+        "status": {
+          "enum": [
+            "SUCCESS",
+            "NO_ELIGIBLE_CANDIDATES",
+            "INVALID_MISSION"
+          ]
+        },
+        "mission": {
+          "type": "object",
+          "required": [
+            "mission_schema_version",
+            "result_schema_version",
+            "phases",
+            "status"
+          ]
+        },
+        "policy": {
+          "type": "object",
+          "required": [
+            "ranking_policy_schema_version",
+            "phase_weights",
+            "preferences"
+          ]
+        },
+        "normalized_phase_weights": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "normalized_metric_weights": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "solver": {
+          "type": "object",
+          "required": [
+            "name",
+            "model",
+            "adapter_version"
+          ],
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "model": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "adapter_version": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "candidate_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "eligible_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "mission_issues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "phase",
+              "code",
+              "reason"
+            ],
+            "properties": {
+              "phase": {
+                "type": "string"
+              },
+              "code": {
+                "type": "string"
+              },
+              "reason": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "candidates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/candidate"
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "ranking_result_schema_version",
+        "status",
+        "failure_reason"
+      ],
+      "properties": {
+        "ranking_result_schema_version": {
+          "const": 1
+        },
+        "status": {
+          "const": "INVALID_INPUT"
+        },
+        "failure_reason": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  ],
+  "$defs": {
+    "candidate": {
+      "type": "object",
+      "required": [
+        "geometry",
+        "thickness_ratio",
+        "status",
+        "rank",
+        "score",
+        "reasons",
+        "phases",
+        "target_coverage",
+        "constraint_coverage"
+      ],
+      "properties": {
+        "geometry": {
+          "type": "object",
+          "required": [
+            "geometry_id",
+            "name",
+            "sources"
+          ]
+        },
+        "thickness_ratio": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "ELIGIBLE",
+            "REJECTED"
+          ]
+        },
+        "rank": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "score": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "phases": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/phase"
+          }
+        },
+        "target_coverage": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "constraint_coverage": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "ELIGIBLE"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "rank": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "score": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "target_coverage": {
+                "const": 1
+              },
+              "constraint_coverage": {
+                "const": 1
+              },
+              "reasons": {
+                "maxItems": 0
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "rank": {
+                "type": "null"
+              },
+              "score": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "phase": {
+      "type": "object",
+      "required": [
+        "name",
+        "target_cl",
+        "status",
+        "prediction",
+        "cl_error",
+        "evidence",
+        "metrics",
+        "constraints_failed",
+        "preferences",
+        "score",
+        "weighted_contribution"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "target_cl": {
+          "type": "number"
+        },
+        "status": {
+          "enum": [
+            "TARGET_MET",
+            "MISSING_COVERAGE",
+            "REJECTED_CONSTRAINTS"
+          ]
+        },
+        "prediction": {
+          "anyOf": [
+            {
+              "type": "object",
+              "required": [
+                "result_schema_version",
+                "data_classification",
+                "status",
+                "geometry",
+                "solver",
+                "conditions",
+                "outputs"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cl_error": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence": {
+          "type": "object"
+        },
+        "metrics": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": {
+                "type": "number"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "constraints_failed": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "preferences": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/component"
+          }
+        },
+        "score": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "weighted_contribution": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "component": {
+      "type": "object",
+      "required": [
+        "metric",
+        "value",
+        "good",
+        "bad",
+        "utility",
+        "weight",
+        "contribution"
+      ],
+      "properties": {
+        "metric": {
+          "type": "string"
+        },
+        "value": {
+          "type": "number"
+        },
+        "good": {
+          "type": "number"
+        },
+        "bad": {
+          "type": "number"
+        },
+        "utility": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "weight": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "contribution": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

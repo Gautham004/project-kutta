@@ -49,9 +49,10 @@ Each phase is a separate scope. A phase is complete only when its acceptance che
 - Acceptance: analytical/reference cases, invalid inputs, units, and domain limits are tested and documented. See [mission calculator](MISSION_CALCULATOR.md) and [Phase 4 verification](PHASE_4_VERIFICATION.md). No ranking or whole-aircraft performance calculation is implied.
 
 ## Phase 5 — Multi-objective ranking
-- [ ] Define hard constraints separately from preferences.
-- [ ] Specify metric normalization, weights, missing-data policy, tie-breaking, and explanations.
-- [ ] Add deterministic ranking and candidate comparison.
+- [x] Define hard constraints separately from preferences.
+- [x] Specify metric normalization, weights, missing-data policy, tie-breaking, and explanations.
+- [x] Add deterministic ranking and candidate comparison through local target-lift matching.
+- Software verification: [Phase 5 methodology](RANKING_ENGINE.md) and [verification](PHASE_5_VERIFICATION.md). Physical validation, automated Pareto/sensitivity analysis, and UI integration are not part of Phase 5.
 - Acceptance: reproducible ranking fixtures include rejected candidates and explain score/coverage effects without presenting a universal airfoil score.
 
 ## Phase 6 — Engineering verification and validation

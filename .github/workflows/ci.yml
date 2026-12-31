@@ -47,6 +47,8 @@ jobs:
         run: kutta airfoil --help
       - name: Check mission CLI
         run: kutta mission calculate ../verification/fixtures/mission-example-v1.json
+      - name: Check ranking CLI
+        run: kutta rank --help
       - name: Lint
         run: ruff check .
       - name: Check formatting
@@ -78,5 +80,10 @@ jobs:
         run: kutta aero status
       - name: Run all tests with NeuralFoil
         run: pytest
+      - name: Exercise mission-specific ranking CLI
+        run: >-
+          kutta rank evaluate ../verification/fixtures/mission-example-v1.json
+          ../verification/fixtures/ranking-policy-example-v1.json
+          --naca 0012 2412 4412 0021 > /tmp/kutta-ranking.json
       - name: Run representative benchmark
         run: python ../verification/benchmarks/neuralfoil_benchmark.py

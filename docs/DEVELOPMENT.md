@@ -45,6 +45,8 @@ operations are available as `kutta airfoil import`, `kutta airfoil list`, and
 aerodynamic analysis. Phase 4 exposes `kutta mission atmosphere` and
 `kutta mission calculate` for local operating-point calculations, including
 strict JSON input and output; see [mission calculator](MISSION_CALCULATOR.md).
+Phase 5 exposes `kutta rank evaluate` using a mission, explicit ranking policy,
+and local candidate sections; see [ranking engine](RANKING_ENGINE.md).
 
 ## Checks
 
