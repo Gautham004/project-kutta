@@ -56,7 +56,9 @@ Each phase is a separate scope. A phase is complete only when its acceptance che
 - Acceptance: reproducible ranking fixtures include rejected candidates and explain score/coverage effects without presenting a universal airfoil score.
 
 ## Phase 6 — Engineering verification and validation
-- [ ] Assemble sourced analytical and published experimental reference cases.
+- [x] Assemble analytical references and an initial sourced experimental case (NASA TM 4074).
+- [x] Implement and execute a reproducible comparison with predeclared scope and screening thresholds. See [Phase 6A report](PHASE_6_VERIFICATION.md): screen failed on lift; physical validity not established.
+- [ ] Expand experimental cases across the intended operating envelope and analyze model discrepancies.
 - [ ] Define tolerances, applicability, uncertainty, and review requirements.
 - [ ] Compare predictions to evidence without conflating verification and validation.
 - Acceptance: reports identify data provenance, method, operating envelope, discrepancies, and limitations; no validation claim exceeds evidence.

@@ -60,3 +60,17 @@ not bundled. No new runtime package is required for the mission calculator.
 The atmosphere reference fixture contains only a few published reference
 constants from US Government technical reports, with source links and
 permission notes in `verification/reference_cases/mission-atmosphere-v1.json`.
+
+## Phase 6A experimental force data
+
+`verification/reference_cases/ladson_naca0012_expdata.dat` is the unchanged
+curated NACA 0012 force-data file from the Turbulence Modeling Resource:
+[original file at the pinned commit](https://github.com/TMBWG/turbmodels/blob/20a39f549dbff988a6accc421ac84dafc4487695/NACA0012_validation/CLCD_Ladson_expdata.dat)
+and [repository CC0-1.0 license](https://github.com/TMBWG/turbmodels/blob/20a39f549dbff988a6accc421ac84dafc4487695/LICENSE).
+The original measurements are credited to Charles L. Ladson, NASA TM 4074
+(1988); [NTRS record](https://ntrs.nasa.gov/citations/19880019495) identifies
+the report as US Government work with public use permitted. Only the pinned
+53-row measurement file is bundled, not any geometry, figures, or CFD grids.
+SHA-256: `78cd2f6aa4968e80f44cbf6c96f699bd9c6e45681d958ec528a10cf72ed23357`.
+The [Phase 6A report](docs/PHASE_6_VERIFICATION.md) documents the experimental
+conditions, modeling assumptions, and limitations.
