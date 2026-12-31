@@ -5,11 +5,13 @@ on:
     paths:
       - "engine/**"
       - "verification/**"
+      - "schemas/**"
       - ".github/workflows/ci.yml"
   push:
     paths:
       - "engine/**"
       - "verification/**"
+      - "schemas/**"
       - ".github/workflows/ci.yml"
   workflow_dispatch:
 
@@ -43,6 +45,8 @@ jobs:
         run: python -c "import kutta_core; print(kutta_core.__version__)"
       - name: Check integrated airfoil CLI
         run: kutta airfoil --help
+      - name: Check mission CLI
+        run: kutta mission calculate ../verification/fixtures/mission-example-v1.json
       - name: Lint
         run: ruff check .
       - name: Check formatting
