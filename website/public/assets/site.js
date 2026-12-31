@@ -1,44 +1,41 @@
-/* Presentation only. No analysis, ranking, database, solver or network operations. */
-"use strict";
-document.documentElement.classList.remove("no-js");
-const header = document.querySelector(".site-header");
-const toggle = document.querySelector(".menu-toggle");
-const navGroups = document.querySelectorAll(".nav-links, .nav-actions");
-function setMenu(open) {
-  if (!toggle) return;
-  toggle.setAttribute("aria-expanded", String(open));
-  toggle.textContent = open ? "Close" : "Menu";
-  navGroups.forEach(group => group.classList.toggle("expanded", open));
-}
-toggle?.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && toggle?.getAttribute("aria-expanded") === "true") {
-    setMenu(false);
-    toggle.focus();
-  }
-});
-navGroups.forEach(group => group.addEventListener("click", event => {
-  if (event.target.closest("a")) setMenu(false);
-}));
-window.matchMedia("(min-width: 761px)").addEventListener("change", () => setMenu(false));
-function updateHeader() {
-  header?.classList.toggle("scrolled", window.scrollY > 12);
-}
-window.addEventListener("scroll", updateHeader, { passive: true });
-updateHeader();
-
-// Both example snapshots are embedded in the document. Links only select them.
-const exampleLinks = [...document.querySelectorAll(".example-switch a")];
-const examples = [...document.querySelectorAll(".example-panel")];
-function showExample() {
-  if (!examples.length) return;
-  const id = examples.some(example => "#" + example.id === location.hash)
-    ? location.hash.slice(1) : examples[0].id;
-  examples.forEach(example => { example.hidden = example.id !== id; });
-  exampleLinks.forEach(link => {
-    if (link.hash === "#" + id) link.setAttribute("aria-current", "true");
-    else link.removeAttribute("aria-current");
+/* Header behavior shared by every page: narrows after a short scroll and opens the small-screen menu. */
+(function () {
+  "use strict";
+  const root = document.documentElement;
+  root.classList.remove("no-js");
+  const header = document.querySelector(".hd"),
+    toggle = header.querySelector(".mb"),
+    menu = header.querySelector(".mn");
+  let frame = 0;
+  const update = () => {
+    frame = 0;
+    const narrow = header.dataset.sc === "1";
+    if (narrow ? window.scrollY < 8 : window.scrollY > 28) header.dataset.sc = narrow ? "0" : "1";
+  };
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    },
+    { passive: true },
+  );
+  update();
+  const show = (open) => {
+    menu.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    toggle.querySelector("path").setAttribute("d", open ? "M5 5L15 15M15 5L5 15" : "M3 6H17M3 10H17M3 14H17");
+  };
+  toggle.addEventListener("click", () => show(menu.hidden));
+  menu.addEventListener("click", (event) => {
+    if (event.target.closest("a")) show(false);
   });
-}
-window.addEventListener("hashchange", showExample);
-showExample();
+  document.addEventListener("pointerdown", (event) => {
+    if (!menu.hidden && !header.contains(event.target)) show(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || menu.hidden) return;
+    show(false);
+    toggle.focus({ preventScroll: true });
+  });
+})();
