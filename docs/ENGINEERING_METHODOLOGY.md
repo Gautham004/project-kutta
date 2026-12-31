@@ -1,12 +1,14 @@
 # Engineering methodology
 
-Most of this document is a proposal for future implementation. The section analysis described next is implemented. Mission analysis, filtering, and ranking are not. None of it has been validated against measurements.
+Most of this document is a proposal for future implementation. Section analysis and mission operating-point calculations are implemented. Ranking, filtering, and full aircraft performance analysis are not. None of it has been validated against measurements.
 
 ## Implemented: section analysis (Phase 3)
 
 NeuralFoil predicts section cl, cd, and cm for validated contours at an explicit angle of attack, Reynolds number, Mach number, `n_crit`, and transition setting. Conditions outside the documented limits are rejected. Kutta applies no compressibility, finite-wing, or stall correction. Solver confidence is reported with its upstream meaning and is not treated as an accuracy probability. Limits, their basis, and result definitions are in [NeuralFoil integration](NEURALFOIL_INTEGRATION.md).
 
-## Inputs and operating points
+## Inputs and operating points (Phase 4 implemented)
+
+The local `kutta_core.mission` calculator resolves standard or supplied atmospheric properties, calculates dynamic pressure, chord Reynolds number and Mach number, and distinguishes aircraft-level lift requirements from sectional lift targets. Section targets require an explicit method. See [mission calculator](MISSION_CALCULATOR.md).
 
 Represent a mission as named phases with explicit aircraft-level conditions, atmosphere, geometry, and user assumptions. Derive local section targets only when the necessary wing/flight information is available and the chosen method supports that derivation. Never silently substitute aircraft lift coefficient for section lift coefficient.
 

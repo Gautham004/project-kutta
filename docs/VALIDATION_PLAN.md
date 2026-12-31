@@ -1,6 +1,6 @@
 # Verification and validation plan
 
-Phase 3 verified the NeuralFoil wrapper in software; see [Phase 3 verification](PHASE_3_VERIFICATION.md). No validation against physical measurements has been performed. This plan defines evidence required before future engineering claims. Software verification (correctly implementing a specification) is distinct from validation (adequacy against physical evidence).
+Phase 3 verified the NeuralFoil wrapper in software; see [Phase 3 verification](PHASE_3_VERIFICATION.md). Phase 4 added analytical and published standard-atmosphere reference checks; see [Phase 4 verification](PHASE_4_VERIFICATION.md). No validation against physical measurements has been performed. This plan defines evidence required before future engineering claims. Software verification (correctly implementing a specification) is distinct from validation (adequacy against physical evidence).
 
 ## Required test areas
 

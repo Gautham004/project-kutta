@@ -2,7 +2,7 @@
 
 ## Boundaries
 
-Project Kutta is planned as one repository with a content-only project website and a local-compute Desktop engineering application. The website presents precomputed demonstrations, tutorials, Learn content, documentation, and download links. It does not execute engineering calculations. All engineering calculations, airfoil ranking, database operations, and simulations run in the desktop application. Engineering logic and data validation belong in testable Python domain modules, not presentation code. The repository contains the Python package foundation, the local airfoil geometry database, and an optional NeuralFoil section solver. Desktop UI, shell, the XFOIL solver, and shared application schemas remain unimplemented.
+Project Kutta is planned as one repository with a content-only project website and a local-compute Desktop engineering application. The website presents precomputed demonstrations, tutorials, Learn content, documentation, and download links. It does not execute engineering calculations. All engineering calculations, airfoil ranking, database operations, and simulations run in the desktop application. Engineering logic and data validation belong in testable Python domain modules, not presentation code. The repository contains the Python package foundation, the local airfoil geometry database, an optional NeuralFoil section solver, and a mission operating-point calculator. Desktop UI, shell, the XFOIL solver, and portable project schemas remain unimplemented.
 
 ```text
 Project website                         Kutta Desktop
@@ -29,6 +29,8 @@ Desktop UI and the Python engine must share versioned mission/project schemas, s
 Internal physical quantities use SI units. Angles of attack use degrees in user-facing/project interchange fields and radians only at numerical API boundaries, with conversion explicit. Airfoil coordinates are normalized x/c and y/c. Two-dimensional section coefficients remain explicitly separate from aircraft-level coefficients.
 
 Aerodynamic result records from `kutta_core.aero` carry a schema version. They include airfoil ID and geometry hash/version; Reynolds number, Mach number and compressibility treatment; angle of attack; transition assumptions; solver/version; confidence if available; convergence/validity status; source; and predicted/experimental classification.
+
+The `kutta_core.mission` module evaluates versioned local mission inputs and returns SI operating conditions, separately labeled aircraft and section lift targets, per-phase status and warnings, and a Reynolds/Mach-only screen for the existing NeuralFoil limits. It does not run a solver. The input interchange contract is in `schemas/mission-v1.schema.json`; see [mission calculator](MISSION_CALCULATOR.md).
 
 ## Data pipeline and project portability
 

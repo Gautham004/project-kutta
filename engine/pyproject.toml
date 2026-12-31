@@ -21,7 +21,7 @@ dependencies = []
 [project.optional-dependencies]
 # Local section solver. The adapter supports the NeuralFoil 0.4 API only.
 aero = ["neuralfoil>=0.4.10,<0.5"]
-dev = ["pytest>=8.0", "ruff>=0.9"]
+dev = ["pytest>=8.0", "ruff>=0.9", "jsonschema>=4.18"]
 
 [project.scripts]
 kutta = "kutta_core.cli:main"

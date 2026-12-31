@@ -1,0 +1,56 @@
+{
+  "mission_schema_version": 1,
+  "name": "Illustrative 12 kg UAV mission (not a real aircraft)",
+  "phases": [
+    {
+      "name": "Cruise",
+      "true_airspeed_m_s": 19.0,
+      "section_chord_m": 0.30,
+      "atmosphere": {
+        "model": "standard_1976",
+        "geopotential_altitude_m": 500.0
+      },
+      "aircraft_lift": {
+        "method": "mass_load_factor",
+        "mass_kg": 12.0,
+        "reference_area_m2": 0.95,
+        "load_factor": 1.0
+      },
+      "section_target": {
+        "method": "specified_cl",
+        "cl": 0.65
+      }
+    },
+    {
+      "name": "Loiter",
+      "true_airspeed_m_s": 15.0,
+      "section_chord_m": 0.30,
+      "atmosphere": {
+        "model": "standard_1976",
+        "geopotential_altitude_m": 500.0
+      },
+      "aircraft_lift": {
+        "method": "mass_load_factor",
+        "mass_kg": 12.0,
+        "reference_area_m2": 0.95,
+        "load_factor": 1.0
+      },
+      "section_target": {
+        "method": "aircraft_cl_approximation"
+      }
+    },
+    {
+      "name": "Descent",
+      "true_airspeed_m_s": 18.0,
+      "section_chord_m": 0.30,
+      "atmosphere": {
+        "model": "standard_1976",
+        "geopotential_altitude_m": 100.0
+      },
+      "section_target": {
+        "method": "specified_line_load",
+        "lift_per_span_n_m": 36.0
+      }
+    }
+  ]
+}

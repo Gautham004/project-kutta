@@ -43,10 +43,10 @@ Each phase is a separate scope. A phase is complete only when its acceptance che
 - Acceptance: predictions identify model/version, geometry, conditions, limitations, and predicted-data classification; no unsupported extrapolation. See [NeuralFoil integration](NEURALFOIL_INTEGRATION.md) and [Phase 3 verification](PHASE_3_VERIFICATION.md). Physical validation remains in Phase 6.
 
 ## Phase 4 — Mission calculator
-- [ ] Define mission phases and operating-point inputs with SI units.
-- [ ] Implement atmosphere, Reynolds, Mach, and local section target calculations.
-- [ ] Keep aircraft and 2D section coefficients distinct.
-- Acceptance: analytical/reference cases, invalid inputs, units, and domain limits are tested and documented.
+- [x] Define named mission phases and versioned operating-point inputs with SI units.
+- [x] Implement atmosphere, Reynolds, Mach, and local section target calculations.
+- [x] Keep aircraft and 2D section coefficients distinct.
+- Acceptance: analytical/reference cases, invalid inputs, units, and domain limits are tested and documented. See [mission calculator](MISSION_CALCULATOR.md) and [Phase 4 verification](PHASE_4_VERIFICATION.md). No ranking or whole-aircraft performance calculation is implied.
 
 ## Phase 5 — Multi-objective ranking
 - [ ] Define hard constraints separately from preferences.
