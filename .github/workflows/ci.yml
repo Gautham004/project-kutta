@@ -87,3 +87,5 @@ jobs:
           --naca 0012 2412 4412 0021 > /tmp/kutta-ranking.json
       - name: Run representative benchmark
         run: python ../verification/benchmarks/neuralfoil_benchmark.py
+      - name: Run initial experimental comparison
+        run: python ../verification/benchmarks/ladson_validation.py --output /tmp/kutta-ladson-report.json

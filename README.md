@@ -11,7 +11,7 @@ With Kutta, I want to automate much of that process while giving users full cont
 
 I named the project after the **Kutta condition**, a fundamental concept in aerodynamics and circulation theory.
 
-> **Development status:** Currently in early development. The Python engine supports local airfoil geometry imports, bulk ingestion, and analytical NACA four-digit geometry. External dataset permissions have not yet been verified, so no third-party airfoils are bundled or automatically downloaded. An optional NeuralFoil adapter predicts two-dimensional section coefficients locally. These predictions have not been validated against measurements. Phase 4 calculates atmospheric and mission operating conditions, aircraft lift requirements, and explicitly supplied or derived section lift targets. Phase 5 adds deterministic local mission-specific section ranking using explicit constraints, weights and target-lift matching. XFOIL, full mission performance analysis, the desktop interface, and public releases are still in development.
+> **Development status:** Currently in early development. The Python engine supports local airfoil geometry imports, bulk ingestion, and analytical NACA four-digit geometry. External coordinate dataset permissions have not yet been verified, so no third-party airfoil geometry is bundled or automatically downloaded. The small experimental fixture is separately attributed. An optional NeuralFoil adapter predicts two-dimensional section coefficients locally. An initial limited comparison against measured NACA 0012 lift and drag failed the predeclared lift error screen; physical validity is not established. Phase 4 calculates atmospheric and mission operating conditions, aircraft lift requirements, and explicitly supplied or derived section lift targets. Phase 5 adds deterministic local mission-specific section ranking using explicit constraints, weights and target-lift matching. XFOIL, full mission performance analysis, the desktop interface, and public releases are still in development.
 
 ## Why Kutta?
 
@@ -175,7 +175,7 @@ I'm aiming to keep Project Kutta completely free to develop, distribute, and use
 - [x] Integrate NeuralFoil
 - [x] Implement mission operating-condition calculations (Phase 4)
 - [x] Develop multi-objective airfoil ranking (Phase 5; software verification only)
-- [ ] Establish engineering verification and validation cases
+- [ ] Establish engineering verification and validation cases (Phase 6A initial experimental comparison completed; broader validation pending)
 - [ ] Integrate the desktop interface
 - [ ] Implement guided analysis
 - [ ] Develop airfoil library and comparison tools
@@ -201,6 +201,7 @@ I've implemented the Python package, diagnostic CLI, local airfoil database, off
 - [Phase 3 Verification](docs/PHASE_3_VERIFICATION.md)
 - [Mission Calculator (Phase 4)](docs/MISSION_CALCULATOR.md)
 - [Ranking Engine (Phase 5)](docs/RANKING_ENGINE.md)
+- [Initial experimental comparison (Phase 6A)](docs/PHASE_6_VERIFICATION.md)
 
 I keep the aerodynamic solver optional. To install it and analyze a section:
 
