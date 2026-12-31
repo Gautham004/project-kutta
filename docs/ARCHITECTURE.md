@@ -2,7 +2,7 @@
 
 ## Boundaries
 
-Project Kutta is planned as one repository with a content-only project website and a local-compute Desktop engineering application. The website presents precomputed demonstrations, tutorials, Learn content, documentation, and download links. It does not execute engineering calculations. All engineering calculations, airfoil ranking, database operations, and simulations run in the desktop application. Engineering logic and data validation belong in testable Python domain modules, not presentation code. The repository contains the Python package foundation and Phase 2A local airfoil geometry database. Desktop UI, shell, solvers, and shared application schemas remain unimplemented.
+Project Kutta is planned as one repository with a content-only project website and a local-compute Desktop engineering application. The website presents precomputed demonstrations, tutorials, Learn content, documentation, and download links. It does not execute engineering calculations. All engineering calculations, airfoil ranking, database operations, and simulations run in the desktop application. Engineering logic and data validation belong in testable Python domain modules, not presentation code. The repository contains the Python package foundation, the local airfoil geometry database, and an optional NeuralFoil section solver. Desktop UI, shell, the XFOIL solver, and shared application schemas remain unimplemented.
 
 ```text
 Project website                         Kutta Desktop
@@ -28,7 +28,7 @@ Desktop UI and the Python engine must share versioned mission/project schemas, s
 
 Internal physical quantities use SI units. Angles of attack use degrees in user-facing/project interchange fields and radians only at numerical API boundaries, with conversion explicit. Airfoil coordinates are normalized x/c and y/c. Two-dimensional section coefficients remain explicitly separate from aircraft-level coefficients.
 
-Future aerodynamic result records should include airfoil ID and geometry hash/version; Reynolds number, Mach number and compressibility treatment; angle of attack; transition assumptions; solver/version; confidence if available; convergence/validity status; source; and predicted/experimental classification.
+Aerodynamic result records from `kutta_core.aero` carry a schema version. They include airfoil ID and geometry hash/version; Reynolds number, Mach number and compressibility treatment; angle of attack; transition assumptions; solver/version; confidence if available; convergence/validity status; source; and predicted/experimental classification.
 
 ## Data pipeline and project portability
 
@@ -36,8 +36,12 @@ Ingestion runs through providers in the existing Python engine and preserves sou
 
 Small, licensed verification fixtures may live in Git. Large generated datasets should be distributed separately through documented versioned archives/releases if needed; no automated publishing is configured.
 
+## Solver layer
+
+`kutta_core.aero` separates validated geometry, operating conditions, and solver adapters. Adapters receive geometry objects and never open the database. The base class checks inputs and outputs, assigns a status to each point, and records solver identity, so that every adapter reports failures in the same way. Solver packages are optional and are imported only on use. See [NeuralFoil integration](NEURALFOIL_INTEGRATION.md).
+
 ## Future solvers and deployment
 
-NeuralFoil is a planned local prediction dependency, not a conversational AI service. XFOIL integration is planned later and must respect its licensing and local installation constraints. Solver adapters will report unsupported conditions and non-convergence explicitly; they must never fabricate successful results.
+NeuralFoil is an optional local prediction dependency, not a conversational AI service. XFOIL integration is planned later and must respect its licensing and local installation constraints. Solver adapters will report unsupported conditions and non-convergence explicitly; they must never fabricate successful results.
 
 The content-only website can be hosted as static assets. Desktop builds may be distributed through manually produced GitHub Releases after packaging and licensing checks and once packaging can be tested on the owner's computer. This foundation configures neither deployments nor releases.
