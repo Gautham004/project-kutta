@@ -5,6 +5,7 @@ import platform
 from collections.abc import Sequence
 
 from kutta_core import __version__
+from kutta_core.aero import cli as aero_cli
 from kutta_core.airfoils import cli as airfoil_cli
 
 
@@ -13,10 +14,14 @@ def main(argv: Sequence[str] | None = None) -> int | None:
     parser = argparse.ArgumentParser(prog="kutta")
     subparsers = parser.add_subparsers(dest="command")
     airfoil_cli.add_parser(subparsers)
+    aero_cli.add_parser(subparsers)
     args = parser.parse_args(argv)
     if args.command == "airfoil":
         return airfoil_cli.run(args)
+    if args.command == "aero":
+        return aero_cli.run(args)
     print(f"Kutta core {__version__}")
     print(f"Python {platform.python_version()}")
-    print("Engineering analysis: not implemented")
+    print("Section aerodynamics: optional, see 'kutta aero status'")
+    print("Mission analysis and ranking: not implemented")
     return None
