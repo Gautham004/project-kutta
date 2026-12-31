@@ -15,6 +15,22 @@ Potential data sources identified for future evaluation include UIUC Airfoil Coo
 
 Keep original Project Kutta source licensing distinct from each dependency, solver, dataset, and asset license. Do not make licensing assumptions based solely on a source being publicly accessible.
 
+## Website assets
+
+The static website bundles these third-party files. Reviewed on 2026-12-30.
+
+| Asset | Source and version | License | Notes |
+| --- | --- | --- | --- |
+| Geist and Geist Mono variable fonts | [`geist` 1.10.0](https://github.com/vercel/geist-font), Vercel with basement.studio | SIL Open Font License 1.1 | Unmodified WOFF2 files, with the license text in `website/public/assets/fonts/OFL.txt` |
+| GitHub mark | GitHub | GitHub trademark, [logo terms](https://github.com/logos) | Used only to link to this repository |
+
+Everything else on the site is original: the page code, the landing scene, the aircraft and airfoil drawings, and the tutorial pictures, which are captures of the project's own interface design. Stored coefficients are NeuralFoil outputs for analytical NACA four-digit sections; the solver itself is not bundled.
+
+Two assets of the earlier design were left out:
+
+- **Spline viewer.** `@splinetool/viewer` 2.0.259 declares no license in its npm package, its script is about 4 MB, and the scene would load from an outside server. The landing scene is the project's own canvas drawing, with a still picture as the fallback.
+- **UIUC-derived sections.** Redistribution of those coordinates is unverified, so the site draws only sections generated from the NACA equations.
+
 ## Optional solver dependencies (Phase 3)
 
 Installing the `aero` extra downloads these packages from PyPI. Kutta does not bundle, modify, or redistribute them. Licenses were read from the installed package metadata on 2026-12-30.

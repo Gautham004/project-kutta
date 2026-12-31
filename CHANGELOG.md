@@ -18,3 +18,4 @@ Notable changes to Project Kutta are documented here.
 - Added Phase 3 section aerodynamics: a solver interface, an optional NeuralFoil 0.4 adapter, a versioned result schema, sweeps, and the `kutta aero` commands.
 - Added checks for operating limits, contour status, and NeuralFoil's shape-fit deviation, with explicit failure statuses.
 - Changed the `kutta` diagnostic text, which now reports section aerodynamics separately from unimplemented mission analysis and ranking.
+- Rebuilt the static website in the original interface design: landing scene, two fixed demonstrations, interactive Learn section, desktop tutorial, and release page. The stored studies use analytical NACA sections, the NeuralFoil adapter, and the design's grading method, run offline. Replaced the previous geometry-art script with the generators in `website/scripts/`.
