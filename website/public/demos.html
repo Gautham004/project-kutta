@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore fixed, read-only mission previews and analytical airfoil geometry without any browser-side engineering calculation.">
+<meta name="theme-color" content="#0b0c0f">
+<title>Example studies | Project Kutta</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/styles.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<nav class="nav" aria-label="Main navigation">
+<a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 48 28" aria-hidden="true"><path d="M1 17C7 4 27 5 47 16C29 17 12 23 1 17Z" fill="none" stroke="#69d1e7" stroke-width="1.7"/><path d="M2 17L47 16" stroke="#ff3592" stroke-width="1" stroke-dasharray="3 3"/></svg>Project Kutta</a>
+<button type="button" class="menu-toggle" aria-controls="nav-links nav-actions" aria-expanded="false">Menu</button>
+<div class="nav-links" id="nav-links"><a href="index.html">Home</a><a href="demos.html" aria-current="page">Examples</a><a href="learn.html">Learn</a><a href="guide.html">Guide</a></div>
+<div class="nav-actions" id="nav-actions"><a class="icon-link" href="https://github.com/Gautham004/project-kutta" aria-label="Project Kutta on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.61-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1.01.07 1.54 1.03 1.54 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.52 9.52 0 0 1 5 0c1.9-1.29 2.74-1.02 2.74-1.02.55 1.38.2 2.4.1 2.65a3.85 3.85 0 0 1 1.03 2.68c0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.86v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg><span>GitHub</span></a><a class="button small-button" href="download.html">Get Kutta <span aria-hidden="true">↗</span></a></div>
+</nav>
+</header>
+<main id="main" class="container">
+
+<div class="page-intro"><h1>Example studies</h1><p>Explore how a mission is described and how candidate airfoil geometry is presented, without installing the application.</p></div>
+<div class="notice"><span class="notice-mark" aria-hidden="true">!</span><p><strong>Preview, not an analysis.</strong> These are two fixed teaching scenarios. The section shapes are generated geometry, not measured or predicted aerodynamic results. No candidate recommendation has been calculated.</p></div>
+<nav class="example-switch" aria-label="Example study selection"><a href="#mapping">Survey UAV</a><a href="#trainer">Two-seat trainer</a></nav>
+<section class="example-panel" id="mapping" aria-labelledby="mapping-title">
+    <div class="window-bar"><strong>Project Kutta / Mission study</strong><span class="mono">READ-ONLY · WORKFLOW PREVIEW</span></div>
+    <div class="example-head"><h2 id="mapping-title">Survey UAV study</h2><p>A small fixed-wing mapper intended to spend most of its mission in cruise and loiter.</p></div>
+    <div class="workspace"><div class="mission-brief"><h3>Example mission inputs</h3><p class="small">Invented teaching scenario, not flight test data.</p><dl><dt>Aircraft mass</dt><dd>12 kg</dd><dt>Wingspan</dt><dd>3.2 m</dd><dt>Cruise speed</dt><dd>18 m/s</dd><dt>Altitude</dt><dd>500 m</dd><dt>Endurance goal</dt><dd>6 h</dd><dt>Local chord</dt><dd>Not specified</dd></dl><div class="priorities"><h3>Design priorities</h3><ul><li>Cruise and loiter efficiency</li><li>Sufficient section lift</li><li>Thickness for spar packaging</li></ul></div></div>
+    <div class="candidates"><h3>Candidate geometry</h3><p class="small">Analytically generated NACA profiles; shown in designation order, not ranked.</p><div class="profile-grid"><div class="profile"><img src="assets/naca-0012.svg" alt="NACA 0012 analytical section"><strong class="profile-title">NACA 0012</strong><span>Nominal t/c 12%<br>Camber 0%</span></div><div class="profile"><img src="assets/naca-2412.svg" alt="NACA 2412 analytical section"><strong class="profile-title">NACA 2412</strong><span>Nominal t/c 12%<br>Camber 2%</span></div><div class="profile"><img src="assets/naca-4412.svg" alt="NACA 4412 analytical section"><strong class="profile-title">NACA 4412</strong><span>Nominal t/c 12%<br>Camber 4%</span></div></div>
+    <h3>Future analysis output</h3><div class="pending"><div><span>Section lift-to-drag ratio</span><b>Not available</b></div><div><span>Estimated maximum section lift</span><b>Not available</b></div><div><span>Pitching moment</span><b>Not available</b></div><div><span>Mission-specific rank</span><b>Not available</b></div></div><p class="small" style="margin:14px 0 0">The geometry library is implemented. Solver predictions, flight-condition calculations and ranking are separate development phases.</p></div></div>
+    <div class="example-foot">Geometry source: Kutta analytical NACA four-digit generator v2, 81 cosine points per side, closed trailing edge. <a href="https://github.com/Gautham004/project-kutta/blob/main/engine/src/kutta_core/airfoils/naca.py">Generator source</a>. No external coordinate catalog was bundled.</div>
+    </section><section class="example-panel" id="trainer" aria-labelledby="trainer-title">
+    <div class="window-bar"><strong>Project Kutta / Mission study</strong><span class="mono">READ-ONLY · WORKFLOW PREVIEW</span></div>
+    <div class="example-head"><h2 id="trainer-title">Two-seat trainer study</h2><p>A teaching scenario for a general aviation trainer with distinct cruise and low-speed objectives.</p></div>
+    <div class="workspace"><div class="mission-brief"><h3>Example mission inputs</h3><p class="small">Invented teaching scenario, not flight test data.</p><dl><dt>Aircraft mass</dt><dd>750 kg</dd><dt>Wingspan</dt><dd>9.5 m</dd><dt>Cruise speed</dt><dd>50 m/s</dd><dt>Altitude</dt><dd>1,000 m</dd><dt>Local chord</dt><dd>Not specified</dd><dt>Target section lift</dt><dd>Not specified</dd></dl><div class="priorities"><h3>Design priorities</h3><ul><li>Low-speed lift capability</li><li>Cruise drag</li><li>Thickness for structure</li><li>Pitching moment trade-off</li></ul></div></div>
+    <div class="candidates"><h3>Candidate geometry</h3><p class="small">Analytically generated NACA profiles; shown in designation order, not ranked.</p><div class="profile-grid"><div class="profile"><img src="assets/naca-0015.svg" alt="NACA 0015 analytical section"><strong class="profile-title">NACA 0015</strong><span>Nominal t/c 15%<br>Camber 0%</span></div><div class="profile"><img src="assets/naca-2412.svg" alt="NACA 2412 analytical section"><strong class="profile-title">NACA 2412</strong><span>Nominal t/c 12%<br>Camber 2%</span></div><div class="profile"><img src="assets/naca-2415.svg" alt="NACA 2415 analytical section"><strong class="profile-title">NACA 2415</strong><span>Nominal t/c 15%<br>Camber 2%</span></div></div>
+    <h3>Future analysis output</h3><div class="pending"><div><span>Section lift-to-drag ratio</span><b>Not available</b></div><div><span>Estimated maximum section lift</span><b>Not available</b></div><div><span>Pitching moment</span><b>Not available</b></div><div><span>Mission-specific rank</span><b>Not available</b></div></div><p class="small" style="margin:14px 0 0">The geometry library is implemented. Solver predictions, flight-condition calculations and ranking are separate development phases.</p></div></div>
+    <div class="example-foot">Geometry source: Kutta analytical NACA four-digit generator v2, 81 cosine points per side, closed trailing edge. <a href="https://github.com/Gautham004/project-kutta/blob/main/engine/src/kutta_core/airfoils/naca.py">Generator source</a>. No external coordinate catalog was bundled.</div>
+    </section>
+<div class="callout"><div><h2>Why aren't the candidates ranked?</h2><p>Ranking requires an explicit mission model, valid solver results and a documented scoring method. This interface is ready for fixed, provenance-labelled results after those engineering phases are verified.</p></div><a class="button secondary" href="learn.html#selection">Learn about selection →</a></div>
+
+</main>
+<footer class="site-footer"><div class="container footer-row"><div><a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 48 28" aria-hidden="true"><path d="M1 17C7 4 27 5 47 16C29 17 12 23 1 17Z" fill="none" stroke="#69d1e7" stroke-width="1.7"/><path d="M2 17L47 16" stroke="#ff3592" stroke-width="1" stroke-dasharray="3 3"/></svg>Project Kutta</a><p class="footer-note">Open-source airfoil selection for preliminary engineering studies.</p><p class="footer-note">Not a substitute for full aircraft analysis or validation.</p></div><div class="footer-links"><a href="learn.html">Learn</a><a href="guide.html">Guide</a><a href="https://github.com/Gautham004/project-kutta/issues">Feedback</a><a href="https://github.com/Gautham004/project-kutta/blob/main/LICENSE">License</a><a href="https://github.com/Gautham004/project-kutta">Source</a></div></div></footer>
+</body>
+</html>

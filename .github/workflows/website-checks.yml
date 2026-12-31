@@ -1,0 +1,27 @@
+name: Static website checks
+on:
+  pull_request:
+    paths:
+      - "website/**"
+      - ".github/workflows/website-checks.yml"
+      - ".github/workflows/website-pages.yml"
+  push:
+    paths:
+      - "website/**"
+      - ".github/workflows/website-checks.yml"
+      - ".github/workflows/website-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check static files and internal links
+        run: python3 website/scripts/check_site.py
+      - name: Check presentation script syntax
+        run: node --check website/public/assets/site.js

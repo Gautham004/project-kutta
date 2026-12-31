@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A walkthrough of the planned local-first desktop airfoil selection workflow and resources for the current Python engine.">
+<meta name="theme-color" content="#0b0c0f">
+<title>User guide | Project Kutta</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/styles.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<nav class="nav" aria-label="Main navigation">
+<a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 48 28" aria-hidden="true"><path d="M1 17C7 4 27 5 47 16C29 17 12 23 1 17Z" fill="none" stroke="#69d1e7" stroke-width="1.7"/><path d="M2 17L47 16" stroke="#ff3592" stroke-width="1" stroke-dasharray="3 3"/></svg>Project Kutta</a>
+<button type="button" class="menu-toggle" aria-controls="nav-links nav-actions" aria-expanded="false">Menu</button>
+<div class="nav-links" id="nav-links"><a href="index.html">Home</a><a href="demos.html">Examples</a><a href="learn.html">Learn</a><a href="guide.html" aria-current="page">Guide</a></div>
+<div class="nav-actions" id="nav-actions"><a class="icon-link" href="https://github.com/Gautham004/project-kutta" aria-label="Project Kutta on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.61-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1.01.07 1.54 1.03 1.54 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.52 9.52 0 0 1 5 0c1.9-1.29 2.74-1.02 2.74-1.02.55 1.38.2 2.4.1 2.65a3.85 3.85 0 0 1 1.03 2.68c0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.86v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg><span>GitHub</span></a><a class="button small-button" href="download.html">Get Kutta <span aria-hidden="true">↗</span></a></div>
+</nav>
+</header>
+<main id="main" class="container">
+
+<div class="page-intro"><h1>Using Project Kutta.</h1><p>A walkthrough of the intended desktop workflow, from mission definition to documented trade study.</p></div>
+<div class="notice"><span class="notice-mark" aria-hidden="true">!</span><p><strong>Development guide preview.</strong> The desktop interface, solver integration, ranking and packaging are not yet released. The current Python engine supports local geometry import and generation.</p></div>
+<div class="guide-grid"><div><h2>Mission analysis workflow</h2><ol class="guide-steps"><li><span class="step-number">01</span><div><h3>Define the aircraft and mission</h3><p>Specify mission phases, goals and known operating conditions. Fully guided and semi-guided flow will ask deterministic questions, while Engineering mode will expose direct inputs.</p></div></li><li><span class="step-number">02</span><div><h3>Resolve conditions and assumptions</h3><p>Review units, local chord, flight condition ranges, section lift targets and transition assumptions. Missing information should not be silently invented.</p></div></li><li><span class="step-number">03</span><div><h3>Choose candidate geometry</h3><p>Import permitted local coordinates or generate analytical NACA profiles. Preserve source and geometry identity. Apply explicit geometric requirements.</p></div></li><li><span class="step-number">04</span><div><h3>Evaluate supported conditions</h3><p>The planned local solver will calculate sectional predictions only where its supported domain and input conditions are satisfied. Unsupported or failed cases must be reported.</p></div></li><li><span class="step-number">05</span><div><h3>Review ranking and comparisons</h3><p>Apply hard constraints first, then mission-specific weights to supported metrics. Compare close candidates, look for sensitivity and inspect the original aerodynamic evidence.</p></div></li><li><span class="step-number">06</span><div><h3>Save and verify</h3><p>Retain settings, provenance, results and limitations so the study can be reproduced. Independent engineering verification remains necessary before use in an aircraft.</p></div></li></ol></div>
+<aside><div class="side-card"><h2>Explore without installing</h2><p>Two fixed examples preview mission inputs and candidate geometry. No analysis runs on the website.</p><a class="button secondary" href="demos.html">Open examples →</a></div><div class="side-card"><h2>Available in the repository</h2><ul class="resource-list"><li><a href="https://github.com/Gautham004/project-kutta/blob/main/docs/DEVELOPMENT.md">Developer setup</a><p>Python environment and diagnostics.</p></li><li><a href="https://github.com/Gautham004/project-kutta/blob/main/docs/airfoil-database.md">Geometry commands</a><p>Import, search and generate locally.</p></li><li><a href="https://github.com/Gautham004/project-kutta/blob/main/docs/AIRFOIL_SOURCES.md">Source registry</a><p>Provenance and redistribution status.</p></li><li><a href="https://github.com/Gautham004/project-kutta/blob/main/docs/ROADMAP.md">Roadmap</a><p>Implementation phases and outstanding work.</p></li></ul></div></aside></div>
+<div class="callout"><div><h2>New to aerodynamics?</h2><p>Read the Learn section before specifying a mission or interpreting the future analysis output.</p></div><a class="button secondary" href="learn.html">Learn airfoil fundamentals →</a></div>
+
+</main>
+<footer class="site-footer"><div class="container footer-row"><div><a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 48 28" aria-hidden="true"><path d="M1 17C7 4 27 5 47 16C29 17 12 23 1 17Z" fill="none" stroke="#69d1e7" stroke-width="1.7"/><path d="M2 17L47 16" stroke="#ff3592" stroke-width="1" stroke-dasharray="3 3"/></svg>Project Kutta</a><p class="footer-note">Open-source airfoil selection for preliminary engineering studies.</p><p class="footer-note">Not a substitute for full aircraft analysis or validation.</p></div><div class="footer-links"><a href="learn.html">Learn</a><a href="guide.html">Guide</a><a href="https://github.com/Gautham004/project-kutta/issues">Feedback</a><a href="https://github.com/Gautham004/project-kutta/blob/main/LICENSE">License</a><a href="https://github.com/Gautham004/project-kutta">Source</a></div></div></footer>
+</body>
+</html>
