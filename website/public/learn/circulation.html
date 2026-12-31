@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="One number for how strongly air turns around something, and the link to lift.">
+<meta name="theme-color" content="#08090C">
+<title>Circulation | Project Kutta</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preload" href="../assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/learn/learn.css">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/learn/physics.js" defer></script>
+<script src="../assets/learn/draw.js" defer></script>
+<script src="../assets/learn/player.js" defer></script>
+<script src="../assets/learn/figures/spin.js" defer></script>
+<script src="../assets/learn/terms.js" defer></script>
+<script src="../assets/learn/store.js" defer></script>
+<script src="../assets/learn/lesson.js" defer></script>
+</head>
+<body class="pk">
+<!-- static:header -->
+<a class="skip" href="#main">Skip to content</a>
+<div class="hd" data-l="0" data-sc="0"><header class="fh">
+<a class="lg" href="../index.html" aria-label="Project Kutta home"><svg viewBox="0 0 34 14" width="34" height="14" aria-hidden="true"><path d="M1.5 8.2C2.4 3.4 8.6 1.4 15 2.2C21.6 3 27.6 5.8 32.5 9.4C24 10.6 5 12.6 1.5 8.2Z" fill="none" stroke="#ECEEF4" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Project Kutta</span></a>
+<nav class="nl" aria-label="Main"><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a></nav>
+<div class="ac"><a class="od" href="../download.html">Get the desktop app</a><span class="dv" aria-hidden="true"></span><a class="ib tx" href="https://github.com/Gautham004/project-kutta" aria-label="Project Kutta on GitHub"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.61-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1.01.07 1.54 1.03 1.54 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.52 9.52 0 0 1 5 0c1.9-1.29 2.74-1.02 2.74-1.02.55 1.38.2 2.4.1 2.65a3.85 3.85 0 0 1 1.03 2.68c0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.86v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg><span>GitHub</span></a><button type="button" class="ib mb" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6H17M3 10H17M3 14H17"/></svg></button></div>
+<nav class="pn mn" id="menu" aria-label="Menu" hidden><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a><a class="ni" href="../download.html">Get the desktop app</a></nav>
+</header></div>
+<!-- /static:header -->
+<main id="main" class="wrap lesson-page" data-lesson="circulation">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../learn.html">Learn</a><a href="../learn.html#vortices">Vortices and wakes</a></nav>
+<div class="lesson-grid">
+<article>
+<header class="lesson-head">
+<h1>Circulation</h1>
+<p class="facts"><span>Intermediate</span><span>About 4 min</span><button type="button" class="x js-only" data-bookmark aria-pressed="false">Bookmark</button></p>
+<p class="question">Air does not run in circles around a wing. So why do engineers say it has circulation?</p>
+<p>A soccer player strikes the ball off center so that it spins, and it curves around the wall. The spinning ball turns the air to one side, and the air pushes back.</p>
+</header>
+<figure class="fig" id="animation" data-figure="spin" data-params="{&quot;show&quot;: &quot;loop&quot;}">
+<div class="stage"><img src="../assets/learn/posters/circulation.webp" alt="A vortex with paddle wheels and a dashed measuring loop that can be made larger or smaller." width="960" height="500"></div>
+</figure>
+<section>
+<h2>What to watch</h2>
+<p>Change the size of the green loop. Inside the core a bigger loop catches more spin. Once it is outside the core, the answer stops changing.</p>
+</section>
+<section>
+<h2>What is going on</h2>
+<p>Walk once around a closed loop and add up how much the flow helps you along. That total is the <a class="term" href="glossary.html#circulation">circulation</a>. In uniform wind the help on one side cancels the hindrance on the other, and the total is zero.</p>
+<p>Around a lifting wing the air above is faster than the air below, so the two sides do not cancel. No parcel of air actually orbits the wing. The circulation is what is left after you subtract the plain wind.</p>
+<p>It has a beautiful property. Any loop around the wing gives the same answer, as long as it does not cut through the wake. So one number captures the lift of the whole section.</p>
+</section>
+<section>
+<h2>Try it</h2>
+<ul class="tasks">
+<li>Shrink the loop until it is inside the core and watch the readout fall.</li>
+<li>Choose shear. There a bigger loop always finds more.</li>
+</ul>
+</section>
+<section>
+<h2>Why engineers care</h2>
+<p>Fast design methods, from lifting-line theory to panel codes, replace a wing with vortices of the right strength. The sharp <a class="term" href="glossary.html#trailing-edge">trailing edge</a> fixes that strength, because air must leave it smoothly. This is the Kutta condition, and it gave this project its name.</p>
+</section>
+<section>
+<h2>Easy to get wrong</h2>
+<dl class="myths">
+<div><dt>Air travels around the wing in a circle.</dt><dd>Every parcel moves from front to back. Circulation measures the imbalance between top and bottom.</dd></div>
+</dl>
+</section>
+<div class="level js-only" role="group" aria-label="Level of detail"><button type="button" class="g" data-level="intuitive" aria-pressed="true">Intuitive</button><button type="button" class="g" data-level="engineering" aria-pressed="false">Engineering</button><span class="s">Engineering opens the equations below in every lesson.</span></div>
+<details class="math" id="engineering">
+<summary>Equations, assumptions and units</summary>
+<div>
+<div class="equation"><div class="w"><math display="block"><mrow><mi>Γ</mi><mo>=</mo><mo>∮</mo><mover accent="true"><mrow><mi>V</mi></mrow><mo stretchy="true">→</mo></mover><mo>·</mo><mi>d</mi><mover accent="true"><mrow><mi>s</mi></mrow><mo stretchy="true">→</mo></mover></mrow></math></div><p>Add the flow speed along the loop, step by step.</p></div>
+<div class="equation"><div class="w"><math display="block"><mrow><mi>L</mi><mo>′</mo><mo>=</mo><mi>ρ</mi><mi>V</mi><mi>Γ</mi></mrow></math></div><p>Kutta–Joukowski theorem, with lift per unit span and Γ counted positive when it goes with upward lift.</p></div>
+<div class="equation"><div class="w"><math display="block"><mrow><msub><mi>c</mi><mi>l</mi></msub><mo>=</mo><mfrac><mrow><mn>2</mn><mi>Γ</mi></mrow><mrow><mi>V</mi><mi>c</mi></mrow></mfrac></mrow></math></div><p>The same relation written as a section lift coefficient.</p></div>
+<h3>Symbols</h3>
+<div class="w"><table class="t"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Unit</th></tr></thead><tbody>
+<tr><td><math><mrow><mi>Γ</mi></mrow></math></td><td>Circulation</td><td>m²/s</td></tr>
+<tr><td><math><mrow><mover accent="true"><mrow><mi>V</mi></mrow><mo stretchy="true">→</mo></mover></mrow></math></td><td>Velocity</td><td>m/s</td></tr>
+<tr><td><math><mrow><mi>d</mi><mover accent="true"><mrow><mi>s</mi></mrow><mo stretchy="true">→</mo></mover></mrow></math></td><td>Small step along the loop</td><td>m</td></tr>
+<tr><td><math><mrow><mi>L</mi><mo>′</mo></mrow></math></td><td>Lift per unit span</td><td>N/m</td></tr>
+<tr><td><math><mrow><mi>c</mi></mrow></math></td><td>Chord</td><td>m</td></tr>
+</tbody></table></div>
+<h3>Assumptions</h3>
+<ul class="tasks">
+<li>The lift theorem needs steady flow without friction outside the body and wake.</li>
+<li>The animated vortex is a Rankine vortex, an idealized core inside an irrotational outer flow.</li>
+</ul>
+</div>
+</details>
+<section class="quiz">
+<h2>Check yourself</h2>
+<p>A wing in a given wind has twice the circulation it had before. What happened to its lift?</p>
+<ol>
+<li><button type="button" class="answer" data-right="true">It doubled</button></li>
+<li><button type="button" class="answer" data-right="false">It became four times larger</button></li>
+<li><button type="button" class="answer" data-right="false">Nothing</button></li>
+</ol>
+<p class="why" role="status">Lift per unit span is density times speed times circulation, so it follows circulation directly.</p>
+</section>
+<section>
+<h2>Related lessons</h2>
+<ul class="related">
+<li><a href="lift.html">Lift</a><span>A wing turns air downward, and the air pushes the wing up.</span></li>
+<li><a href="vorticity.html">Vortices and vorticity</a><span>The difference between going around in circles and actually spinning.</span></li>
+<li><a href="downwash.html">Downwash</a><span>The sinking air behind a wing, and how it changes the wing that made it.</span></li>
+</ul>
+</section>
+<section>
+<h2>References</h2>
+<ul class="references">
+<li>Fundamentals of Aerodynamics<span>J. D. Anderson, McGraw-Hill</span></li>
+<li><a class="x" href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/shed-vorticity/">Shed vorticity</a><span>NASA Glenn Research Center, Beginners Guide to Aeronautics</span></li>
+<li><a class="x" href="https://web.mit.edu/hml/ncfmf.html">National Committee for Fluid Mechanics Films</a><span>MIT, films and notes</span></li>
+</ul>
+</section>
+<nav class="step" aria-label="Lessons"><a class="q" href="vorticity.html" rel="prev">Previous: Vortices and vorticity</a><a class="b" href="vortex-shedding.html" rel="next">Next: Vortex shedding</a></nav>
+</article>
+<aside><nav aria-label="Vortices and wakes"><h2>Vortices and wakes</h2><ul>
+<li><a href="vorticity.html" data-lesson="vorticity">Vortices and vorticity</a></li>
+<li><a href="circulation.html" data-lesson="circulation" aria-current="page">Circulation</a></li>
+<li><a href="vortex-shedding.html" data-lesson="vortex-shedding">Vortex shedding</a></li>
+<li><a href="karman-street.html" data-lesson="karman-street">The von Kármán vortex street</a></li>
+<li><a href="wingtip-vortices.html" data-lesson="wingtip-vortices">Wingtip vortices</a></li>
+<li><a href="downwash.html" data-lesson="downwash">Downwash</a></li>
+<li><a href="wake-turbulence.html" data-lesson="wake-turbulence">Wake turbulence</a></li>
+<li><a href="ground-effect.html" data-lesson="ground-effect">Ground effect</a></li>
+</ul></nav></aside>
+</div>
+</main>
+<!-- static:footer -->
+<footer class="wrap"><div class="s" style="border-top: 1px solid #272933; margin-top: 12px; padding: 18px 0 40px; display: flex; flex-wrap: wrap; gap: 8px 40px"><span style="flex: 1 1 420px">Lessons teach principles with simplified models and sketches. They are not CFD, and they are not design data. Verify before any design decision.</span><span>Geometry: NACA four-digit equations</span><span style="display: flex; flex-wrap: wrap; gap: 0 20px"><a class="x" href="https://github.com/Gautham004/project-kutta">Source</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/docs/ENGINEERING_METHODOLOGY.md">Methodology</a><a class="x" href="https://github.com/Gautham004/project-kutta/issues">Feedback</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/LICENSE">License</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/THIRD_PARTY_NOTICES.md">Third-party notices</a></span></div></footer>
+<!-- /static:footer -->
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Friction inside a fluid, which lets a moving surface drag the fluid along.">
+<meta name="theme-color" content="#08090C">
+<title>Viscosity | Project Kutta</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preload" href="../assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/learn/learn.css">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/learn/physics.js" defer></script>
+<script src="../assets/learn/draw.js" defer></script>
+<script src="../assets/learn/player.js" defer></script>
+<script src="../assets/learn/figures/couette.js" defer></script>
+<script src="../assets/learn/terms.js" defer></script>
+<script src="../assets/learn/store.js" defer></script>
+<script src="../assets/learn/lesson.js" defer></script>
+</head>
+<body class="pk">
+<!-- static:header -->
+<a class="skip" href="#main">Skip to content</a>
+<div class="hd" data-l="0" data-sc="0"><header class="fh">
+<a class="lg" href="../index.html" aria-label="Project Kutta home"><svg viewBox="0 0 34 14" width="34" height="14" aria-hidden="true"><path d="M1.5 8.2C2.4 3.4 8.6 1.4 15 2.2C21.6 3 27.6 5.8 32.5 9.4C24 10.6 5 12.6 1.5 8.2Z" fill="none" stroke="#ECEEF4" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Project Kutta</span></a>
+<nav class="nl" aria-label="Main"><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a></nav>
+<div class="ac"><a class="od" href="../download.html">Get the desktop app</a><span class="dv" aria-hidden="true"></span><a class="ib tx" href="https://github.com/Gautham004/project-kutta" aria-label="Project Kutta on GitHub"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.61-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1.01.07 1.54 1.03 1.54 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.52 9.52 0 0 1 5 0c1.9-1.29 2.74-1.02 2.74-1.02.55 1.38.2 2.4.1 2.65a3.85 3.85 0 0 1 1.03 2.68c0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.86v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg><span>GitHub</span></a><button type="button" class="ib mb" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6H17M3 10H17M3 14H17"/></svg></button></div>
+<nav class="pn mn" id="menu" aria-label="Menu" hidden><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a><a class="ni" href="../download.html">Get the desktop app</a></nav>
+</header></div>
+<!-- /static:header -->
+<main id="main" class="wrap lesson-page" data-lesson="viscosity">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../learn.html">Learn</a><a href="../learn.html#flow">Flow fundamentals</a></nav>
+<div class="lesson-grid">
+<article>
+<header class="lesson-head">
+<h1>Viscosity</h1>
+<p class="facts"><span>Beginner</span><span>About 4 min</span><button type="button" class="x js-only" data-bookmark aria-pressed="false">Bookmark</button></p>
+<p class="question">Why does honey crawl off a spoon while water runs off at once?</p>
+<p>Slide a wet glass across a table and it glides on a film of water. Replace the water with syrup and you have to push much harder, even though nothing solid is touching.</p>
+</header>
+<figure class="fig" id="animation" data-figure="couette" data-params="{}">
+<div class="stage"><img src="../assets/learn/posters/viscosity.webp" alt="Fluid between two plates. The top plate moves, and arrows show fluid speed growing evenly from zero at the bottom to the plate speed at the top." width="960" height="442"></div>
+</figure>
+<section>
+<h2>What to watch</h2>
+<p>The dots at the bottom stay still, and those at the top keep up with the plate. Every layer in between moves a little faster than the one below it.</p>
+</section>
+<section>
+<h2>What is going on</h2>
+<p>Viscosity is a fluid’s reluctance to let neighboring layers slide past each other. Each layer tugs on the next. The fast one is held back, and the slow one is pulled along.</p>
+<p>Air has viscosity too. It is about fifty times less viscous than water, so it feels slippery, but near a surface even that small tug matters. It is the reason a wing has <a href="skin-friction.html">skin friction</a> and a <a class="term" href="glossary.html#boundary-layer">boundary layer</a>.</p>
+<p>Temperature works in opposite directions. Warm honey runs more easily, because its molecules let go of each other. Warm air becomes slightly <em>more</em> viscous, because faster molecules carry more momentum between layers.</p>
+</section>
+<section>
+<h2>Try it</h2>
+<ul class="tasks">
+<li>Switch from water to oil. The motion looks the same, but the pull needed is a hundred times larger.</li>
+<li>Double the plate speed and watch the drag double.</li>
+</ul>
+</section>
+<section>
+<h2>Why engineers care</h2>
+<p>Viscosity sets the size of friction drag, how thick the slow layer next to a surface becomes, and how much a small model behaves like a full-size aircraft. It does so mostly through the <a href="reynolds-number.html">Reynolds number</a>.</p>
+</section>
+<section>
+<h2>Easy to get wrong</h2>
+<dl class="myths">
+<div><dt>A thicker fluid is a denser fluid.</dt><dd>They are separate properties. Many oils float on water, so they are less dense, and yet they are far more viscous.</dd></div>
+</dl>
+</section>
+<div class="level js-only" role="group" aria-label="Level of detail"><button type="button" class="g" data-level="intuitive" aria-pressed="true">Intuitive</button><button type="button" class="g" data-level="engineering" aria-pressed="false">Engineering</button><span class="s">Engineering opens the equations below in every lesson.</span></div>
+<details class="math" id="engineering">
+<summary>Equations, assumptions and units</summary>
+<div>
+<div class="equation"><div class="w"><math display="block"><mrow><mi>τ</mi><mo>=</mo><mi>μ</mi><mfrac><mrow><mo>∂</mo><mi>u</mi></mrow><mrow><mo>∂</mo><mi>y</mi></mrow></mfrac></mrow></math></div><p>Newton’s law of viscosity: friction per area equals viscosity times how quickly speed changes across the layers.</p></div>
+<div class="equation"><div class="w"><math display="block"><mrow><mi>ν</mi><mo>=</mo><mfrac><mrow><mi>μ</mi></mrow><mrow><mi>ρ</mi></mrow></mfrac></mrow></math></div><p>Kinematic viscosity compares friction with inertia. It is the version that appears in the Reynolds number.</p></div>
+<h3>Symbols</h3>
+<div class="w"><table class="t"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Unit</th></tr></thead><tbody>
+<tr><td><math><mrow><mi>τ</mi></mrow></math></td><td>Shear stress</td><td>Pa</td></tr>
+<tr><td><math><mrow><mi>μ</mi></mrow></math></td><td>Dynamic viscosity, 1.8 × 10⁻⁵ for air</td><td>Pa·s</td></tr>
+<tr><td><math><mrow><mi>u</mi></mrow></math></td><td>Speed along the surface</td><td>m/s</td></tr>
+<tr><td><math><mrow><mi>y</mi></mrow></math></td><td>Distance from the surface</td><td>m</td></tr>
+<tr><td><math><mrow><mi>ν</mi></mrow></math></td><td>Kinematic viscosity, 1.5 × 10⁻⁵ for air</td><td>m²/s</td></tr>
+</tbody></table></div>
+<h3>Assumptions</h3>
+<ul class="tasks">
+<li>The fluid is Newtonian: friction grows in proportion to the shearing. Air, water and light oils qualify, while paint and ketchup do not.</li>
+<li>The flow between the plates is steady and laminar.</li>
+</ul>
+</div>
+</details>
+<section class="quiz">
+<h2>Check yourself</h2>
+<p>In the animation, what is the fluid touching the bottom plate doing?</p>
+<ol>
+<li><button type="button" class="answer" data-right="false">Sliding slowly along the plate</button></li>
+<li><button type="button" class="answer" data-right="true">Not moving at all</button></li>
+<li><button type="button" class="answer" data-right="false">Moving at half the plate speed</button></li>
+</ol>
+<p class="why" role="status">Fluid sticks to a solid surface. This no-slip condition is the starting point for every boundary layer.</p>
+</section>
+<section>
+<h2>Related lessons</h2>
+<ul class="related">
+<li><a href="no-slip.html">The no-slip condition</a><span>Air touching a surface sticks to it, however fast the rest is moving.</span></li>
+<li><a href="reynolds-number.html">Reynolds number</a><span>One number that says whether friction or inertia is in charge.</span></li>
+<li><a href="skin-friction.html">Skin friction</a><span>Air rubs along every surface it touches, and turbulent air rubs harder.</span></li>
+</ul>
+</section>
+<section>
+<h2>References</h2>
+<ul class="references">
+<li><a class="x" href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/air-properties-definitions/">Air properties definitions</a><span>NASA Glenn Research Center, Beginners Guide to Aeronautics</span></li>
+<li>Fluid Mechanics<span>F. M. White, McGraw-Hill</span></li>
+<li><a class="x" href="https://web.mit.edu/hml/ncfmf.html">National Committee for Fluid Mechanics Films</a><span>MIT, films and notes</span></li>
+</ul>
+</section>
+<nav class="step" aria-label="Lessons"><a class="q" href="pressure-and-density.html" rel="prev">Previous: Pressure and density</a><a class="b" href="laminar-and-turbulent-flow.html" rel="next">Next: Laminar and turbulent flow</a></nav>
+</article>
+<aside><nav aria-label="Flow fundamentals"><h2>Flow fundamentals</h2><ul>
+<li><a href="fluid-properties.html" data-lesson="fluid-properties">What makes a fluid</a></li>
+<li><a href="pressure-and-density.html" data-lesson="pressure-and-density">Pressure and density</a></li>
+<li><a href="viscosity.html" data-lesson="viscosity" aria-current="page">Viscosity</a></li>
+<li><a href="laminar-and-turbulent-flow.html" data-lesson="laminar-and-turbulent-flow">Laminar and turbulent flow</a></li>
+<li><a href="transition.html" data-lesson="transition">Transition</a></li>
+<li><a href="reynolds-number.html" data-lesson="reynolds-number">Reynolds number</a></li>
+<li><a href="streamlines.html" data-lesson="streamlines">Streamlines, pathlines and streaklines</a></li>
+<li><a href="continuity.html" data-lesson="continuity">Continuity: what goes in must come out</a></li>
+<li><a href="bernoulli.html" data-lesson="bernoulli">Bernoulli and its limits</a></li>
+</ul></nav></aside>
+</div>
+</main>
+<!-- static:footer -->
+<footer class="wrap"><div class="s" style="border-top: 1px solid #272933; margin-top: 12px; padding: 18px 0 40px; display: flex; flex-wrap: wrap; gap: 8px 40px"><span style="flex: 1 1 420px">Lessons teach principles with simplified models and sketches. They are not CFD, and they are not design data. Verify before any design decision.</span><span>Geometry: NACA four-digit equations</span><span style="display: flex; flex-wrap: wrap; gap: 0 20px"><a class="x" href="https://github.com/Gautham004/project-kutta">Source</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/docs/ENGINEERING_METHODOLOGY.md">Methodology</a><a class="x" href="https://github.com/Gautham004/project-kutta/issues">Feedback</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/LICENSE">License</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/THIRD_PARTY_NOTICES.md">Third-party notices</a></span></div></footer>
+<!-- /static:footer -->
+</body>
+</html>

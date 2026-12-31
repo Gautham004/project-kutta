@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A blunt back leaves a low-pressure wake that pulls the body backward.">
+<meta name="theme-color" content="#08090C">
+<title>Pressure drag | Project Kutta</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preload" href="../assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/learn/learn.css">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/learn/physics.js" defer></script>
+<script src="../assets/learn/draw.js" defer></script>
+<script src="../assets/learn/player.js" defer></script>
+<script src="../assets/learn/figures/bluff.js" defer></script>
+<script src="../assets/learn/terms.js" defer></script>
+<script src="../assets/learn/store.js" defer></script>
+<script src="../assets/learn/lesson.js" defer></script>
+</head>
+<body class="pk">
+<!-- static:header -->
+<a class="skip" href="#main">Skip to content</a>
+<div class="hd" data-l="0" data-sc="0"><header class="fh">
+<a class="lg" href="../index.html" aria-label="Project Kutta home"><svg viewBox="0 0 34 14" width="34" height="14" aria-hidden="true"><path d="M1.5 8.2C2.4 3.4 8.6 1.4 15 2.2C21.6 3 27.6 5.8 32.5 9.4C24 10.6 5 12.6 1.5 8.2Z" fill="none" stroke="#ECEEF4" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Project Kutta</span></a>
+<nav class="nl" aria-label="Main"><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a></nav>
+<div class="ac"><a class="od" href="../download.html">Get the desktop app</a><span class="dv" aria-hidden="true"></span><a class="ib tx" href="https://github.com/Gautham004/project-kutta" aria-label="Project Kutta on GitHub"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.61-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1.01.07 1.54 1.03 1.54 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.52 9.52 0 0 1 5 0c1.9-1.29 2.74-1.02 2.74-1.02.55 1.38.2 2.4.1 2.65a3.85 3.85 0 0 1 1.03 2.68c0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.86v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg><span>GitHub</span></a><button type="button" class="ib mb" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6H17M3 10H17M3 14H17"/></svg></button></div>
+<nav class="pn mn" id="menu" aria-label="Menu" hidden><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a><a class="ni" href="../download.html">Get the desktop app</a></nav>
+</header></div>
+<!-- /static:header -->
+<main id="main" class="wrap lesson-page" data-lesson="pressure-drag">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../learn.html">Learn</a><a href="../learn.html#forces">Aerodynamic forces</a></nav>
+<div class="lesson-grid">
+<article>
+<header class="lesson-head">
+<h1>Pressure drag</h1>
+<p class="facts"><span>Beginner</span><span>About 4 min</span><button type="button" class="x js-only" data-bookmark aria-pressed="false">Bookmark</button></p>
+<p class="question">Two bodies have the same frontal area. Why can one have several times the drag of the other?</p>
+<p>Tuck in behind a bus on a bike and pedaling gets easier. You are riding in the wake, the same region of low pressure that is holding the bus back. (It is also a dangerous place to ride.)</p>
+</header>
+<figure class="fig" id="animation" data-figure="bluff" data-params="{}">
+<div class="stage"><img src="../assets/learn/posters/pressure-drag.webp" alt="A cylinder and a teardrop shape side by side in the same flow, with pressure arrows and wakes of very different size." width="960" height="480"></div>
+</figure>
+<section>
+<h2>What to watch</h2>
+<p>On both shapes the air stops at the nose, and pressure is high there. The difference is at the back. On the long tail, pressure recovers and pushes forward. Behind the blunt body it never does.</p>
+</section>
+<section>
+<h2>What is going on</h2>
+<p>Air running into the front of a body slows down and its pressure rises. If the air could close up perfectly behind the body, an equal pressure would push from the back, and the two would cancel.</p>
+<p>Real air has lost some speed to friction near the surface. On a blunt body it is asked to turn a sharp corner against rising pressure, and it cannot. The flow <a href="flow-separation.html">separates</a> and leaves a wide wake at low pressure.</p>
+<p>A long, gentle tail asks for a slower pressure rise. The air stays attached, the wake stays thin, and the back of the body gets its forward push.</p>
+</section>
+<section>
+<h2>Try it</h2>
+<ul class="tasks">
+<li>Start with no tail and lengthen it slowly. Watch the separation point move back.</li>
+<li>Compare the pressure arrows on the rear of the two bodies.</li>
+</ul>
+</section>
+<section>
+<h2>Why engineers care</h2>
+<p>Streamlining is a trade. A longer tail cuts pressure drag but adds skin to rub against. For a simple rounded shape the lowest total usually comes at a length of three to four times the thickness.</p>
+</section>
+<section>
+<h2>Easy to get wrong</h2>
+<dl class="myths">
+<div><dt>Streamlining is about a sharp nose.</dt><dd>Slow aircraft, fish and raindrop-shaped fairings have round noses. The work is done by the tail.</dd></div>
+</dl>
+</section>
+<div class="level js-only" role="group" aria-label="Level of detail"><button type="button" class="g" data-level="intuitive" aria-pressed="true">Intuitive</button><button type="button" class="g" data-level="engineering" aria-pressed="false">Engineering</button><span class="s">Engineering opens the equations below in every lesson.</span></div>
+<details class="math" id="engineering">
+<summary>Equations, assumptions and units</summary>
+<div>
+<div class="equation"><div class="w"><math display="block"><mrow><msub><mi>D</mi><mi>p</mi></msub><mo>=</mo><mo>∮</mo><mi>p</mi><mspace width="0.3em"/><msub><mi>n</mi><mi>x</mi></msub><mspace width="0.3em"/><mi>d</mi><mi>A</mi></mrow></math></div><p>Add up the streamwise part of pressure over the whole surface.</p></div>
+<div class="equation"><div class="w"><math display="block"><mrow><msub><mi>C</mi><mi>D</mi></msub><mo>=</mo><mfrac><mrow><mi>D</mi></mrow><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>ρ</mi><msup><mi>V</mi><mn>2</mn></msup><mi>A</mi></mrow></mfrac></mrow></math></div><p>For blunt bodies the reference area A is usually the frontal area.</p></div>
+<h3>Symbols</h3>
+<div class="w"><table class="t"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Unit</th></tr></thead><tbody>
+<tr><td><math><mrow><msub><mi>D</mi><mi>p</mi></msub></mrow></math></td><td>Pressure drag</td><td>N</td></tr>
+<tr><td><math><mrow><mi>p</mi></mrow></math></td><td>Surface pressure</td><td>Pa</td></tr>
+<tr><td><math><mrow><msub><mi>n</mi><mi>x</mi></msub></mrow></math></td><td>Streamwise part of the surface direction</td><td>none</td></tr>
+<tr><td><math><mrow><mi>A</mi></mrow></math></td><td>Reference area</td><td>m²</td></tr>
+</tbody></table></div>
+<h3>Assumptions</h3>
+<ul class="tasks">
+<li>The animation is a sketch of the flow. It shows no drag values because those depend on Reynolds number and shape.</li>
+</ul>
+</div>
+</details>
+<section class="quiz">
+<h2>Check yourself</h2>
+<p>Dimples make a golf ball’s boundary layer turbulent. Why does drag go <em>down</em>?</p>
+<ol>
+<li><button type="button" class="answer" data-right="false">Turbulent air is lighter</button></li>
+<li><button type="button" class="answer" data-right="true">The turbulent layer stays attached longer, so the wake is narrower</button></li>
+<li><button type="button" class="answer" data-right="false">Friction disappears</button></li>
+</ol>
+<p class="why" role="status">Friction rises a little, but the smaller wake saves much more pressure drag.</p>
+</section>
+<section>
+<h2>Related lessons</h2>
+<ul class="related">
+<li><a href="flow-separation.html">Flow separation</a><span>When the slowest air gives up, the flow leaves the surface.</span></li>
+<li><a href="skin-friction.html">Skin friction</a><span>Air rubs along every surface it touches, and turbulent air rubs harder.</span></li>
+<li><a href="vortex-shedding.html">Vortex shedding</a><span>Why a steady wind can make things hum, sway and shake.</span></li>
+</ul>
+</section>
+<section>
+<h2>References</h2>
+<ul class="references">
+<li><a class="x" href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/shape-effects-on-drag/">Shape effects on drag</a><span>NASA Glenn Research Center, Beginners Guide to Aeronautics</span></li>
+<li><a class="x" href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/drag-of-a-sphere/">Drag of a sphere</a><span>NASA Glenn Research Center, Beginners Guide to Aeronautics</span></li>
+<li><a class="x" href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/factors-that-affect-drag/">Factors that affect drag</a><span>NASA Glenn Research Center, Beginners Guide to Aeronautics</span></li>
+<li>An Album of Fluid Motion<span>M. Van Dyke, Parabolic Press</span></li>
+</ul>
+</section>
+<nav class="step" aria-label="Lessons"><a class="q" href="skin-friction.html" rel="prev">Previous: Skin friction</a><a class="b" href="induced-drag.html" rel="next">Next: Induced drag</a></nav>
+</article>
+<aside><nav aria-label="Aerodynamic forces"><h2>Aerodynamic forces</h2><ul>
+<li><a href="lift.html" data-lesson="lift">Lift</a></li>
+<li><a href="drag.html" data-lesson="drag">Drag and its kinds</a></li>
+<li><a href="skin-friction.html" data-lesson="skin-friction">Skin friction</a></li>
+<li><a href="pressure-drag.html" data-lesson="pressure-drag" aria-current="page">Pressure drag</a></li>
+<li><a href="induced-drag.html" data-lesson="induced-drag">Induced drag</a></li>
+<li><a href="interference-drag.html" data-lesson="interference-drag">Interference drag</a></li>
+<li><a href="dynamic-pressure.html" data-lesson="dynamic-pressure">Dynamic pressure</a></li>
+<li><a href="lift-to-drag-ratio.html" data-lesson="lift-to-drag-ratio">Lift-to-drag ratio</a></li>
+<li><a href="downforce.html" data-lesson="downforce">Downforce</a></li>
+<li><a href="airfoils-for-endurance.html" data-lesson="airfoils-for-endurance">Airfoils for endurance</a></li>
+</ul></nav></aside>
+</div>
+</main>
+<!-- static:footer -->
+<footer class="wrap"><div class="s" style="border-top: 1px solid #272933; margin-top: 12px; padding: 18px 0 40px; display: flex; flex-wrap: wrap; gap: 8px 40px"><span style="flex: 1 1 420px">Lessons teach principles with simplified models and sketches. They are not CFD, and they are not design data. Verify before any design decision.</span><span>Geometry: NACA four-digit equations</span><span style="display: flex; flex-wrap: wrap; gap: 0 20px"><a class="x" href="https://github.com/Gautham004/project-kutta">Source</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/docs/ENGINEERING_METHODOLOGY.md">Methodology</a><a class="x" href="https://github.com/Gautham004/project-kutta/issues">Feedback</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/LICENSE">License</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/THIRD_PARTY_NOTICES.md">Third-party notices</a></span></div></footer>
+<!-- /static:footer -->
+</body>
+</html>

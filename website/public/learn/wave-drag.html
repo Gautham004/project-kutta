@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The energy a body spends on making shock waves.">
+<meta name="theme-color" content="#08090C">
+<title>Wave drag | Project Kutta</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preload" href="../assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/learn/learn.css">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/learn/physics.js" defer></script>
+<script src="../assets/learn/draw.js" defer></script>
+<script src="../assets/learn/player.js" defer></script>
+<script src="../assets/learn/figures/diamond.js" defer></script>
+<script src="../assets/learn/terms.js" defer></script>
+<script src="../assets/learn/store.js" defer></script>
+<script src="../assets/learn/lesson.js" defer></script>
+</head>
+<body class="pk">
+<!-- static:header -->
+<a class="skip" href="#main">Skip to content</a>
+<div class="hd" data-l="0" data-sc="0"><header class="fh">
+<a class="lg" href="../index.html" aria-label="Project Kutta home"><svg viewBox="0 0 34 14" width="34" height="14" aria-hidden="true"><path d="M1.5 8.2C2.4 3.4 8.6 1.4 15 2.2C21.6 3 27.6 5.8 32.5 9.4C24 10.6 5 12.6 1.5 8.2Z" fill="none" stroke="#ECEEF4" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Project Kutta</span></a>
+<nav class="nl" aria-label="Main"><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a></nav>
+<div class="ac"><a class="od" href="../download.html">Get the desktop app</a><span class="dv" aria-hidden="true"></span><a class="ib tx" href="https://github.com/Gautham004/project-kutta" aria-label="Project Kutta on GitHub"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.61-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1.01.07 1.54 1.03 1.54 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.52 9.52 0 0 1 5 0c1.9-1.29 2.74-1.02 2.74-1.02.55 1.38.2 2.4.1 2.65a3.85 3.85 0 0 1 1.03 2.68c0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.86v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg><span>GitHub</span></a><button type="button" class="ib mb" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6H17M3 10H17M3 14H17"/></svg></button></div>
+<nav class="pn mn" id="menu" aria-label="Menu" hidden><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a><a class="ni" href="../download.html">Get the desktop app</a></nav>
+</header></div>
+<!-- /static:header -->
+<main id="main" class="wrap lesson-page" data-lesson="wave-drag">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../learn.html">Learn</a><a href="../learn.html#supersonic">Compressible and supersonic flow</a></nav>
+<div class="lesson-grid">
+<article>
+<header class="lesson-head">
+<h1>Wave drag</h1>
+<p class="facts"><span>Intermediate</span><span>About 3 min</span><button type="button" class="x js-only" data-bookmark aria-pressed="false">Bookmark</button></p>
+<p class="question">Remove every trace of friction, and a supersonic wing still has drag. Why?</p>
+<p>A boat needs a lot of power just to raise its bow wave, even with a freshly polished hull. An aircraft above the speed of sound pays the same kind of toll in air.</p>
+</header>
+<figure class="fig" id="animation" data-figure="diamond" data-params="{}">
+<div class="stage"><img src="../assets/learn/posters/wave-drag.webp" alt="Supersonic flow over a thin diamond section with shocks at its front and back and expansion fans at its shoulders." width="960" height="500"></div>
+</figure>
+<section>
+<h2>What to watch</h2>
+<p>Orange arrows push on the front faces and green arrows pull on the rear faces. Both point backward, and their sum is the pink arrow.</p>
+</section>
+<section>
+<h2>What is going on</h2>
+<p>In subsonic flow the high pressure on the front of a smooth body is balanced by recovered pressure at the back. In supersonic flow that balance is gone.</p>
+<p>The front faces turn the flow inward, so a <a href="oblique-shocks.html">shock</a> raises the pressure there. At the shoulder the flow turns away through an <a href="expansion-fans.html">expansion fan</a>, and the rear faces sit in low pressure. High pressure in front and low pressure behind push the body backward.</p>
+<p>The energy leaves with the waves, which spread far from the aircraft.</p>
+</section>
+<section>
+<h2>Try it</h2>
+<ul class="tasks">
+<li>Double the thickness from 4% to 8% and compare the drag coefficients.</li>
+<li>Increase the Mach number at the same thickness. The coefficient falls.</li>
+</ul>
+</section>
+<section>
+<h2>Why engineers care</h2>
+<p>Thickness is costly: twice the thickness gives about four times the wave drag. That is why supersonic wings are thin and bodies are slender. How cross-section changes along the aircraft matters as well, and that is the <a href="area-rule.html">area rule</a>.</p>
+</section>
+<section>
+<h2>Easy to get wrong</h2>
+<dl class="myths">
+<div><dt>Wave drag starts at Mach 1.</dt><dd>It starts when shocks appear anywhere on the aircraft, which can be well below <a href="critical-mach.html">Mach 1</a>.</dd></div>
+</dl>
+</section>
+<div class="level js-only" role="group" aria-label="Level of detail"><button type="button" class="g" data-level="intuitive" aria-pressed="true">Intuitive</button><button type="button" class="g" data-level="engineering" aria-pressed="false">Engineering</button><span class="s">Engineering opens the equations below in every lesson.</span></div>
+<details class="math" id="engineering">
+<summary>Equations, assumptions and units</summary>
+<div>
+<div class="equation"><div class="w"><math display="block"><mrow><msub><mi>c</mi><mrow><mi>d</mi><mo>,</mo><mi>w</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>4</mn></mrow><mrow><msqrt><mrow><msup><mi>M</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow></msqrt></mrow></mfrac><msup><mrow><mo>(</mo><mfrac><mrow><mi>t</mi></mrow><mrow><mi>c</mi></mrow></mfrac><mo>)</mo></mrow><mn>2</mn></msup></mrow></math></div><p>Linear theory for a diamond section at zero lift. The animation solves the shocks and fans in full and shows this value for comparison.</p></div>
+<div class="equation"><div class="w"><math display="block"><mrow><msub><mi>c</mi><mrow><mi>d</mi><mo>,</mo><mi>w</mi></mrow></msub><mo>=</mo><mrow><mo>(</mo><msub><mi>C</mi><mrow><mi>p</mi><mn>2</mn></mrow></msub><mo>−</mo><msub><mi>C</mi><mrow><mi>p</mi><mn>3</mn></mrow></msub><mo>)</mo></mrow><mfrac><mrow><mi>t</mi></mrow><mrow><mi>c</mi></mrow></mfrac></mrow></math></div><p>From the pressures on the front and rear faces.</p></div>
+<h3>Symbols</h3>
+<div class="w"><table class="t"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Unit</th></tr></thead><tbody>
+<tr><td><math><mrow><msub><mi>c</mi><mrow><mi>d</mi><mo>,</mo><mi>w</mi></mrow></msub></mrow></math></td><td>Section wave-drag coefficient</td><td>none</td></tr>
+<tr><td><math><mrow><mi>M</mi></mrow></math></td><td>Free-stream Mach number</td><td>none</td></tr>
+<tr><td><math><mrow><mi>t</mi><mo>/</mo><mi>c</mi></mrow></math></td><td>Thickness as a share of chord</td><td>none</td></tr>
+<tr><td><math><mrow><msub><mi>C</mi><mrow><mi>p</mi><mn>2</mn></mrow></msub><mo>,</mo><msub><mi>C</mi><mrow><mi>p</mi><mn>3</mn></mrow></msub></mrow></math></td><td>Pressure coefficients on front and rear faces</td><td>none</td></tr>
+</tbody></table></div>
+<h3>Assumptions</h3>
+<ul class="tasks">
+<li>Two-dimensional section at zero lift, attached shocks, no friction.</li>
+<li>The value describes a section and not a whole aircraft.</li>
+</ul>
+</div>
+</details>
+<section class="quiz">
+<h2>Check yourself</h2>
+<p>You make a supersonic wing section half as thick. What does linear theory say about its wave drag?</p>
+<ol>
+<li><button type="button" class="answer" data-right="false">Half</button></li>
+<li><button type="button" class="answer" data-right="true">One quarter</button></li>
+<li><button type="button" class="answer" data-right="false">The same</button></li>
+</ol>
+<p class="why" role="status">It depends on thickness squared: one half squared is one quarter.</p>
+</section>
+<section>
+<h2>Related lessons</h2>
+<ul class="related">
+<li><a href="area-rule.html">The area rule</a><span>Near Mach 1, the air cares about the total cross-section and not about which part it belongs to.</span></li>
+<li><a href="swept-wings.html">Swept wings</a><span>Sweep a wing back, and part of the airflow stops counting.</span></li>
+<li><a href="drag.html">Drag and its kinds</a><span>Everything that holds you back, sorted by cause.</span></li>
+</ul>
+</section>
+<section>
+<h2>References</h2>
+<ul class="references">
+<li><a class="x" href="https://ntrs.nasa.gov/citations/19930091059">Equations, tables, and charts for compressible flow</a><span>Ames Research Staff, NACA Report 1135, 1953</span></li>
+<li>Fundamentals of Aerodynamics<span>J. D. Anderson, McGraw-Hill</span></li>
+<li><a class="x" href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/crossed-shock-waves/">Crossed shock waves</a><span>NASA Glenn Research Center, Beginners Guide to Aeronautics</span></li>
+</ul>
+</section>
+<nav class="step" aria-label="Lessons"><a class="q" href="sonic-booms.html" rel="prev">Previous: Sonic booms</a><a class="b" href="swept-wings.html" rel="next">Next: Swept wings</a></nav>
+</article>
+<aside><nav aria-label="Compressible and supersonic flow"><h2>Compressible and supersonic flow</h2><ul>
+<li><a href="speed-of-sound.html" data-lesson="speed-of-sound">Speed of sound</a></li>
+<li><a href="mach-number.html" data-lesson="mach-number">Mach number</a></li>
+<li><a href="compressibility.html" data-lesson="compressibility">Compressibility</a></li>
+<li><a href="flow-regimes.html" data-lesson="flow-regimes">Subsonic to hypersonic</a></li>
+<li><a href="critical-mach.html" data-lesson="critical-mach">Critical Mach number</a></li>
+<li><a href="drag-divergence.html" data-lesson="drag-divergence">Drag divergence</a></li>
+<li><a href="mach-waves.html" data-lesson="mach-waves">Mach waves and Mach cones</a></li>
+<li><a href="normal-shocks.html" data-lesson="normal-shocks">Normal shocks</a></li>
+<li><a href="oblique-shocks.html" data-lesson="oblique-shocks">Oblique shocks</a></li>
+<li><a href="bow-shocks.html" data-lesson="bow-shocks">Detached bow shocks</a></li>
+<li><a href="expansion-fans.html" data-lesson="expansion-fans">Prandtl–Meyer expansion fans</a></li>
+<li><a href="sonic-booms.html" data-lesson="sonic-booms">Sonic booms</a></li>
+<li><a href="wave-drag.html" data-lesson="wave-drag" aria-current="page">Wave drag</a></li>
+<li><a href="swept-wings.html" data-lesson="swept-wings">Swept wings</a></li>
+<li><a href="area-rule.html" data-lesson="area-rule">The area rule</a></li>
+<li><a href="shock-boundary-layer.html" data-lesson="shock-boundary-layer">Shock–boundary-layer interaction</a></li>
+<li><a href="aerodynamic-heating.html" data-lesson="aerodynamic-heating">Aerodynamic heating</a></li>
+</ul></nav></aside>
+</div>
+</main>
+<!-- static:footer -->
+<footer class="wrap"><div class="s" style="border-top: 1px solid #272933; margin-top: 12px; padding: 18px 0 40px; display: flex; flex-wrap: wrap; gap: 8px 40px"><span style="flex: 1 1 420px">Lessons teach principles with simplified models and sketches. They are not CFD, and they are not design data. Verify before any design decision.</span><span>Geometry: NACA four-digit equations</span><span style="display: flex; flex-wrap: wrap; gap: 0 20px"><a class="x" href="https://github.com/Gautham004/project-kutta">Source</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/docs/ENGINEERING_METHODOLOGY.md">Methodology</a><a class="x" href="https://github.com/Gautham004/project-kutta/issues">Feedback</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/LICENSE">License</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/THIRD_PARTY_NOTICES.md">Third-party notices</a></span></div></footer>
+<!-- /static:footer -->
+</body>
+</html>

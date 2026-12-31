@@ -1,4 +1,4 @@
-/* Learn page: shows one lesson at a time and draws its interactive figure.
+/* Second, data-based figure of some lessons: stored NeuralFoil curves and classroom formulas.
  * Predicted curves are stored values. Teaching models come from teaching.js and are labeled as such. */
 (function () {
   "use strict";
@@ -7,12 +7,8 @@
     stored = window.KUTTA_LEARN,
     teach = window.KuttaTeaching;
   const template = document.getElementById("visual-template"),
-    lessons = [...document.querySelectorAll(".lesson")],
-    links = [...document.querySelectorAll(".topics a")];
+    figure = document.querySelector("[data-model]");
   const state = {
-    angle: 4,
-    camber: 3,
-    thickness: 12,
     speed: 15,
     chord: 0.3,
     altitude: 500,
@@ -21,7 +17,6 @@
     section: stored.shown[0],
   };
   const PREDICTED = "Stored NeuralFoil predictions, computed offline at fixed conditions.";
-  let current = null;
   const set = (key, text) => (event) => {
     state[key] = text ? event.target.value : +event.target.value;
     draw();
@@ -30,67 +25,6 @@
   const lifting = (polar, y) =>
     ANGLES.map((a, i) => (i < polar.k[0] || i > polar.k[2] ? [null, null] : [polar.cl[i], y(polar, i), a]));
 
-  function flow(v) {
-    const model = teach.joukowski(state.angle, state.camber / 100, state.thickness / 100),
-      a = (state.angle * Math.PI) / 180,
-      W = 400;
-    const at = (p) => {
-      const x = p[0] - 0.5,
-        y = p[1];
-      return (
-        (430 + (x * Math.cos(a) + y * Math.sin(a)) * W).toFixed(1) +
-        " " +
-        (190 - (y * Math.cos(a) - x * Math.sin(a)) * W).toFixed(1)
-      );
-    };
-    const [qx, qy] = at([0.25, 0]).split(" ").map(Number),
-      length = model.cl * 85,
-      tip = qy - length,
-      way = length >= 0 ? 1 : -1,
-      lowest = Math.min(...model.cp.u.concat(model.cp.l).map((p) => p[1]));
-    Object.assign(v, {
-      flow: true,
-      lines: model.lines.map((line) => ({ d: "M" + line.map(at).join("L") })),
-      body: "M" + model.body.map(at).join("L") + "Z",
-      arrow:
-        Math.abs(length) < 4
-          ? "M0 0"
-          : `M${qx} ${qy}V${tip}M${qx - 7} ${tip + 10 * way}L${qx} ${tip}L${qx + 7} ${tip + 10 * way}`,
-      ax: qx + 14,
-      ay: Math.max(20, Math.min(350, tip + 14)),
-      fl: "Lift, ideal cl " + minus(model.cl.toFixed(2)),
-      fAria: `Streamlines around a section at ${state.angle} degrees with ideal lift coefficient ${model.cl.toFixed(2)}`,
-      a: state.angle,
-      setA: set("angle"),
-      aL: minus(state.angle) + "°",
-      c: state.camber,
-      setC: set("camber"),
-      cL: state.camber + "%",
-      t: state.thickness,
-      setT: set("thickness"),
-      tL: state.thickness + "%",
-      src: "Pressure on each surface from the same frictionless teaching model. The axis is inverted, as is usual, so suction plots upward.",
-      chart: {
-        title: "Pressure distribution",
-        xl: "Chordwise position x/c",
-        yl: "Pressure coefficient Cp",
-        xs: "x/c",
-        ys: "Cp",
-        xd: 2,
-        yd: 2,
-        x0: 0,
-        x1: 1,
-        y0: Math.max(-6, Math.min(-1.5, lowest)),
-        y1: 1,
-        flipY: true,
-        xn: 5,
-        series: [
-          { name: "Upper surface", color: "#38C9F5", w: 2.6, pts: model.cp.u },
-          { name: "Lower surface", color: "#A08BFF", dash: "9 4", w: 2.4, pts: model.cp.l },
-        ],
-      },
-    });
-  }
   function reynoldsNumber(v) {
     const air = teach.atmosphere(state.altitude),
       value = (air.density * state.speed * state.chord) / air.viscosity;
@@ -249,7 +183,6 @@
     });
   }
   const MODELS = {
-    flow,
     re: reynoldsNumber,
     bl: boundaryLayer,
     mach: machNumber,
@@ -258,8 +191,7 @@
   };
   const CURVES = ["lift", "drag", "polar", "ratio", "moment"];
   function draw() {
-    const figure = current.querySelector(".visual"),
-      model = figure.dataset.model;
+    const model = figure.dataset.model;
     const values = {
       hasChart: true,
       lf: state.section,
@@ -267,41 +199,8 @@
       foils: stored.shown.map((id) => ({ id, name: byId[id].name })),
     };
     if (model.startsWith("c:")) polar(values, CURVES[+model.slice(2)]);
-    else MODELS[model](values, current.id);
+    else MODELS[model](values, figure.dataset.study);
     window.KuttaView.render(figure, template, values);
   }
-  function open(first) {
-    const id = location.hash.slice(1),
-      next = lessons.find((lesson) => lesson.id === id) || lessons[1];
-    if (current && next === current) return;
-    current = next;
-    lessons.forEach((lesson) => {
-      lesson.hidden = lesson !== next;
-    });
-    links.forEach((link) => {
-      if (link.hash.slice(1) === next.id) link.setAttribute("aria-current", "true");
-      else link.removeAttribute("aria-current");
-    });
-    draw();
-    // Wide screens keep the topic list in view. Narrow ones go straight to the lesson.
-    if (window.innerWidth > 860) window.scrollTo(0, 0);
-    else if (!first || id) next.scrollIntoView();
-  }
-  // Lesson links change the address without the browser's own jump to the heading.
-  document.addEventListener("click", (event) => {
-    const link = event.target.closest('a[href^="#"]');
-    if (
-      !link ||
-      event.ctrlKey ||
-      event.metaKey ||
-      event.shiftKey ||
-      !lessons.some((lesson) => lesson.id === link.hash.slice(1))
-    )
-      return;
-    event.preventDefault();
-    if (link.hash !== location.hash) history.pushState(null, "", link.hash);
-    open(false);
-  });
-  window.addEventListener("popstate", () => requestAnimationFrame(() => open(false)));
-  open(true);
+  draw();
 })();

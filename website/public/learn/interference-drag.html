@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Put two good shapes together and the whole can drag more than the sum of its parts.">
+<meta name="theme-color" content="#08090C">
+<title>Interference drag | Project Kutta</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preload" href="../assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/learn/learn.css">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/learn/physics.js" defer></script>
+<script src="../assets/learn/draw.js" defer></script>
+<script src="../assets/learn/player.js" defer></script>
+<script src="../assets/learn/figures/junction.js" defer></script>
+<script src="../assets/learn/terms.js" defer></script>
+<script src="../assets/learn/store.js" defer></script>
+<script src="../assets/learn/lesson.js" defer></script>
+</head>
+<body class="pk">
+<!-- static:header -->
+<a class="skip" href="#main">Skip to content</a>
+<div class="hd" data-l="0" data-sc="0"><header class="fh">
+<a class="lg" href="../index.html" aria-label="Project Kutta home"><svg viewBox="0 0 34 14" width="34" height="14" aria-hidden="true"><path d="M1.5 8.2C2.4 3.4 8.6 1.4 15 2.2C21.6 3 27.6 5.8 32.5 9.4C24 10.6 5 12.6 1.5 8.2Z" fill="none" stroke="#ECEEF4" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Project Kutta</span></a>
+<nav class="nl" aria-label="Main"><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a></nav>
+<div class="ac"><a class="od" href="../download.html">Get the desktop app</a><span class="dv" aria-hidden="true"></span><a class="ib tx" href="https://github.com/Gautham004/project-kutta" aria-label="Project Kutta on GitHub"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.61-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1.01.07 1.54 1.03 1.54 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.52 9.52 0 0 1 5 0c1.9-1.29 2.74-1.02 2.74-1.02.55 1.38.2 2.4.1 2.65a3.85 3.85 0 0 1 1.03 2.68c0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.86v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg><span>GitHub</span></a><button type="button" class="ib mb" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6H17M3 10H17M3 14H17"/></svg></button></div>
+<nav class="pn mn" id="menu" aria-label="Menu" hidden><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a><a class="ni" href="../download.html">Get the desktop app</a></nav>
+</header></div>
+<!-- /static:header -->
+<main id="main" class="wrap lesson-page" data-lesson="interference-drag">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../learn.html">Learn</a><a href="../learn.html#forces">Aerodynamic forces</a></nav>
+<div class="lesson-grid">
+<article>
+<header class="lesson-head">
+<h1>Interference drag</h1>
+<p class="facts"><span>Intermediate</span><span>About 3 min</span><button type="button" class="x js-only" data-bookmark aria-pressed="false">Bookmark</button></p>
+<p class="question">Why do the corners between wing and fuselage have those smooth, curved fillets?</p>
+<p>Look at where the wing of a small aircraft meets its body. Many have a curved fairing filling the corner. It adds surface, yet it was put there to reduce drag.</p>
+</header>
+<figure class="fig" id="animation" data-figure="junction" data-params="{}">
+<div class="stage"><img src="../assets/learn/posters/interference-drag.webp" alt="Air passing a wing root at the side of a fuselage, with separated flow behind the corner that shrinks as a fairing fills it." width="960" height="480"></div>
+</figure>
+<section>
+<h2>What to watch</h2>
+<p>With no fairing the purple, slow air spreads from the back of the corner. Slide the fairing up and the flow stays attached almost to the end.</p>
+</section>
+<section>
+<h2>What is going on</h2>
+<p>Every surface carries a slow <a class="term" href="glossary.html#boundary-layer">boundary layer</a>. In the corner between a wing and a body two of them meet and pile up, so the air there is especially tired.</p>
+<p>At the same time both shapes ask that air to slow down toward the back. One pressure rise might be fine. Two on top of each other can be too much, and the flow separates in the corner although each part alone would have been clean.</p>
+<p>A fairing fills the corner and stretches the pressure rise over a longer distance.</p>
+</section>
+<section>
+<h2>Try it</h2>
+<ul class="tasks">
+<li>Move the fairing from none to full and watch where the purple region starts.</li>
+<li>Stop halfway. Even a small fairing helps the first part of the corner.</li>
+</ul>
+</section>
+<section>
+<h2>Why engineers care</h2>
+<p>Interference appears at struts, engine pylons, tails and landing gear. Designers move parts apart, avoid sharp corners, and avoid placing the thickest points of two bodies side by side. It is hard to predict by hand, so it is usually measured or simulated in three dimensions.</p>
+</section>
+<section>
+<h2>Easy to get wrong</h2>
+<dl class="myths">
+<div><dt>Total drag is the sum of the drag of each part.</dt><dd>That sum is a starting point. Parts change the flow around each other, and the difference is called interference drag.</dd></div>
+</dl>
+</section>
+<div class="level js-only" role="group" aria-label="Level of detail"><button type="button" class="g" data-level="intuitive" aria-pressed="true">Intuitive</button><button type="button" class="g" data-level="engineering" aria-pressed="false">Engineering</button><span class="s">Engineering opens the equations below in every lesson.</span></div>
+<details class="math" id="engineering">
+<summary>Equations, assumptions and units</summary>
+<div>
+<div class="equation"><div class="w"><math display="block"><mrow><msub><mi>C</mi><mrow><mi>D</mi><mo>,</mo><mtext>int</mtext></mrow></msub><mo>=</mo><msub><mi>C</mi><mrow><mi>D</mi><mo>,</mo><mtext>whole</mtext></mrow></msub><mo>−</mo><mo>∑</mo><msub><mi>C</mi><mrow><mi>D</mi><mo>,</mo><mtext>parts</mtext></mrow></msub></mrow></math></div><p>Interference drag is defined as a difference, with every coefficient based on the same reference area.</p></div>
+<h3>Symbols</h3>
+<div class="w"><table class="t"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Unit</th></tr></thead><tbody>
+<tr><td><math><mrow><msub><mi>C</mi><mrow><mi>D</mi><mo>,</mo><mtext>int</mtext></mrow></msub></mrow></math></td><td>Interference drag coefficient</td><td>none</td></tr>
+<tr><td><math><mrow><msub><mi>C</mi><mrow><mi>D</mi><mo>,</mo><mtext>whole</mtext></mrow></msub></mrow></math></td><td>Coefficient of the complete aircraft</td><td>none</td></tr>
+<tr><td><math><mrow><msub><mi>C</mi><mrow><mi>D</mi><mo>,</mo><mtext>parts</mtext></mrow></msub></mrow></math></td><td>Coefficients of the parts tested alone</td><td>none</td></tr>
+</tbody></table></div>
+<h3>Assumptions</h3>
+<ul class="tasks">
+<li>The animation is a sketch without drag values.</li>
+<li>Interference can also be favorable, so the difference may be negative.</li>
+</ul>
+</div>
+</details>
+<section class="quiz">
+<h2>Check yourself</h2>
+<p>Why is air in a corner more likely to separate?</p>
+<ol>
+<li><button type="button" class="answer" data-right="false">It is hotter there</button></li>
+<li><button type="button" class="answer" data-right="true">Two slow boundary layers meet and face the combined pressure rise</button></li>
+<li><button type="button" class="answer" data-right="false">The corner is always in the shade of the wing</button></li>
+</ol>
+<p class="why" role="status">Less energy near the wall and a steeper pressure rise together make separation likely.</p>
+</section>
+<section>
+<h2>Related lessons</h2>
+<ul class="related">
+<li><a href="pressure-drag.html">Pressure drag</a><span>A blunt back leaves a low-pressure wake that pulls the body backward.</span></li>
+<li><a href="flow-separation.html">Flow separation</a><span>When the slowest air gives up, the flow leaves the surface.</span></li>
+<li><a href="area-rule.html">The area rule</a><span>Near Mach 1, the air cares about the total cross-section and not about which part it belongs to.</span></li>
+</ul>
+</section>
+<section>
+<h2>References</h2>
+<ul class="references">
+<li><a class="x" href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/factors-that-affect-drag/">Factors that affect drag</a><span>NASA Glenn Research Center, Beginners Guide to Aeronautics</span></li>
+<li>Fluid Mechanics<span>F. M. White, McGraw-Hill</span></li>
+<li>Fundamentals of Aerodynamics<span>J. D. Anderson, McGraw-Hill</span></li>
+</ul>
+</section>
+<nav class="step" aria-label="Lessons"><a class="q" href="induced-drag.html" rel="prev">Previous: Induced drag</a><a class="b" href="dynamic-pressure.html" rel="next">Next: Dynamic pressure</a></nav>
+</article>
+<aside><nav aria-label="Aerodynamic forces"><h2>Aerodynamic forces</h2><ul>
+<li><a href="lift.html" data-lesson="lift">Lift</a></li>
+<li><a href="drag.html" data-lesson="drag">Drag and its kinds</a></li>
+<li><a href="skin-friction.html" data-lesson="skin-friction">Skin friction</a></li>
+<li><a href="pressure-drag.html" data-lesson="pressure-drag">Pressure drag</a></li>
+<li><a href="induced-drag.html" data-lesson="induced-drag">Induced drag</a></li>
+<li><a href="interference-drag.html" data-lesson="interference-drag" aria-current="page">Interference drag</a></li>
+<li><a href="dynamic-pressure.html" data-lesson="dynamic-pressure">Dynamic pressure</a></li>
+<li><a href="lift-to-drag-ratio.html" data-lesson="lift-to-drag-ratio">Lift-to-drag ratio</a></li>
+<li><a href="downforce.html" data-lesson="downforce">Downforce</a></li>
+<li><a href="airfoils-for-endurance.html" data-lesson="airfoils-for-endurance">Airfoils for endurance</a></li>
+</ul></nav></aside>
+</div>
+</main>
+<!-- static:footer -->
+<footer class="wrap"><div class="s" style="border-top: 1px solid #272933; margin-top: 12px; padding: 18px 0 40px; display: flex; flex-wrap: wrap; gap: 8px 40px"><span style="flex: 1 1 420px">Lessons teach principles with simplified models and sketches. They are not CFD, and they are not design data. Verify before any design decision.</span><span>Geometry: NACA four-digit equations</span><span style="display: flex; flex-wrap: wrap; gap: 0 20px"><a class="x" href="https://github.com/Gautham004/project-kutta">Source</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/docs/ENGINEERING_METHODOLOGY.md">Methodology</a><a class="x" href="https://github.com/Gautham004/project-kutta/issues">Feedback</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/LICENSE">License</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/THIRD_PARTY_NOTICES.md">Third-party notices</a></span></div></footer>
+<!-- /static:footer -->
+</body>
+</html>

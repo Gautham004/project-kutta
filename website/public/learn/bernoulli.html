@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Speed up air smoothly and its pressure falls, but only under certain conditions.">
+<meta name="theme-color" content="#08090C">
+<title>Bernoulli and its limits | Project Kutta</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preload" href="../assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/learn/learn.css">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/learn/physics.js" defer></script>
+<script src="../assets/learn/draw.js" defer></script>
+<script src="../assets/learn/player.js" defer></script>
+<script src="../assets/learn/figures/duct.js" defer></script>
+<script src="../assets/learn/terms.js" defer></script>
+<script src="../assets/learn/store.js" defer></script>
+<script src="../assets/learn/lesson.js" defer></script>
+</head>
+<body class="pk">
+<!-- static:header -->
+<a class="skip" href="#main">Skip to content</a>
+<div class="hd" data-l="0" data-sc="0"><header class="fh">
+<a class="lg" href="../index.html" aria-label="Project Kutta home"><svg viewBox="0 0 34 14" width="34" height="14" aria-hidden="true"><path d="M1.5 8.2C2.4 3.4 8.6 1.4 15 2.2C21.6 3 27.6 5.8 32.5 9.4C24 10.6 5 12.6 1.5 8.2Z" fill="none" stroke="#ECEEF4" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Project Kutta</span></a>
+<nav class="nl" aria-label="Main"><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a></nav>
+<div class="ac"><a class="od" href="../download.html">Get the desktop app</a><span class="dv" aria-hidden="true"></span><a class="ib tx" href="https://github.com/Gautham004/project-kutta" aria-label="Project Kutta on GitHub"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.61-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1.01.07 1.54 1.03 1.54 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.52 9.52 0 0 1 5 0c1.9-1.29 2.74-1.02 2.74-1.02.55 1.38.2 2.4.1 2.65a3.85 3.85 0 0 1 1.03 2.68c0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.86v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg><span>GitHub</span></a><button type="button" class="ib mb" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6H17M3 10H17M3 14H17"/></svg></button></div>
+<nav class="pn mn" id="menu" aria-label="Menu" hidden><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a><a class="ni" href="../download.html">Get the desktop app</a></nav>
+</header></div>
+<!-- /static:header -->
+<main id="main" class="wrap lesson-page" data-lesson="bernoulli">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../learn.html">Learn</a><a href="../learn.html#flow">Flow fundamentals</a></nav>
+<div class="lesson-grid">
+<article>
+<header class="lesson-head">
+<h1>Bernoulli and its limits</h1>
+<p class="facts"><span>Intermediate</span><span>About 4 min</span><button type="button" class="x js-only" data-bookmark aria-pressed="false">Bookmark</button></p>
+<p class="question">Does fast air have low pressure, or does low pressure make air fast?</p>
+<p>Hold two sheets of paper a finger’s width apart and blow between them. They move together, not apart, because the pressure in the moving air between them drops below the still air outside.</p>
+</header>
+<figure class="fig" id="animation" data-figure="duct" data-params="{&quot;show&quot;: &quot;pressure&quot;}">
+<div class="stage"><img src="../assets/learn/posters/bernoulli.webp" alt="Air moving through a narrowing duct with five pressure columns above it. The column at the narrow part is the shortest." width="960" height="500"></div>
+</figure>
+<section>
+<h2>What to watch</h2>
+<p>Compare the columns. The shortest one stands over the throat, where the air is fastest.</p>
+</section>
+<section>
+<h2>What is going on</h2>
+<p>Air speeds up only if something pushes it. In a narrowing duct that push is a drop in pressure from the wide part to the throat. So the pressure difference and the speed change belong together, and neither comes first.</p>
+<p>Bernoulli’s equation is the energy account for this. Along a <a class="term" href="glossary.html#streamline">streamline</a>, <a class="term" href="glossary.html#static-pressure">static pressure</a> and <a class="term" href="glossary.html#dynamic-pressure">dynamic pressure</a> trade places while their sum stays the same. Spend pressure and you gain speed. Slow down again and the pressure comes back.</p>
+<p>The account balances only if nothing drains it. Friction, heating, fans and <a href="normal-shocks.html">shock waves</a> all break the deal, so you cannot use it through a boundary layer, across a propeller or between two unrelated streams.</p>
+</section>
+<section>
+<h2>Try it</h2>
+<ul class="tasks">
+<li>Narrow the throat and watch the pressure drop grow faster and faster, because it follows the speed squared.</li>
+<li>Compare the last column with the first. In this frictionless model all of the pressure returns, while in a real duct some is lost.</li>
+</ul>
+</section>
+<section>
+<h2>Why engineers care</h2>
+<p>A pitot tube turns a pressure difference into airspeed with this equation. It also links the speed around an airfoil to its <a href="pressure-coefficient.html">pressure distribution</a>, as long as you stay outside the boundary layer.</p>
+</section>
+<section>
+<h2>Easy to get wrong</h2>
+<dl class="myths">
+<div><dt>Air over the top of a wing goes faster because it must meet the air from below at the back.</dt><dd>Nothing makes the two meet. In fact the upper air usually arrives first. The equal-transit story gives the wrong speeds and the wrong lift.</dd></div>
+<div><dt>Any fast air has lower pressure than any slow air.</dt><dd>Bernoulli compares points in the same stream. The jet from a hair dryer is fast and still at about room pressure, because the dryer added energy to it.</dd></div>
+</dl>
+</section>
+<div class="level js-only" role="group" aria-label="Level of detail"><button type="button" class="g" data-level="intuitive" aria-pressed="true">Intuitive</button><button type="button" class="g" data-level="engineering" aria-pressed="false">Engineering</button><span class="s">Engineering opens the equations below in every lesson.</span></div>
+<details class="math" id="engineering">
+<summary>Equations, assumptions and units</summary>
+<div>
+<div class="equation"><div class="w"><math display="block"><mrow><mi>p</mi><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>ρ</mi><msup><mi>V</mi><mn>2</mn></msup><mo>=</mo><msub><mi>p</mi><mn>0</mn></msub></mrow></math></div><p>Static plus dynamic pressure equals total pressure, which stays constant along a streamline.</p></div>
+<div class="equation"><div class="w"><math display="block"><mrow><mi>V</mi><mo>=</mo><msqrt><mrow><mfrac><mrow><mn>2</mn><mrow><mo>(</mo><msub><mi>p</mi><mn>0</mn></msub><mo>−</mo><mi>p</mi><mo>)</mo></mrow></mrow><mrow><mi>ρ</mi></mrow></mfrac></mrow></msqrt></mrow></math></div><p>Rearranged, it is how a pitot tube reads airspeed.</p></div>
+<h3>Symbols</h3>
+<div class="w"><table class="t"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Unit</th></tr></thead><tbody>
+<tr><td><math><mrow><mi>p</mi></mrow></math></td><td>Static pressure</td><td>Pa</td></tr>
+<tr><td><math><mrow><mi>ρ</mi></mrow></math></td><td>Density</td><td>kg/m³</td></tr>
+<tr><td><math><mrow><mi>V</mi></mrow></math></td><td>Speed</td><td>m/s</td></tr>
+<tr><td><math><mrow><msub><mi>p</mi><mn>0</mn></msub></mrow></math></td><td>Total pressure</td><td>Pa</td></tr>
+</tbody></table></div>
+<h3>Assumptions</h3>
+<ul class="tasks">
+<li>Steady flow along one streamline.</li>
+<li>No friction, heat transfer or added work.</li>
+<li>Constant density, so speeds below about Mach 0.3. Faster flow needs the isentropic relations.</li>
+<li>Height changes are too small to matter.</li>
+</ul>
+</div>
+</details>
+<section class="quiz">
+<h2>Check yourself</h2>
+<p>Where is Bernoulli’s equation <em>not</em> valid?</p>
+<ol>
+<li><button type="button" class="answer" data-right="false">Along a streamline outside the boundary layer of a slow wing</button></li>
+<li><button type="button" class="answer" data-right="false">In a smooth duct with little friction</button></li>
+<li><button type="button" class="answer" data-right="true">From just ahead of a propeller to just behind it</button></li>
+</ol>
+<p class="why" role="status">The propeller adds energy, so total pressure rises across it and the two sides cannot share one constant.</p>
+</section>
+<section>
+<h2>Related lessons</h2>
+<ul class="related">
+<li><a href="continuity.html">Continuity: what goes in must come out</a><span>Air speeds up through a narrow passage because none of it can vanish.</span></li>
+<li><a href="dynamic-pressure.html">Dynamic pressure</a><span>How hard moving air can push, and the scale for every aerodynamic force.</span></li>
+<li><a href="lift.html">Lift</a><span>A wing turns air downward, and the air pushes the wing up.</span></li>
+</ul>
+</section>
+<section>
+<h2>References</h2>
+<ul class="references">
+<li><a class="x" href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/bernoullis-equation/">Bernoulli’s equation</a><span>NASA Glenn Research Center, Beginners Guide to Aeronautics</span></li>
+<li><a class="x" href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/bernoulli-and-newton/">Bernoulli and Newton</a><span>NASA Glenn Research Center, Beginners Guide to Aeronautics</span></li>
+<li><a class="x" href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/foilw1/">Incorrect lift theory: equal transit</a><span>NASA Glenn Research Center, Beginners Guide to Aeronautics</span></li>
+<li><a class="x" href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/venturi-theory/">Venturi theory</a><span>NASA Glenn Research Center, Beginners Guide to Aeronautics</span></li>
+</ul>
+</section>
+<nav class="step" aria-label="Lessons"><a class="q" href="continuity.html" rel="prev">Previous: Continuity: what goes in must come out</a><a class="b" href="lift.html" rel="next">Next: Lift</a></nav>
+</article>
+<aside><nav aria-label="Flow fundamentals"><h2>Flow fundamentals</h2><ul>
+<li><a href="fluid-properties.html" data-lesson="fluid-properties">What makes a fluid</a></li>
+<li><a href="pressure-and-density.html" data-lesson="pressure-and-density">Pressure and density</a></li>
+<li><a href="viscosity.html" data-lesson="viscosity">Viscosity</a></li>
+<li><a href="laminar-and-turbulent-flow.html" data-lesson="laminar-and-turbulent-flow">Laminar and turbulent flow</a></li>
+<li><a href="transition.html" data-lesson="transition">Transition</a></li>
+<li><a href="reynolds-number.html" data-lesson="reynolds-number">Reynolds number</a></li>
+<li><a href="streamlines.html" data-lesson="streamlines">Streamlines, pathlines and streaklines</a></li>
+<li><a href="continuity.html" data-lesson="continuity">Continuity: what goes in must come out</a></li>
+<li><a href="bernoulli.html" data-lesson="bernoulli" aria-current="page">Bernoulli and its limits</a></li>
+</ul></nav></aside>
+</div>
+</main>
+<!-- static:footer -->
+<footer class="wrap"><div class="s" style="border-top: 1px solid #272933; margin-top: 12px; padding: 18px 0 40px; display: flex; flex-wrap: wrap; gap: 8px 40px"><span style="flex: 1 1 420px">Lessons teach principles with simplified models and sketches. They are not CFD, and they are not design data. Verify before any design decision.</span><span>Geometry: NACA four-digit equations</span><span style="display: flex; flex-wrap: wrap; gap: 0 20px"><a class="x" href="https://github.com/Gautham004/project-kutta">Source</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/docs/ENGINEERING_METHODOLOGY.md">Methodology</a><a class="x" href="https://github.com/Gautham004/project-kutta/issues">Feedback</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/LICENSE">License</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/THIRD_PARTY_NOTICES.md">Third-party notices</a></span></div></footer>
+<!-- /static:footer -->
+</body>
+</html>

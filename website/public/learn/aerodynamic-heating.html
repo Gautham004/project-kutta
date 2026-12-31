@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Stop very fast air and its motion turns into heat.">
+<meta name="theme-color" content="#08090C">
+<title>Aerodynamic heating | Project Kutta</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preload" href="../assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/learn/learn.css">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/learn/physics.js" defer></script>
+<script src="../assets/learn/draw.js" defer></script>
+<script src="../assets/learn/player.js" defer></script>
+<script src="../assets/learn/figures/heating.js" defer></script>
+<script src="../assets/learn/terms.js" defer></script>
+<script src="../assets/learn/store.js" defer></script>
+<script src="../assets/learn/lesson.js" defer></script>
+</head>
+<body class="pk">
+<!-- static:header -->
+<a class="skip" href="#main">Skip to content</a>
+<div class="hd" data-l="0" data-sc="0"><header class="fh">
+<a class="lg" href="../index.html" aria-label="Project Kutta home"><svg viewBox="0 0 34 14" width="34" height="14" aria-hidden="true"><path d="M1.5 8.2C2.4 3.4 8.6 1.4 15 2.2C21.6 3 27.6 5.8 32.5 9.4C24 10.6 5 12.6 1.5 8.2Z" fill="none" stroke="#ECEEF4" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Project Kutta</span></a>
+<nav class="nl" aria-label="Main"><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a></nav>
+<div class="ac"><a class="od" href="../download.html">Get the desktop app</a><span class="dv" aria-hidden="true"></span><a class="ib tx" href="https://github.com/Gautham004/project-kutta" aria-label="Project Kutta on GitHub"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.61-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1.01.07 1.54 1.03 1.54 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.52 9.52 0 0 1 5 0c1.9-1.29 2.74-1.02 2.74-1.02.55 1.38.2 2.4.1 2.65a3.85 3.85 0 0 1 1.03 2.68c0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.86v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg><span>GitHub</span></a><button type="button" class="ib mb" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6H17M3 10H17M3 14H17"/></svg></button></div>
+<nav class="pn mn" id="menu" aria-label="Menu" hidden><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a><a class="ni" href="../download.html">Get the desktop app</a></nav>
+</header></div>
+<!-- /static:header -->
+<main id="main" class="wrap lesson-page" data-lesson="aerodynamic-heating">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../learn.html">Learn</a><a href="../learn.html#supersonic">Compressible and supersonic flow</a></nav>
+<div class="lesson-grid">
+<article>
+<header class="lesson-head">
+<h1>Aerodynamic heating</h1>
+<p class="facts"><span>Intermediate</span><span>About 3 min</span><button type="button" class="x js-only" data-bookmark aria-pressed="false">Bookmark</button></p>
+<p class="question">The air at 20 km is about −56 °C. How could Concorde’s nose get hotter than boiling water?</p>
+<p>Pump up a bicycle tire quickly and the pump gets warm. Squeezing air heats it, and at Mach 3 the aircraft itself is the pump.</p>
+</header>
+<figure class="fig" id="animation" data-figure="heating" data-params="{}">
+<div class="stage"><img src="../assets/learn/posters/aerodynamic-heating.webp" alt="Supersonic flow stopping at a rounded nose with a glow around it, beside a curve of temperature against Mach number." width="960" height="500"></div>
+</figure>
+<section>
+<h2>What to watch</h2>
+<p>Follow the dot on the curve. Because it depends on Mach number squared, the climb is gentle at first and then steep.</p>
+</section>
+<section>
+<h2>What is going on</h2>
+<p>Moving air carries energy of motion. Bring it to rest and that energy has nowhere to go but into heat. The faster it was moving, the hotter it becomes.</p>
+<p>This happens in two ways: squeezing at the nose, where the air stops, and rubbing in the <a class="term" href="glossary.html#boundary-layer">boundary layer</a> along the sides, where it is slowed by friction. The nose is hottest, but the whole skin warms.</p>
+<p>The skin is usually cooler than the air at rest, because it radiates heat away. How hot it becomes also depends on time, material and paint.</p>
+</section>
+<section>
+<h2>Try it</h2>
+<ul class="tasks">
+<li>Set Mach 2 in −56 °C air. The result is about 117 °C, above the boiling point of water.</li>
+<li>Try Mach 6, and remember the note about real air.</li>
+</ul>
+</section>
+<section>
+<h2>Why engineers care</h2>
+<p>Aluminum loses strength well below 200 °C, so sustained flight much beyond Mach 2.2 needs titanium or steel. Returning spacecraft use heat shields and a <a href="bow-shocks.html">blunt shape</a> that leaves most of the heat in the air.</p>
+</section>
+<section>
+<h2>Easy to get wrong</h2>
+<dl class="myths">
+<div><dt>The heat comes mostly from friction, like rubbing your hands.</dt><dd>At a blunt nose it comes mainly from compression. Friction does more along the sides.</dd></div>
+</dl>
+</section>
+<div class="level js-only" role="group" aria-label="Level of detail"><button type="button" class="g" data-level="intuitive" aria-pressed="true">Intuitive</button><button type="button" class="g" data-level="engineering" aria-pressed="false">Engineering</button><span class="s">Engineering opens the equations below in every lesson.</span></div>
+<details class="math" id="engineering">
+<summary>Equations, assumptions and units</summary>
+<div>
+<div class="equation"><div class="w"><math display="block"><mrow><msub><mi>T</mi><mn>0</mn></msub><mo>=</mo><mi>T</mi><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mfrac><mrow><mi>γ</mi><mo>−</mo><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mi>M</mi><mn>2</mn></msup><mo>)</mo></mrow></mrow></math></div><p>Stagnation temperature. It is the same before and after a shock.</p></div>
+<div class="equation"><div class="w"><math display="block"><mrow><msub><mi>T</mi><mrow><mi>a</mi><mi>w</mi></mrow></msub><mo>=</mo><mi>T</mi><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>r</mi><mfrac><mrow><mi>γ</mi><mo>−</mo><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mi>M</mi><mn>2</mn></msup><mo>)</mo></mrow></mrow></math></div><p>Temperature an insulated wall would reach. The recovery factor r is about 0.85 for laminar and 0.89 for turbulent air.</p></div>
+<div class="equation"><div class="w"><math display="block"><mrow><mover accent="true"><mrow><mi>q</mi></mrow><mo stretchy="true">˙</mo></mover><mo>∝</mo><mfrac><mrow><msup><mi>V</mi><mn>3</mn></msup></mrow><mrow><msqrt><mrow><msub><mi>R</mi><mi>n</mi></msub></mrow></msqrt></mrow></mfrac></mrow></math></div><p>Rule for heat flow at the nose in very fast flight: strongly up with speed, down with nose radius.</p></div>
+<h3>Symbols</h3>
+<div class="w"><table class="t"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Unit</th></tr></thead><tbody>
+<tr><td><math><mrow><msub><mi>T</mi><mn>0</mn></msub></mrow></math></td><td>Stagnation temperature</td><td>K</td></tr>
+<tr><td><math><mrow><mi>T</mi></mrow></math></td><td>Air temperature</td><td>K</td></tr>
+<tr><td><math><mrow><msub><mi>T</mi><mrow><mi>a</mi><mi>w</mi></mrow></msub></mrow></math></td><td>Adiabatic wall temperature</td><td>K</td></tr>
+<tr><td><math><mrow><mi>r</mi></mrow></math></td><td>Recovery factor</td><td>none</td></tr>
+<tr><td><math><mrow><mover accent="true"><mrow><mi>q</mi></mrow><mo stretchy="true">˙</mo></mover></mrow></math></td><td>Heat flow per area</td><td>W/m²</td></tr>
+<tr><td><math><mrow><msub><mi>R</mi><mi>n</mi></msub></mrow></math></td><td>Nose radius</td><td>m</td></tr>
+</tbody></table></div>
+<h3>Assumptions</h3>
+<ul class="tasks">
+<li>Perfect gas with γ = 1.4. Above about Mach 5 real air absorbs energy in vibration and by breaking molecules apart, so it stays cooler than this formula says.</li>
+</ul>
+</div>
+</details>
+<section class="quiz">
+<h2>Check yourself</h2>
+<p>Air at 217 K meets an aircraft at Mach 3. What is its stagnation temperature?</p>
+<ol>
+<li><button type="button" class="answer" data-right="false">About 390 K</button></li>
+<li><button type="button" class="answer" data-right="true">About 608 K</button></li>
+<li><button type="button" class="answer" data-right="false">About 1,950 K</button></li>
+</ol>
+<p class="why" role="status">217 × (1 + 0.2 × 9) = 217 × 2.8 = 608 K, which is about 335 °C.</p>
+</section>
+<section>
+<h2>Related lessons</h2>
+<ul class="related">
+<li><a href="compressibility.html">Compressibility</a><span>When air can be treated like water, and when it cannot.</span></li>
+<li><a href="bow-shocks.html">Detached bow shocks</a><span>A blunt body pushes its shock out in front.</span></li>
+<li><a href="flow-regimes.html">Subsonic to hypersonic</a><span>Four speed ranges, four kinds of aircraft.</span></li>
+</ul>
+</section>
+<section>
+<h2>References</h2>
+<ul class="references">
+<li><a class="x" href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/isentrop/">Isentropic flow equations</a><span>NASA Glenn Research Center, Beginners Guide to Aeronautics</span></li>
+<li><a class="x" href="https://www.nasa.gov/aeronautics/aeronautics-stem/bga/guide-to-hypersonics/">Guide to hypersonics</a><span>NASA</span></li>
+<li><a class="x" href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/conservation-of-energy/">Conservation of energy</a><span>NASA Glenn Research Center, Beginners Guide to Aeronautics</span></li>
+<li><a class="x" href="https://ntrs.nasa.gov/citations/19930091059">Equations, tables, and charts for compressible flow</a><span>Ames Research Staff, NACA Report 1135, 1953</span></li>
+</ul>
+</section>
+<nav class="step" aria-label="Lessons"><a class="q" href="shock-boundary-layer.html" rel="prev">Previous: Shock–boundary-layer interaction</a><a class="b" href="what-cfd-does.html" rel="next">Next: What CFD actually does</a></nav>
+</article>
+<aside><nav aria-label="Compressible and supersonic flow"><h2>Compressible and supersonic flow</h2><ul>
+<li><a href="speed-of-sound.html" data-lesson="speed-of-sound">Speed of sound</a></li>
+<li><a href="mach-number.html" data-lesson="mach-number">Mach number</a></li>
+<li><a href="compressibility.html" data-lesson="compressibility">Compressibility</a></li>
+<li><a href="flow-regimes.html" data-lesson="flow-regimes">Subsonic to hypersonic</a></li>
+<li><a href="critical-mach.html" data-lesson="critical-mach">Critical Mach number</a></li>
+<li><a href="drag-divergence.html" data-lesson="drag-divergence">Drag divergence</a></li>
+<li><a href="mach-waves.html" data-lesson="mach-waves">Mach waves and Mach cones</a></li>
+<li><a href="normal-shocks.html" data-lesson="normal-shocks">Normal shocks</a></li>
+<li><a href="oblique-shocks.html" data-lesson="oblique-shocks">Oblique shocks</a></li>
+<li><a href="bow-shocks.html" data-lesson="bow-shocks">Detached bow shocks</a></li>
+<li><a href="expansion-fans.html" data-lesson="expansion-fans">Prandtl–Meyer expansion fans</a></li>
+<li><a href="sonic-booms.html" data-lesson="sonic-booms">Sonic booms</a></li>
+<li><a href="wave-drag.html" data-lesson="wave-drag">Wave drag</a></li>
+<li><a href="swept-wings.html" data-lesson="swept-wings">Swept wings</a></li>
+<li><a href="area-rule.html" data-lesson="area-rule">The area rule</a></li>
+<li><a href="shock-boundary-layer.html" data-lesson="shock-boundary-layer">Shock–boundary-layer interaction</a></li>
+<li><a href="aerodynamic-heating.html" data-lesson="aerodynamic-heating" aria-current="page">Aerodynamic heating</a></li>
+</ul></nav></aside>
+</div>
+</main>
+<!-- static:footer -->
+<footer class="wrap"><div class="s" style="border-top: 1px solid #272933; margin-top: 12px; padding: 18px 0 40px; display: flex; flex-wrap: wrap; gap: 8px 40px"><span style="flex: 1 1 420px">Lessons teach principles with simplified models and sketches. They are not CFD, and they are not design data. Verify before any design decision.</span><span>Geometry: NACA four-digit equations</span><span style="display: flex; flex-wrap: wrap; gap: 0 20px"><a class="x" href="https://github.com/Gautham004/project-kutta">Source</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/docs/ENGINEERING_METHODOLOGY.md">Methodology</a><a class="x" href="https://github.com/Gautham004/project-kutta/issues">Feedback</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/LICENSE">License</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/THIRD_PARTY_NOTICES.md">Third-party notices</a></span></div></footer>
+<!-- /static:footer -->
+</body>
+</html>

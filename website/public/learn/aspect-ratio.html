@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Long, narrow wings lose less to the tips.">
+<meta name="theme-color" content="#08090C">
+<title>Aspect ratio | Project Kutta</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preload" href="../assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/learn/learn.css">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/learn/physics.js" defer></script>
+<script src="../assets/learn/draw.js" defer></script>
+<script src="../assets/learn/player.js" defer></script>
+<script src="../assets/learn/figures/span.js" defer></script>
+<script src="../assets/learn/terms.js" defer></script>
+<script src="../assets/learn/store.js" defer></script>
+<script src="../assets/learn/lesson.js" defer></script>
+</head>
+<body class="pk">
+<!-- static:header -->
+<a class="skip" href="#main">Skip to content</a>
+<div class="hd" data-l="0" data-sc="0"><header class="fh">
+<a class="lg" href="../index.html" aria-label="Project Kutta home"><svg viewBox="0 0 34 14" width="34" height="14" aria-hidden="true"><path d="M1.5 8.2C2.4 3.4 8.6 1.4 15 2.2C21.6 3 27.6 5.8 32.5 9.4C24 10.6 5 12.6 1.5 8.2Z" fill="none" stroke="#ECEEF4" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Project Kutta</span></a>
+<nav class="nl" aria-label="Main"><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a></nav>
+<div class="ac"><a class="od" href="../download.html">Get the desktop app</a><span class="dv" aria-hidden="true"></span><a class="ib tx" href="https://github.com/Gautham004/project-kutta" aria-label="Project Kutta on GitHub"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.61-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1.01.07 1.54 1.03 1.54 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.52 9.52 0 0 1 5 0c1.9-1.29 2.74-1.02 2.74-1.02.55 1.38.2 2.4.1 2.65a3.85 3.85 0 0 1 1.03 2.68c0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.86v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg><span>GitHub</span></a><button type="button" class="ib mb" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6H17M3 10H17M3 14H17"/></svg></button></div>
+<nav class="pn mn" id="menu" aria-label="Menu" hidden><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a><a class="ni" href="../download.html">Get the desktop app</a></nav>
+</header></div>
+<!-- /static:header -->
+<main id="main" class="wrap lesson-page" data-lesson="aspect-ratio">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../learn.html">Learn</a><a href="../learn.html#wings">Airfoils and wings</a></nav>
+<div class="lesson-grid">
+<article>
+<header class="lesson-head">
+<h1>Aspect ratio</h1>
+<p class="facts"><span>Beginner</span><span>About 3 min</span><button type="button" class="x js-only" data-bookmark aria-pressed="false">Bookmark</button></p>
+<p class="question">Why do albatrosses and gliders have long, thin wings, while sparrows and fighters have short ones?</p>
+<p>An albatross crosses oceans with hardly a wingbeat. A sparrow dodges through a hedge. Each has the wing that suits its life.</p>
+</header>
+<figure class="fig" id="animation" data-figure="span" data-params="{}">
+<div class="stage"><img src="../assets/learn/posters/aspect-ratio.webp" alt="A wing from above with the spread of lift along its span and trailing vortices at the tips." width="960" height="538"></div>
+</figure>
+<section>
+<h2>What to watch</h2>
+<p>Raise the aspect ratio at the same lift. The wing becomes narrow, the trailing vortices weaken and the induced drag readout falls.</p>
+</section>
+<section>
+<h2>What is going on</h2>
+<p>Aspect ratio compares span with average chord. A long, narrow wing has a high value.</p>
+<p>Wing tips leak, as the <a href="wingtip-vortices.html">tip vortices</a> show. On a long wing the tips are a small part of the whole. A wide span also takes hold of more air and pushes it down more gently, which wastes less energy.</p>
+<p>But long wings bend more and roll more slowly, and they need a heavier structure. They also do not fit through hedges or into airport gates.</p>
+</section>
+<section>
+<h2>Try it</h2>
+<ul class="tasks">
+<li>Go from 5 to 20 and see how many times smaller the induced drag gets.</li>
+<li>Change the taper and watch the span efficiency e move closer to 1 or away from it.</li>
+</ul>
+</section>
+<section>
+<h2>Why engineers care</h2>
+<p>Doubling the aspect ratio halves <a href="induced-drag.html">induced drag</a> at the same lift coefficient. The catch is weight, and on small aircraft also the lower chord <a href="reynolds-number.html">Reynolds number</a>. The best value depends on how much of the flight is spent slow and high.</p>
+</section>
+<section>
+<h2>Easy to get wrong</h2>
+<dl class="myths">
+<div><dt>More wing area means less induced drag.</dt><dd>At a given speed and weight, what matters is span. Adding chord without span does not help.</dd></div>
+</dl>
+</section>
+<div class="level js-only" role="group" aria-label="Level of detail"><button type="button" class="g" data-level="intuitive" aria-pressed="true">Intuitive</button><button type="button" class="g" data-level="engineering" aria-pressed="false">Engineering</button><span class="s">Engineering opens the equations below in every lesson.</span></div>
+<details class="math" id="engineering">
+<summary>Equations, assumptions and units</summary>
+<div>
+<div class="equation"><div class="w"><math display="block"><mrow><mtext>AR</mtext><mo>=</mo><mfrac><mrow><msup><mi>b</mi><mn>2</mn></msup></mrow><mrow><mi>S</mi></mrow></mfrac></mrow></math></div><p>Definition. For a rectangular wing it is span divided by chord.</p></div>
+<div class="equation"><div class="w"><math display="block"><mrow><msub><mi>D</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>π</mi><mi>e</mi><mi>q</mi></mrow></mfrac><msup><mrow><mo>(</mo><mfrac><mrow><mi>L</mi></mrow><mrow><mi>b</mi></mrow></mfrac><mo>)</mo></mrow><mn>2</mn></msup></mrow></math></div><p>Written as a force, induced drag depends on lift per meter of span.</p></div>
+<h3>Symbols</h3>
+<div class="w"><table class="t"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Unit</th></tr></thead><tbody>
+<tr><td><math><mrow><mtext>AR</mtext></mrow></math></td><td>Aspect ratio</td><td>none</td></tr>
+<tr><td><math><mrow><mi>b</mi></mrow></math></td><td>Span</td><td>m</td></tr>
+<tr><td><math><mrow><mi>S</mi></mrow></math></td><td>Wing area</td><td>m²</td></tr>
+<tr><td><math><mrow><msub><mi>D</mi><mi>i</mi></msub></mrow></math></td><td>Induced drag</td><td>N</td></tr>
+<tr><td><math><mrow><mi>e</mi></mrow></math></td><td>Span efficiency factor</td><td>none</td></tr>
+<tr><td><math><mrow><mi>q</mi></mrow></math></td><td>Dynamic pressure</td><td>Pa</td></tr>
+</tbody></table></div>
+<h3>Assumptions</h3>
+<ul class="tasks">
+<li>Straight wing, attached flow, low speed.</li>
+<li>Lifting-line theory loses accuracy below an aspect ratio of about 4.</li>
+</ul>
+</div>
+</details>
+<section class="quiz">
+<h2>Check yourself</h2>
+<p>A rectangular wing has a span of 10 m and a chord of 1.25 m. What is its aspect ratio?</p>
+<ol>
+<li><button type="button" class="answer" data-right="true">8</button></li>
+<li><button type="button" class="answer" data-right="false">12.5</button></li>
+<li><button type="button" class="answer" data-right="false">0.125</button></li>
+</ol>
+<p class="why" role="status">Span divided by chord is 10 / 1.25 = 8.</p>
+</section>
+<section>
+<h2>Related lessons</h2>
+<ul class="related">
+<li><a href="induced-drag.html">Induced drag</a><span>The price every real wing pays for making lift.</span></li>
+<li><a href="washout.html">Washout</a><span>Twisting the tips down so that the wing stalls from the middle first.</span></li>
+<li><a href="reynolds-number.html">Reynolds number</a><span>One number that says whether friction or inertia is in charge.</span></li>
+</ul>
+</section>
+<section>
+<h2>References</h2>
+<ul class="references">
+<li><a class="x" href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/wing-geometry-interactive/">Wing geometry interactive</a><span>NASA Glenn Research Center, Beginners Guide to Aeronautics</span></li>
+<li><a class="x" href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/induced-drag-coefficient/">Induced drag coefficient</a><span>NASA Glenn Research Center, Beginners Guide to Aeronautics</span></li>
+<li>Fundamentals of Aerodynamics<span>J. D. Anderson, McGraw-Hill</span></li>
+</ul>
+</section>
+<nav class="step" aria-label="Lessons"><a class="q" href="drag-polar.html" rel="prev">Previous: The drag polar</a><a class="b" href="washout.html" rel="next">Next: Washout</a></nav>
+</article>
+<aside><nav aria-label="Airfoils and wings"><h2>Airfoils and wings</h2><ul>
+<li><a href="airfoil-geometry.html" data-lesson="airfoil-geometry">Airfoil geometry and terminology</a></li>
+<li><a href="camber.html" data-lesson="camber">Camber</a></li>
+<li><a href="thickness.html" data-lesson="thickness">Thickness</a></li>
+<li><a href="angle-of-attack.html" data-lesson="angle-of-attack">Angle of attack</a></li>
+<li><a href="lift-and-drag-coefficients.html" data-lesson="lift-and-drag-coefficients">Lift and drag coefficients</a></li>
+<li><a href="aircraft-and-section.html" data-lesson="aircraft-and-section">Aircraft CL and section cl</a></li>
+<li><a href="pressure-coefficient.html" data-lesson="pressure-coefficient">Pressure coefficient</a></li>
+<li><a href="center-of-pressure.html" data-lesson="center-of-pressure">Center of pressure</a></li>
+<li><a href="aerodynamic-center.html" data-lesson="aerodynamic-center">Aerodynamic center</a></li>
+<li><a href="pitching-moment.html" data-lesson="pitching-moment">Pitching moment</a></li>
+<li><a href="drag-polar.html" data-lesson="drag-polar">The drag polar</a></li>
+<li><a href="aspect-ratio.html" data-lesson="aspect-ratio" aria-current="page">Aspect ratio</a></li>
+<li><a href="washout.html" data-lesson="washout">Washout</a></li>
+<li><a href="high-lift.html" data-lesson="high-lift">High lift: flaps and strongly cambered sections</a></li>
+<li><a href="airfoils-for-stability.html" data-lesson="airfoils-for-stability">Airfoils for stability</a></li>
+<li><a href="structural-trade-offs.html" data-lesson="structural-trade-offs">Structural and aerodynamic trade-offs</a></li>
+</ul></nav></aside>
+</div>
+</main>
+<!-- static:footer -->
+<footer class="wrap"><div class="s" style="border-top: 1px solid #272933; margin-top: 12px; padding: 18px 0 40px; display: flex; flex-wrap: wrap; gap: 8px 40px"><span style="flex: 1 1 420px">Lessons teach principles with simplified models and sketches. They are not CFD, and they are not design data. Verify before any design decision.</span><span>Geometry: NACA four-digit equations</span><span style="display: flex; flex-wrap: wrap; gap: 0 20px"><a class="x" href="https://github.com/Gautham004/project-kutta">Source</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/docs/ENGINEERING_METHODOLOGY.md">Methodology</a><a class="x" href="https://github.com/Gautham004/project-kutta/issues">Feedback</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/LICENSE">License</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/THIRD_PARTY_NOTICES.md">Third-party notices</a></span></div></footer>
+<!-- /static:footer -->
+</body>
+</html>

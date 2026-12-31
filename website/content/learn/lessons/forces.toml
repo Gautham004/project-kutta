@@ -1,0 +1,287 @@
+# Aerodynamic forces
+
+[[lesson]]
+id = "lift"
+title = "Lift"
+level = "Beginner"
+summary = "A wing turns air downward, and the air pushes the wing up."
+question = "What actually holds an airplane up?"
+example = "Hold your hand out of a car window and tilt it slightly. The air pushes it up. You can feel yourself deflecting the air down, and that is the same thing a wing does with more care."
+figure = "section"
+params = { show = "pressure" }
+alt = "Air flowing past an airfoil. Green arrows pull away from the upper surface, orange arrows push on the lower surface, and a pink arrow shows lift."
+watch = "The green arrows show where pressure is lower than in the surrounding air, mostly over the front of the upper surface. The orange ones show where it is higher. Their sum is the pink arrow."
+intuition = """
+Look at the flow as a whole first. Air arrives level and leaves the wing angled slightly downward. To push air down, the wing must be pushed up. That is Newton’s third law.
+
+Now look at the surface. The curved flow over the top goes with lower pressure there, while the pressure underneath is higher. Add up those pressures over the whole wing and you get the same force.
+
+These are not two competing theories. Turning the air and the pressure difference are two views of one event, and each requires the other.
+"""
+engineering = "Lift has to equal weight in level flight, so the needed [lift coefficient](lift-and-drag-coefficients) follows from weight, speed and wing area. A section that makes that lift with less drag lets the aircraft fly farther, or longer, on the same energy."
+demo = ["demos.html#uav", "Open a mission demonstration"]
+try = ["Lower the angle until lift disappears. With camber, that happens below zero.", "Set camber to zero and the angle to zero. The flow is symmetric and there is no lift."]
+misconceptions = [["The upper air has farther to go, so it speeds up to catch the lower air.", "No law makes the two meet again at the back. A flat plate has equal distances and still lifts, and aircraft fly upside down."], ["Lift is all suction from above.", "Both surfaces contribute. The upper one usually does more, but the pressure below matters too."]]
+equations = [{ math = 'L = \frac{1}{2} \rho V^2 S C_L', note = "Lift grows with density, wing area and the square of speed. Shape and angle are collected in the coefficient." }, { math = 'L′ = \rho V \Gamma', note = "The Kutta–Joukowski theorem: lift per meter of span equals density times speed times [circulation](circulation)." }]
+definitions = [['L', "Lift", "N"], ['\rho', "Air density", "kg/m³"], ['V', "Airspeed", "m/s"], ['S', "Wing area", "m²"], ['C_L', "Lift coefficient of the wing", "none"], ['L′', "Lift per unit span", "N/m"], ['\Gamma', "Circulation", "m²/s"]]
+assumptions = ["The animation uses ideal flow, with no friction and no stall.", "The Kutta condition is applied: air leaves the sharp trailing edge smoothly.", "The section is two-dimensional, like a slice of an endless wing."]
+quiz = { q = "An aircraft slows to half its speed in level flight. What must happen to its lift coefficient?", options = ["It must double", "It must become four times larger", "It stays the same"], answer = 1, why = "Lift depends on speed squared. Half the speed gives a quarter of the dynamic pressure, so the coefficient has to be four times larger." }
+refs = ["nasa-lift", "nasa-newton", "nasa-equaltransit", "nasa-liftequation"]
+related = ["angle-of-attack", "circulation", "pressure-coefficient"]
+
+[[lesson]]
+id = "drag"
+title = "Drag and its kinds"
+level = "Beginner"
+summary = "Everything that holds you back, sorted by cause."
+question = "Why does cycling into the wind feel so much harder than riding uphill a little?"
+example = "A cyclist crouches, a truck gets a roof fairing and a swimmer shaves. They are all fighting drag, but not the same kind of it."
+figure = "bluff"
+still = { tail = 0.3 }
+alt = "Air flowing past a blunt body and a streamlined body, with a wide wake behind the blunt one."
+watch = "Both bodies are equally tall. The wide, tumbling wake behind the blunt one is a trail of energy that something had to pay for."
+intuition = """
+Air can hold a body back in only two ways: by rubbing along it, or by pressing harder on its front than on its back. Every named kind of drag is one of these with a particular cause.
+
+Rubbing is [skin friction](skin-friction). Pressing comes in several forms: [pressure drag](pressure-drag) from a wake, [induced drag](induced-drag) as the price of lift, [interference drag](interference-drag) where parts meet, and [wave drag](wave-drag) from shock waves near and above the speed of sound.
+
+Different aircraft pay in different ways. A glider worries about friction and induced drag. A parachute is nearly all pressure drag, on purpose.
+"""
+engineering = "Designers keep a drag budget that lists each source, because each needs a different cure. Smoothing the skin does nothing for induced drag, and longer wings do nothing for a badly shaped fairing."
+try = ["Lengthen the tail and watch the wake shrink.", "Look at the drag arrows of both bodies at the same time."]
+misconceptions = [["Drag depends mostly on how pointed the front is.", "At low speed the back matters more. A rounded nose with a long, tapering tail beats a sharp nose with a blunt back."]]
+equations = [{ math = 'D = \frac{1}{2} \rho V^2 S C_D', note = "Same form as lift, with a drag coefficient." }, { math = 'C_D = C_{D0} + \frac{C_L^2}{\pi e \text{AR}}', note = "A common model for a whole aircraft: a part that does not depend on lift, plus induced drag." }, { math = 'P = D V', note = "Power to overcome drag. If the coefficient stays the same, it grows with the cube of speed." }]
+definitions = [['D', "Drag", "N"], ['C_D', "Drag coefficient", "none"], ['C_{D0}', "Drag coefficient at zero lift", "none"], ['e', "Span efficiency factor", "none"], ['\text{AR}', "Aspect ratio", "none"], ['P', "Power", "W"]]
+assumptions = ["The two-term model is a fit that works for ordinary lift coefficients and subsonic speed. It fails near stall and near Mach 1."]
+quiz = { q = "You ride twice as fast in still air with the same posture. How much more power goes into air drag?", options = ["Twice", "Four times", "About eight times"], answer = 2, why = "Drag is four times larger, and you push against it at twice the speed: 4 × 2 = 8." }
+refs = ["nasa-drag", "nasa-dragequation", "nasa-dragfactors"]
+related = ["skin-friction", "pressure-drag", "induced-drag"]
+
+[[lesson]]
+id = "skin-friction"
+title = "Skin friction"
+level = "Beginner"
+summary = "Air rubs along every surface it touches, and turbulent air rubs harder."
+question = "If the air touching a wing is not even moving, how can it cause friction?"
+example = "After a long flight or a drive, dust is still sitting on the wings and the hood. The air right at the surface never moved fast enough to sweep it off."
+figure = "plate"
+params = { show = "friction" }
+alt = "Air flowing over a flat plate, with speed profiles showing still air at the surface and faster air above it."
+watch = "Compare the profiles as you switch between laminar and turbulent. The turbulent one is much steeper right at the wall, and that steepness is the friction."
+intuition = """
+The air touching the surface sticks to it. The next layer slides over that one, and the next slides over it. Friction comes from how sharply the speed changes in the first few layers, not from the air right at the wall.
+
+In a laminar layer the speed builds up gently. In a turbulent layer, swirls carry fast air down toward the wall, so the change is far more abrupt and the rubbing is stronger.
+
+Friction acts on every bit of exposed skin. That makes it a large share of the drag of a sleek aircraft, and a small share for a parachute.
+"""
+engineering = "To cut friction, expose less surface, keep it smooth, or keep the flow laminar for longer. Laminar-flow wings do the last of these, but they pay off only if the wing stays clean."
+try = ["Switch the layer to turbulent and look at the slope at the wall.", "Compare how thick the two layers become by the end of the plate."]
+misconceptions = [["A polished surface always has less drag.", "Smoothness helps only until bumps are buried inside the slowest air at the wall. Beyond that point more polishing changes nothing."]]
+equations = [{ math = '\tau_w = \mu \left( \frac{\partial u}{\partial y} \right)_{y=0}', note = "Friction at the wall is viscosity times the slope of the speed profile there." }, { math = 'C_f = \frac{1.328}{\sqrt{\text{Re}_L}}', note = "Average friction coefficient of a laminar flat plate, from the Blasius solution." }, { math = 'C_f = \frac{0.074}{\text{Re}_L^{0.2}}', note = "A classic estimate for a fully turbulent flat plate, useful from about half a million to ten million." }]
+definitions = [['\tau_w', "Wall shear stress", "Pa"], ['\mu', "Dynamic viscosity", "Pa·s"], ['C_f', "Average friction coefficient of one side", "none"], ['\text{Re}_L', "Reynolds number based on plate length", "none"]]
+assumptions = ["Smooth flat plate with no pressure gradient.", "Constant density.", "The layer is laminar, or turbulent, from the very front."]
+quiz = { q = "At a Reynolds number of one million, how does turbulent plate friction compare with laminar?", options = ["About the same", "Between three and four times higher", "Half as high"], answer = 1, why = "The formulas give 0.0013 for laminar and 0.0047 for turbulent flow, a factor of about 3.5." }
+refs = ["nasa-layer", "nasa-dragfactors", "schlichting", "white"]
+related = ["no-slip", "laminar-turbulent-layers", "pressure-drag"]
+
+[[lesson]]
+id = "pressure-drag"
+title = "Pressure drag"
+level = "Beginner"
+summary = "A blunt back leaves a low-pressure wake that pulls the body backward."
+question = "Two bodies have the same frontal area. Why can one have several times the drag of the other?"
+example = "Tuck in behind a bus on a bike and pedaling gets easier. You are riding in the wake, the same region of low pressure that is holding the bus back. (It is also a dangerous place to ride.)"
+figure = "bluff"
+alt = "A cylinder and a teardrop shape side by side in the same flow, with pressure arrows and wakes of very different size."
+watch = "On both shapes the air stops at the nose, and pressure is high there. The difference is at the back. On the long tail, pressure recovers and pushes forward. Behind the blunt body it never does."
+intuition = """
+Air running into the front of a body slows down and its pressure rises. If the air could close up perfectly behind the body, an equal pressure would push from the back, and the two would cancel.
+
+Real air has lost some speed to friction near the surface. On a blunt body it is asked to turn a sharp corner against rising pressure, and it cannot. The flow [separates](flow-separation) and leaves a wide wake at low pressure.
+
+A long, gentle tail asks for a slower pressure rise. The air stays attached, the wake stays thin, and the back of the body gets its forward push.
+"""
+engineering = "Streamlining is a trade. A longer tail cuts pressure drag but adds skin to rub against. For a simple rounded shape the lowest total usually comes at a length of three to four times the thickness."
+try = ["Start with no tail and lengthen it slowly. Watch the separation point move back.", "Compare the pressure arrows on the rear of the two bodies."]
+misconceptions = [["Streamlining is about a sharp nose.", "Slow aircraft, fish and raindrop-shaped fairings have round noses. The work is done by the tail."]]
+equations = [{ math = 'D_p = \oint p \, n_x \, dA', note = "Add up the streamwise part of pressure over the whole surface." }, { math = 'C_D = \frac{D}{\frac{1}{2} \rho V^2 A}', note = "For blunt bodies the reference area A is usually the frontal area." }]
+definitions = [['D_p', "Pressure drag", "N"], ['p', "Surface pressure", "Pa"], ['n_x', "Streamwise part of the surface direction", "none"], ['A', "Reference area", "m²"]]
+assumptions = ["The animation is a sketch of the flow. It shows no drag values because those depend on Reynolds number and shape."]
+quiz = { q = "Dimples make a golf ball’s boundary layer turbulent. Why does drag go *down*?", options = ["Turbulent air is lighter", "The turbulent layer stays attached longer, so the wake is narrower", "Friction disappears"], answer = 1, why = "Friction rises a little, but the smaller wake saves much more pressure drag." }
+refs = ["nasa-shape", "nasa-sphere", "nasa-dragfactors", "vandyke"]
+related = ["flow-separation", "skin-friction", "vortex-shedding"]
+keywords = ["bluff", "streamlined", "golf"]
+
+[[lesson]]
+id = "induced-drag"
+title = "Induced drag"
+level = "Intermediate"
+summary = "The price every real wing pays for making lift."
+question = "A perfectly smooth wing in frictionless air would still have drag. Where does it come from?"
+example = "Gliders have wings like rulers and airliners grow upturned tips. Both are ways to lose less energy to the swirling air that a lifting wing leaves behind."
+figure = "wingtip"
+alt = "A lifting wing seen from behind and above, with swirling air trailing from both tips and an inset showing the lift force tilted backward."
+watch = "Raise the angle of attack. The tip vortices tighten and strengthen, and in the inset the local wind tilts further, so the force on the wing leans back."
+intuition = """
+A wing of limited length has ends. High pressure below and low pressure above meet at the tips, and air curls around them. The result is a pair of long [vortices](wingtip-vortices) and a sheet of air pushed down behind the wing.
+
+That downward motion also reaches the wing itself. Each part of the wing flies through air that is sinking slightly, so its lift is tilted a little backward. The backward part is induced drag.
+
+You can also see it as energy. The wing leaves swirling air behind, and that energy has to come from somewhere. An endless wing would have no tips and no induced drag.
+"""
+engineering = "Induced drag is largest when flying slowly, because the wing works hard at a high lift coefficient. It falls with more [span](aspect-ratio) and a smooth spread of lift. Winglets help when span is limited by structure or by the airport gate."
+try = ["Set the angle to zero lift. The vortices fade away.", "Double the angle and compare the size of the orange arrow in the inset. It grows faster than the lift."]
+misconceptions = [["Induced drag is the friction of the tip vortices.", "It is a pressure force on the wing, caused by the downwash that comes with lift. Friction is not needed."], ["Winglets destroy the vortices.", "They spread and weaken them. Any wing that makes lift leaves vortices behind."]]
+equations = [{ math = 'C_{Di} = \frac{C_L^2}{\pi e \text{AR}}', note = "Twice the lift coefficient means four times the induced drag." }, { math = '\alpha_i = \frac{C_L}{\pi \text{AR}}', note = "The angle by which the downwash tilts the local wind, for an ideal elliptical spread of lift." }]
+definitions = [['C_{Di}', "Induced drag coefficient", "none"], ['C_L', "Wing lift coefficient", "none"], ['e', "Span efficiency, at most 1 for a flat wing", "none"], ['\text{AR}', "Aspect ratio", "none"], ['\alpha_i', "Induced angle", "rad"]]
+assumptions = ["Lifting-line theory: a straight wing of moderate or high aspect ratio, at low speed.", "The vortex paths in the animation are simplified. The sheet behind a real wing takes some distance to roll up."]
+quiz = { q = "At which moment is induced drag likely to be the largest part of the total?", options = ["During a slow climb after takeoff", "In fast cruise", "In a steep dive"], answer = 0, why = "Slow flight needs a high lift coefficient, and induced drag grows with its square." }
+refs = ["nasa-induced", "nasa-downwash", "nasa-winglets", "anderson"]
+related = ["wingtip-vortices", "aspect-ratio", "downwash"]
+
+[[lesson]]
+id = "interference-drag"
+title = "Interference drag"
+level = "Intermediate"
+summary = "Put two good shapes together and the whole can drag more than the sum of its parts."
+question = "Why do the corners between wing and fuselage have those smooth, curved fillets?"
+example = "Look at where the wing of a small aircraft meets its body. Many have a curved fairing filling the corner. It adds surface, yet it was put there to reduce drag."
+figure = "junction"
+alt = "Air passing a wing root at the side of a fuselage, with separated flow behind the corner that shrinks as a fairing fills it."
+watch = "With no fairing the purple, slow air spreads from the back of the corner. Slide the fairing up and the flow stays attached almost to the end."
+intuition = """
+Every surface carries a slow [[boundary layer]]. In the corner between a wing and a body two of them meet and pile up, so the air there is especially tired.
+
+At the same time both shapes ask that air to slow down toward the back. One pressure rise might be fine. Two on top of each other can be too much, and the flow separates in the corner although each part alone would have been clean.
+
+A fairing fills the corner and stretches the pressure rise over a longer distance.
+"""
+engineering = "Interference appears at struts, engine pylons, tails and landing gear. Designers move parts apart, avoid sharp corners, and avoid placing the thickest points of two bodies side by side. It is hard to predict by hand, so it is usually measured or simulated in three dimensions."
+try = ["Move the fairing from none to full and watch where the purple region starts.", "Stop halfway. Even a small fairing helps the first part of the corner."]
+misconceptions = [["Total drag is the sum of the drag of each part.", "That sum is a starting point. Parts change the flow around each other, and the difference is called interference drag."]]
+equations = [{ math = 'C_{D,\text{int}} = C_{D,\text{whole}} - \sum C_{D,\text{parts}}', note = "Interference drag is defined as a difference, with every coefficient based on the same reference area." }]
+definitions = [['C_{D,\text{int}}', "Interference drag coefficient", "none"], ['C_{D,\text{whole}}', "Coefficient of the complete aircraft", "none"], ['C_{D,\text{parts}}', "Coefficients of the parts tested alone", "none"]]
+assumptions = ["The animation is a sketch without drag values.", "Interference can also be favorable, so the difference may be negative."]
+quiz = { q = "Why is air in a corner more likely to separate?", options = ["It is hotter there", "Two slow boundary layers meet and face the combined pressure rise", "The corner is always in the shade of the wing"], answer = 1, why = "Less energy near the wall and a steeper pressure rise together make separation likely." }
+refs = ["nasa-dragfactors", "white", "anderson"]
+related = ["pressure-drag", "flow-separation", "area-rule"]
+
+[[lesson]]
+id = "dynamic-pressure"
+title = "Dynamic pressure"
+level = "Beginner"
+summary = "How hard moving air can push, and the scale for every aerodynamic force."
+question = "Why does a storm at 100 km/h do so much more than twice the damage of one at 50?"
+example = "Hold your hand out of a car window at 50 km/h, then at 100. The force is not twice as strong. It is about four times as strong."
+figure = "pitot"
+alt = "Air striking a tilting paddle, beside a curve of dynamic pressure that rises with the square of speed."
+watch = "The dot climbs the curve as you add speed. The curve bends upward, so each extra step costs more than the last."
+intuition = """
+When moving air is stopped, its motion turns into extra pressure. The most it can produce by stopping smoothly at low speed is called the dynamic pressure.
+
+It grows with the *square* of speed. Air moving twice as fast brings twice as much mass each second, and each kilogram arrives with twice the momentum. Two times two is four.
+
+It also needs air to be there. High up, where the air is thin, you must fly faster to get the same push.
+"""
+engineering = "Lift, drag and moment all scale with dynamic pressure, so dividing by it leaves [coefficients](lift-and-drag-coefficients) that describe shape alone. Airspeed indicators really measure it, which is why indicated airspeed falls behind true airspeed as you climb. Structures are sized for the highest value they will meet."
+try = ["Note the value at 40 m/s, then double the speed.", "Climb to 11 km and find the speed that brings the dynamic pressure back."]
+misconceptions = [["Dynamic pressure pushes on everything in the flow.", "It is a scale and not a pressure a gauge moving with the air would show. Only where the air is stopped does it appear as extra static pressure."]]
+equations = [{ math = 'q = \frac{1}{2} \rho V^2', note = "The definition. It is also the kinetic energy in each cubic meter of air." }, { math = 'q = \frac{\gamma}{2} p M^2', note = "The same quantity written with pressure and Mach number, which is handy at high speed." }]
+definitions = [['q', "Dynamic pressure", "Pa"], ['\rho', "Air density", "kg/m³"], ['V', "Airspeed", "m/s"], ['p', "Static pressure", "Pa"], ['M', "Mach number", "none"], ['\gamma', "Ratio of specific heats, 1.4 for air", "none"]]
+assumptions = ["The definition always holds. The rise in pressure at a stagnation point equals q only at low speed, and it is larger once the air compresses."]
+quiz = { q = "At 10 km the air has about a third of its sea-level density. How much faster must you fly for the same dynamic pressure?", options = ["About 1.7 times", "3 times", "9 times"], answer = 0, why = "Speed must grow by the square root of three, which is about 1.7." }
+refs = ["nasa-dynamic", "nasa-liftequation", "nasa-dragequation"]
+related = ["bernoulli", "lift-and-drag-coefficients", "pressure-and-density"]
+
+[[lesson]]
+id = "lift-to-drag-ratio"
+title = "Lift-to-drag ratio"
+level = "Beginner"
+summary = "How much lift you get for each unit of drag, the headline number of efficiency."
+question = "If the engines stopped at 10 km, how far could an airliner glide?"
+example = "A good sailplane can glide 50 km or more from one kilometer up. A brick falls almost straight down. The difference is one ratio."
+figure = "polar"
+still = { section = "naca0012" }
+alt = "An airfoil sweeping through angles of attack while a dot moves along its lift curve and drag polar, with a line from the origin to the dot."
+watch = "The green line from zero to the dot leans more or less steeply as the angle changes. Its steepest position marks the best L/D."
+intuition = """
+Lift is what you want, and drag is what you pay. L/D says how good the bargain is. In a steady glide it is also a distance: an aircraft with an L/D of 15 travels 15 meters forward for every meter it sinks.
+
+The ratio changes with speed and angle. Too slow, and [induced drag](induced-drag) is high. Too fast, and friction takes over. Somewhere in between is a best angle.
+
+Take care with whose L/D you mean. A section alone can exceed 100. A complete aircraft reaches far less, because induced drag and the drag of everything else are added.
+"""
+engineering = "A broad peak around your cruise cl is usually worth more than a taller, narrower one, because real flights drift away from the ideal point as fuel burns and weather changes."
+demo = ["demos.html#uav/performance", "Compare L/D for a mission"]
+try = ["Compare the readout at small and large angles.", "Change the Reynolds number from 6M to 200k and see how much the best value falls."]
+explore = "c:3"
+explore_note = "Section L/D against lift coefficient for six stored sections."
+misconceptions = [["Heavier aircraft glide less far.", "In still air the best glide distance depends on L/D and not on weight. A heavier aircraft simply flies that glide faster."]]
+equations = [{ math = '\frac{L}{D} = \frac{C_L}{C_D}', note = "Dynamic pressure and area cancel." }, { math = '\tan \theta = \frac{1}{L/D}', note = "Glide angle in steady, unpowered flight." }, { math = 'R \propto \frac{L}{D}', note = "In the Breguet range equation, range grows in proportion to L/D." }]
+definitions = [['L/D', "Lift-to-drag ratio", "none"], ['\theta', "Glide angle below the horizon", "rad"], ['R', "Range", "m"]]
+assumptions = ["The curves are stored NeuralFoil predictions for two-dimensional sections.", "The glide relation needs steady flight in still air."]
+quiz = { q = "A glider has an L/D of 40. How far can it go from 1 km in still air?", options = ["4 km", "40 km", "400 km"], answer = 1, why = "Forty meters forward for each meter down gives 40 km from one kilometer." }
+refs = ["nasa-ld", "neuralfoil", "anderson"]
+related = ["drag-polar", "aircraft-and-section", "airfoils-for-endurance"]
+
+[[lesson]]
+id = "downforce"
+title = "Downforce"
+level = "Beginner"
+summary = "A wing flipped upside down, used to press a car onto the road."
+question = "Why would anyone build a wing that pushes down?"
+example = "At high speed a Formula 1 car makes more downforce than it weighs. Its tires grip as if the car were far heavier, but it does not have to carry that extra mass through a corner."
+figure = "section"
+params = { show = "pressure", flip = true, alpha0 = -5, camber0 = -5, thickness0 = 12 }
+alt = "Air flowing past an inverted airfoil, with low pressure on its lower surface and a pink arrow pointing down."
+watch = "The picture is the [lift](lift) lesson turned over. The low pressure is now underneath, and the pink arrow points at the ground."
+intuition = """
+A tire can push sideways only as hard as it is pressed onto the road. More load means more grip. Adding weight gives load too, but weight also has to be turned and stopped.
+
+An inverted wing gives load without mass. It throws air upward, so the air pushes the car down.
+
+Cars also use their floor. Air squeezed between the floor and the road speeds up and its pressure falls, as in a [narrow duct](bernoulli). The nearby road makes this very effective, which is a cousin of the [ground effect](ground-effect) on aircraft.
+"""
+engineering = "Downforce costs drag, so race teams trade corner speed for top speed at each track. Balance matters as much as size: too much at one end makes a car slide at the other."
+try = ["Make the angle more negative and watch the downforce grow.", "Set camber to zero and check that a symmetric section works just as well upside down."]
+misconceptions = [["Any rear wing on a road car adds useful grip.", "The force depends on speed squared, so at city speeds it is tiny. Many are decoration, and some only add drag."]]
+equations = [{ math = 'F_z = \frac{1}{2} \rho V^2 S C_L', note = "The lift equation with a negative coefficient." }, { math = 'F_{\text{grip}} \approx \mu_t \left( m g + \left| F_z \right| \right)', note = "A simple tire model. Real tires gain a little less grip for each extra unit of load." }]
+definitions = [['F_z', "Aerodynamic vertical force", "N"], ['\mu_t', "Tire friction coefficient", "none"], ['m', "Mass of the car", "kg"], ['g', "Gravity, 9.81", "m/s²"]]
+assumptions = ["The animation is an isolated section in ideal flow, away from the road and the car body."]
+quiz = { q = "Why is downforce better than extra weight in a corner?", options = ["It presses on the tires without adding mass that must be turned", "It makes the tires softer", "It lowers drag"], answer = 0, why = "Grip rises with load, while the force needed to turn depends on mass. Downforce adds the first and not the second." }
+refs = ["nasa-liftequation", "nasa-liftfactors", "anderson"]
+related = ["lift", "ground-effect", "camber"]
+keywords = ["car", "racing", "spoiler"]
+
+[[lesson]]
+id = "airfoils-for-endurance"
+title = "Airfoils for endurance"
+level = "Intermediate"
+summary = "Staying up longest is not the same as flying farthest."
+question = "Why does a surveillance drone fly slower than the speed at which it would glide best?"
+example = "Birds waiting out the day in rising air fly slowly. When they set off across country, they speed up. They are solving two different problems."
+figure = "polar"
+params = { section0 = "naca4412" }
+alt = "A cambered airfoil sweeping through angles of attack beside its lift curve and drag polar."
+watch = "Find the angle with the best L/D, then go a little further. Lift is still climbing while drag has only started to rise. Endurance lives in that region."
+intuition = """
+To go far, you want the least drag, so that each kilometer costs little energy. To stay up long, you want the least *power*, so that each minute costs little.
+
+Power is drag times speed. Flying slower than the best-glide speed adds some drag, but you push against it more gently, and the product can still fall.
+
+For a propeller aircraft the best endurance comes at a higher lift coefficient than the best L/D. Jets burn fuel in proportion to thrust and not power, so they do best near maximum L/D.
+"""
+engineering = "Weight low-speed performance above cruise, and check that the loiter cl keeps a margin below cl,max. Gusts and turns need it. You can see such a study in the long-endurance UAV demonstration on this website."
+demo = ["demos.html#uav", "Open the UAV study"]
+try = ["Read off L/D at a few angles, and multiply it by the square root of cl. The best angle moves up."]
+explore = "sel"
+study = "endurance"
+explore_note = "Every section that passed the example study. Those furthest right cruise best, and those highest up need the least power."
+misconceptions = [["The most efficient speed is the same for range and endurance.", "For a propeller aircraft, the speed for longest time aloft is clearly lower than the speed for longest distance."]]
+equations = [{ math = 'P = W \sqrt{\frac{2 W}{\rho S}} \, \frac{C_D}{C_L^{1.5}}', note = "Power for level flight. The aircraft needs the least when C_L^1.5 / C_D is largest." }]
+definitions = [['P', "Power to stay level", "W"], ['W', "Weight", "N"], ['S', "Wing area", "m²"], ['\rho', "Air density", "kg/m³"], ['C_L, C_D', "Aircraft coefficients", "none"]]
+assumptions = ["Steady, level flight with constant propeller efficiency.", "The figure uses section values. The aircraft value also includes induced drag and the rest of the airframe."]
+quiz = { q = "A propeller drone wants the longest time aloft. Compared with its best-glide speed it should fly", options = ["slower", "at the same speed", "faster"], answer = 0, why = "Minimum power comes at a higher lift coefficient, and so at a lower speed, than minimum drag." }
+refs = ["anderson", "nasa-ld", "neuralfoil"]
+related = ["lift-to-drag-ratio", "high-lift", "aspect-ratio"]

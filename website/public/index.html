@@ -59,7 +59,7 @@
 <section aria-label="Evidence" style="border-bottom: 1px solid #272933"><div style="max-width: 1280px; margin: 0 auto; padding-left: clamp(16px, 4vw, 48px); padding-right: clamp(16px, 4vw, 48px); box-sizing: border-box; padding-top: clamp(56px, 7vw, 96px); padding-bottom: clamp(56px, 7vw, 96px); display: flex; flex-wrap: wrap; gap: 36px 72px; align-items: center">
 <div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 20px; align-items: flex-start"><h2 style="font-size: clamp(26px, 2.7vw, 36px); line-height: 1.15; font-weight: 400; letter-spacing: -0.025em; text-wrap: balance">Every recommendation is backed by aerodynamic analysis.</h2><p style="color: #C3C7D4; font-size: 16px; max-width: 46ch">The chart shows predicted lift-to-drag ratio for the six sections in the scene. Pick one above to trace it here.</p><p style="border-left: 2px solid #38C9F5; padding-left: 14px; color: #C3C7D4; font-size: 15px; max-width: 50ch">Values are precomputed NeuralFoil predictions at Re 500k, not wind-tunnel measurements. The airflow in the scene is an illustration. It is not a CFD result, and it is not used for ranking.</p>
 <dl style="display: grid; grid-template-columns: repeat(3, auto); gap: 6px 34px"><div><dt class="s">Best L/D</dt><dd class="m" id="kv-ld" style="font-size: 26px; letter-spacing: -0.02em">105</dd></div><div><dt class="s">Est. cl,max</dt><dd class="m" id="kv-cl" style="font-size: 26px; letter-spacing: -0.02em">1.41</dd></div><div><dt class="s">cm at 0°</dt><dd class="m" id="kv-cm" style="font-size: 26px; letter-spacing: -0.02em">−0.095</dd></div></dl>
-<a class="q" href="learn.html#ld">What L/D means</a></div>
+<a class="q" href="learn/lift-to-drag-ratio.html">What L/D means</a></div>
 <div class="p" style="flex: 1.5 1 460px"><div id="scene-chart"><p class="s">The interactive chart needs JavaScript. The same predictions are listed in the <a href="demos.html">demonstrations</a>.</p></div></div>
 </div></section>
 
@@ -89,10 +89,10 @@
 
 <section class="sec"><h2 class="lab">Learn the terms</h2>
 <div class="body"><ul style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 20px 32px">
-<li style="display: flex; flex-direction: column; gap: 4px; align-items: flex-start"><a class="x" href="learn.html#re" style="font-weight: 500">Reynolds number</a><span class="s">Why a small wing cannot borrow a big wing’s airfoil</span></li>
-<li style="display: flex; flex-direction: column; gap: 4px; align-items: flex-start"><a class="x" href="learn.html#clcl" style="font-weight: 500">Aircraft CL and section cl</a><span class="s">Two coefficients that are easy to confuse</span></li>
-<li style="display: flex; flex-direction: column; gap: 4px; align-items: flex-start"><a class="x" href="learn.html#polar" style="font-weight: 500">Drag polar</a><span class="s">One curve that shows lift, drag and best L/D</span></li>
-<li style="display: flex; flex-direction: column; gap: 4px; align-items: flex-start"><a class="x" href="learn.html#trans" style="font-weight: 500">Transition and Ncrit</a><span class="s">What a clean or turbulent airstream changes</span></li>
+<li style="display: flex; flex-direction: column; gap: 4px; align-items: flex-start"><a class="x" href="learn/reynolds-number.html" style="font-weight: 500">Reynolds number</a><span class="s">Why a small wing cannot borrow a big wing’s airfoil</span></li>
+<li style="display: flex; flex-direction: column; gap: 4px; align-items: flex-start"><a class="x" href="learn/aircraft-and-section.html" style="font-weight: 500">Aircraft CL and section cl</a><span class="s">Two coefficients that are easy to confuse</span></li>
+<li style="display: flex; flex-direction: column; gap: 4px; align-items: flex-start"><a class="x" href="learn/drag-polar.html" style="font-weight: 500">Drag polar</a><span class="s">One curve that shows lift, drag and best L/D</span></li>
+<li style="display: flex; flex-direction: column; gap: 4px; align-items: flex-start"><a class="x" href="learn/transition.html" style="font-weight: 500">Transition and Ncrit</a><span class="s">What a clean or turbulent airstream changes</span></li>
 </ul></div></section>
 <section class="sec"><h2 class="lab">Engineering stays on your computer</h2>
 <div class="body" style="display: flex; flex-direction: column; gap: 16px"><p style="max-width: 70ch">This website only displays fixed examples. Mission analysis, the airfoil library, ranking, the Workbench and wing sections belong to the desktop application, which is designed to run offline with no account or subscription. No installer has been released yet. The Python engine behind it is already public.</p>

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How fast news travels through air, and why warm air carries it faster.">
+<meta name="theme-color" content="#08090C">
+<title>Speed of sound | Project Kutta</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preload" href="../assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/learn/learn.css">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/learn/physics.js" defer></script>
+<script src="../assets/learn/draw.js" defer></script>
+<script src="../assets/learn/player.js" defer></script>
+<script src="../assets/learn/figures/pulse.js" defer></script>
+<script src="../assets/learn/terms.js" defer></script>
+<script src="../assets/learn/store.js" defer></script>
+<script src="../assets/learn/lesson.js" defer></script>
+</head>
+<body class="pk">
+<!-- static:header -->
+<a class="skip" href="#main">Skip to content</a>
+<div class="hd" data-l="0" data-sc="0"><header class="fh">
+<a class="lg" href="../index.html" aria-label="Project Kutta home"><svg viewBox="0 0 34 14" width="34" height="14" aria-hidden="true"><path d="M1.5 8.2C2.4 3.4 8.6 1.4 15 2.2C21.6 3 27.6 5.8 32.5 9.4C24 10.6 5 12.6 1.5 8.2Z" fill="none" stroke="#ECEEF4" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Project Kutta</span></a>
+<nav class="nl" aria-label="Main"><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a></nav>
+<div class="ac"><a class="od" href="../download.html">Get the desktop app</a><span class="dv" aria-hidden="true"></span><a class="ib tx" href="https://github.com/Gautham004/project-kutta" aria-label="Project Kutta on GitHub"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.61-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1.01.07 1.54 1.03 1.54 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.52 9.52 0 0 1 5 0c1.9-1.29 2.74-1.02 2.74-1.02.55 1.38.2 2.4.1 2.65a3.85 3.85 0 0 1 1.03 2.68c0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.86v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg><span>GitHub</span></a><button type="button" class="ib mb" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6H17M3 10H17M3 14H17"/></svg></button></div>
+<nav class="pn mn" id="menu" aria-label="Menu" hidden><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a><a class="ni" href="../download.html">Get the desktop app</a></nav>
+</header></div>
+<!-- /static:header -->
+<main id="main" class="wrap lesson-page" data-lesson="speed-of-sound">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../learn.html">Learn</a><a href="../learn.html#supersonic">Compressible and supersonic flow</a></nav>
+<div class="lesson-grid">
+<article>
+<header class="lesson-head">
+<h1>Speed of sound</h1>
+<p class="facts"><span>Beginner</span><span>About 4 min</span><button type="button" class="x js-only" data-bookmark aria-pressed="false">Bookmark</button></p>
+<p class="question">When you tap one end of a long table, how does the other end find out?</p>
+<p>Count the seconds between lightning and thunder. Every three seconds is about one kilometer. You are timing a squeeze that moves from one patch of air to the next.</p>
+</header>
+<figure class="fig" id="animation" data-figure="pulse" data-params="{}">
+<div class="stage"><img src="../assets/learn/posters/speed-of-sound.webp" alt="A piston taps a row of gas molecules, and a narrow band of squeezed gas travels along the tube." width="960" height="442"></div>
+</figure>
+<section>
+<h2>What to watch</h2>
+<p>The orange band moves across the tube, but the dots do not. Each one only jiggles forward and back as the squeeze passes.</p>
+</section>
+<section>
+<h2>What is going on</h2>
+<p>Push on air and it cannot move everywhere at once. The nearest molecules are squeezed, they push on the next ones, and so on. That traveling squeeze is sound, and its speed is the <a class="term" href="glossary.html#speed-of-sound">speed of sound</a>.</p>
+<p>The message is carried by the molecules’ own motion. In warm air they move faster, so the message does too. Pressure alone makes no difference, because a denser gas is stiffer and heavier in equal measure.</p>
+<p>Light gases are quicker. In helium sound travels almost three times as fast as in air, and that is what raises a voice after a breath from a balloon.</p>
+</section>
+<section>
+<h2>Try it</h2>
+<ul class="tasks">
+<li>Cool the air to −56 °C, typical at airliner height. The speed drops to about 295 m/s.</li>
+<li>Switch to helium and compare it with the dashed line.</li>
+</ul>
+</section>
+<section>
+<h2>Why engineers care</h2>
+<p>This speed is how air gets out of the way. The air ahead of a slow aircraft is warned by pressure waves and starts to part before the wing arrives. When the aircraft nears that speed the warning comes too late, and everything in this category follows.</p>
+</section>
+<section>
+<h2>Easy to get wrong</h2>
+<dl class="myths">
+<div><dt>Sound is slower high up because the air is thin.</dt><dd>It is slower because the air is cold. In an ideal gas, only temperature and the type of gas matter.</dd></div>
+</dl>
+</section>
+<div class="level js-only" role="group" aria-label="Level of detail"><button type="button" class="g" data-level="intuitive" aria-pressed="true">Intuitive</button><button type="button" class="g" data-level="engineering" aria-pressed="false">Engineering</button><span class="s">Engineering opens the equations below in every lesson.</span></div>
+<details class="math" id="engineering">
+<summary>Equations, assumptions and units</summary>
+<div>
+<div class="equation"><div class="w"><math display="block"><mrow><mi>a</mi><mo>=</mo><msqrt><mrow><mi>γ</mi><mi>R</mi><mi>T</mi></mrow></msqrt></mrow></math></div><p>Speed of sound in an ideal gas. T must be the absolute temperature.</p></div>
+<div class="equation"><div class="w"><math display="block"><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>=</mo><msub><mrow><mo>(</mo><mfrac><mrow><mo>∂</mo><mi>p</mi></mrow><mrow><mo>∂</mo><mi>ρ</mi></mrow></mfrac><mo>)</mo></mrow><mi>s</mi></msub></mrow></math></div><p>The general definition: how strongly pressure answers a quick squeeze.</p></div>
+<h3>Symbols</h3>
+<div class="w"><table class="t"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Unit</th></tr></thead><tbody>
+<tr><td><math><mrow><mi>a</mi></mrow></math></td><td>Speed of sound</td><td>m/s</td></tr>
+<tr><td><math><mrow><mi>γ</mi></mrow></math></td><td>Ratio of specific heats, 1.4 for air</td><td>none</td></tr>
+<tr><td><math><mrow><mi>R</mi></mrow></math></td><td>Gas constant, 287 for air</td><td>J/(kg·K)</td></tr>
+<tr><td><math><mrow><mi>T</mi></mrow></math></td><td>Absolute temperature</td><td>K</td></tr>
+<tr><td><math><mrow><mi>s</mi></mrow></math></td><td>Entropy, held constant</td><td>J/(kg·K)</td></tr>
+</tbody></table></div>
+<h3>Assumptions</h3>
+<ul class="tasks">
+<li>Ideal gas with constant γ.</li>
+<li>The disturbance is weak. Strong ones travel faster and are <a href="normal-shocks.html">shock waves</a>.</li>
+</ul>
+</div>
+</details>
+<section class="quiz">
+<h2>Check yourself</h2>
+<p>Which change makes sound travel faster in air?</p>
+<ol>
+<li><button type="button" class="answer" data-right="false">Higher pressure at the same temperature</button></li>
+<li><button type="button" class="answer" data-right="true">Higher temperature</button></li>
+<li><button type="button" class="answer" data-right="false">Louder sound</button></li>
+</ol>
+<p class="why" role="status">The formula contains only the gas and its temperature.</p>
+</section>
+<section>
+<h2>Related lessons</h2>
+<ul class="related">
+<li><a href="mach-number.html">Mach number</a><span>Speed compared with sound, the number that decides how air behaves.</span></li>
+<li><a href="pressure-and-density.html">Pressure and density</a><span>Pressure is a push from every direction, and density is how much air is there to push.</span></li>
+<li><a href="mach-waves.html">Mach waves and Mach cones</a><span>The edge of what a supersonic body can influence.</span></li>
+</ul>
+</section>
+<section>
+<h2>References</h2>
+<ul class="references">
+<li><a class="x" href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/sound/">Speed of sound</a><span>NASA Glenn Research Center, Beginners Guide to Aeronautics</span></li>
+<li><a class="x" href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/speed-of-sound-interactive/">Speed of sound interactive</a><span>NASA Glenn Research Center, Beginners Guide to Aeronautics</span></li>
+<li><a class="x" href="https://ntrs.nasa.gov/citations/19930091059">Equations, tables, and charts for compressible flow</a><span>Ames Research Staff, NACA Report 1135, 1953</span></li>
+</ul>
+</section>
+<nav class="step" aria-label="Lessons"><a class="q" href="structural-trade-offs.html" rel="prev">Previous: Structural and aerodynamic trade-offs</a><a class="b" href="mach-number.html" rel="next">Next: Mach number</a></nav>
+</article>
+<aside><nav aria-label="Compressible and supersonic flow"><h2>Compressible and supersonic flow</h2><ul>
+<li><a href="speed-of-sound.html" data-lesson="speed-of-sound" aria-current="page">Speed of sound</a></li>
+<li><a href="mach-number.html" data-lesson="mach-number">Mach number</a></li>
+<li><a href="compressibility.html" data-lesson="compressibility">Compressibility</a></li>
+<li><a href="flow-regimes.html" data-lesson="flow-regimes">Subsonic to hypersonic</a></li>
+<li><a href="critical-mach.html" data-lesson="critical-mach">Critical Mach number</a></li>
+<li><a href="drag-divergence.html" data-lesson="drag-divergence">Drag divergence</a></li>
+<li><a href="mach-waves.html" data-lesson="mach-waves">Mach waves and Mach cones</a></li>
+<li><a href="normal-shocks.html" data-lesson="normal-shocks">Normal shocks</a></li>
+<li><a href="oblique-shocks.html" data-lesson="oblique-shocks">Oblique shocks</a></li>
+<li><a href="bow-shocks.html" data-lesson="bow-shocks">Detached bow shocks</a></li>
+<li><a href="expansion-fans.html" data-lesson="expansion-fans">Prandtl–Meyer expansion fans</a></li>
+<li><a href="sonic-booms.html" data-lesson="sonic-booms">Sonic booms</a></li>
+<li><a href="wave-drag.html" data-lesson="wave-drag">Wave drag</a></li>
+<li><a href="swept-wings.html" data-lesson="swept-wings">Swept wings</a></li>
+<li><a href="area-rule.html" data-lesson="area-rule">The area rule</a></li>
+<li><a href="shock-boundary-layer.html" data-lesson="shock-boundary-layer">Shock–boundary-layer interaction</a></li>
+<li><a href="aerodynamic-heating.html" data-lesson="aerodynamic-heating">Aerodynamic heating</a></li>
+</ul></nav></aside>
+</div>
+</main>
+<!-- static:footer -->
+<footer class="wrap"><div class="s" style="border-top: 1px solid #272933; margin-top: 12px; padding: 18px 0 40px; display: flex; flex-wrap: wrap; gap: 8px 40px"><span style="flex: 1 1 420px">Lessons teach principles with simplified models and sketches. They are not CFD, and they are not design data. Verify before any design decision.</span><span>Geometry: NACA four-digit equations</span><span style="display: flex; flex-wrap: wrap; gap: 0 20px"><a class="x" href="https://github.com/Gautham004/project-kutta">Source</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/docs/ENGINEERING_METHODOLOGY.md">Methodology</a><a class="x" href="https://github.com/Gautham004/project-kutta/issues">Feedback</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/LICENSE">License</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/THIRD_PARTY_NOTICES.md">Third-party notices</a></span></div></footer>
+<!-- /static:footer -->
+</body>
+</html>

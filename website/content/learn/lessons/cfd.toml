@@ -1,0 +1,253 @@
+# CFD fundamentals
+
+[[lesson]]
+id = "what-cfd-does"
+title = "What CFD actually does"
+level = "Beginner"
+summary = "It turns the laws of motion into a very large pile of arithmetic."
+question = "How can a computer know how air will flow around something that has never been built?"
+example = "A weather forecast divides the sky into boxes and works out how each box affects its neighbors. Computational fluid dynamics does the same around a wing, with much smaller boxes."
+figure = "solver"
+params = { show = "residual" }
+alt = "Streamlines around a block forming on a grid while a curve of the remaining error falls."
+watch = "At the start the lines are wrong. Each pass moves every cell a little closer to agreement with its neighbors, until the picture stops changing."
+intuition = """
+The rules for moving air have been known since the 1840s: mass is conserved, forces change momentum, and energy is accounted for. For almost any real shape nobody can solve those equations with pen and paper.
+
+CFD gives up on an exact answer everywhere and asks for a good answer at many points. It cuts space into small cells, writes the rules for each cell in terms of its neighbors, and solves all of them together.
+
+The computer does not know what is realistic. It returns an answer to exactly the question it was given, including the mistakes in it.
+"""
+engineering = "A study has five steps: define the question, build the geometry, make a [mesh](meshes), choose models and [boundary conditions](boundary-conditions), then solve and check. Most of the time goes into the mesh and the checking. Kutta’s present results do not come from CFD of this kind. They are predictions from a trained section model, NeuralFoil."
+try = ["Reset the animation and watch the first ten iterations in slow motion.", "Set the correction above 2. The arithmetic runs away, although the physics has not changed."]
+misconceptions = [["CFD is a virtual wind tunnel that shows what really happens.", "It shows what the chosen equations, mesh and models predict. That has to be [checked](verification-and-validation) before anyone relies on it."]]
+equations = [{ math = '\nabla \cdot \vec{V} = 0', note = "Mass: what flows into a cell flows out (constant density)." }, { math = '\rho \left( \frac{\partial \vec{V}}{\partial t} + \vec{V} \cdot \nabla \vec{V} \right) = -\nabla p + \mu \nabla^2 \vec{V}', note = "Momentum: the Navier–Stokes equations, balancing acceleration, pressure and friction." }, { math = '\nabla^2 \psi = 0', note = "The far simpler equation solved in the animation, for ideal flow." }]
+definitions = [['\vec{V}', "Velocity", "m/s"], ['p', "Pressure", "Pa"], ['\rho', "Density", "kg/m³"], ['\mu', "Dynamic viscosity", "Pa·s"], ['\psi', "Stream function, constant along a streamline", "m²/s"]]
+assumptions = ["The animated solver has no friction, no turbulence and a coarse grid. It teaches the method and predicts nothing about a real block."]
+quiz = { q = "A simulation finishes without errors. What do you know for certain?", options = ["The flow is predicted correctly", "The equations it was given have been processed", "The mesh was fine enough"], answer = 1, why = "Finishing says nothing about accuracy. Mesh, models and boundary conditions still have to be examined." }
+refs = ["vv-process", "vv", "anderson"]
+related = ["domains", "residuals", "verification-and-validation"]
+
+[[lesson]]
+id = "domains"
+title = "Computational domains"
+level = "Beginner"
+summary = "How much air to include around the thing you care about."
+question = "The atmosphere is endless and a computer is not. Where do you stop?"
+example = "Sing in a small bathroom and the walls change what you hear. Sing in an open field and they do not. A flow simulation can suffer from its walls in the same way."
+figure = "solver"
+params = { show = "domain" }
+alt = "Streamlines around a block inside a box whose height can be changed."
+watch = "Bring the top and bottom closer. The lines crowd together beside the block because the air has nowhere else to go."
+intuition = """
+The *domain* is the region of space a simulation includes. Its edges are not real. Out in the open there would simply be more air.
+
+If the edges are too near, they squeeze the flow and it speeds up around the body, just as it would in a [narrow duct](continuity). The answer looks reasonable and is wrong.
+
+If they are very far away the edges do no harm, but there is more space to fill with cells. Since large cells are fine out there, a big domain often costs less than you would expect.
+"""
+engineering = "For a section in open air, the outer edge is often placed tens to hundreds of chords away, because lift disturbs the flow over long distances. Test it: enlarge the domain and see whether the answer changes."
+try = ["Read the speed factor at 6 block heights, then at 2.2."]
+misconceptions = [["A domain a few times larger than the body is always enough.", "It depends on the flow. A lifting wing influences air much further away than a slim body without lift."]]
+equations = [{ math = '\frac{V_{\text{gap}}}{V_\infty} = \frac{H}{H - D}', note = "Average speed beside the body from continuity alone. A small domain exaggerates it." }]
+definitions = [['V_{\text{gap}}', "Average speed beside the block", "m/s"], ['V_\infty', "Speed at the inlet", "m/s"], ['H', "Height of the domain", "m"], ['D', "Height of the block", "m"]]
+assumptions = ["Two-dimensional flow with constant density, and no flow through the top and bottom."]
+quiz = { q = "You double the domain size and drag changes by 6%. What does that tell you?", options = ["The larger domain is broken", "The first domain was too small", "Nothing, because 6% is always acceptable"], answer = 1, why = "The boundaries were influencing the result. Keep enlarging until the change is negligible for your purpose." }
+refs = ["vv-process", "vv-errors", "anderson"]
+related = ["boundary-conditions", "meshes", "continuity"]
+
+[[lesson]]
+id = "meshes"
+title = "Structured and unstructured meshes"
+level = "Beginner"
+summary = "Two ways to divide space, and why most real meshes mix them."
+question = "Would you cover a floor with square tiles or with broken pieces?"
+example = "Square tiles are quick to lay in a square room. Around a curved fireplace, irregular pieces fit better. Meshes face the same choice."
+figure = "mesh"
+alt = "A mesh growing outward around an airfoil, with thin four-sided cells near the surface and triangles further away."
+watch = "The mesh grows from the surface outward. Look at how thin the cells next to the airfoil are, and how large they become far away."
+intuition = """
+A *structured* mesh is arranged in rows and columns, like a sheet of graph paper wrapped around the shape. Every cell knows its neighbors by counting. It is efficient and accurate, but hard to fit around complicated bodies.
+
+An *unstructured* mesh fills space with cells in any order and keeps a list of who touches whom. Software can build one around almost anything. It usually needs more cells and memory for the same accuracy.
+
+A *hybrid* mesh takes the best of both: thin, orderly layers along the surface, and free-form cells beyond.
+"""
+engineering = "Put cells where the flow changes quickly: in the [boundary layer](boundary-layer), at the leading edge, in the wake and at shocks. For a wall-resolved simulation the first cell at the wall is often a few thousandths of a millimeter high."
+try = ["Compare the three types at the same fineness.", "Raise the fineness and watch how quickly the cell count grows."]
+misconceptions = [["More cells always mean a better answer.", "Cells in the wrong place, or badly stretched ones, waste effort and can even harm accuracy."]]
+equations = [{ math = 'y^+ = \frac{y u_\tau}{\nu}', note = "Height of the first cell in wall units. A value near 1 is the usual goal when the boundary layer is resolved to the wall." }]
+definitions = [['y^+', "Dimensionless wall distance", "none"], ['y', "Height of the first cell center", "m"], ['u_\tau', "Friction velocity", "m/s"], ['\nu', "Kinematic viscosity", "m²/s"]]
+assumptions = ["The meshes shown are built in your browser for illustration. They are far coarser than real ones."]
+quiz = { q = "Why are cells next to a wall made so thin?", options = ["To save memory", "Speed changes very quickly over a tiny distance there", "Walls are thin"], answer = 1, why = "Only thin cells can follow the steep rise from zero speed at the wall." }
+refs = ["vv-process", "vv-grid", "anderson"]
+related = ["cell-types", "mesh-independence", "no-slip"]
+
+[[lesson]]
+id = "cell-types"
+title = "Mesh cell types"
+level = "Beginner"
+summary = "Bricks, pyramids and honeycombs, each good at something."
+question = "Which shape would you pick to fill a room with no gaps?"
+example = "Bricks fill a box perfectly and are hopeless around a sculpture. Small four-sided pyramids can fill any space, but you need a great many of them."
+figure = "mesh"
+params = { show = "cells" }
+alt = "Five rotating solids: hexahedron, tetrahedron, prism, pyramid and polyhedron."
+watch = "Count the faces as each solid turns. Air passes from cell to cell through faces, so every face is a place where the computer has work to do."
+intuition = """
+*Hexahedra*, or bricks, line up with the flow and give high accuracy for few cells. *Tetrahedra* have four triangular faces and can be generated automatically around anything.
+
+*Prisms* are stretched triangles. Stacked on a surface they make the thin layers a [boundary layer](boundary-layer) needs. *Pyramids* join bricks to tetrahedra, because one has square faces and the other triangular ones.
+
+*Polyhedra* have many faces and so many neighbors, which helps them estimate how the flow changes. Fewer of them are needed than tetrahedra for the same volume.
+"""
+engineering = "Shape quality matters more than type. Watch for cells that are badly skewed, that change size suddenly or that are strongly stretched in a direction where the flow changes."
+try = ["Pause the animation and count the edges of the prism."]
+misconceptions = [["Tetrahedra are bad cells.", "They work well away from walls. They are inefficient inside a boundary layer, where stretched layers do much better."]]
+equations = [{ math = '\frac{d}{dt} \int_{\text{cell}} \rho \phi \, dV + \sum_{\text{faces}} F_f = 0', note = "The finite-volume idea: what a cell holds changes only by what passes through its faces." }]
+definitions = [['\phi', "Any carried quantity, such as momentum per mass", "varies"], ['F_f', "Flow of that quantity out through a face", "varies"], ['\rho', "Density", "kg/m³"]]
+assumptions = ["No sources inside the cell. The form shown applies to any cell shape."]
+quiz = { q = "Which cell is usually stacked in thin layers on a surface that has a triangular mesh?", options = ["Prism", "Pyramid", "Tetrahedron"], answer = 0, why = "A prism keeps the surface triangle as its base and can be made as thin as needed." }
+refs = ["vv-process", "vv-errors"]
+related = ["meshes", "mesh-independence", "boundary-layer"]
+
+[[lesson]]
+id = "boundary-conditions"
+title = "Boundary conditions"
+level = "Intermediate"
+summary = "What you tell the computer at the edges, because it cannot guess."
+question = "If the equations are the same for every flow, what makes a wing different from a pipe?"
+example = "The rules of chess never change, but the starting position decides the game. In a simulation the boundary conditions set the position on the board."
+figure = "solver"
+still = { height = 3.6 }
+params = { show = "domain" }
+alt = "A flow domain with its inlet, outlet, walls and block marked in different colors."
+watch = "Every edge has a color and a job. Nothing in the picture is left without an instruction."
+intuition = """
+The equations say how air behaves inside the domain. They say nothing about what comes in, what goes out or where the walls are. You have to supply that.
+
+A usual set is: speed and direction at the *inlet*, pressure at the *outlet*, and [no-slip](no-slip) on *walls*. Out in the open a *far-field* condition imitates endless air. A *symmetry* plane lets you simulate half of a symmetric problem.
+
+A solver accepts wrong conditions as readily as right ones. An outlet too close behind a body can cut through its wake and push error upstream.
+"""
+engineering = "Write down every condition with its value and its reason. Inlet turbulence is easily forgotten, and it can shift [transition](transition) and drag. Half-models save time, but they rule out any flow that swings from side to side, such as [vortex shedding](vortex-shedding)."
+try = ["Name the condition on each colored edge, then check the legend.", "Lower the domain height and decide which boundary causes the trouble."]
+misconceptions = [["Symmetric shape means symmetric flow.", "Not always. A round cylinder is symmetric, and its wake still swings from side to side."]]
+equations = [{ math = '\vec{V} = 0 \; \text{at a wall} \; , \; \vec{V} = \vec{V}_\infty \; \text{at the inlet} \; , \; p = p_\infty \; \text{at the outlet}', note = "A typical set for slow external flow." }]
+definitions = [['\vec{V}', "Velocity", "m/s"], ['\vec{V}_\infty', "Free-stream velocity", "m/s"], ['p_\infty', "Free-stream static pressure", "Pa"]]
+assumptions = ["Subsonic flow. In supersonic flow information travels only downstream, so everything is given at the inlet and nothing at the outlet."]
+quiz = { q = "You simulate half of a cylinder with a symmetry plane. Which effect can you no longer see?", options = ["Skin friction", "Vortices shed in turn from both sides", "The stagnation point"], answer = 1, why = "Alternating shedding needs flow across the center line, and the symmetry plane forbids it." }
+refs = ["vv-process", "vv-errors", "white"]
+related = ["domains", "no-slip", "what-cfd-does"]
+
+[[lesson]]
+id = "turbulence-modeling"
+title = "Turbulence modeling"
+level = "Intermediate"
+summary = "Calculate every swirl, some of them, or only their average effect."
+question = "If we know the equations for turbulence, why not simply solve them?"
+example = "Think of a crowd leaving a stadium. You could track every person, track groups, or say that about a thousand people leave each minute. All three can be useful."
+figure = "scales"
+alt = "A field of large and small swirls that becomes smoother as the approach changes from DNS to LES to RANS, with a speed signal below."
+watch = "Switch between the approaches. The gray line is the full signal. The pink line shows how much of it each approach actually calculates."
+intuition = """
+Turbulence has swirls of many sizes, from as large as the wing down to a fraction of a millimeter. *Direct numerical simulation* (DNS) calculates all of them. For a whole aircraft that is far beyond any computer available today.
+
+*Large-eddy simulation* (LES) calculates the big swirls and models the small ones, which look much alike in most flows.
+
+*Reynolds-averaged* methods (RANS) calculate only the average flow. The effect of all turbulence is estimated by a [[turbulence model]] with names such as Spalart–Allmaras, k–ε or k–ω SST. It is the everyday choice in industry, because it is affordable.
+"""
+engineering = "Models are tuned on simple flows. They do well for attached boundary layers and struggle with large [separation](flow-separation), so be careful with predicted maximum lift and stall. Say which model you used, and try a second one to see how sensitive the answer is."
+try = ["Follow the pink line as you go from DNS to RANS.", "Look for something that LES misses but DNS shows."]
+misconceptions = [["The best turbulence model is the one with the most equations.", "It depends on the flow. A one-equation model can beat a more complex one on an attached wing."]]
+equations = [{ math = 'u = \bar{u} + u′', note = "Split the speed into its average and its fluctuation." }, { math = '-\rho \bar{u′ v′} \approx \mu_t \frac{\partial \bar{u}}{\partial y}', note = "The Boussinesq idea behind most RANS models: turbulence acts like extra viscosity." }, { math = 'N \propto \text{Re}^{9/4}', note = "Rough number of grid points for DNS, which shows why it stays limited to modest Reynolds numbers." }]
+definitions = [['\bar{u}', "Average speed", "m/s"], ['u′, v′', "Fluctuations", "m/s"], ['\mu_t', "Turbulent viscosity", "Pa·s"], ['N', "Number of grid points", "none"], ['\text{Re}', "Reynolds number of the large swirls", "none"]]
+assumptions = ["The field in the animation is synthetic. It is not a DNS, LES or RANS result."]
+quiz = { q = "What does a RANS simulation calculate directly?", options = ["Every swirl", "The large swirls", "The average flow"], answer = 2, why = "All turbulent motion is represented by a model. Only the average is solved for." }
+refs = ["white-viscous", "vv-errors", "anderson"]
+related = ["laminar-and-turbulent-flow", "meshes", "flow-separation"]
+keywords = ["RANS", "LES", "DNS"]
+
+[[lesson]]
+id = "residuals"
+title = "Residuals and convergence"
+level = "Intermediate"
+summary = "How a solver shows that it has finished its homework, and what it does not show."
+question = "The error curve has dropped a million times. Is the answer right?"
+example = "Tune a guitar by ear and each turn of the peg brings you closer to the right note. When you stop hearing a difference, you stop. But you may still have the wrong song."
+figure = "solver"
+still = { relax = 1.9 }
+params = { show = "residual" }
+alt = "Streamlines settling around a block while a residual curve falls on a logarithmic scale."
+watch = "Look at the picture and the curve together. The lines stop moving visibly long before the curve reaches the bottom."
+intuition = """
+The solver starts with a guess and improves it again and again. After each pass it checks how badly the current numbers violate the equations. That mismatch is the [[residual]].
+
+When residuals fall and level off at a small value, the solution is said to have *converged*. More passes would not change it.
+
+This tells you that the equations *on this mesh* have been solved. It tells you nothing about whether the mesh was fine enough or the models suited the flow.
+"""
+engineering = "Watch lift and drag as well as residuals. They should settle to a steady value. If they keep swinging, the flow itself may be unsteady, as in [vortex shedding](vortex-shedding), and a steady solver is the wrong tool."
+try = ["Compare a cautious correction (0.8) with a bold one (1.9).", "Set it above 2 and watch the residual climb."]
+misconceptions = [["Small residuals mean a correct result.", "They mean a finished calculation. A wrong angle of attack converges just as nicely as the right one."]]
+equations = [{ math = 'r = b - A x', note = "Residual of a set of linear equations: how far the current numbers are from satisfying it." }, { math = 'x_{\text{new}} = x + \omega \frac{r}{a}', note = "The update used in the animation. Over-relaxation, with ω between 1 and 2, speeds it up. Beyond 2 it diverges." }]
+definitions = [['r', "Residual", "varies"], ['A, b', "Coefficients and known terms of the equations", "varies"], ['x', "Current solution", "varies"], ['a', "Diagonal coefficient of the cell", "varies"], ['\omega', "Relaxation factor", "none"]]
+assumptions = ["The solver shown treats a linear, ideal-flow problem with successive over-relaxation. Real CFD is nonlinear and converges less smoothly."]
+quiz = { q = "Residuals are tiny, but drag still oscillates. What is the best next step?", options = ["Report the last value", "Consider that the flow may be unsteady", "Make the domain smaller"], answer = 1, why = "A force that never settles often means the flow itself changes with time." }
+refs = ["vv-errors", "vv-verify", "vv"]
+related = ["what-cfd-does", "mesh-independence", "verification-and-validation"]
+
+[[lesson]]
+id = "mesh-independence"
+title = "Mesh independence"
+level = "Intermediate"
+summary = "Refine until the answer stops caring about the mesh."
+question = "How do you know that your cells are small enough?"
+example = "Measure a coastline with a meter stick and then with a ruler, and you get different lengths. For a flow the answer should settle down as the ruler gets finer. If it does not, keep going."
+figure = "refine"
+alt = "A calculated curve approaching the exact solution as the number of cells grows, beside a plot of falling error."
+watch = "Add cells one step at a time. The pink line closes in on the gray exact solution, and the dot slides down the error plot."
+intuition = """
+Every mesh blurs the flow a little, because each cell can hold only a simple picture of what happens inside it. Smaller cells blur less.
+
+To find out how much is left, solve the same problem on at least three meshes, each clearly finer than the last. If the result changes by less and less, you can estimate where it is heading, and how far off you still are.
+
+Good schemes reward refinement. With a second-order scheme, halving the cell size cuts the error to about a quarter. With a first-order scheme, only to about half.
+"""
+engineering = "Report the result from each mesh and the estimated remaining error, not only the finest value. The *grid convergence index* is a common way to state it. Refine the regions that matter for the quantity you need."
+try = ["Go from 13 to 100 cells with each scheme and compare the readouts.", "With 6 cells and the second-order scheme the curve dips below zero. That wiggle comes from the mesh and is not in the physics."]
+misconceptions = [["If two meshes agree, the answer is right.", "They may agree because both are too coarse, or because both share the same modeling error. Mesh independence covers only one kind of error."]]
+equations = [{ math = 'p = \frac{\ln \left( \frac{f_3 - f_2}{f_2 - f_1} \right)}{\ln r}', note = "Observed order of accuracy from three meshes." }, { math = 'f_{\text{exact}} \approx f_1 + \frac{f_1 - f_2}{r^p - 1}', note = "Richardson extrapolation: an estimate of the value on an infinitely fine mesh." }]
+definitions = [['f_1, f_2, f_3', "Results on fine, medium and coarse meshes", "varies"], ['r', "Refinement ratio between meshes", "none"], ['p', "Observed order of accuracy", "none"]]
+assumptions = ["The same refinement ratio between meshes, and results that change steadily.", "The animated problem is steady one-dimensional convection and diffusion with a Péclet number of 20, chosen because its exact solution is known."]
+quiz = { q = "Halving the cell size cuts the error from 8% to 2%. What order is the scheme?", options = ["First", "Second", "Fourth"], answer = 1, why = "Half the size gave a quarter of the error, and (1/2)² = 1/4." }
+refs = ["vv-grid", "vv-verify", "vv-errors"]
+related = ["meshes", "verification-and-validation", "residuals"]
+
+[[lesson]]
+id = "verification-and-validation"
+title = "Verification and validation"
+level = "Intermediate"
+summary = "Solving the equations right, and solving the right equations."
+question = "A simulation and a wind tunnel disagree. Which one is wrong?"
+example = "Check a restaurant bill in two ways. Is the sum correct? And did you actually order these dishes? A bill can pass one test and fail the other."
+figure = "refine"
+still = { cells = 4 }
+alt = "A calculated curve compared with an exact solution, with the error shrinking on finer meshes."
+watch = "This is verification in its purest form. The exact answer is known, so we can see the error fall at the rate the method promises."
+intuition = """
+*Verification* asks whether the equations were solved correctly. Compare with an exact solution, refine the [mesh](mesh-independence), look for programming errors. It is a matter of mathematics.
+
+*Validation* asks whether those equations describe reality well enough for your purpose. Only experiments can answer that, and they come with their own uncertainty.
+
+The order matters. Until you know how large the numerical error is, agreement with an experiment could be luck: two errors that happen to cancel.
+"""
+engineering = "Neither is a one-time stamp. A setup validated for attached flow at Mach 0.2 says little about stall or about Mach 0.85. Kutta labels its present values as predictions, because a comparison with measurements at matching conditions has not been completed."
+try = ["Switch to the first-order scheme and check that the error falls more slowly, as theory says it should."]
+misconceptions = [["Validated software gives valid results.", "Validation belongs to a use and a range of conditions. Each new use has to be examined again."], ["The experiment is always right.", "Tunnel walls, supports, surface finish and instruments all add error. A fair comparison includes the uncertainty of both sides."]]
+equations = [{ math = 'E = S - D', note = "Comparison error between simulation and measurement." }, { math = 'U_{\text{val}} = \sqrt{U_{\text{num}}^2 + U_{\text{in}}^2 + U_D^2}', note = "Validation uncertainty. If E is much larger than this, the model itself is likely at fault." }]
+definitions = [['E', "Comparison error", "varies"], ['S', "Simulated value", "varies"], ['D', "Measured value", "varies"], ['U_{\text{num}}', "Numerical uncertainty", "varies"], ['U_{\text{in}}', "Uncertainty from inputs", "varies"], ['U_D', "Uncertainty of the measurement", "varies"]]
+assumptions = ["The error sources are independent.", "The animation covers verification only. It contains no measurements, so it cannot validate anything."]
+quiz = { q = "You compare a simulation with an exact mathematical solution. What is that?", options = ["Verification", "Validation", "Calibration"], answer = 0, why = "An exact solution tests whether the equations are solved correctly. Validation needs measurements." }
+refs = ["vv", "vv-verify", "vv-validate", "vv-errors"]
+related = ["mesh-independence", "residuals", "what-cfd-does"]

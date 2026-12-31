@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Solving the equations right, and solving the right equations.">
+<meta name="theme-color" content="#08090C">
+<title>Verification and validation | Project Kutta</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preload" href="../assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/learn/learn.css">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/learn/physics.js" defer></script>
+<script src="../assets/learn/draw.js" defer></script>
+<script src="../assets/learn/player.js" defer></script>
+<script src="../assets/learn/figures/refine.js" defer></script>
+<script src="../assets/learn/terms.js" defer></script>
+<script src="../assets/learn/store.js" defer></script>
+<script src="../assets/learn/lesson.js" defer></script>
+</head>
+<body class="pk">
+<!-- static:header -->
+<a class="skip" href="#main">Skip to content</a>
+<div class="hd" data-l="0" data-sc="0"><header class="fh">
+<a class="lg" href="../index.html" aria-label="Project Kutta home"><svg viewBox="0 0 34 14" width="34" height="14" aria-hidden="true"><path d="M1.5 8.2C2.4 3.4 8.6 1.4 15 2.2C21.6 3 27.6 5.8 32.5 9.4C24 10.6 5 12.6 1.5 8.2Z" fill="none" stroke="#ECEEF4" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Project Kutta</span></a>
+<nav class="nl" aria-label="Main"><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a></nav>
+<div class="ac"><a class="od" href="../download.html">Get the desktop app</a><span class="dv" aria-hidden="true"></span><a class="ib tx" href="https://github.com/Gautham004/project-kutta" aria-label="Project Kutta on GitHub"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.61-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1.01.07 1.54 1.03 1.54 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.52 9.52 0 0 1 5 0c1.9-1.29 2.74-1.02 2.74-1.02.55 1.38.2 2.4.1 2.65a3.85 3.85 0 0 1 1.03 2.68c0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.86v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg><span>GitHub</span></a><button type="button" class="ib mb" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6H17M3 10H17M3 14H17"/></svg></button></div>
+<nav class="pn mn" id="menu" aria-label="Menu" hidden><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a><a class="ni" href="../download.html">Get the desktop app</a></nav>
+</header></div>
+<!-- /static:header -->
+<main id="main" class="wrap lesson-page" data-lesson="verification-and-validation">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../learn.html">Learn</a><a href="../learn.html#cfd">CFD fundamentals</a></nav>
+<div class="lesson-grid">
+<article>
+<header class="lesson-head">
+<h1>Verification and validation</h1>
+<p class="facts"><span>Intermediate</span><span>About 3 min</span><button type="button" class="x js-only" data-bookmark aria-pressed="false">Bookmark</button></p>
+<p class="question">A simulation and a wind tunnel disagree. Which one is wrong?</p>
+<p>Check a restaurant bill in two ways. Is the sum correct? And did you actually order these dishes? A bill can pass one test and fail the other.</p>
+</header>
+<figure class="fig" id="animation" data-figure="refine" data-params="{}">
+<div class="stage"><img src="../assets/learn/posters/verification-and-validation.webp" alt="A calculated curve compared with an exact solution, with the error shrinking on finer meshes." width="960" height="500"></div>
+</figure>
+<section>
+<h2>What to watch</h2>
+<p>This is verification in its purest form. The exact answer is known, so we can see the error fall at the rate the method promises.</p>
+</section>
+<section>
+<h2>What is going on</h2>
+<p><em>Verification</em> asks whether the equations were solved correctly. Compare with an exact solution, refine the <a href="mesh-independence.html">mesh</a>, look for programming errors. It is a matter of mathematics.</p>
+<p><em>Validation</em> asks whether those equations describe reality well enough for your purpose. Only experiments can answer that, and they come with their own uncertainty.</p>
+<p>The order matters. Until you know how large the numerical error is, agreement with an experiment could be luck: two errors that happen to cancel.</p>
+</section>
+<section>
+<h2>Try it</h2>
+<ul class="tasks">
+<li>Switch to the first-order scheme and check that the error falls more slowly, as theory says it should.</li>
+</ul>
+</section>
+<section>
+<h2>Why engineers care</h2>
+<p>Neither is a one-time stamp. A setup validated for attached flow at Mach 0.2 says little about stall or about Mach 0.85. Kutta labels its present values as predictions, because a comparison with measurements at matching conditions has not been completed.</p>
+</section>
+<section>
+<h2>Easy to get wrong</h2>
+<dl class="myths">
+<div><dt>Validated software gives valid results.</dt><dd>Validation belongs to a use and a range of conditions. Each new use has to be examined again.</dd></div>
+<div><dt>The experiment is always right.</dt><dd>Tunnel walls, supports, surface finish and instruments all add error. A fair comparison includes the uncertainty of both sides.</dd></div>
+</dl>
+</section>
+<div class="level js-only" role="group" aria-label="Level of detail"><button type="button" class="g" data-level="intuitive" aria-pressed="true">Intuitive</button><button type="button" class="g" data-level="engineering" aria-pressed="false">Engineering</button><span class="s">Engineering opens the equations below in every lesson.</span></div>
+<details class="math" id="engineering">
+<summary>Equations, assumptions and units</summary>
+<div>
+<div class="equation"><div class="w"><math display="block"><mrow><mi>E</mi><mo>=</mo><mi>S</mi><mo>−</mo><mi>D</mi></mrow></math></div><p>Comparison error between simulation and measurement.</p></div>
+<div class="equation"><div class="w"><math display="block"><mrow><msub><mi>U</mi><mrow><mtext>val</mtext></mrow></msub><mo>=</mo><msqrt><mrow><msubsup><mi>U</mi><mrow><mtext>num</mtext></mrow><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>U</mi><mrow><mtext>in</mtext></mrow><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>U</mi><mi>D</mi><mn>2</mn></msubsup></mrow></msqrt></mrow></math></div><p>Validation uncertainty. If E is much larger than this, the model itself is likely at fault.</p></div>
+<h3>Symbols</h3>
+<div class="w"><table class="t"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Unit</th></tr></thead><tbody>
+<tr><td><math><mrow><mi>E</mi></mrow></math></td><td>Comparison error</td><td>varies</td></tr>
+<tr><td><math><mrow><mi>S</mi></mrow></math></td><td>Simulated value</td><td>varies</td></tr>
+<tr><td><math><mrow><mi>D</mi></mrow></math></td><td>Measured value</td><td>varies</td></tr>
+<tr><td><math><mrow><msub><mi>U</mi><mrow><mtext>num</mtext></mrow></msub></mrow></math></td><td>Numerical uncertainty</td><td>varies</td></tr>
+<tr><td><math><mrow><msub><mi>U</mi><mrow><mtext>in</mtext></mrow></msub></mrow></math></td><td>Uncertainty from inputs</td><td>varies</td></tr>
+<tr><td><math><mrow><msub><mi>U</mi><mi>D</mi></msub></mrow></math></td><td>Uncertainty of the measurement</td><td>varies</td></tr>
+</tbody></table></div>
+<h3>Assumptions</h3>
+<ul class="tasks">
+<li>The error sources are independent.</li>
+<li>The animation covers verification only. It contains no measurements, so it cannot validate anything.</li>
+</ul>
+</div>
+</details>
+<section class="quiz">
+<h2>Check yourself</h2>
+<p>You compare a simulation with an exact mathematical solution. What is that?</p>
+<ol>
+<li><button type="button" class="answer" data-right="true">Verification</button></li>
+<li><button type="button" class="answer" data-right="false">Validation</button></li>
+<li><button type="button" class="answer" data-right="false">Calibration</button></li>
+</ol>
+<p class="why" role="status">An exact solution tests whether the equations are solved correctly. Validation needs measurements.</p>
+</section>
+<section>
+<h2>Related lessons</h2>
+<ul class="related">
+<li><a href="mesh-independence.html">Mesh independence</a><span>Refine until the answer stops caring about the mesh.</span></li>
+<li><a href="residuals.html">Residuals and convergence</a><span>How a solver shows that it has finished its homework, and what it does not show.</span></li>
+<li><a href="what-cfd-does.html">What CFD actually does</a><span>It turns the laws of motion into a very large pile of arithmetic.</span></li>
+</ul>
+</section>
+<section>
+<h2>References</h2>
+<ul class="references">
+<li><a class="x" href="https://www.grc.nasa.gov/www/wind/valid/tutorial/tutorial.html">Tutorial on CFD verification and validation</a><span>NPARC Alliance, hosted by NASA Glenn Research Center</span></li>
+<li><a class="x" href="https://www.grc.nasa.gov/WWW/wind/valid/tutorial/verassess.html">Verification assessment</a><span>NPARC Alliance, hosted by NASA Glenn Research Center</span></li>
+<li><a class="x" href="https://www.grc.nasa.gov/WWW/wind/valid/tutorial/valassess.html">Validation assessment</a><span>NPARC Alliance, hosted by NASA Glenn Research Center</span></li>
+<li><a class="x" href="https://www.grc.nasa.gov/WWW/wind/valid/tutorial/errors.html">Uncertainty and error in CFD simulations</a><span>NPARC Alliance, hosted by NASA Glenn Research Center</span></li>
+</ul>
+</section>
+<nav class="step" aria-label="Lessons"><a class="q" href="mesh-independence.html" rel="prev">Previous: Mesh independence</a></nav>
+</article>
+<aside><nav aria-label="CFD fundamentals"><h2>CFD fundamentals</h2><ul>
+<li><a href="what-cfd-does.html" data-lesson="what-cfd-does">What CFD actually does</a></li>
+<li><a href="domains.html" data-lesson="domains">Computational domains</a></li>
+<li><a href="meshes.html" data-lesson="meshes">Structured and unstructured meshes</a></li>
+<li><a href="cell-types.html" data-lesson="cell-types">Mesh cell types</a></li>
+<li><a href="boundary-conditions.html" data-lesson="boundary-conditions">Boundary conditions</a></li>
+<li><a href="turbulence-modeling.html" data-lesson="turbulence-modeling">Turbulence modeling</a></li>
+<li><a href="residuals.html" data-lesson="residuals">Residuals and convergence</a></li>
+<li><a href="mesh-independence.html" data-lesson="mesh-independence">Mesh independence</a></li>
+<li><a href="verification-and-validation.html" data-lesson="verification-and-validation" aria-current="page">Verification and validation</a></li>
+</ul></nav></aside>
+</div>
+</main>
+<!-- static:footer -->
+<footer class="wrap"><div class="s" style="border-top: 1px solid #272933; margin-top: 12px; padding: 18px 0 40px; display: flex; flex-wrap: wrap; gap: 8px 40px"><span style="flex: 1 1 420px">Lessons teach principles with simplified models and sketches. They are not CFD, and they are not design data. Verify before any design decision.</span><span>Geometry: NACA four-digit equations</span><span style="display: flex; flex-wrap: wrap; gap: 0 20px"><a class="x" href="https://github.com/Gautham004/project-kutta">Source</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/docs/ENGINEERING_METHODOLOGY.md">Methodology</a><a class="x" href="https://github.com/Gautham004/project-kutta/issues">Feedback</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/LICENSE">License</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/THIRD_PARTY_NOTICES.md">Third-party notices</a></span></div></footer>
+<!-- /static:footer -->
+</body>
+</html>

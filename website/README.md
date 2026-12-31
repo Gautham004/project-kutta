@@ -1,6 +1,6 @@
 # Project Kutta public website
 
-A **static companion site** in the original interface design. It is separate from the desktop application's UI in `frontend/`. It contains the landing page, two fixed mission demonstrations, the interactive Learn section, a desktop tutorial, and release information. Engineering calculations, ranking, solver execution and database operations belong to the desktop/Python engine.
+A **static companion site** in the original interface design. It is separate from the desktop application's UI in `frontend/`. It contains the landing page, two fixed mission demonstrations, the Learn section with 78 interactive lessons, a desktop tutorial, and release information. Engineering calculations, ranking, solver execution and database operations belong to the desktop/Python engine.
 
 ## Preview
 
@@ -10,35 +10,43 @@ From the repository root:
 python3 -m http.server 8000 --directory website/public
 ```
 
-Open http://localhost:8000/. Python is the only requirement, and the files can also be opened directly. All paths are relative, so the site works under `/project-kutta/`. Without JavaScript, the pages still show the text, ranked tables and tutorial. The interactive viewer, charts and lesson controls need it.
+Open http://localhost:8000/. Python is the only requirement, and the files can also be opened directly. All paths are relative, so the site works under `/project-kutta/`. Without JavaScript, the pages still show the text, ranked tables and tutorial. The interactive viewer, charts and animations need it. Lessons then show a still picture of each animation.
 
 ## Structure
 
 | Path | Purpose |
 | --- | --- |
-| `public/*.html` | The five pages. Plain HTML, no build step to host |
+| `public/*.html` | The five main pages. Plain HTML, no build step to host |
+| `public/learn/` | Generated lesson pages and glossary |
+| `content/learn/` | Lesson text, glossary and references. See its [README](content/learn/README.md) for the lesson list, models and how to add lessons and animations |
 | `public/assets/view.js`, `chart.js`, `core.js` | Template renderer, charts and drawing helpers |
 | `public/assets/home.js`, `scene.js` | Landing page and its canvas scene, with `scene.webp` as the still fallback |
 | `public/assets/demos.js` | Read-only viewer for the stored studies |
-| `public/assets/learn.js`, `teaching.js` | Lessons and their classroom formulas |
-| `public/assets/data/` | Generated data and lesson text. Edit only `topics.js` by hand |
-| `scripts/build_static.py` | Writes the shared header, footer, lesson text and static tables into the pages |
+| `public/assets/learn/` | Lesson pages: formulas (`physics.js`), drawing helpers, animation player, one file per figure, and still pictures |
+| `public/assets/learn/explore.js`, `teaching.js` | Second, data-based chart of some lessons |
+| `public/assets/data/` | Generated data. Edit only `topics.js` by hand. It holds the short texts beside the demonstrations |
+| `scripts/build_static.py` | Writes the shared header, footer and static tables into the main pages |
+| `scripts/build_learn.py`, `mathml.py` | Build the Learn pages from `content/learn/` |
+| `scripts/capture_figures.py` | Takes the still picture of each animation. Needs Playwright |
+| `scripts/test_learn.cjs` | Compares the lesson formulas with published values |
 | `scripts/demo_data/` | Offline generation of the stored studies and scene |
 
-After editing `topics.js`, regenerating data, or changing the header or footer, run:
+After regenerating data, editing lessons, or changing the header or footer, run:
 
 ```sh
 python3 website/scripts/build_static.py
+python3 website/scripts/build_learn.py
 ```
 
 ## Checks
 
 ```sh
 python3 website/scripts/check_site.py
+node website/scripts/test_learn.cjs
 node --check website/public/assets/site.js
 ```
 
-The Python check covers the page set, links and anchors, image alternative text, script syntax, stale generated blocks, and the absence of external assets and network calls. It also checks that the stored studies are complete, in rank order, within the engine's limits, and built only from analytical NACA sections. It does not replace a visual and accessibility review.
+The Python check covers the page set, links and anchors, image alternative text, script syntax, stale generated pages, lesson pictures, the lesson formulas (when Node.js is present), and the absence of external assets and network calls. It also checks that the stored studies are complete, in rank order, within the engine's limits, and built only from analytical NACA sections. It does not replace a visual and accessibility review.
 
 ## Demonstration data
 
@@ -59,7 +67,7 @@ python website/scripts/build_static.py
 
 ## What runs in the browser
 
-The demonstrations select, sort, filter and plot stored values. They never predict or rank. The Learn page evaluates a few textbook formulas as sliders move (Joukowski flow, the standard atmosphere, Reynolds and Mach number, Pohlhausen profiles, the Prandtl-Glauert factor). These are labeled as teaching models and never feed a study.
+The demonstrations select, sort, filter and plot stored values. They never predict or rank. The Learn section evaluates textbook formulas and small classroom calculations as sliders move. Every figure says whether it is calculated, an illustration or a stored prediction, and none feeds a study. Finished lessons, bookmarks and the chosen level of detail stay in the reader's browser (`store.js`).
 
 The landing airflow is decorative. Its trails come from a friction-free panel solution and are not CFD.
 

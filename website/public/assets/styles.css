@@ -230,7 +230,7 @@ a:hover {
   background: #22252f;
   color: #eceef4;
 }
-.pk .ni[aria-current="page"] {
+.pk .ni[aria-current] {
   background: #38202f;
   color: #ff9bcb;
   font-weight: 500;
@@ -247,7 +247,7 @@ a:hover {
   background: #2b2e3a;
   color: #c3c7d4;
 }
-.pk .ni[aria-current="page"] .ct {
+.pk .ni[aria-current] .ct {
   background: #54293f;
   color: #ffc4e0;
 }
@@ -815,28 +815,8 @@ a:hover {
 .pk .scene-on .poster {
   display: none;
 }
-.pk .lesson {
-  scroll-margin-top: 92px;
-}
-.pk .lesson[hidden],
 .pk [hidden] {
   display: none !important;
-}
-.pk .topics a {
-  display: flex;
-  align-items: center;
-  min-height: 38px;
-  padding: 0 8px;
-  margin-left: -8px;
-  border-radius: 6px;
-  color: #eceef4;
-  text-decoration: none;
-}
-.pk .topics a:hover {
-  background: #20222b;
-}
-.pk .topics a[aria-current="true"] {
-  background: #33202e;
 }
 .pk .steps {
   display: flex;

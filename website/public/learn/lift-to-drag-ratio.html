@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How much lift you get for each unit of drag, the headline number of efficiency.">
+<meta name="theme-color" content="#08090C">
+<title>Lift-to-drag ratio | Project Kutta</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preload" href="../assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/learn/learn.css">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/learn/physics.js" defer></script>
+<script src="../assets/learn/draw.js" defer></script>
+<script src="../assets/data/learn.js" defer></script>
+<script src="../assets/learn/player.js" defer></script>
+<script src="../assets/learn/figures/polar.js" defer></script>
+<script src="../assets/data/sections.js" defer></script>
+<script src="../assets/view.js" defer></script>
+<script src="../assets/chart.js" defer></script>
+<script src="../assets/core.js" defer></script>
+<script src="../assets/teaching.js" defer></script>
+<script src="../assets/learn/explore.js" defer></script>
+<script src="../assets/learn/terms.js" defer></script>
+<script src="../assets/learn/store.js" defer></script>
+<script src="../assets/learn/lesson.js" defer></script>
+</head>
+<body class="pk">
+<!-- static:header -->
+<a class="skip" href="#main">Skip to content</a>
+<div class="hd" data-l="0" data-sc="0"><header class="fh">
+<a class="lg" href="../index.html" aria-label="Project Kutta home"><svg viewBox="0 0 34 14" width="34" height="14" aria-hidden="true"><path d="M1.5 8.2C2.4 3.4 8.6 1.4 15 2.2C21.6 3 27.6 5.8 32.5 9.4C24 10.6 5 12.6 1.5 8.2Z" fill="none" stroke="#ECEEF4" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Project Kutta</span></a>
+<nav class="nl" aria-label="Main"><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a></nav>
+<div class="ac"><a class="od" href="../download.html">Get the desktop app</a><span class="dv" aria-hidden="true"></span><a class="ib tx" href="https://github.com/Gautham004/project-kutta" aria-label="Project Kutta on GitHub"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.61-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1.01.07 1.54 1.03 1.54 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.52 9.52 0 0 1 5 0c1.9-1.29 2.74-1.02 2.74-1.02.55 1.38.2 2.4.1 2.65a3.85 3.85 0 0 1 1.03 2.68c0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.86v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg><span>GitHub</span></a><button type="button" class="ib mb" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6H17M3 10H17M3 14H17"/></svg></button></div>
+<nav class="pn mn" id="menu" aria-label="Menu" hidden><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a><a class="ni" href="../download.html">Get the desktop app</a></nav>
+</header></div>
+<!-- /static:header -->
+<main id="main" class="wrap lesson-page" data-lesson="lift-to-drag-ratio">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../learn.html">Learn</a><a href="../learn.html#forces">Aerodynamic forces</a></nav>
+<div class="lesson-grid">
+<article>
+<header class="lesson-head">
+<h1>Lift-to-drag ratio</h1>
+<p class="facts"><span>Beginner</span><span>About 3 min</span><button type="button" class="x js-only" data-bookmark aria-pressed="false">Bookmark</button></p>
+<p class="question">If the engines stopped at 10 km, how far could an airliner glide?</p>
+<p>A good sailplane can glide 50 km or more from one kilometer up. A brick falls almost straight down. The difference is one ratio.</p>
+</header>
+<figure class="fig" id="animation" data-figure="polar" data-params="{}">
+<div class="stage"><img src="../assets/learn/posters/lift-to-drag-ratio.webp" alt="An airfoil sweeping through angles of attack while a dot moves along its lift curve and drag polar, with a line from the origin to the dot." width="960" height="500"></div>
+</figure>
+<section>
+<h2>What to watch</h2>
+<p>The green line from zero to the dot leans more or less steeply as the angle changes. Its steepest position marks the best L/D.</p>
+</section>
+<section>
+<h2>What is going on</h2>
+<p>Lift is what you want, and drag is what you pay. L/D says how good the bargain is. In a steady glide it is also a distance: an aircraft with an L/D of 15 travels 15 meters forward for every meter it sinks.</p>
+<p>The ratio changes with speed and angle. Too slow, and <a href="induced-drag.html">induced drag</a> is high. Too fast, and friction takes over. Somewhere in between is a best angle.</p>
+<p>Take care with whose L/D you mean. A section alone can exceed 100. A complete aircraft reaches far less, because induced drag and the drag of everything else are added.</p>
+</section>
+<section>
+<h2>Try it</h2>
+<ul class="tasks">
+<li>Compare the readout at small and large angles.</li>
+<li>Change the Reynolds number from 6M to 200k and see how much the best value falls.</li>
+</ul>
+</section>
+<section>
+<h2>Why engineers care</h2>
+<p>A broad peak around your cruise cl is usually worth more than a taller, narrower one, because real flights drift away from the ideal point as fuel burns and weather changes.</p>
+<p><a class="q demo" href="../demos.html#uav/performance">Compare L/D for a mission</a></p>
+</section>
+<section class="js-only">
+<h2>Explore the data</h2>
+<p>Section L/D against lift coefficient for six stored sections.</p>
+<div class="visual" data-model="c:3"></div>
+</section>
+<section>
+<h2>Easy to get wrong</h2>
+<dl class="myths">
+<div><dt>Heavier aircraft glide less far.</dt><dd>In still air the best glide distance depends on L/D and not on weight. A heavier aircraft simply flies that glide faster.</dd></div>
+</dl>
+</section>
+<div class="level js-only" role="group" aria-label="Level of detail"><button type="button" class="g" data-level="intuitive" aria-pressed="true">Intuitive</button><button type="button" class="g" data-level="engineering" aria-pressed="false">Engineering</button><span class="s">Engineering opens the equations below in every lesson.</span></div>
+<details class="math" id="engineering">
+<summary>Equations, assumptions and units</summary>
+<div>
+<div class="equation"><div class="w"><math display="block"><mrow><mfrac><mrow><mi>L</mi></mrow><mrow><mi>D</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><msub><mi>C</mi><mi>L</mi></msub></mrow><mrow><msub><mi>C</mi><mi>D</mi></msub></mrow></mfrac></mrow></math></div><p>Dynamic pressure and area cancel.</p></div>
+<div class="equation"><div class="w"><math display="block"><mrow><mspace width="0.15em"/><mi>tan</mi><mspace width="0.15em"/><mi>θ</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>L</mi><mo>/</mo><mi>D</mi></mrow></mfrac></mrow></math></div><p>Glide angle in steady, unpowered flight.</p></div>
+<div class="equation"><div class="w"><math display="block"><mrow><mi>R</mi><mo>∝</mo><mfrac><mrow><mi>L</mi></mrow><mrow><mi>D</mi></mrow></mfrac></mrow></math></div><p>In the Breguet range equation, range grows in proportion to L/D.</p></div>
+<h3>Symbols</h3>
+<div class="w"><table class="t"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Unit</th></tr></thead><tbody>
+<tr><td><math><mrow><mi>L</mi><mo>/</mo><mi>D</mi></mrow></math></td><td>Lift-to-drag ratio</td><td>none</td></tr>
+<tr><td><math><mrow><mi>θ</mi></mrow></math></td><td>Glide angle below the horizon</td><td>rad</td></tr>
+<tr><td><math><mrow><mi>R</mi></mrow></math></td><td>Range</td><td>m</td></tr>
+</tbody></table></div>
+<h3>Assumptions</h3>
+<ul class="tasks">
+<li>The curves are stored NeuralFoil predictions for two-dimensional sections.</li>
+<li>The glide relation needs steady flight in still air.</li>
+</ul>
+</div>
+</details>
+<section class="quiz">
+<h2>Check yourself</h2>
+<p>A glider has an L/D of 40. How far can it go from 1 km in still air?</p>
+<ol>
+<li><button type="button" class="answer" data-right="false">4 km</button></li>
+<li><button type="button" class="answer" data-right="true">40 km</button></li>
+<li><button type="button" class="answer" data-right="false">400 km</button></li>
+</ol>
+<p class="why" role="status">Forty meters forward for each meter down gives 40 km from one kilometer.</p>
+</section>
+<section>
+<h2>Related lessons</h2>
+<ul class="related">
+<li><a href="drag-polar.html">The drag polar</a><span>One curve that shows what lift costs at every angle.</span></li>
+<li><a href="aircraft-and-section.html">Aircraft CL and section cl</a><span>Capital letters for the whole wing, small letters for one slice.</span></li>
+<li><a href="airfoils-for-endurance.html">Airfoils for endurance</a><span>Staying up longest is not the same as flying farthest.</span></li>
+</ul>
+</section>
+<section>
+<h2>References</h2>
+<ul class="references">
+<li><a class="x" href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/lift-to-drag-ratio/">Lift-to-drag ratio</a><span>NASA Glenn Research Center, Beginners Guide to Aeronautics</span></li>
+<li><a class="x" href="https://github.com/peterdsharpe/NeuralFoil">NeuralFoil: source of the stored section predictions</a><span>P. Sharpe, open-source software</span></li>
+<li>Fundamentals of Aerodynamics<span>J. D. Anderson, McGraw-Hill</span></li>
+</ul>
+</section>
+<nav class="step" aria-label="Lessons"><a class="q" href="dynamic-pressure.html" rel="prev">Previous: Dynamic pressure</a><a class="b" href="downforce.html" rel="next">Next: Downforce</a></nav>
+</article>
+<aside><nav aria-label="Aerodynamic forces"><h2>Aerodynamic forces</h2><ul>
+<li><a href="lift.html" data-lesson="lift">Lift</a></li>
+<li><a href="drag.html" data-lesson="drag">Drag and its kinds</a></li>
+<li><a href="skin-friction.html" data-lesson="skin-friction">Skin friction</a></li>
+<li><a href="pressure-drag.html" data-lesson="pressure-drag">Pressure drag</a></li>
+<li><a href="induced-drag.html" data-lesson="induced-drag">Induced drag</a></li>
+<li><a href="interference-drag.html" data-lesson="interference-drag">Interference drag</a></li>
+<li><a href="dynamic-pressure.html" data-lesson="dynamic-pressure">Dynamic pressure</a></li>
+<li><a href="lift-to-drag-ratio.html" data-lesson="lift-to-drag-ratio" aria-current="page">Lift-to-drag ratio</a></li>
+<li><a href="downforce.html" data-lesson="downforce">Downforce</a></li>
+<li><a href="airfoils-for-endurance.html" data-lesson="airfoils-for-endurance">Airfoils for endurance</a></li>
+</ul></nav></aside>
+</div>
+</main>
+<!-- static:footer -->
+<footer class="wrap"><div class="s" style="border-top: 1px solid #272933; margin-top: 12px; padding: 18px 0 40px; display: flex; flex-wrap: wrap; gap: 8px 40px"><span style="flex: 1 1 420px">Lessons teach principles with simplified models and sketches. They are not CFD, and they are not design data. Verify before any design decision.</span><span>Geometry: NACA four-digit equations</span><span style="display: flex; flex-wrap: wrap; gap: 0 20px"><a class="x" href="https://github.com/Gautham004/project-kutta">Source</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/docs/ENGINEERING_METHODOLOGY.md">Methodology</a><a class="x" href="https://github.com/Gautham004/project-kutta/issues">Feedback</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/LICENSE">License</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/THIRD_PARTY_NOTICES.md">Third-party notices</a></span></div></footer>
+<!-- /static:footer -->
+<template id="visual-template">
+<template data-if="reyn">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 12px 32px"><label style="display: flex; flex-direction: column; gap: 6px"><span>Airspeed: <span class="m">{{ vL }}</span></span><input type="range" min="5" max="80" step="1" value="{{ v }}" data-on-input="setV"></label><label style="display: flex; flex-direction: column; gap: 6px"><span>Chord: <span class="m">{{ chL }}</span></span><input type="range" min="0.1" max="2" step="0.05" value="{{ ch }}" data-on-input="setCh"></label><label style="display: flex; flex-direction: column; gap: 6px"><span>Altitude: <span class="m">{{ hL }}</span></span><input type="range" min="0" max="6000" step="100" value="{{ h }}" data-on-input="setH"></label></div>
+<dl style="display: flex; flex-wrap: wrap; gap: 14px 56px"><div><dt class="s">Reynolds number, ρVc/μ</dt><dd class="m" style="font-size: 24px">{{ re }}</dd></div><div><dt class="s">Mach number, V/a</dt><dd class="m" style="font-size: 24px">{{ ma }}</dd></div></dl>
+</template>
+<template data-if="pohl"><div style="max-width: 420px"><label style="display: flex; flex-direction: column; gap: 6px"><span>Pressure gradient parameter Λ: <span class="m">{{ lL }}</span></span><input type="range" min="-20" max="12" step="1" value="{{ l }}" data-on-input="setL"></label></div><p style="font-weight: 500">{{ pState }}</p></template>
+<template data-if="machm"><div style="max-width: 420px"><label style="display: flex; flex-direction: column; gap: 6px"><span>Mach number: <span class="m">{{ mL }}</span></span><input type="range" min="0" max="0.75" step="0.01" value="{{ mv }}" data-on-input="setM"></label></div></template>
+<template data-if="pick"><label style="display: flex; flex-direction: column; gap: 6px; max-width: 300px"><span class="s">Section shown</span><select class="f" value="{{ lf }}" data-on-input="setF"><template data-for="o in foils"><option value="{{ o.id }}">{{ o.name }}</option></template></select></label></template>
+<template data-if="hasChart"><div class="p" style="max-width: 760px"><div data-chart="chart"></div></div><p class="s" style="max-width: 74ch">{{ src }}</p></template>
+</template>
+</body>
+</html>

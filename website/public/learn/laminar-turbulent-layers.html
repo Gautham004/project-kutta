@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="One rubs less, the other holds on better.">
+<meta name="theme-color" content="#08090C">
+<title>Laminar and turbulent boundary layers | Project Kutta</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preload" href="../assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/learn/learn.css">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/learn/physics.js" defer></script>
+<script src="../assets/learn/draw.js" defer></script>
+<script src="../assets/learn/player.js" defer></script>
+<script src="../assets/learn/figures/plate.js" defer></script>
+<script src="../assets/data/sections.js" defer></script>
+<script src="../assets/data/learn.js" defer></script>
+<script src="../assets/view.js" defer></script>
+<script src="../assets/chart.js" defer></script>
+<script src="../assets/core.js" defer></script>
+<script src="../assets/teaching.js" defer></script>
+<script src="../assets/learn/explore.js" defer></script>
+<script src="../assets/learn/terms.js" defer></script>
+<script src="../assets/learn/store.js" defer></script>
+<script src="../assets/learn/lesson.js" defer></script>
+</head>
+<body class="pk">
+<!-- static:header -->
+<a class="skip" href="#main">Skip to content</a>
+<div class="hd" data-l="0" data-sc="0"><header class="fh">
+<a class="lg" href="../index.html" aria-label="Project Kutta home"><svg viewBox="0 0 34 14" width="34" height="14" aria-hidden="true"><path d="M1.5 8.2C2.4 3.4 8.6 1.4 15 2.2C21.6 3 27.6 5.8 32.5 9.4C24 10.6 5 12.6 1.5 8.2Z" fill="none" stroke="#ECEEF4" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Project Kutta</span></a>
+<nav class="nl" aria-label="Main"><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a></nav>
+<div class="ac"><a class="od" href="../download.html">Get the desktop app</a><span class="dv" aria-hidden="true"></span><a class="ib tx" href="https://github.com/Gautham004/project-kutta" aria-label="Project Kutta on GitHub"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.61-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1.01.07 1.54 1.03 1.54 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.52 9.52 0 0 1 5 0c1.9-1.29 2.74-1.02 2.74-1.02.55 1.38.2 2.4.1 2.65a3.85 3.85 0 0 1 1.03 2.68c0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.86v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg><span>GitHub</span></a><button type="button" class="ib mb" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6H17M3 10H17M3 14H17"/></svg></button></div>
+<nav class="pn mn" id="menu" aria-label="Menu" hidden><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a><a class="ni" href="../download.html">Get the desktop app</a></nav>
+</header></div>
+<!-- /static:header -->
+<main id="main" class="wrap lesson-page" data-lesson="laminar-turbulent-layers">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../learn.html">Learn</a><a href="../learn.html#layers">Boundary layers</a></nav>
+<div class="lesson-grid">
+<article>
+<header class="lesson-head">
+<h1>Laminar and turbulent boundary layers</h1>
+<p class="facts"><span>Intermediate</span><span>About 3 min</span><button type="button" class="x js-only" data-bookmark aria-pressed="false">Bookmark</button></p>
+<p class="question">If turbulence adds friction, why do engineers sometimes trigger it on purpose?</p>
+<p>Racing sailplanes have zigzag tape on their wings, a deliberate roughness thinner than a coin. It makes the flow turbulent just where a laminar layer would otherwise lift off the surface.</p>
+</header>
+<figure class="fig" id="animation" data-figure="plate" data-params="{&quot;show&quot;: &quot;friction&quot;}">
+<div class="stage"><img src="../assets/learn/posters/laminar-turbulent-layers.webp" alt="Speed profiles through a boundary layer that can be switched between laminar and turbulent." width="960" height="480"></div>
+</figure>
+<section>
+<h2>What to watch</h2>
+<p>Look at the shape of each profile. The turbulent one is fuller: it carries fast air much closer to the wall.</p>
+</section>
+<section>
+<h2>What is going on</h2>
+<p>Laminar layers slide smoothly and have less friction. Turbulent layers mix. Swirls keep bringing fast air down to the surface and carrying slow air away.</p>
+<p>That mixing has a cost and a benefit. The cost is stronger rubbing. The benefit is energy near the wall, and energy is what air needs to push on when <a href="pressure-gradients.html">pressure rises</a> toward the back of a wing.</p>
+<p>So a laminar layer is cheap but fragile. A turbulent one is expensive but tough.</p>
+</section>
+<section>
+<h2>Try it</h2>
+<ul class="tasks">
+<li>Switch back and forth and watch the arrows nearest the wall.</li>
+</ul>
+</section>
+<section>
+<h2>Why engineers care</h2>
+<p>Natural-laminar sections pay off only if the wing stays smooth and clean. Check them with fixed <a href="transition.html">transition</a> before you rely on the gain. On small, slow aircraft it can be better to trip the layer than to let a laminar one separate.</p>
+</section>
+<section class="js-only">
+<h2>Explore the data</h2>
+<p>The same two profiles as curves. The slider bends the laminar one with a pressure gradient.</p>
+<div class="visual" data-model="bl"></div>
+</section>
+<section>
+<h2>Easy to get wrong</h2>
+<dl class="myths">
+<div><dt>A laminar wing is always more efficient.</dt><dd>Only if the layer stays attached and the surface stays clean. A separated laminar layer can cost more than a turbulent one ever would.</dd></div>
+</dl>
+</section>
+<div class="level js-only" role="group" aria-label="Level of detail"><button type="button" class="g" data-level="intuitive" aria-pressed="true">Intuitive</button><button type="button" class="g" data-level="engineering" aria-pressed="false">Engineering</button><span class="s">Engineering opens the equations below in every lesson.</span></div>
+<details class="math" id="engineering">
+<summary>Equations, assumptions and units</summary>
+<div>
+<div class="equation"><div class="w"><math display="block"><mrow><mfrac><mrow><mi>u</mi></mrow><mrow><mi>U</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mi>η</mi><mo>−</mo><mn>2</mn><msup><mi>η</mi><mn>3</mn></msup><mo>+</mo><msup><mi>η</mi><mn>4</mn></msup></mrow></math></div><p>Pohlhausen’s approximation of a laminar flat-plate profile.</p></div>
+<div class="equation"><div class="w"><math display="block"><mrow><mfrac><mrow><mi>u</mi></mrow><mrow><mi>U</mi></mrow></mfrac><mo>=</mo><msup><mi>η</mi><mrow><mn>1</mn><mo>/</mo><mn>7</mn></mrow></msup></mrow></math></div><p>One-seventh power law, a simple description of a turbulent profile away from the wall.</p></div>
+<h3>Symbols</h3>
+<div class="w"><table class="t"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Unit</th></tr></thead><tbody>
+<tr><td><math><mrow><mi>u</mi></mrow></math></td><td>Local speed</td><td>m/s</td></tr>
+<tr><td><math><mrow><mi>U</mi></mrow></math></td><td>Speed outside the layer</td><td>m/s</td></tr>
+<tr><td><math><mrow><mi>η</mi></mrow></math></td><td>Height divided by layer thickness</td><td>none</td></tr>
+</tbody></table></div>
+<h3>Assumptions</h3>
+<ul class="tasks">
+<li>Both profiles are averages for a smooth flat plate.</li>
+<li>The power law gives an infinite slope at the wall, so friction is taken from a separate formula.</li>
+</ul>
+</div>
+</details>
+<section class="quiz">
+<h2>Check yourself</h2>
+<p>Which layer resists separation better, and why?</p>
+<ol>
+<li><button type="button" class="answer" data-right="false">Laminar, because it is smoother</button></li>
+<li><button type="button" class="answer" data-right="true">Turbulent, because it carries more momentum near the wall</button></li>
+<li><button type="button" class="answer" data-right="false">Both are the same</button></li>
+</ol>
+<p class="why" role="status">Mixing keeps the air near the wall moving faster, so it can push further into rising pressure.</p>
+</section>
+<section>
+<h2>Related lessons</h2>
+<ul class="related">
+<li><a href="transition.html">Transition</a><span>How a smooth layer becomes turbulent, step by step.</span></li>
+<li><a href="skin-friction.html">Skin friction</a><span>Air rubs along every surface it touches, and turbulent air rubs harder.</span></li>
+<li><a href="flow-separation.html">Flow separation</a><span>When the slowest air gives up, the flow leaves the surface.</span></li>
+</ul>
+</section>
+<section>
+<h2>References</h2>
+<ul class="references">
+<li>Boundary-Layer Theory<span>H. Schlichting and K. Gersten, Springer</span></li>
+<li>Fluid Mechanics<span>F. M. White, McGraw-Hill</span></li>
+<li><a class="x" href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/boundary-layer/">Boundary layer</a><span>NASA Glenn Research Center, Beginners Guide to Aeronautics</span></li>
+</ul>
+</section>
+<nav class="step" aria-label="Lessons"><a class="q" href="boundary-layer-thickness.html" rel="prev">Previous: Boundary-layer thickness</a><a class="b" href="pressure-gradients.html" rel="next">Next: Favorable and adverse pressure gradients</a></nav>
+</article>
+<aside><nav aria-label="Boundary layers"><h2>Boundary layers</h2><ul>
+<li><a href="no-slip.html" data-lesson="no-slip">The no-slip condition</a></li>
+<li><a href="boundary-layer.html" data-lesson="boundary-layer">How a boundary layer forms</a></li>
+<li><a href="boundary-layer-thickness.html" data-lesson="boundary-layer-thickness">Boundary-layer thickness</a></li>
+<li><a href="laminar-turbulent-layers.html" data-lesson="laminar-turbulent-layers" aria-current="page">Laminar and turbulent boundary layers</a></li>
+<li><a href="pressure-gradients.html" data-lesson="pressure-gradients">Favorable and adverse pressure gradients</a></li>
+<li><a href="flow-separation.html" data-lesson="flow-separation">Flow separation</a></li>
+<li><a href="stall.html" data-lesson="stall">Stall</a></li>
+<li><a href="surface-roughness.html" data-lesson="surface-roughness">Surface roughness</a></li>
+<li><a href="vortex-generators.html" data-lesson="vortex-generators">Vortex generators</a></li>
+</ul></nav></aside>
+</div>
+</main>
+<!-- static:footer -->
+<footer class="wrap"><div class="s" style="border-top: 1px solid #272933; margin-top: 12px; padding: 18px 0 40px; display: flex; flex-wrap: wrap; gap: 8px 40px"><span style="flex: 1 1 420px">Lessons teach principles with simplified models and sketches. They are not CFD, and they are not design data. Verify before any design decision.</span><span>Geometry: NACA four-digit equations</span><span style="display: flex; flex-wrap: wrap; gap: 0 20px"><a class="x" href="https://github.com/Gautham004/project-kutta">Source</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/docs/ENGINEERING_METHODOLOGY.md">Methodology</a><a class="x" href="https://github.com/Gautham004/project-kutta/issues">Feedback</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/LICENSE">License</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/THIRD_PARTY_NOTICES.md">Third-party notices</a></span></div></footer>
+<!-- /static:footer -->
+<template id="visual-template">
+<template data-if="reyn">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 12px 32px"><label style="display: flex; flex-direction: column; gap: 6px"><span>Airspeed: <span class="m">{{ vL }}</span></span><input type="range" min="5" max="80" step="1" value="{{ v }}" data-on-input="setV"></label><label style="display: flex; flex-direction: column; gap: 6px"><span>Chord: <span class="m">{{ chL }}</span></span><input type="range" min="0.1" max="2" step="0.05" value="{{ ch }}" data-on-input="setCh"></label><label style="display: flex; flex-direction: column; gap: 6px"><span>Altitude: <span class="m">{{ hL }}</span></span><input type="range" min="0" max="6000" step="100" value="{{ h }}" data-on-input="setH"></label></div>
+<dl style="display: flex; flex-wrap: wrap; gap: 14px 56px"><div><dt class="s">Reynolds number, ρVc/μ</dt><dd class="m" style="font-size: 24px">{{ re }}</dd></div><div><dt class="s">Mach number, V/a</dt><dd class="m" style="font-size: 24px">{{ ma }}</dd></div></dl>
+</template>
+<template data-if="pohl"><div style="max-width: 420px"><label style="display: flex; flex-direction: column; gap: 6px"><span>Pressure gradient parameter Λ: <span class="m">{{ lL }}</span></span><input type="range" min="-20" max="12" step="1" value="{{ l }}" data-on-input="setL"></label></div><p style="font-weight: 500">{{ pState }}</p></template>
+<template data-if="machm"><div style="max-width: 420px"><label style="display: flex; flex-direction: column; gap: 6px"><span>Mach number: <span class="m">{{ mL }}</span></span><input type="range" min="0" max="0.75" step="0.01" value="{{ mv }}" data-on-input="setM"></label></div></template>
+<template data-if="pick"><label style="display: flex; flex-direction: column; gap: 6px; max-width: 300px"><span class="s">Section shown</span><select class="f" value="{{ lf }}" data-on-input="setF"><template data-for="o in foils"><option value="{{ o.id }}">{{ o.name }}</option></template></select></label></template>
+<template data-if="hasChart"><div class="p" style="max-width: 760px"><div data-chart="chart"></div></div><p class="s" style="max-width: 74ch">{{ src }}</p></template>
+</template>
+</body>
+</html>

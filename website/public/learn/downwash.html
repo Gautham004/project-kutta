@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The sinking air behind a wing, and how it changes the wing that made it.">
+<meta name="theme-color" content="#08090C">
+<title>Downwash | Project Kutta</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preload" href="../assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/learn/learn.css">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/learn/physics.js" defer></script>
+<script src="../assets/learn/draw.js" defer></script>
+<script src="../assets/learn/player.js" defer></script>
+<script src="../assets/learn/figures/wingtip.js" defer></script>
+<script src="../assets/learn/terms.js" defer></script>
+<script src="../assets/learn/store.js" defer></script>
+<script src="../assets/learn/lesson.js" defer></script>
+</head>
+<body class="pk">
+<!-- static:header -->
+<a class="skip" href="#main">Skip to content</a>
+<div class="hd" data-l="0" data-sc="0"><header class="fh">
+<a class="lg" href="../index.html" aria-label="Project Kutta home"><svg viewBox="0 0 34 14" width="34" height="14" aria-hidden="true"><path d="M1.5 8.2C2.4 3.4 8.6 1.4 15 2.2C21.6 3 27.6 5.8 32.5 9.4C24 10.6 5 12.6 1.5 8.2Z" fill="none" stroke="#ECEEF4" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Project Kutta</span></a>
+<nav class="nl" aria-label="Main"><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a></nav>
+<div class="ac"><a class="od" href="../download.html">Get the desktop app</a><span class="dv" aria-hidden="true"></span><a class="ib tx" href="https://github.com/Gautham004/project-kutta" aria-label="Project Kutta on GitHub"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.61-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1.01.07 1.54 1.03 1.54 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.52 9.52 0 0 1 5 0c1.9-1.29 2.74-1.02 2.74-1.02.55 1.38.2 2.4.1 2.65a3.85 3.85 0 0 1 1.03 2.68c0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.86v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg><span>GitHub</span></a><button type="button" class="ib mb" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6H17M3 10H17M3 14H17"/></svg></button></div>
+<nav class="pn mn" id="menu" aria-label="Menu" hidden><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a><a class="ni" href="../download.html">Get the desktop app</a></nav>
+</header></div>
+<!-- /static:header -->
+<main id="main" class="wrap lesson-page" data-lesson="downwash">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../learn.html">Learn</a><a href="../learn.html#vortices">Vortices and wakes</a></nav>
+<div class="lesson-grid">
+<article>
+<header class="lesson-head">
+<h1>Downwash</h1>
+<p class="facts"><span>Intermediate</span><span>About 3 min</span><button type="button" class="x js-only" data-bookmark aria-pressed="false">Bookmark</button></p>
+<p class="question">How can a wing be affected by air that it has already left behind?</p>
+<p>Stand well under a hovering helicopter and you feel a strong wind from above. A wing makes the same kind of downward wind. It just spreads it along its path.</p>
+</header>
+<figure class="fig" id="animation" data-figure="wingtip" data-params="{}">
+<div class="stage"><img src="../assets/learn/posters/downwash.webp" alt="A lifting wing with purple arrows showing air moving down behind it, and an inset with the local wind tilted downward." width="960" height="538"></div>
+</figure>
+<section>
+<h2>What to watch</h2>
+<p>Watch the purple arrows between the two spirals, then the blue arrow in the inset. The local wind is no longer level.</p>
+</section>
+<section>
+<h2>What is going on</h2>
+<p>Between the two <a href="wingtip-vortices.html">tip vortices</a>, both of them push air downward. This is the downwash. It is the turned air that <a href="lift.html">lift</a> is all about.</p>
+<p>The vortices act on the air at the wing as well, not only behind it. So the wing meets a wind that is already sloping down a little. It feels a smaller <a class="term" href="glossary.html#angle-of-attack">angle of attack</a> than the one you measure from outside.</p>
+<p>That has two results. The wing makes less lift than a slice of an endless wing at the same angle. And its lift is tilted back, which is <a href="induced-drag.html">induced drag</a>.</p>
+</section>
+<section>
+<h2>Try it</h2>
+<ul class="tasks">
+<li>Increase the angle and compare the slope of the local wind in the inset.</li>
+</ul>
+</section>
+<section>
+<h2>Why engineers care</h2>
+<p>The tail of an aircraft sits in this sinking air, so its angle changes when the wing’s lift changes. Designers have to include that when they work out stability.</p>
+</section>
+<section>
+<h2>Easy to get wrong</h2>
+<dl class="myths">
+<div><dt>Downwash is a side effect that a better wing would avoid.</dt><dd>Pushing air down is how lift is made. A longer wing pushes more air down more gently, and that is why it is more efficient.</dd></div>
+</dl>
+</section>
+<div class="level js-only" role="group" aria-label="Level of detail"><button type="button" class="g" data-level="intuitive" aria-pressed="true">Intuitive</button><button type="button" class="g" data-level="engineering" aria-pressed="false">Engineering</button><span class="s">Engineering opens the equations below in every lesson.</span></div>
+<details class="math" id="engineering">
+<summary>Equations, assumptions and units</summary>
+<div>
+<div class="equation"><div class="w"><math display="block"><mrow><msub><mi>α</mi><mrow><mtext>eff</mtext></mrow></msub><mo>=</mo><mi>α</mi><mo>−</mo><msub><mi>α</mi><mi>i</mi></msub></mrow></math></div><p>The section feels the geometric angle minus the induced angle.</p></div>
+<div class="equation"><div class="w"><math display="block"><mrow><msub><mi>C</mi><mrow><mi>L</mi><mi>α</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>a</mi><mn>0</mn></msub></mrow><mrow><mn>1</mn><mo>+</mo><mfrac><mrow><msub><mi>a</mi><mn>0</mn></msub></mrow><mrow><mi>π</mi><mi>e</mi><mtext>AR</mtext></mrow></mfrac></mrow></mfrac></mrow></math></div><p>The lift slope of a wing is lower than that of its section.</p></div>
+<h3>Symbols</h3>
+<div class="w"><table class="t"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Unit</th></tr></thead><tbody>
+<tr><td><math><mrow><msub><mi>α</mi><mrow><mtext>eff</mtext></mrow></msub></mrow></math></td><td>Effective angle of attack</td><td>rad</td></tr>
+<tr><td><math><mrow><msub><mi>α</mi><mi>i</mi></msub></mrow></math></td><td>Induced angle</td><td>rad</td></tr>
+<tr><td><math><mrow><msub><mi>a</mi><mn>0</mn></msub></mrow></math></td><td>Lift slope of the section, about 2π</td><td>1/rad</td></tr>
+<tr><td><math><mrow><mtext>AR</mtext></mrow></math></td><td>Aspect ratio</td><td>none</td></tr>
+<tr><td><math><mrow><mi>e</mi></mrow></math></td><td>Span efficiency factor</td><td>none</td></tr>
+</tbody></table></div>
+<h3>Assumptions</h3>
+<ul class="tasks">
+<li>Lifting-line theory for a straight, unswept wing at low speed.</li>
+</ul>
+</div>
+</details>
+<section class="quiz">
+<h2>Check yourself</h2>
+<p>Compared with an endless wing of the same section and angle, a real wing makes</p>
+<ol>
+<li><button type="button" class="answer" data-right="false">more lift</button></li>
+<li><button type="button" class="answer" data-right="true">less lift</button></li>
+<li><button type="button" class="answer" data-right="false">the same lift</button></li>
+</ol>
+<p class="why" role="status">Downwash lowers the angle that the section actually feels.</p>
+</section>
+<section>
+<h2>Related lessons</h2>
+<ul class="related">
+<li><a href="induced-drag.html">Induced drag</a><span>The price every real wing pays for making lift.</span></li>
+<li><a href="aspect-ratio.html">Aspect ratio</a><span>Long, narrow wings lose less to the tips.</span></li>
+<li><a href="aircraft-and-section.html">Aircraft CL and section cl</a><span>Capital letters for the whole wing, small letters for one slice.</span></li>
+</ul>
+</section>
+<section>
+<h2>References</h2>
+<ul class="references">
+<li><a class="x" href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/downwash-effects-on-lift/">Downwash effects on lift</a><span>NASA Glenn Research Center, Beginners Guide to Aeronautics</span></li>
+<li><a class="x" href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/induced-drag-coefficient/">Induced drag coefficient</a><span>NASA Glenn Research Center, Beginners Guide to Aeronautics</span></li>
+<li>Fundamentals of Aerodynamics<span>J. D. Anderson, McGraw-Hill</span></li>
+</ul>
+</section>
+<nav class="step" aria-label="Lessons"><a class="q" href="wingtip-vortices.html" rel="prev">Previous: Wingtip vortices</a><a class="b" href="wake-turbulence.html" rel="next">Next: Wake turbulence</a></nav>
+</article>
+<aside><nav aria-label="Vortices and wakes"><h2>Vortices and wakes</h2><ul>
+<li><a href="vorticity.html" data-lesson="vorticity">Vortices and vorticity</a></li>
+<li><a href="circulation.html" data-lesson="circulation">Circulation</a></li>
+<li><a href="vortex-shedding.html" data-lesson="vortex-shedding">Vortex shedding</a></li>
+<li><a href="karman-street.html" data-lesson="karman-street">The von Kármán vortex street</a></li>
+<li><a href="wingtip-vortices.html" data-lesson="wingtip-vortices">Wingtip vortices</a></li>
+<li><a href="downwash.html" data-lesson="downwash" aria-current="page">Downwash</a></li>
+<li><a href="wake-turbulence.html" data-lesson="wake-turbulence">Wake turbulence</a></li>
+<li><a href="ground-effect.html" data-lesson="ground-effect">Ground effect</a></li>
+</ul></nav></aside>
+</div>
+</main>
+<!-- static:footer -->
+<footer class="wrap"><div class="s" style="border-top: 1px solid #272933; margin-top: 12px; padding: 18px 0 40px; display: flex; flex-wrap: wrap; gap: 8px 40px"><span style="flex: 1 1 420px">Lessons teach principles with simplified models and sketches. They are not CFD, and they are not design data. Verify before any design decision.</span><span>Geometry: NACA four-digit equations</span><span style="display: flex; flex-wrap: wrap; gap: 0 20px"><a class="x" href="https://github.com/Gautham004/project-kutta">Source</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/docs/ENGINEERING_METHODOLOGY.md">Methodology</a><a class="x" href="https://github.com/Gautham004/project-kutta/issues">Feedback</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/LICENSE">License</a><a class="x" href="https://github.com/Gautham004/project-kutta/blob/main/THIRD_PARTY_NOTICES.md">Third-party notices</a></span></div></footer>
+<!-- /static:footer -->
+</body>
+</html>
