@@ -36,10 +36,11 @@ Each phase is a separate scope. A phase is complete only when its acceptance che
 - Acceptance: regression tests pass, catalog results are reproducible with the recorded archive SHA-256, and no third-party data is bundled. See [Phase 2C verification](PHASE_2C_VALIDATION.md).
 
 ## Phase 3 — NeuralFoil integration
-- [ ] Evaluate supported Python/runtime versions, model limits, and license.
-- [ ] Implement an explicit solver adapter and status-rich result schema.
-- [ ] Test input validation, operating limits, convergence/status, and repeatability.
-- Acceptance: predictions identify model/version, geometry, conditions, limitations, and predicted-data classification; no unsupported extrapolation.
+- [x] Evaluate supported Python/runtime versions, model limits, and license.
+- [x] Implement an explicit solver adapter and status-rich result schema.
+- [x] Test input validation, operating limits, convergence/status, and repeatability.
+- [ ] Resolve the CasADi and GPL-2.0-only license question before distributing a build that includes the solver.
+- Acceptance: predictions identify model/version, geometry, conditions, limitations, and predicted-data classification; no unsupported extrapolation. See [NeuralFoil integration](NEURALFOIL_INTEGRATION.md) and [Phase 3 verification](PHASE_3_VERIFICATION.md). Physical validation remains in Phase 6.
 
 ## Phase 4 — Mission calculator
 - [ ] Define mission phases and operating-point inputs with SI units.

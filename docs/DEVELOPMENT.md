@@ -2,7 +2,7 @@
 
 ## Requirements
 
-Use Python 3.11 or 3.12. Python 3.11 is the CI baseline; the package does not yet depend on NumPy, SciPy, or Pydantic. The eventual engineering stack must check compatibility before those runtime dependencies are introduced. A Git client is required. Frontend and Desktop toolchains are not configured yet.
+Use Python 3.11 or 3.12. Python 3.11 is the CI baseline; the core package has no runtime dependencies. The optional `aero` extra adds NeuralFoil and its dependencies. The eventual engineering stack must check compatibility before those runtime dependencies are introduced. A Git client is required. Frontend and Desktop toolchains are not configured yet.
 
 ## Clone and install
 
@@ -58,6 +58,15 @@ kutta airfoil --db /tmp/airfoils.sqlite3 list
 
 If running Ruff as a module, install the development extra first and use `python -m ruff`. CI installs `.[dev]` from `engine/` and runs lint, format, import, and tests.
 
+Without the `aero` extra, the NeuralFoil integration tests are skipped. To run them:
+
+```shell
+python -m pip install --editable "./engine[dev,aero]"
+KUTTA_REQUIRE_NEURALFOIL=1 python -m pytest engine/tests
+```
+
+The variable turns a missing solver into an error. CI has one job without the solver and one with it. See [NeuralFoil integration](NEURALFOIL_INTEGRATION.md).
+
 ## Contribution workflow
 
 ```shell
@@ -68,4 +77,4 @@ Make focused changes, add relevant tests and documentation, then run all checks 
 
 ## Not yet available
 
-There are no frontend build/test commands, solver installation steps, Desktop packaging instructions, public installers, or deployment procedures yet. The local geometry SQLite schema has versioned migrations; do not treat planned solver or packaging technology as a currently supported workflow.
+There are no frontend build/test commands, XFOIL installation steps, Desktop packaging instructions, public installers, or deployment procedures yet. The local geometry SQLite schema has versioned migrations; do not treat planned solver or packaging technology as a currently supported workflow.

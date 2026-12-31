@@ -4,10 +4,12 @@ on:
   pull_request:
     paths:
       - "engine/**"
+      - "verification/**"
       - ".github/workflows/ci.yml"
   push:
     paths:
       - "engine/**"
+      - "verification/**"
       - ".github/workflows/ci.yml"
   workflow_dispatch:
 
@@ -47,3 +49,30 @@ jobs:
         run: ruff format --check .
       - name: Run tests
         run: pytest
+
+  solver:
+    name: Python 3.11 NeuralFoil integration
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: engine
+    env:
+      KUTTA_REQUIRE_NEURALFOIL: "1"
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: engine/pyproject.toml
+      - name: Install package with the optional solver
+        run: python -m pip install --editable ".[dev,aero]"
+      - name: Show solver status
+        run: kutta aero status
+      - name: Run all tests with NeuralFoil
+        run: pytest
+      - name: Run representative benchmark
+        run: python ../verification/benchmarks/neuralfoil_benchmark.py

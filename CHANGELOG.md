@@ -15,3 +15,6 @@ Notable changes to Project Kutta are documented here.
 
 - Added Phase 2C ordered contour normalization and schema 4 recovery of legacy geometry.
 - Added checksum-versioned local UIUC archive import and recorded real catalog validation results; no third-party data bundled.
+- Added Phase 3 section aerodynamics: a solver interface, an optional NeuralFoil 0.4 adapter, a versioned result schema, sweeps, and the `kutta aero` commands.
+- Added checks for operating limits, contour status, and NeuralFoil's shape-fit deviation, with explicit failure statuses.
+- Changed the `kutta` diagnostic text, which now reports section aerodynamics separately from unimplemented mission analysis and ranking.

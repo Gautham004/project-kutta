@@ -1,6 +1,10 @@
-# Engineering methodology (proposed)
+# Engineering methodology
 
-Everything in this document is a proposal for future implementation. No methodology described here is implemented or validated by the Phase 1 package.
+Most of this document is a proposal for future implementation. The section analysis described next is implemented. Mission analysis, filtering, and ranking are not. None of it has been validated against measurements.
+
+## Implemented: section analysis (Phase 3)
+
+NeuralFoil predicts section cl, cd, and cm for validated contours at an explicit angle of attack, Reynolds number, Mach number, `n_crit`, and transition setting. Conditions outside the documented limits are rejected. Kutta applies no compressibility, finite-wing, or stall correction. Solver confidence is reported with its upstream meaning and is not treated as an accuracy probability. Limits, their basis, and result definitions are in [NeuralFoil integration](NEURALFOIL_INTEGRATION.md).
 
 ## Inputs and operating points
 
