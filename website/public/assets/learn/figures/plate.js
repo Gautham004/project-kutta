@@ -61,7 +61,7 @@
     note: (p) =>
       p.show === "thickness"
         ? "Thickness from the standard flat-plate formulas: Blasius below Re 500,000 and the one-seventh power law above. The height is stretched, and real transition varies."
-        : "Idealized average profiles: a smooth laminar curve and a one-seventh power law. The height is stretched many times. Real turbulent flow also fluctuates.",
+        : "Idealized average profiles next to a fixed wall: a smooth laminar curve and a one-seventh power law. The height is stretched many times. Real turbulent flow also fluctuates.",
     controls: (p) =>
       p.show === "rough"
         ? [

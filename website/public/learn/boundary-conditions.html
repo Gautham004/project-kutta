@@ -49,7 +49,7 @@
 <section>
 <h2>What is going on</h2>
 <p>The equations say how air behaves inside the domain. They say nothing about what comes in, what goes out or where the walls are. You have to supply that.</p>
-<p>A usual set is: speed and direction at the <em>inlet</em>, pressure at the <em>outlet</em>, and <a href="no-slip.html">no-slip</a> on <em>walls</em>. Out in the open a <em>far-field</em> condition imitates endless air. A <em>symmetry</em> plane lets you simulate half of a symmetric problem.</p>
+<p>A usual set is: speed and direction at the <em>inlet</em>, pressure at the <em>outlet</em>, and <a href="no-slip.html">no-slip</a> on <em>walls</em> if the flow is viscous. Out in the open a <em>far-field</em> condition imitates endless air. A <em>symmetry</em> plane lets you simulate half of a symmetric problem.</p>
 <p>A solver accepts wrong conditions as readily as right ones. An outlet too close behind a body can cut through its wake and push error upstream.</p>
 </section>
 <section>
@@ -82,7 +82,8 @@
 </tbody></table></div>
 <h3>Assumptions</h3>
 <ul class="tasks">
-<li>Subsonic flow. In supersonic flow information travels only downstream, so everything is given at the inlet and nothing at the outlet.</li>
+<li>The set above is for subsonic flow.</li>
+<li>Where the flow enters through a boundary faster than sound, measured at right angles to that boundary, everything is given there. Where it leaves faster than sound, nothing is given. Walls still need their own conditions, and so do subsonic parts of the same boundary, such as the boundary layer at an outlet.</li>
 </ul>
 </div>
 </details>

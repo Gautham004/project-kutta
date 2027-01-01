@@ -100,12 +100,12 @@ The smoke starts smooth because it is slow and thin, so viscosity calms any wobb
 There is no fixed height where this happens. A draft, a person walking past or an unsteady flame starts it sooner. Turbulence is irregular but it is not random noise: it still obeys the same laws of motion.
 """
 engineering = "Turbulent air mixes well. That adds friction to a wing, but it also cools an engine, blends fuel with air and helps flow [stay attached](flow-separation) to a surface. Engineers sometimes work hard to avoid it and sometimes cause it on purpose."
-second = { figure = "faucet", still = { litres = 1 }, title = "See it at the kitchen sink", alt = "Water from a tap as a clear, smooth stream that narrows as it falls, beside a Reynolds number scale.", text = "Open a tap just a little, and the water falls like a glass rod. Open it further, and the stream turns rough and cloudy. Nothing about the water has changed except its speed. Taps with a fine mesh at the end mix in air bubbles and hide the effect, so a plain spout or a garden hose shows it best." }
+second = { figure = "faucet", still = { litres = 1 }, title = "See it at the kitchen sink", alt = "Water from a tap as a clear, smooth stream that narrows as it falls, beside a Reynolds number scale.", text = "Open a tap just a little, and the water falls like a glass rod. Open it further, and the stream turns rough and cloudy. Two different things are at work. Inside the spout, the Reynolds number tells you whether smooth or turbulent flow is likely. In the open air, surface tension, gravity and the shape of the outlet also shape the stream, so a clear stream does not prove that the flow in the pipe was laminar. Taps with a fine mesh mix in air bubbles and hide the effect." }
 try = ["Turn the disturbance up and see where the smooth part ends.", "Turn it down as far as it goes. The smoke still becomes turbulent, only later."]
 misconceptions = [["Laminar flow is good and turbulent flow is bad.", "Laminar flow has less friction. Turbulent flow resists separation. A golf ball flies farther because its dimples make the air next to it turbulent."]]
-equations = [{ math = '\text{Re} = \frac{V L}{\nu}', note = "The Reynolds number says which side is winning. Low values favor laminar flow, and high values allow turbulence." }, { math = 'u = \bar{u} + u′', note = "Engineers often split a turbulent speed into a steady average and a fluctuation around it." }]
+equations = [{ math = '\text{Re} = \frac{V L}{\nu}', note = "The Reynolds number says which side is winning. Low values favor laminar flow, and high values allow turbulence. The value at which flow changes depends on the shape and on how disturbed the flow already is." }, { math = 'u = \bar{u} + u′', note = "Engineers often split a turbulent speed into a steady average and a fluctuation around it." }]
 definitions = [['\text{Re}', "Reynolds number", "none"], ['V', "Typical speed", "m/s"], ['L', "Typical length", "m"], ['\nu', "Kinematic viscosity", "m²/s"], ['\bar{u}', "Average speed", "m/s"], ['u′', "Fluctuation", "m/s"]]
-assumptions = ["The animation is a sketch of what you would see. It does not solve the equations of a real plume.", "The height of transition depends on the flame and the room, so none is given."]
+assumptions = ["The animation is a sketch of what you would see. It does not solve the equations of a real plume.", "The height of transition depends on the flame and the room, so none is given.", "For the tap: the limits of 2,300 and 4,000 are the usual ones for developed flow in a long, round pipe. They are not limits for a falling jet, and disturbances shift them."]
 quiz = { q = "What mainly makes smoke change from smooth to swirling?", options = ["It runs out of heat", "Small disturbances grow once viscosity can no longer calm them", "Smoke particles stick together"], answer = 1, why = "The disturbances are always present. What changes is whether viscosity can damp them out." }
 refs = ["nasa-layer", "vandyke", "films"]
 related = ["transition", "reynolds-number", "laminar-turbulent-layers"]
@@ -214,14 +214,14 @@ Air is neither created nor destroyed on its way through a duct. If one kilogram 
 
 If the density stays the same, the only way to push the same air through half the area is to double its speed. That simple bookkeeping is called *continuity*.
 
-It works without walls too. Air between two [streamlines](streamlines) cannot cross them, so where streamlines crowd together the flow is faster. That is a quick way to read any flow picture.
+It works without walls too. In steady flow, air between two [streamlines](streamlines) cannot cross them. If the lines are drawn so that the same mass flows between each pair, and the density hardly changes, then the flow is faster where they crowd together. That is a quick way to read a low-speed flow picture.
 """
 engineering = "Continuity sizes engine intakes, wind-tunnel sections and pipes. A wind tunnel uses a wide, slow room with a smooth contraction to feed a small, fast test section."
 try = ["Set the throat to half of the inlet and check that the speed doubles.", "Take it to 30% and work out the speed before you look."]
-misconceptions = [["Narrowing a passage always speeds up air in proportion.", "Only while density stays constant. In [supersonic flow](mach-number) a narrowing passage slows the air, because its density changes faster than the area."]]
+misconceptions = [["Narrowing a passage always speeds up air in proportion.", "Only while density stays constant. In [supersonic flow](mach-number) through a smooth duct without losses, a narrowing passage slows the air, because its density changes faster than its speed. Mass is conserved in both cases."]]
 equations = [{ math = '\dot{m} = \rho A V', note = "Mass flow is density times area times speed, and it is the same at every station in steady flow." }, { math = 'A_1 V_1 = A_2 V_2', note = "With constant density only area and speed remain." }]
 definitions = [['\rho', "Density", "kg/m³"], ['A', "Cross-section area", "m²"], ['V', "Average speed", "m/s"]]
-assumptions = ["The flow is steady.", "The second form needs constant density, which is fair for air below about Mach 0.3.", "Speed is averaged over the cross-section."]
+assumptions = ["The flow is steady.", "The second form needs constant density, which is fair for air below about Mach 0.3. The first form, ρAV, also holds when density changes.", "Speed and density are averaged over the cross-section.", "The statement about supersonic flow is for nearly one-dimensional flow without friction, heating or shocks."]
 quiz = { q = "A duct shrinks to one quarter of its area. Air enters at 10 m/s, at low speed. How fast is it in the narrow part?", options = ["20 m/s", "40 m/s", "2.5 m/s"], answer = 1, why = "One quarter of the area needs four times the speed: 10 × 4 = 40 m/s." }
 refs = ["nasa-mass", "nasa-massflow", "nasa-venturi"]
 related = ["bernoulli", "streamlines", "mach-number"]
@@ -232,7 +232,7 @@ title = "Bernoulli and its limits"
 level = "Intermediate"
 summary = "Speed up air smoothly and its pressure falls, but only under certain conditions."
 question = "Does fast air have low pressure, or does low pressure make air fast?"
-example = "Hold two sheets of paper a finger’s width apart and blow between them. They move together, not apart, because the air squeezes through the narrowest part of the gap fastest, and its pressure there drops below that of the still air outside."
+example = "Picture a clear tube that narrows in the middle and widens again, with small holes along its wall that lead to water columns. Blow air through it steadily, and the gauges show the lowest pressure at the narrowest place, where the air moves fastest. Many school labs have such a tube."
 figure = "duct"
 params = { show = "pressure" }
 alt = "Air moving through a narrowing duct with five pressure columns above it. The column at the narrow part is the shortest."
@@ -244,10 +244,10 @@ Bernoulli’s equation is the energy account for this. Along a [[streamline]], [
 
 The account balances only if nothing drains it. Friction, heating, fans and [shock waves](normal-shocks) all break the deal, so you cannot use it through a boundary layer, across a propeller or between two unrelated streams.
 """
-engineering = "A pitot tube turns a pressure difference into airspeed with this equation. It also links the speed around an airfoil to its [pressure distribution](pressure-coefficient), as long as you stay outside the boundary layer."
+engineering = "At low speed a pitot tube turns a pressure difference into airspeed with this equation. It also links the speed around an airfoil to its [pressure distribution](pressure-coefficient), as long as you stay outside the boundary layer."
 try = ["Narrow the throat and watch the pressure drop grow faster and faster, because it follows the speed squared.", "Compare the last column with the first. In this frictionless model all of the pressure returns, while in a real duct some is lost."]
-misconceptions = [["Air over the top of a wing goes faster because it must meet the air from below at the back.", "Nothing makes the two meet. In fact the upper air usually arrives first. The equal-transit story gives the wrong speeds and the wrong lift."], ["Any fast air has lower pressure than any slow air.", "Bernoulli compares points in the same stream. The jet from a hair dryer is fast and still at about room pressure, because the dryer added energy to it."]]
-equations = [{ math = 'p + \frac{1}{2} \rho V^2 = p_0', note = "Static plus dynamic pressure equals total pressure, which stays constant along a streamline." }, { math = 'V = \sqrt{\frac{2 \left( p_0 - p \right)}{\rho}}', note = "Rearranged, it is how a pitot tube reads airspeed." }]
+misconceptions = [["Air over the top of a wing goes faster because it must meet the air from below at the back.", "Nothing makes the two meet. In fact the upper air usually arrives first. The equal-transit story gives the wrong speeds and the wrong lift."], ["Any fast air has lower pressure than any slow air.", "Bernoulli compares points in the same stream. The jet from a hair dryer is fast and still at about room pressure, because the dryer added energy to it. So you cannot compare it with the still air of the room."]]
+equations = [{ math = 'p + \frac{1}{2} \rho V^2 = p_0', note = "Static plus dynamic pressure equals total pressure, which stays constant along a streamline." }, { math = 'V = \sqrt{\frac{2 \left( p_0 - p \right)}{\rho}}', note = "Rearranged, it is how a pitot tube reads low airspeeds." }]
 definitions = [['p', "Static pressure", "Pa"], ['\rho', "Density", "kg/m³"], ['V', "Speed", "m/s"], ['p_0', "Total pressure", "Pa"]]
 assumptions = ["Steady flow along one streamline.", "No friction, heat transfer or added work.", "Constant density, so speeds below about Mach 0.3. Faster flow needs the isentropic relations.", "Height changes are too small to matter."]
 quiz = { q = "Where is Bernoulli’s equation *not* valid?", options = ["Along a streamline outside the boundary layer of a slow wing", "In a smooth duct with little friction", "From just ahead of a propeller to just behind it"], answer = 2, why = "The propeller adds energy, so total pressure rises across it and the two sides cannot share one constant." }

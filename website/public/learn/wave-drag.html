@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="The energy a body spends on making shock waves.">
+<meta name="description" content="Drag from the pressure changes of supersonic flow: shocks and expansions together.">
 <meta name="theme-color" content="#08090C">
 <title>Wave drag | Project Kutta</title>
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
@@ -38,7 +38,7 @@
 <h1>Wave drag</h1>
 <p class="facts"><span>Intermediate</span><span>About 4 min</span><button type="button" class="x js-only" data-bookmark aria-pressed="false">Bookmark</button></p>
 <p class="question">Remove every trace of friction, and a supersonic wing still has drag. Why?</p>
-<p>A boat needs a lot of power just to raise its bow wave, even with a freshly polished hull. An aircraft above the speed of sound pays the same kind of toll in air.</p>
+<p>Pull a toy boat through a tub. Part of your effort goes into the waves it makes, even if the hull is perfectly smooth. An aircraft above the speed of sound also pays for the waves it sends out, although waves in air follow other rules.</p>
 </header>
 <figure class="fig" id="animation" data-figure="diamond" data-params="{}">
 <div class="stage"><img src="../assets/learn/posters/wave-drag.webp" alt="Supersonic flow over a thin diamond section with shocks at its front and back and expansion fans at its shoulders." width="960" height="500"></div>
@@ -49,13 +49,13 @@
 </section>
 <section>
 <h2>What is going on</h2>
-<p>In subsonic flow the high pressure on the front of a smooth body is balanced by recovered pressure at the back. In supersonic flow that balance is gone.</p>
+<p>In ideal subsonic flow the high pressure on the front of a smooth body is balanced by recovered pressure at the back. In supersonic flow that balance is gone.</p>
 <p>The front faces turn the flow inward, so a <a href="oblique-shocks.html">shock</a> raises the pressure there. At the shoulder the flow turns away through an <a href="expansion-fans.html">expansion fan</a>, and the rear faces sit in low pressure. High pressure in front and low pressure behind push the body backward.</p>
 <p>The energy leaves with the waves, which spread far from the aircraft.</p>
 </section>
 <section>
 <h2>The same wing, slower and faster than sound</h2>
-<p>Below Mach 1 the air parts in front of a smooth, slender shape and closes again behind it. Without friction, the pressure on the front half is mirrored on the rear half, and the two cancel. Switch to a Mach number above 1. The pressure now depends only on which way the surface faces, so nothing cancels.</p>
+<p>Below Mach 1 the air parts in front of a smooth, slender shape and closes again behind it. Without friction, the pressure on the front half is mirrored on the rear half, and the two cancel. Switch to a Mach number above 1. In this simple theory, the pressure now depends only on which way the surface faces, so nothing cancels.</p>
 <figure class="fig" id="animation-2" data-figure="balance" data-params="{}">
 <div class="stage"><img src="../assets/learn/posters/wave-drag-2.webp" alt="Pressure arrows on a thin, smooth section at Mach 2: they push on the front half and pull on the rear half." width="960" height="538" loading="lazy"></div>
 </figure>
@@ -74,7 +74,7 @@
 <section>
 <h2>Easy to get wrong</h2>
 <dl class="myths">
-<div><dt>Wave drag starts at Mach 1.</dt><dd>It starts when shocks appear anywhere on the aircraft, which can be well below <a href="critical-mach.html">Mach 1</a>.</dd></div>
+<div><dt>Wave drag starts at Mach 1.</dt><dd>It starts once shocks form in regions of local supersonic flow, which can happen <a href="critical-mach.html">below Mach 1</a>.</dd></div>
 </dl>
 </section>
 <div class="level js-only" role="group" aria-label="Level of detail"><button type="button" class="g" data-level="intuitive" aria-pressed="true">Intuitive</button><button type="button" class="g" data-level="engineering" aria-pressed="false">Engineering</button><span class="s">Engineering opens the equations below in every lesson.</span></div>
@@ -94,6 +94,8 @@
 <ul class="tasks">
 <li>Two-dimensional section at zero lift, attached shocks, no friction.</li>
 <li>The value describes a section and not a whole aircraft.</li>
+<li>Linear theory needs thin sections, small angles and a Mach number clearly above 1. The second animation uses it, so its values are a teaching estimate and not a design prediction.</li>
+<li>Zero drag below Mach 1 belongs to ideal flow. A real section still has friction and some pressure drag.</li>
 </ul>
 </div>
 </details>

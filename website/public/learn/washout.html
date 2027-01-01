@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Twisting the tips down so that the wing stalls from the middle first.">
+<meta name="description" content="Twisting the tips down to help the wing stall from the middle first.">
 <meta name="theme-color" content="#08090C">
 <title>Washout | Project Kutta</title>
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
@@ -35,7 +35,7 @@
 <article>
 <header class="lesson-head">
 <h1>Washout</h1>
-<p class="facts"><span>Intermediate</span><span>About 3 min</span><button type="button" class="x js-only" data-bookmark aria-pressed="false">Bookmark</button></p>
+<p class="facts"><span>Intermediate</span><span>About 4 min</span><button type="button" class="x js-only" data-bookmark aria-pressed="false">Bookmark</button></p>
 <p class="question">If a wing has to stall, which part should go first?</p>
 <p>Look along the wing of a small trainer from the tip. The outer part is often twisted slightly nose-down. It is not bent, it was built that way.</p>
 </header>
@@ -44,12 +44,13 @@
 </figure>
 <section>
 <h2>What to watch</h2>
-<p>Follow the purple curve, the local cl. Where it is highest, the wing stalls first. Add washout and its peak moves inward.</p>
+<p>Follow the purple curve, the local cl. On this wing every slice has the same section, so the place where the curve is highest reaches its limit first. Add washout and the peak moves inward.</p>
 </section>
 <section>
 <h2>What is going on</h2>
 <p>The ailerons, which control roll, are near the tips. If the tips <a href="stall.html">stall</a> first, one side may drop and the controls that should catch it no longer work well.</p>
-<p><em>Washout</em> means the tip is set at a smaller angle than the root. The tips then carry less, so they reach their limit later. The middle stalls first, the aircraft shudders in warning, and the ailerons keep working.</p>
+<p><em>Washout</em> means the tip is set at a smaller angle than the root. The tips then carry less, so they have more margin. That helps the middle to stall first, which often shakes the aircraft as a warning while the ailerons still work.</p>
+<p>It is a help and not a guarantee. A slice stalls when it reaches its <em>own</em> largest cl, and that changes along the span with section, Reynolds number, surface and control setting. A narrow tip also has a lower Reynolds number, which tends to lower its limit.</p>
 <p>Narrow tips need this most. <a href="aspect-ratio.html">Taper</a> makes them work harder for their size.</p>
 </section>
 <section>
@@ -66,7 +67,7 @@
 <section>
 <h2>Easy to get wrong</h2>
 <dl class="myths">
-<div><dt>Washout increases maximum lift.</dt><dd>It usually lowers it slightly. The gain is a safer stall.</dd></div>
+<div><dt>Washout increases maximum lift.</dt><dd>It usually lowers it slightly. The gain is more margin at the tips.</dd></div>
 </dl>
 </section>
 <div class="level js-only" role="group" aria-label="Level of detail"><button type="button" class="g" data-level="intuitive" aria-pressed="true">Intuitive</button><button type="button" class="g" data-level="engineering" aria-pressed="false">Engineering</button><span class="s">Engineering opens the equations below in every lesson.</span></div>
@@ -85,7 +86,7 @@
 <h3>Assumptions</h3>
 <ul class="tasks">
 <li>Lifting-line theory in attached flow. It shows where the local cl is highest, but it does not calculate the stall itself.</li>
-<li>The section and its maximum cl are the same along the span.</li>
+<li>The section and its maximum cl are the same along the span. On a real wing they are not, and the first stall need not be where local cl is highest.</li>
 </ul>
 </div>
 </details>
@@ -97,7 +98,7 @@
 <li><button type="button" class="answer" data-right="true">The ailerons near the tips keep working</button></li>
 <li><button type="button" class="answer" data-right="false">It reduces weight</button></li>
 </ol>
-<p class="why" role="status">Attached flow over the ailerons keeps roll control while the wing is starting to stall.</p>
+<p class="why" role="status">Attached flow over the ailerons helps to keep roll control while the wing is starting to stall.</p>
 </section>
 <section>
 <h2>Related lessons</h2>

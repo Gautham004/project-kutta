@@ -35,9 +35,9 @@
 <article>
 <header class="lesson-head">
 <h1>The no-slip condition</h1>
-<p class="facts"><span>Beginner</span><span>About 3 min</span><button type="button" class="x js-only" data-bookmark aria-pressed="false">Bookmark</button></p>
+<p class="facts"><span>Beginner</span><span>About 4 min</span><button type="button" class="x js-only" data-bookmark aria-pressed="false">Bookmark</button></p>
 <p class="question">Why can’t you blow all the dust off a table?</p>
-<p>Fan blades push air all day and still collect dust. The finest grains sit in air that is hardly moving relative to the blade, so nothing carries them away.</p>
+<p>Fan blades push air all day and still collect dust. The finest grains sit in air that is hardly moving relative to the blade, and they also cling to it. Together that is enough to hold them.</p>
 </header>
 <figure class="fig" id="animation" data-figure="plate" data-params="{&quot;show&quot;: &quot;noslip&quot;}">
 <div class="stage"><img src="../assets/learn/posters/no-slip.webp" alt="Air flowing along a flat plate, with arrows that shrink to zero at the surface." width="960" height="480"></div>
@@ -49,7 +49,7 @@
 <section>
 <h2>What is going on</h2>
 <p>Air molecules that strike a surface do not bounce off like billiard balls. They linger, collide with the wall’s own jiggling molecules and leave in random directions. On average they lose all their forward motion.</p>
-<p>So the air touching a wing moves with the wing, even at 900 km/h. This is the <em>no-slip condition</em>.</p>
+<p>So the air touching a wing moves with the wing, even at 900 km/h. This is the <em>no-slip condition</em>. It is about speed <em>relative to the wall</em>. If the wall moves, the air touching it moves along.</p>
 <p>Everything else about boundary layers follows from it. If the air is still at the wall and fast a few millimeters away, the speed must change in between, and changing speed across layers means <a href="viscosity.html">friction</a>.</p>
 </section>
 <section>
@@ -60,12 +60,13 @@
 </section>
 <section>
 <h2>Why engineers care</h2>
-<p>Simulations impose no-slip on every solid wall. To capture the steep change next to it, their meshes need very thin cells at the surface. See <a href="meshes.html">meshes</a>.</p>
+<p>Simulations of viscous flow impose no-slip on solid walls, and moving walls get their own speed. Models without friction let the air slide along the surface instead. To capture the steep change next to it, their meshes need very thin cells at the surface. See <a href="meshes.html">meshes</a>.</p>
 </section>
 <section>
 <h2>Easy to get wrong</h2>
 <dl class="myths">
-<div><dt>Very smooth surfaces let air slip past.</dt><dd>Even a mirror-smooth surface holds the air at the wall. Slip appears only in very thin gas, such as at the edge of space, or in tiny channels.</dd></div>
+<div><dt>Very smooth surfaces let air slip past.</dt><dd>Even a mirror-smooth surface holds the air at the wall. Real gas slips only when it is very thin, such as at the edge of space, or in tiny channels.</dd></div>
+<div><dt>Dust stays on a surface only because the air there is slow.</dt><dd>Slow air is half of the story. Small grains also stick to the surface through electric and molecular forces and moisture.</dd></div>
 </dl>
 </section>
 <div class="level js-only" role="group" aria-label="Level of detail"><button type="button" class="g" data-level="intuitive" aria-pressed="true">Intuitive</button><button type="button" class="g" data-level="engineering" aria-pressed="false">Engineering</button><span class="s">Engineering opens the equations below in every lesson.</span></div>
@@ -81,7 +82,7 @@
 </tbody></table></div>
 <h3>Assumptions</h3>
 <ul class="tasks">
-<li>The gas is dense enough to act as a <a href="fluid-properties.html">continuum</a>.</li>
+<li>An ordinary viscous fluid at a solid wall, dense enough to act as a <a href="fluid-properties.html">continuum</a>.</li>
 <li>Heights in the picture are stretched. A real layer is far thinner than it looks here.</li>
 </ul>
 </div>

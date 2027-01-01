@@ -35,7 +35,7 @@
 <article>
 <header class="lesson-head">
 <h1>Continuity: what goes in must come out</h1>
-<p class="facts"><span>Beginner</span><span>About 3 min</span><button type="button" class="x js-only" data-bookmark aria-pressed="false">Bookmark</button></p>
+<p class="facts"><span>Beginner</span><span>About 4 min</span><button type="button" class="x js-only" data-bookmark aria-pressed="false">Bookmark</button></p>
 <p class="question">Why is it so windy in the gap between two tall buildings?</p>
 <p>Put your thumb over the end of a garden hose. The tap has not changed, but the water leaves much faster through the smaller opening.</p>
 </header>
@@ -50,7 +50,7 @@
 <h2>What is going on</h2>
 <p>Air is neither created nor destroyed on its way through a duct. If one kilogram enters each second, one kilogram leaves each second, and one kilogram passes every station in between.</p>
 <p>If the density stays the same, the only way to push the same air through half the area is to double its speed. That simple bookkeeping is called <em>continuity</em>.</p>
-<p>It works without walls too. Air between two <a href="streamlines.html">streamlines</a> cannot cross them, so where streamlines crowd together the flow is faster. That is a quick way to read any flow picture.</p>
+<p>It works without walls too. In steady flow, air between two <a href="streamlines.html">streamlines</a> cannot cross them. If the lines are drawn so that the same mass flows between each pair, and the density hardly changes, then the flow is faster where they crowd together. That is a quick way to read a low-speed flow picture.</p>
 </section>
 <section>
 <h2>Try it</h2>
@@ -66,7 +66,7 @@
 <section>
 <h2>Easy to get wrong</h2>
 <dl class="myths">
-<div><dt>Narrowing a passage always speeds up air in proportion.</dt><dd>Only while density stays constant. In <a href="mach-number.html">supersonic flow</a> a narrowing passage slows the air, because its density changes faster than the area.</dd></div>
+<div><dt>Narrowing a passage always speeds up air in proportion.</dt><dd>Only while density stays constant. In <a href="mach-number.html">supersonic flow</a> through a smooth duct without losses, a narrowing passage slows the air, because its density changes faster than its speed. Mass is conserved in both cases.</dd></div>
 </dl>
 </section>
 <div class="level js-only" role="group" aria-label="Level of detail"><button type="button" class="g" data-level="intuitive" aria-pressed="true">Intuitive</button><button type="button" class="g" data-level="engineering" aria-pressed="false">Engineering</button><span class="s">Engineering opens the equations below in every lesson.</span></div>
@@ -84,8 +84,9 @@
 <h3>Assumptions</h3>
 <ul class="tasks">
 <li>The flow is steady.</li>
-<li>The second form needs constant density, which is fair for air below about Mach 0.3.</li>
-<li>Speed is averaged over the cross-section.</li>
+<li>The second form needs constant density, which is fair for air below about Mach 0.3. The first form, ρAV, also holds when density changes.</li>
+<li>Speed and density are averaged over the cross-section.</li>
+<li>The statement about supersonic flow is for nearly one-dimensional flow without friction, heating or shocks.</li>
 </ul>
 </div>
 </details>

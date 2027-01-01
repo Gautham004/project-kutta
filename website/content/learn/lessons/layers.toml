@@ -6,7 +6,7 @@ title = "The no-slip condition"
 level = "Beginner"
 summary = "Air touching a surface sticks to it, however fast the rest is moving."
 question = "Why can’t you blow all the dust off a table?"
-example = "Fan blades push air all day and still collect dust. The finest grains sit in air that is hardly moving relative to the blade, so nothing carries them away."
+example = "Fan blades push air all day and still collect dust. The finest grains sit in air that is hardly moving relative to the blade, and they also cling to it. Together that is enough to hold them."
 figure = "plate"
 params = { show = "noslip" }
 alt = "Air flowing along a flat plate, with arrows that shrink to zero at the surface."
@@ -14,16 +14,16 @@ watch = "The dots right at the surface do not move at all. A little higher the a
 intuition = """
 Air molecules that strike a surface do not bounce off like billiard balls. They linger, collide with the wall’s own jiggling molecules and leave in random directions. On average they lose all their forward motion.
 
-So the air touching a wing moves with the wing, even at 900 km/h. This is the *no-slip condition*.
+So the air touching a wing moves with the wing, even at 900 km/h. This is the *no-slip condition*. It is about speed *relative to the wall*. If the wall moves, the air touching it moves along.
 
 Everything else about boundary layers follows from it. If the air is still at the wall and fast a few millimeters away, the speed must change in between, and changing speed across layers means [friction](viscosity).
 """
-engineering = "Simulations impose no-slip on every solid wall. To capture the steep change next to it, their meshes need very thin cells at the surface. See [meshes](meshes)."
+engineering = "Simulations of viscous flow impose no-slip on solid walls, and moving walls get their own speed. Models without friction let the air slide along the surface instead. To capture the steep change next to it, their meshes need very thin cells at the surface. See [meshes](meshes)."
 try = ["Switch to turbulent. The speed at the wall is still zero, but it recovers in a much shorter distance."]
-misconceptions = [["Very smooth surfaces let air slip past.", "Even a mirror-smooth surface holds the air at the wall. Slip appears only in very thin gas, such as at the edge of space, or in tiny channels."]]
+misconceptions = [["Very smooth surfaces let air slip past.", "Even a mirror-smooth surface holds the air at the wall. Real gas slips only when it is very thin, such as at the edge of space, or in tiny channels."], ["Dust stays on a surface only because the air there is slow.", "Slow air is half of the story. Small grains also stick to the surface through electric and molecular forces and moisture."]]
 equations = [{ math = 'u \left( y = 0 \right) = U_{\text{wall}}', note = "The fluid at the wall has the velocity of the wall. For a fixed surface that is zero." }]
 definitions = [['u', "Speed along the surface", "m/s"], ['y', "Distance from the surface", "m"], ['U_{\text{wall}}', "Speed of the wall itself", "m/s"]]
-assumptions = ["The gas is dense enough to act as a [continuum](fluid-properties).", "Heights in the picture are stretched. A real layer is far thinner than it looks here."]
+assumptions = ["An ordinary viscous fluid at a solid wall, dense enough to act as a [continuum](fluid-properties).", "Heights in the picture are stretched. A real layer is far thinner than it looks here."]
 quiz = { q = "A car drives at 100 km/h through still air. How fast is the air touching its roof moving over the ground?", options = ["0 km/h", "50 km/h", "100 km/h"], answer = 2, why = "The air at the roof sticks to it and is carried along at the speed of the car." }
 refs = ["nasa-layer", "white", "films"]
 related = ["viscosity", "boundary-layer", "skin-friction"]
@@ -179,7 +179,7 @@ title = "Stall"
 level = "Beginner"
 summary = "Past a certain angle the flow lets go, and more angle no longer means more lift."
 question = "Why can an aircraft stall at any speed, even a high one?"
-example = "Tilt your hand further and further out of a car window. It lifts, lifts more, and then suddenly just gets pushed back. You have stalled your hand."
+example = "Hold a stiff card in the breeze of a desk fan and tilt it further and further. It lifts, lifts more, and then mostly just gets pushed back. You have stalled the card."
 figure = "stall"
 still = { angle = 0.86 }
 alt = "An airfoil at growing angle of attack with flow separating from its upper surface, beside curves of lift and drag."
@@ -197,10 +197,10 @@ try = ["Find the top of the lift curve, then go one step further.", "Watch the d
 explore = "c:0"
 explore_note = "Stored lift curves. Compare how rounded the peaks are."
 misconceptions = [["A stall means the engine has stopped.", "It has nothing to do with the engine. It is the wing that stops working well."], ["Every wing stalls at the same angle.", "It depends on the section, the Reynolds number, the surface and the wing shape. The animation gives no number for that reason."]]
-equations = [{ math = 'V_s = \sqrt{\frac{2 W}{\rho S C_{L,\text{max}}}}', note = "Stall speed in level flight. A heavier aircraft stalls at a higher speed." }, { math = 'V_{s,n} = V_s \sqrt{n}', note = "In a turn or pull-up with load factor n, the stall speed rises." }]
+equations = [{ math = 'V_s = \sqrt{\frac{2 W}{\rho S C_{L,\text{max}}}}', note = "Stall speed in level flight. A heavier aircraft stalls at a higher speed." }, { math = 'V_{s,n} = V_s \sqrt{n}', note = "In a turn or pull-up with load factor n, the stall speed rises. In a steady, coordinated, level turn with bank angle φ, n is 1/cos φ." }]
 definitions = [['V_s', "Stall speed in level flight", "m/s"], ['W', "Weight", "N"], ['S', "Wing area", "m²"], ['C_{L,\text{max}}', "Largest lift coefficient of the wing", "none"], ['n', "Load factor", "none"]]
-assumptions = ["Lift equals weight times load factor.", "The curves beside the animation show the usual trend and carry no scale."]
-quiz = { q = "In a level 60° banked turn the load factor is 2. What happens to stall speed?", options = ["It stays the same", "It rises by about 41%", "It doubles"], answer = 1, why = "Stall speed grows with the square root of the load factor, and the square root of 2 is about 1.41." }
+assumptions = ["Lift equals weight times load factor.", "The same configuration and the same maximum lift coefficient in both cases. Reynolds and Mach number can change it a little.", "The curves beside the animation show the usual trend and carry no scale."]
+quiz = { q = "In a steady, coordinated, level turn at 60° of bank the load factor is 2. What happens to stall speed?", options = ["It stays the same", "It rises by about 41%", "It doubles"], answer = 1, why = "Stall speed grows with the square root of the load factor, and the square root of 2 is about 1.41." }
 refs = ["nasa-inclination", "nasa-liftfactors", "aoa-book", "neuralfoil"]
 related = ["angle-of-attack", "flow-separation", "washout"]
 
@@ -218,16 +218,18 @@ watch = "Raise the roughness. Once the bumps reach out of the slowest air near t
 intuition = """
 Right at a wall there is a very thin sleeve of sluggish air. If the bumps are buried inside it, the outer flow never meets them and the surface counts as smooth.
 
-Taller bumps poke through. Each one leaves a tiny wake and has its own little pressure drag, so friction rises. Roughness can also trip a laminar layer into turbulence.
+Taller bumps poke through. Each one leaves a tiny wake and has its own little pressure drag, so the friction of a turbulent layer rises.
+
+A laminar layer is more delicate. Even bumps that would count as smooth under a turbulent layer can trip it into turbulence.
 
 The faster the flow, the thinner that sleeve. A finish that is smooth enough for a slow aircraft may be too rough for a fast one.
 """
 engineering = "The front part of a wing matters most, because the layer there is thinnest. That is where ice, insects, rivets and paint edges do the most harm. Compare sections with fixed transition to get a feeling for how they behave when they are not clean."
 try = ["Slide the roughness from smooth to rough and watch the edge of the layer.", "Compare the profile near the wall before and after."]
 misconceptions = [["Ice is dangerous because it is heavy.", "The weight is usually the smaller problem. The changed shape and rough surface cost lift and add drag at a lower angle of attack."]]
-equations = [{ math = 'k^+ = \frac{k u_\tau}{\nu}', note = "Roughness height in wall units. Below about 5 the surface acts as smooth, and above about 70 it is fully rough." }, { math = 'u_\tau = \sqrt{\frac{\tau_w}{\rho}}', note = "The friction velocity turns wall friction into a speed." }]
-definitions = [['k', "Equivalent sand-grain roughness height", "m"], ['u_\tau', "Friction velocity", "m/s"], ['\nu', "Kinematic viscosity", "m²/s"], ['\tau_w', "Wall shear stress", "Pa"]]
-assumptions = ["The limits come from experiments with uniform sand grains. Other kinds of roughness need an equivalent height."]
+equations = [{ math = 'k^+ = \frac{k u_\tau}{\nu}', note = "Roughness height in wall units, for the friction of a turbulent layer. Below about 5 the surface acts as smooth, and above about 70 it is fully rough. These limits say nothing about tripping a laminar layer." }, { math = 'u_\tau = \sqrt{\frac{\tau_w}{\rho}}', note = "The friction velocity turns wall friction into a speed." }]
+definitions = [['k', "Equivalent sand-grain roughness height, often written k_s", "m"], ['u_\tau', "Friction velocity", "m/s"], ['\nu', "Kinematic viscosity", "m²/s"], ['\tau_w', "Wall shear stress", "Pa"]]
+assumptions = ["The limits come from experiments with uniform sand grains under turbulent flow. Other kinds of roughness need an equivalent sand-grain height.", "Transition caused by roughness needs its own criteria."]
 quiz = { q = "Why does the same roughness matter more at higher speed?", options = ["The slow air near the wall becomes thinner, so bumps reach out of it", "The bumps grow", "The air becomes denser"], answer = 0, why = "What counts is roughness compared with the thickness of the slowest layer, and that shrinks as speed rises." }
 refs = ["schlichting", "white-viscous", "nasa-layer"]
 related = ["transition", "skin-friction", "stall"]

@@ -10,7 +10,7 @@
     model: "analytic",
     still: 3,
     warm: 2,
-    note: "Normal component from Mₙ = M∞ cos Λ, where Λ is the leading-edge sweep. It treats the wing as endless and swept, so it is a useful first idea and not a prediction of a real wing.",
+    note: "The wind V∞ is split into V∞ cos Λ across the leading edge and V∞ sin Λ along it, so Mₙ = M∞ cos Λ, where Λ is the leading-edge sweep. It treats the wing as endless and swept, so it is a useful first idea and not a prediction of a real wing.",
     controls: () => [
       {
         key: "sweep",

@@ -18,7 +18,7 @@ window.KUTTA_TERMS={
  ],
  "boundary-layer": [
   "Boundary layer",
-  "The thin region next to a surface where the air speeds up from zero to nearly the outside speed."
+  "The thin region next to a surface where the air’s speed relative to the wall rises from zero to nearly the outside speed."
  ],
  "camber": [
   "Camber",
@@ -62,7 +62,7 @@ window.KUTTA_TERMS={
  ],
  "isentropic": [
   "Isentropic",
-  "Smooth and without friction, heat transfer or shocks, so that nothing is lost and the change could be reversed."
+  "With constant entropy. A change that is both reversible and without heat transfer is always isentropic. Smooth flow outside boundary layers and shocks comes close to it."
  ],
  "laminar-flow": [
   "Laminar flow",
@@ -98,7 +98,7 @@ window.KUTTA_TERMS={
  ],
  "residual": [
   "Residual",
-  "How far the current numbers are from satisfying the discrete equations."
+  "How far the current numbers are from satisfying the discrete equations. A small, scaled residual is needed for convergence, but it is not enough on its own."
  ],
  "reynolds-number": [
   "Reynolds number",
@@ -110,7 +110,7 @@ window.KUTTA_TERMS={
  ],
  "shock-wave": [
   "Shock wave",
-  "A very thin region where supersonic flow slows suddenly while pressure, density and temperature jump."
+  "A very thin region where pressure, density and temperature jump. Seen from the shock, the flow arrives faster than sound at right angles to it, and that part of its speed drops below the speed of sound."
  ],
  "skin-friction": [
   "Skin friction",
@@ -174,7 +174,7 @@ window.KUTTA_TERMS={
  ],
  "vorticity": [
   "Vorticity",
-  "Twice the rate at which a tiny parcel of fluid spins."
+  "A measure of local spin. It is twice the rate at which a tiny parcel of fluid turns."
  ],
  "wake": [
   "Wake",
@@ -182,6 +182,6 @@ window.KUTTA_TERMS={
  ],
  "wave-drag": [
   "Wave drag",
-  "Drag caused by shock waves."
+  "The net drag from the pressure changes of supersonic flow. It includes shocks as well as expansions."
  ]
 };

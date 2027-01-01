@@ -37,7 +37,7 @@
 <h1>Pressure drag</h1>
 <p class="facts"><span>Beginner</span><span>About 4 min</span><button type="button" class="x js-only" data-bookmark aria-pressed="false">Bookmark</button></p>
 <p class="question">Two bodies have the same frontal area. Why can one have several times the drag of the other?</p>
-<p>Tuck in behind a bus on a bike and pedaling gets easier. You are riding in the wake, the same region of low pressure that is holding the bus back. (It is also a dangerous place to ride.)</p>
+<p>Stand a wide can in front of a desk fan and hold a strip of tissue paper behind it. The strip flutters and even swings back toward the can. That is the wake, a region of low pressure that pulls the can backward. Behind a slim, tapered shape the strip trails out straight.</p>
 </header>
 <figure class="fig" id="animation" data-figure="bluff" data-params="{}">
 <div class="stage"><img src="../assets/learn/posters/pressure-drag.webp" alt="A cylinder and a teardrop shape side by side in the same flow, with pressure arrows and wakes of very different size." width="960" height="480"></div>
@@ -61,7 +61,7 @@
 </section>
 <section>
 <h2>Why engineers care</h2>
-<p>Streamlining is a trade. A longer tail cuts pressure drag but adds skin to rub against. For a simple rounded shape the lowest total usually comes at a length of three to four times the thickness.</p>
+<p>Streamlining is a trade. A longer tail cuts pressure drag but adds skin to rub against. Where the lowest total lies depends on the body, its Reynolds number, and whether you compare equal frontal area or equal volume. A length of a few times the thickness is a common starting point and not a rule.</p>
 </section>
 <section>
 <h2>Easy to get wrong</h2>
@@ -73,13 +73,14 @@
 <details class="math" id="engineering">
 <summary>Equations, assumptions and units</summary>
 <div>
-<div class="equation"><div class="w"><math display="block"><mrow><msub><mi>D</mi><mi>p</mi></msub><mo>=</mo><mo>∮</mo><mi>p</mi><mspace width="0.3em"/><msub><mi>n</mi><mi>x</mi></msub><mspace width="0.3em"/><mi>d</mi><mi>A</mi></mrow></math></div><p>Add up the streamwise part of pressure over the whole surface.</p></div>
+<div class="equation"><div class="w"><math display="block"><mrow><msub><mi>D</mi><mi>p</mi></msub><mo>=</mo><mo>−</mo><mo>∮</mo><mi>p</mi><mspace width="0.3em"/><msub><mi>n</mi><mi>x</mi></msub><mspace width="0.3em"/><mi>d</mi><mi>A</mi></mrow></math></div><p>Add up the streamwise part of pressure over the whole surface. Pressure pushes inward, against the outward normal, which gives the minus sign.</p></div>
 <div class="equation"><div class="w"><math display="block"><mrow><msub><mi>C</mi><mi>D</mi></msub><mo>=</mo><mfrac><mrow><mi>D</mi></mrow><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>ρ</mi><msup><mi>V</mi><mn>2</mn></msup><mi>A</mi></mrow></mfrac></mrow></math></div><p>For blunt bodies the reference area A is usually the frontal area.</p></div>
 <h3>Symbols</h3>
 <div class="w"><table class="t"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Unit</th></tr></thead><tbody>
 <tr><td><math><mrow><msub><mi>D</mi><mi>p</mi></msub></mrow></math></td><td>Pressure drag</td><td>N</td></tr>
 <tr><td><math><mrow><mi>p</mi></mrow></math></td><td>Surface pressure</td><td>Pa</td></tr>
-<tr><td><math><mrow><msub><mi>n</mi><mi>x</mi></msub></mrow></math></td><td>Streamwise part of the surface direction</td><td>none</td></tr>
+<tr><td><math><mrow><msub><mi>n</mi><mi>x</mi></msub></mrow></math></td><td>Streamwise part of the unit vector that points out of the surface. x points the way the air flows</td><td>none</td></tr>
+<tr><td><math><mrow><mi>d</mi><mi>A</mi></mrow></math></td><td>Small piece of the surface</td><td>m²</td></tr>
 <tr><td><math><mrow><mi>A</mi></mrow></math></td><td>Reference area</td><td>m²</td></tr>
 </tbody></table></div>
 <h3>Assumptions</h3>

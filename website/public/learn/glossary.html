@@ -30,7 +30,7 @@
 <div id="angle-of-attack"><dt>Angle of attack</dt><dd>The angle between the chord line and the oncoming air. <a class="x" href="angle-of-attack.html">Angle of attack</a></dd></div>
 <div id="aspect-ratio"><dt>Aspect ratio</dt><dd>Span squared divided by wing area. Long, narrow wings have a high aspect ratio. <a class="x" href="aspect-ratio.html">Aspect ratio</a></dd></div>
 <div id="boundary-condition"><dt>Boundary condition</dt><dd>What a simulation is told about the flow at the edges of its domain. <a class="x" href="boundary-conditions.html">Boundary conditions</a></dd></div>
-<div id="boundary-layer"><dt>Boundary layer</dt><dd>The thin region next to a surface where the air speeds up from zero to nearly the outside speed. <a class="x" href="boundary-layer.html">How a boundary layer forms</a></dd></div>
+<div id="boundary-layer"><dt>Boundary layer</dt><dd>The thin region next to a surface where the air’s speed relative to the wall rises from zero to nearly the outside speed. <a class="x" href="boundary-layer.html">How a boundary layer forms</a></dd></div>
 <div id="camber"><dt>Camber</dt><dd>How much the line midway between the two surfaces curves away from the chord. <a class="x" href="camber.html">Camber</a></dd></div>
 <div id="chord"><dt>Chord</dt><dd>The straight line, or its length, from leading edge to trailing edge. <a class="x" href="airfoil-geometry.html">Airfoil geometry and terminology</a></dd></div>
 <div id="circulation"><dt>Circulation</dt><dd>The flow speed added up around a closed loop. A lifting wing has circulation around it. <a class="x" href="circulation.html">Circulation</a></dd></div>
@@ -41,7 +41,7 @@
 <div id="expansion-fan"><dt>Expansion fan</dt><dd>A spread of weak waves through which supersonic flow speeds up as it turns away from itself. <a class="x" href="expansion-fans.html">Prandtl–Meyer expansion fans</a></dd></div>
 <div id="fluid"><dt>Fluid</dt><dd>Anything that keeps flowing while you push it sideways. Gases and liquids are both fluids. <a class="x" href="fluid-properties.html">What makes a fluid</a></dd></div>
 <div id="induced-drag"><dt>Induced drag</dt><dd>Drag that comes with making lift on a wing of finite span. <a class="x" href="induced-drag.html">Induced drag</a></dd></div>
-<div id="isentropic"><dt>Isentropic</dt><dd>Smooth and without friction, heat transfer or shocks, so that nothing is lost and the change could be reversed.</dd></div>
+<div id="isentropic"><dt>Isentropic</dt><dd>With constant entropy. A change that is both reversible and without heat transfer is always isentropic. Smooth flow outside boundary layers and shocks comes close to it.</dd></div>
 <div id="laminar-flow"><dt>Laminar flow</dt><dd>Smooth flow in which layers slide past each other with little mixing. <a class="x" href="laminar-and-turbulent-flow.html">Laminar and turbulent flow</a></dd></div>
 <div id="leading-edge"><dt>Leading edge</dt><dd>The front edge of a wing or airfoil. <a class="x" href="airfoil-geometry.html">Airfoil geometry and terminology</a></dd></div>
 <div id="lift"><dt>Lift</dt><dd>The part of the aerodynamic force at right angles to the oncoming air. <a class="x" href="lift.html">Lift</a></dd></div>
@@ -50,10 +50,10 @@
 <div id="ncrit"><dt>Ncrit</dt><dd>A setting that describes how quiet the oncoming air is when a solver predicts transition. Higher values mean calmer air. <a class="x" href="transition.html">Transition</a></dd></div>
 <div id="pressure-drag"><dt>Pressure drag</dt><dd>Drag from higher pressure on the front of a body than on its back. <a class="x" href="pressure-drag.html">Pressure drag</a></dd></div>
 <div id="pressure-gradient"><dt>Pressure gradient</dt><dd>How quickly pressure changes with distance. It is adverse when pressure rises in the flow direction, and favorable when it falls. <a class="x" href="pressure-gradients.html">Favorable and adverse pressure gradients</a></dd></div>
-<div id="residual"><dt>Residual</dt><dd>How far the current numbers are from satisfying the discrete equations. <a class="x" href="residuals.html">Residuals and convergence</a></dd></div>
+<div id="residual"><dt>Residual</dt><dd>How far the current numbers are from satisfying the discrete equations. A small, scaled residual is needed for convergence, but it is not enough on its own. <a class="x" href="residuals.html">Residuals and convergence</a></dd></div>
 <div id="reynolds-number"><dt>Reynolds number</dt><dd>Speed times length divided by kinematic viscosity. It compares the fluid’s inertia with its friction. <a class="x" href="reynolds-number.html">Reynolds number</a></dd></div>
 <div id="separation"><dt>Separation</dt><dd>When the flow leaves the surface it was following, usually because pressure rises too quickly for the slow air near the wall. <a class="x" href="flow-separation.html">Flow separation</a></dd></div>
-<div id="shock-wave"><dt>Shock wave</dt><dd>A very thin region where supersonic flow slows suddenly while pressure, density and temperature jump. <a class="x" href="normal-shocks.html">Normal shocks</a></dd></div>
+<div id="shock-wave"><dt>Shock wave</dt><dd>A very thin region where pressure, density and temperature jump. Seen from the shock, the flow arrives faster than sound at right angles to it, and that part of its speed drops below the speed of sound. <a class="x" href="normal-shocks.html">Normal shocks</a></dd></div>
 <div id="skin-friction"><dt>Skin friction</dt><dd>Drag from air rubbing along a surface. <a class="x" href="skin-friction.html">Skin friction</a></dd></div>
 <div id="solver-convergence-confidence"><dt>Solver convergence confidence</dt><dd>NeuralFoil’s estimate of how likely XFOIL would be to converge at a point. It is not an error estimate: 98% does not mean the numbers are within 2% of a wind tunnel.</dd></div>
 <div id="span"><dt>Span</dt><dd>The distance from one wing tip to the other. <a class="x" href="aspect-ratio.html">Aspect ratio</a></dd></div>
@@ -69,9 +69,9 @@
 <div id="turbulent-flow"><dt>Turbulent flow</dt><dd>Flow filled with irregular, three-dimensional swirls of many sizes that mix strongly. <a class="x" href="laminar-and-turbulent-flow.html">Laminar and turbulent flow</a></dd></div>
 <div id="viscosity"><dt>Viscosity</dt><dd>A fluid’s internal friction. It resists neighboring layers sliding past each other. <a class="x" href="viscosity.html">Viscosity</a></dd></div>
 <div id="vortex"><dt>Vortex</dt><dd>A region of fluid turning around a center line. <a class="x" href="vorticity.html">Vortices and vorticity</a></dd></div>
-<div id="vorticity"><dt>Vorticity</dt><dd>Twice the rate at which a tiny parcel of fluid spins. <a class="x" href="vorticity.html">Vortices and vorticity</a></dd></div>
+<div id="vorticity"><dt>Vorticity</dt><dd>A measure of local spin. It is twice the rate at which a tiny parcel of fluid turns. <a class="x" href="vorticity.html">Vortices and vorticity</a></dd></div>
 <div id="wake"><dt>Wake</dt><dd>The disturbed, slower or swirling air left behind a body.</dd></div>
-<div id="wave-drag"><dt>Wave drag</dt><dd>Drag caused by shock waves. <a class="x" href="wave-drag.html">Wave drag</a></dd></div>
+<div id="wave-drag"><dt>Wave drag</dt><dd>The net drag from the pressure changes of supersonic flow. It includes shocks as well as expansions. <a class="x" href="wave-drag.html">Wave drag</a></dd></div>
 </dl>
 </main>
 <!-- static:footer -->

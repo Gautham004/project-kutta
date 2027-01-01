@@ -74,8 +74,8 @@
 <summary>Equations, assumptions and units</summary>
 <div>
 <div class="equation"><div class="w"><math display="block"><mrow><mi>u</mi><mo>=</mo><mover accent="true"><mrow><mi>u</mi></mrow><mo stretchy="true">‾</mo></mover><mo>+</mo><mi>u</mi><mo>′</mo></mrow></math></div><p>Split the speed into its average and its fluctuation.</p></div>
-<div class="equation"><div class="w"><math display="block"><mrow><mo>−</mo><mi>ρ</mi><mover accent="true"><mrow><mi>u</mi><mo>′</mo><mi>v</mi><mo>′</mo></mrow><mo stretchy="true">‾</mo></mover><mo>≈</mo><msub><mi>μ</mi><mi>t</mi></msub><mfrac><mrow><mo>∂</mo><mover accent="true"><mrow><mi>u</mi></mrow><mo stretchy="true">‾</mo></mover></mrow><mrow><mo>∂</mo><mi>y</mi></mrow></mfrac></mrow></math></div><p>The Boussinesq idea behind most RANS models: turbulence acts like extra viscosity.</p></div>
-<div class="equation"><div class="w"><math display="block"><mrow><mi>N</mi><mo>∝</mo><msup><mtext>Re</mtext><mrow><mn>9</mn><mo>/</mo><mn>4</mn></mrow></msup></mrow></math></div><p>Rough number of grid points for DNS, which shows why it stays limited to modest Reynolds numbers.</p></div>
+<div class="equation"><div class="w"><math display="block"><mrow><mo>−</mo><mi>ρ</mi><mover accent="true"><mrow><mi>u</mi><mo>′</mo><mi>v</mi><mo>′</mo></mrow><mo stretchy="true">‾</mo></mover><mo>≈</mo><msub><mi>μ</mi><mi>t</mi></msub><mfrac><mrow><mo>∂</mo><mover accent="true"><mrow><mi>u</mi></mrow><mo stretchy="true">‾</mo></mover></mrow><mrow><mo>∂</mo><mi>y</mi></mrow></mfrac></mrow></math></div><p>The Boussinesq idea behind many RANS models, written for a simple shear flow: turbulence acts like extra viscosity. The full form links all turbulent stresses to all velocity gradients and adds a term with the turbulent kinetic energy.</p></div>
+<div class="equation"><div class="w"><math display="block"><mrow><mi>N</mi><mo>∝</mo><msup><mtext>Re</mtext><mrow><mn>9</mn><mo>/</mo><mn>4</mn></mrow></msup></mrow></math></div><p>Estimated number of grid points for DNS of turbulence away from walls, with Re based on the large swirls. Flow near walls follows other estimates. It shows why DNS stays limited to modest Reynolds numbers.</p></div>
 <h3>Symbols</h3>
 <div class="w"><table class="t"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Unit</th></tr></thead><tbody>
 <tr><td><math><mrow><mover accent="true"><mrow><mi>u</mi></mrow><mo stretchy="true">‾</mo></mover></mrow></math></td><td>Average speed</td><td>m/s</td></tr>
@@ -87,6 +87,7 @@
 <h3>Assumptions</h3>
 <ul class="tasks">
 <li>The field in the animation is synthetic. It is not a DNS, LES or RANS result.</li>
+<li>LES and RANS results depend on their models. Compare them with experiments for similar flow before you rely on them.</li>
 </ul>
 </div>
 </details>

@@ -22,7 +22,7 @@
     model: "analytic",
     still: 3,
     warm: 1,
-    note: "Prandtl’s lifting-line theory for a straight wing, solved at a wing lift coefficient of 0.5. It covers unswept wings of moderate to high aspect ratio with attached flow, and it leaves out friction and the fuselage.",
+    note: "Prandtl’s lifting-line theory for a straight wing, solved at a wing lift coefficient of 0.5. It covers unswept wings of moderate to high aspect ratio with attached flow, and it leaves out friction and the fuselage. It shows where local cl is highest. It does not predict where stall begins, which also depends on the largest cl of each section.",
     controls: (p) => [
       { key: "aspect", label: "Aspect ratio", min: 4, max: 24, step: 1, value: 8, format: (v) => String(v) },
       {

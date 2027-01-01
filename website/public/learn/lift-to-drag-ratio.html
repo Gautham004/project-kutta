@@ -79,7 +79,7 @@
 <section>
 <h2>Easy to get wrong</h2>
 <dl class="myths">
-<div><dt>Heavier aircraft glide less far.</dt><dd>In still air the best glide distance depends on L/D and not on weight. A heavier aircraft simply flies that glide faster.</dd></div>
+<div><dt>Heavier aircraft glide less far.</dt><dd>In still air the best glide distance depends on L/D and hardly on weight. A heavier aircraft simply flies that glide faster.</dd></div>
 </dl>
 </section>
 <div class="level js-only" role="group" aria-label="Level of detail"><button type="button" class="g" data-level="intuitive" aria-pressed="true">Intuitive</button><button type="button" class="g" data-level="engineering" aria-pressed="false">Engineering</button><span class="s">Engineering opens the equations below in every lesson.</span></div>
@@ -88,10 +88,10 @@
 <div>
 <div class="equation"><div class="w"><math display="block"><mrow><mfrac><mrow><mi>L</mi></mrow><mrow><mi>D</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><msub><mi>C</mi><mi>L</mi></msub></mrow><mrow><msub><mi>C</mi><mi>D</mi></msub></mrow></mfrac></mrow></math></div><p>Dynamic pressure and area cancel.</p></div>
 <div class="equation"><div class="w"><math display="block"><mrow><mspace width="0.15em"/><mi>tan</mi><mspace width="0.15em"/><mi>θ</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>L</mi><mo>/</mo><mi>D</mi></mrow></mfrac></mrow></math></div><p>Glide angle in steady, unpowered flight.</p></div>
-<div class="equation"><div class="w"><math display="block"><mrow><mi>R</mi><mo>∝</mo><mfrac><mrow><mi>L</mi></mrow><mrow><mi>D</mi></mrow></mfrac></mrow></math></div><p>In the Breguet range equation, range grows in proportion to L/D.</p></div>
+<div class="equation"><div class="w"><math display="block"><mrow><mi>R</mi><mo>∝</mo><mfrac><mrow><mi>L</mi></mrow><mrow><mi>D</mi></mrow></mfrac></mrow></math></div><p>In the Breguet range equation, range grows in proportion to the L/D of the whole aircraft, if speed or propeller efficiency, fuel consumption and the share of fuel in the weight stay the same.</p></div>
 <h3>Symbols</h3>
 <div class="w"><table class="t"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Unit</th></tr></thead><tbody>
-<tr><td><math><mrow><mi>L</mi><mo>/</mo><mi>D</mi></mrow></math></td><td>Lift-to-drag ratio</td><td>none</td></tr>
+<tr><td><math><mrow><mi>L</mi><mo>/</mo><mi>D</mi></mrow></math></td><td>Lift-to-drag ratio of the whole aircraft</td><td>none</td></tr>
 <tr><td><math><mrow><mi>θ</mi></mrow></math></td><td>Glide angle below the horizon</td><td>rad</td></tr>
 <tr><td><math><mrow><mi>R</mi></mrow></math></td><td>Range</td><td>m</td></tr>
 </tbody></table></div>
@@ -99,6 +99,7 @@
 <ul class="tasks">
 <li>The curves are stored NeuralFoil predictions for two-dimensional sections.</li>
 <li>The glide relation needs steady flight in still air.</li>
+<li>Glide and range use the L/D of the whole aircraft. Never put a section value into them.</li>
 </ul>
 </div>
 </details>

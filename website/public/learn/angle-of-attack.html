@@ -35,7 +35,7 @@
 <article>
 <header class="lesson-head">
 <h1>Angle of attack</h1>
-<p class="facts"><span>Beginner</span><span>About 3 min</span><button type="button" class="x js-only" data-bookmark aria-pressed="false">Bookmark</button></p>
+<p class="facts"><span>Beginner</span><span>About 4 min</span><button type="button" class="x js-only" data-bookmark aria-pressed="false">Bookmark</button></p>
 <p class="question">An aircraft can point its nose up and still be going down. What does the wing care about?</p>
 <p>Fly a kite and pull the string. The kite tilts, the wind hits it at a steeper angle, and it climbs.</p>
 </header>
@@ -48,7 +48,7 @@
 </section>
 <section>
 <h2>What is going on</h2>
-<p>Angle of attack is the angle between the chord line and the oncoming air. Raising it turns the flow more and adds lift, by about 0.1 in cl per degree while the flow stays attached.</p>
+<p>Angle of attack is the angle between the chord line and the oncoming air. Raising it turns the flow more and adds lift. For a two-dimensional section at low speed that is about 0.1 in cl per degree, as long as the angle is small and the flow stays attached. A whole wing gains less.</p>
 <p>It is not the same as where the nose points. An aircraft coming down with its nose level meets air from below, so its angle of attack is larger than it looks.</p>
 <p>Push the angle too far and the flow can no longer follow the upper surface. That is <a href="stall.html">stall</a>.</p>
 </section>
@@ -61,7 +61,7 @@
 </section>
 <section>
 <h2>Why engineers care</h2>
-<p>Aim for cruise a few degrees below stall and near the angle of best L/D. A section that must run close to stall leaves no margin for gusts, because an upward gust raises the angle at once.</p>
+<p>How much angle to keep in reserve depends on the aircraft, its configuration and the mission. Gusts, turns and control errors all use up part of it, because an upward gust raises the angle at once. So the margin to stall has to be set and checked for each design. No single number of degrees is right for all.</p>
 <p><a class="q demo" href="../demos.html#uav/rankings">See it on a real section</a></p>
 </section>
 <section>
@@ -74,7 +74,7 @@
 <details class="math" id="engineering">
 <summary>Equations, assumptions and units</summary>
 <div>
-<div class="equation"><div class="w"><math display="block"><mrow><msub><mi>c</mi><mi>l</mi></msub><mo>=</mo><mn>2</mn><mi>π</mi><mrow><mo>(</mo><mi>α</mi><mo>−</mo><msub><mi>α</mi><mrow><mi>L</mi><mn>0</mn></mrow></msub><mo>)</mo></mrow></mrow></math></div><p>Thin-airfoil theory: about 0.11 for each degree.</p></div>
+<div class="equation"><div class="w"><math display="block"><mrow><msub><mi>c</mi><mi>l</mi></msub><mo>=</mo><mn>2</mn><mi>π</mi><mrow><mo>(</mo><mi>α</mi><mo>−</mo><msub><mi>α</mi><mrow><mi>L</mi><mn>0</mn></mrow></msub><mo>)</mo></mrow></mrow></math></div><p>Thin-airfoil theory: about 0.11 for each degree. Valid for thin sections at small angles in attached, two-dimensional, low-speed flow.</p></div>
 <div class="equation"><div class="w"><math display="block"><mrow><mi>α</mi><mo>=</mo><mi>θ</mi><mo>−</mo><mi>γ</mi></mrow></math></div><p>In still air, angle of attack is pitch attitude minus flight-path angle, for a wing mounted level.</p></div>
 <h3>Symbols</h3>
 <div class="w"><table class="t"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Unit</th></tr></thead><tbody>
@@ -87,7 +87,7 @@
 <h3>Assumptions</h3>
 <ul class="tasks">
 <li>Attached flow at low speed.</li>
-<li>The animated model has no friction, so it never stalls. Real sections lose lift beyond roughly 12° to 16°.</li>
+<li>The animated model has no friction, so it never stalls. Many sections reach their highest lift somewhere between 10° and 18°, depending on shape, Reynolds number and surface.</li>
 </ul>
 </div>
 </details>

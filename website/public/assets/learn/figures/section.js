@@ -93,7 +93,7 @@
     model: "analytic",
     still: 5,
     warm: 3,
-    note: "Ideal, friction-free flow around a Joukowski section, solved exactly. It shows how pressure makes lift. It has no drag and never stalls, so it is a teaching model and not a prediction for a real airfoil.",
+    note: "Ideal, friction-free, constant-density flow around a Joukowski section, solved exactly. It shows how pressure makes lift. It has no drag and never stalls, so it is a teaching model and not a prediction for a real airfoil.",
     controls: (p) => [
       {
         key: "alpha",

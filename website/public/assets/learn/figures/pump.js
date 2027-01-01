@@ -9,7 +9,7 @@
     narrow: 1.1,
     model: "analytic",
     still: 2,
-    note: "Closed side: pressure × volume stays constant for a slow push at constant temperature (Boyle’s law). Open side: the air leaves, and its pressure stays close to that of the room. The dots mark air, not single molecules.",
+    note: "A thought experiment, not an instruction to block a real pump. Closed side: pressure × volume stays constant for a slow push at constant temperature (Boyle’s law). Open side: the air leaves, and its pressure stays close to that of the room. The dots mark air, not single molecules.",
     controls: () => [
       {
         key: "push",

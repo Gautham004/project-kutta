@@ -8,13 +8,14 @@
     NU = 1.0e-6,
     flow = (p) => p.litres / 60000,
     re = (p) => P.pipeReynolds(flow(p), BORE, NU),
-    state = (Re) => (Re < 2300 ? "Smooth" : Re < 4000 ? "In between" : "Turbulent");
+    state = (Re) =>
+      Re < 2300 ? "Likely laminar" : Re < 4000 ? "Transitional" : "Likely turbulent";
   window.KuttaFigure.define("faucet", {
     ratio: 0.56,
     narrow: 1.15,
     model: "concept",
     still: 2,
-    note: "The Reynolds number is calculated for water at 20 °C in a plain 15 mm spout. The stream itself is a drawing. Narrowing follows from continuity as the water speeds up, and the ripples are invented.",
+    note: "The Reynolds number is calculated for water at 20 °C in a plain 15 mm spout. The limits of 2,300 and 4,000 are the usual ones for developed flow in a round pipe, and disturbances shift them. They do not apply to the falling stream, which is a drawing: surface tension and the outlet also decide how smooth it looks.",
     controls: () => [
       {
         key: "litres",
@@ -28,12 +29,12 @@
     ],
     legend: () => [
       [C.flow, "Water", "area"],
-      [C.high, "Swirls inside the stream"],
+      [C.high, "Swirls, drawn for illustration"],
     ],
     readouts: (p) => [
       ["Speed in the spout", (flow(p) / (Math.PI * (BORE / 2) ** 2)).toFixed(2) + " m/s"],
       ["Reynolds number", (Math.round(re(p) / 50) * 50).toLocaleString("en-US")],
-      ["Flow in the spout", state(re(p)).toLowerCase()],
+      ["Inside the spout", state(re(p)).toLowerCase()],
     ],
     init() {
       return { t: 0, swirl: D.swirls(23, 10, 0.25, 1.2, 3) };
@@ -101,13 +102,19 @@
         top2 = 14000,
         X = (q) => box.x + (Math.min(q, top2) / top2) * box.w;
       [
-        [0, 2300, C.flow, "Smooth"],
+        [0, 2300, C.flow, "Laminar likely"],
         [2300, 4000, C.muted, ""],
-        [4000, top2, C.high, "Turbulent"],
+        [4000, top2, C.high, "Turbulent likely"],
       ].forEach(([a, b, color, label]) => {
         g.fillStyle = D.rgba(color, 0.5);
         g.fillRect(X(a), box.y, X(b) - X(a) - 2, 14);
-        if (label) D.text(g, label, X(a), box.y + 30, { size: 13, color, plate: false });
+        if (label)
+          D.text(g, label, a ? box.x + box.w : X(a), box.y + 30, {
+            size: 13,
+            color,
+            plate: false,
+            align: a ? "right" : "left",
+          });
       });
       D.path(
         g,
@@ -119,7 +126,7 @@
         { close: true, fill: C.solid },
       );
       D.text(g, "Reynolds number in the spout", box.x, box.y - 34, { size: 13, color: C.muted, plate: false });
-      D.text(g, state(Re) + (Re >= 2300 && Re < 4000 ? ": it can be either" : ""), box.x, box.y + (v.narrow ? 52 : 62), {
+      D.text(g, state(Re) + (Re >= 2300 && Re < 4000 ? ": it can be either" : " in the spout"), box.x, box.y + (v.narrow ? 52 : 62), {
         weight: 600,
         size: 16,
         plate: false,

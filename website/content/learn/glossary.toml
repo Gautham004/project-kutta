@@ -54,7 +54,7 @@ text = "A line that points along the flow everywhere at one instant."
 lesson = "streamlines"
 [[term]]
 term = "Boundary layer"
-text = "The thin region next to a surface where the air speeds up from zero to nearly the outside speed."
+text = "The thin region next to a surface where the air’s speed relative to the wall rises from zero to nearly the outside speed."
 lesson = "boundary-layer"
 [[term]]
 term = "Pressure gradient"
@@ -96,7 +96,7 @@ text = "Drag that comes with making lift on a wing of finite span."
 lesson = "induced-drag"
 [[term]]
 term = "Wave drag"
-text = "Drag caused by shock waves."
+text = "The net drag from the pressure changes of supersonic flow. It includes shocks as well as expansions."
 lesson = "wave-drag"
 [[term]]
 term = "Chord"
@@ -133,7 +133,7 @@ text = "Span squared divided by wing area. Long, narrow wings have a high aspect
 lesson = "aspect-ratio"
 [[term]]
 term = "Vorticity"
-text = "Twice the rate at which a tiny parcel of fluid spins."
+text = "A measure of local spin. It is twice the rate at which a tiny parcel of fluid turns."
 lesson = "vorticity"
 [[term]]
 term = "Circulation"
@@ -159,7 +159,7 @@ lesson = "speed-of-sound"
 [[term]]
 term = "Shock wave"
 also = ["shock", "shocks"]
-text = "A very thin region where supersonic flow slows suddenly while pressure, density and temperature jump."
+text = "A very thin region where pressure, density and temperature jump. Seen from the shock, the flow arrives faster than sound at right angles to it, and that part of its speed drops below the speed of sound."
 lesson = "normal-shocks"
 [[term]]
 term = "Expansion fan"
@@ -167,7 +167,7 @@ text = "A spread of weak waves through which supersonic flow speeds up as it tur
 lesson = "expansion-fans"
 [[term]]
 term = "Isentropic"
-text = "Smooth and without friction, heat transfer or shocks, so that nothing is lost and the change could be reversed."
+text = "With constant entropy. A change that is both reversible and without heat transfer is always isentropic. Smooth flow outside boundary layers and shocks comes close to it."
 [[term]]
 term = "Turbulence model"
 text = "Extra equations that estimate the effect of turbulent swirls a simulation does not calculate."
@@ -179,7 +179,7 @@ text = "The division of space into small cells on which a simulation solves its 
 lesson = "meshes"
 [[term]]
 term = "Residual"
-text = "How far the current numbers are from satisfying the discrete equations."
+text = "How far the current numbers are from satisfying the discrete equations. A small, scaled residual is needed for convergence, but it is not enough on its own."
 lesson = "residuals"
 [[term]]
 term = "Boundary condition"

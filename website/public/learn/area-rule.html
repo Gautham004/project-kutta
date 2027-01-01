@@ -49,7 +49,7 @@
 <section>
 <h2>What is going on</h2>
 <p>Near the speed of sound disturbances spread almost straight out to the side. Far from the aircraft the air cannot tell a wing from a fuselage. It only feels how the <em>total</em> cross-section grows and shrinks along the length.</p>
-<p>A smooth change pushes the air aside gently. A sudden bump pushes it hard and makes stronger shocks.</p>
+<p>A smooth change pushes the air aside gently. A sudden bump pushes it harder and tends to make stronger shocks.</p>
 <p>So where the wing adds area, take some away from the body. The waist is not there to help the air squeeze past the wing. It is there to keep the sum smooth.</p>
 </section>
 <section>
@@ -73,8 +73,8 @@
 <details class="math" id="engineering">
 <summary>Equations, assumptions and units</summary>
 <div>
-<div class="equation"><div class="w"><math display="block"><mrow><msub><mi>D</mi><mi>w</mi></msub><mo>=</mo><mo>−</mo><mfrac><mrow><mi>ρ</mi><msup><mi>V</mi><mn>2</mn></msup></mrow><mrow><mn>4</mn><mi>π</mi></mrow></mfrac><msubsup><mo>∫</mo><mn>0</mn><mi>l</mi></msubsup><msubsup><mo>∫</mo><mn>0</mn><mi>l</mi></msubsup><mi>S</mi><mo>″</mo><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mi>S</mi><mo>″</mo><mrow><mo>(</mo><mi>ξ</mi><mo>)</mo></mrow><mspace width="0.15em"/><mi>ln</mi><mspace width="0.15em"/><mrow><mo>|</mo><mi>x</mi><mo>−</mo><mi>ξ</mi><mo>|</mo></mrow><mspace width="0.3em"/><mi>d</mi><mi>x</mi><mspace width="0.3em"/><mi>d</mi><mi>ξ</mi></mrow></math></div><p>Wave drag of a slender body depends on the second derivative of its area: how abruptly it changes.</p></div>
-<div class="equation"><div class="w"><math display="block"><mrow><mi>S</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><msub><mi>S</mi><mrow><mtext>max</mtext></mrow></msub><msup><mrow><mo>[</mo><mn>4</mn><mfrac><mrow><mi>x</mi></mrow><mrow><mi>l</mi></mrow></mfrac><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mi>x</mi></mrow><mrow><mi>l</mi></mrow></mfrac><mo>)</mo></mrow><mo>]</mo></mrow><mrow><mn>3</mn><mo>/</mo><mn>2</mn></mrow></msup></mrow></math></div><p>The Sears–Haack shape, which has the least wave drag for a given length and volume. It is the dashed curve.</p></div>
+<div class="equation"><div class="w"><math display="block"><mrow><msub><mi>D</mi><mi>w</mi></msub><mo>=</mo><mo>−</mo><mfrac><mrow><mi>ρ</mi><msup><mi>V</mi><mn>2</mn></msup></mrow><mrow><mn>4</mn><mi>π</mi></mrow></mfrac><msubsup><mo>∫</mo><mn>0</mn><mi>l</mi></msubsup><msubsup><mo>∫</mo><mn>0</mn><mi>l</mi></msubsup><mi>S</mi><mo>″</mo><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mi>S</mi><mo>″</mo><mrow><mo>(</mo><mi>ξ</mi><mo>)</mo></mrow><mspace width="0.15em"/><mi>ln</mi><mspace width="0.15em"/><mfrac><mrow><mrow><mo>|</mo><mi>x</mi><mo>−</mo><mi>ξ</mi><mo>|</mo></mrow></mrow><mrow><mi>l</mi></mrow></mfrac><mspace width="0.3em"/><mi>d</mi><mi>x</mi><mspace width="0.3em"/><mi>d</mi><mi>ξ</mi></mrow></math></div><p>In slender-body theory, wave drag depends on the second derivative of the area: how abruptly it changes. Dividing by the length keeps the logarithm free of units.</p></div>
+<div class="equation"><div class="w"><math display="block"><mrow><mi>S</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><msub><mi>S</mi><mrow><mtext>max</mtext></mrow></msub><msup><mrow><mo>[</mo><mn>4</mn><mfrac><mrow><mi>x</mi></mrow><mrow><mi>l</mi></mrow></mfrac><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mi>x</mi></mrow><mrow><mi>l</mi></mrow></mfrac><mo>)</mo></mrow><mo>]</mo></mrow><mrow><mn>3</mn><mo>/</mo><mn>2</mn></mrow></msup></mrow></math></div><p>The Sears–Haack shape, which has the least wave drag in this theory for a given length and volume. It is the dashed curve.</p></div>
 <h3>Symbols</h3>
 <div class="w"><table class="t"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Unit</th></tr></thead><tbody>
 <tr><td><math><mrow><msub><mi>D</mi><mi>w</mi></msub></mrow></math></td><td>Wave drag</td><td>N</td></tr>
@@ -85,7 +85,8 @@
 </tbody></table></div>
 <h3>Assumptions</h3>
 <ul class="tasks">
-<li>Slender body close to Mach 1.</li>
+<li>The integral and the Sears–Haack result belong to linear theory for slender, smooth bodies that are pointed or closed at both ends. Length and volume are held fixed.</li>
+<li>The area rule in its simplest form is for Mach numbers close to 1.</li>
 <li>The aircraft is a generic drawing. Areas are measured from it, and no drag value or percentage is claimed.</li>
 </ul>
 </div>
@@ -103,7 +104,7 @@
 <section>
 <h2>Related lessons</h2>
 <ul class="related">
-<li><a href="wave-drag.html">Wave drag</a><span>The energy a body spends on making shock waves.</span></li>
+<li><a href="wave-drag.html">Wave drag</a><span>Drag from the pressure changes of supersonic flow: shocks and expansions together.</span></li>
 <li><a href="drag-divergence.html">Drag divergence</a><span>The narrow range of speed in which drag suddenly takes off.</span></li>
 <li><a href="interference-drag.html">Interference drag</a><span>Put two good shapes together and the whole can drag more than the sum of its parts.</span></li>
 </ul>

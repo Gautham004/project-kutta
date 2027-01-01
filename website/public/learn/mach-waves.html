@@ -38,7 +38,7 @@
 <h1>Mach waves and Mach cones</h1>
 <p class="facts"><span>Intermediate</span><span>About 4 min</span><button type="button" class="x js-only" data-bookmark aria-pressed="false">Bookmark</button></p>
 <p class="question">A supersonic jet passes overhead without a sound. Where is its noise?</p>
-<p>A fast boat leaves a V-shaped wake, and a swimmer to the side feels nothing until the V arrives. A supersonic aircraft trails a cone of sound in the same way.</p>
+<p>On an imaginary pond where all ripples spread at one speed, a fast swimmer trails a V. A floating leaf to the side stays still until the V arrives. A supersonic aircraft trails a cone of sound in the same way.</p>
 </header>
 <figure class="fig" id="animation" data-figure="waves" data-params="{&quot;start&quot;: 1.7}">
 <div class="stage"><img src="../assets/learn/posters/mach-waves.webp" alt="A supersonic aircraft at the tip of a wedge formed by the edges of many sound rings." width="960" height="500"></div>
@@ -50,12 +50,12 @@
 <section>
 <h2>What is going on</h2>
 <p>Every point on the aircraft sends out small pressure waves. Above Mach 1 the aircraft is always ahead of them, so the circles overlap, and their common edge forms a cone.</p>
-<p>Inside the cone the air has been disturbed. Outside it has not, and it is completely silent. The faster the flight, the narrower the cone.</p>
+<p>Weak disturbances from that point can be felt only inside the cone. Outside it, they have not arrived yet. The faster the flight, the narrower the cone.</p>
 <p>A <em>Mach wave</em> is the edge made by an extremely weak disturbance. Pressure hardly changes across it. A body with real thickness makes <a href="oblique-shocks.html">shock waves</a>, which stand at a steeper angle and carry a real jump in pressure.</p>
 </section>
 <section>
 <h2>Who finds out first?</h2>
-<p>Picture leaves floating beside the path of a swimming bug. A leaf can only move once a ripple reaches it. If the bug is slower than its ripples, every leaf ahead is warned. If it is faster, no leaf moves until the edge of the wedge sweeps over it. Air ahead of a supersonic aircraft is just as unaware.</p>
+<p>Picture leaves floating beside the path of a swimming bug. A leaf can only move once a ripple reaches it. If the bug is slower than its ripples, every leaf ahead is warned. At exactly the same speed, the front of the ripples keeps pace with the bug and forms a straight edge beside it. If the bug is faster, no leaf moves until the edge of the wedge sweeps over it. Weak sound waves do the same in uniform air. On a real pond ripples have many speeds, so only this idealized one follows the rule.</p>
 <figure class="fig" id="animation-2" data-figure="pond" data-params="{}">
 <div class="stage"><img src="../assets/learn/posters/mach-waves-2.webp" alt="A bug swimming faster than its ripples. Leaves inside the wedge of ripples bob, and leaves ahead of it lie still." width="960" height="500" loading="lazy"></div>
 </figure>
@@ -69,7 +69,7 @@
 </section>
 <section>
 <h2>Why engineers care</h2>
-<p>This zone of silence simplifies supersonic design. A disturbance can affect only what lies downstream inside its cone, so a tail cannot change the flow over a wing in front of it.</p>
+<p>In a uniform supersonic stream, a small disturbance affects only what lies downstream inside its Mach cone. Simple design methods use this. It has limits. A detached shock stands ahead of its body, and wherever the flow is locally subsonic, such as behind a strong shock or inside a <a href="shock-boundary-layer.html">boundary layer</a>, influence can travel upstream. So parts behind can still affect parts ahead.</p>
 </section>
 <section>
 <h2>Easy to get wrong</h2>
@@ -92,7 +92,8 @@
 <h3>Assumptions</h3>
 <ul class="tasks">
 <li>Weak disturbances in uniform air at rest.</li>
-<li>A boat’s wake looks alike but obeys other rules, because long water waves travel faster than short ones.</li>
+<li>Shocks of finite strength spread faster than weak waves, so the disturbed region around a real body is somewhat wider than the Mach cone.</li>
+<li>All ripples on the pond travel at one speed. Real water waves do not.</li>
 <li>Level flight at constant speed.</li>
 </ul>
 </div>

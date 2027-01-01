@@ -44,7 +44,7 @@
 <h1>Stall</h1>
 <p class="facts"><span>Beginner</span><span>About 4 min</span><button type="button" class="x js-only" data-bookmark aria-pressed="false">Bookmark</button></p>
 <p class="question">Why can an aircraft stall at any speed, even a high one?</p>
-<p>Tilt your hand further and further out of a car window. It lifts, lifts more, and then suddenly just gets pushed back. You have stalled your hand.</p>
+<p>Hold a stiff card in the breeze of a desk fan and tilt it further and further. It lifts, lifts more, and then mostly just gets pushed back. You have stalled the card.</p>
 </header>
 <figure class="fig" id="animation" data-figure="stall" data-params="{}">
 <div class="stage"><img src="../assets/learn/posters/stall.webp" alt="An airfoil at growing angle of attack with flow separating from its upper surface, beside curves of lift and drag." width="960" height="500"></div>
@@ -88,7 +88,7 @@
 <summary>Equations, assumptions and units</summary>
 <div>
 <div class="equation"><div class="w"><math display="block"><mrow><msub><mi>V</mi><mi>s</mi></msub><mo>=</mo><msqrt><mrow><mfrac><mrow><mn>2</mn><mi>W</mi></mrow><mrow><mi>ρ</mi><mi>S</mi><msub><mi>C</mi><mrow><mi>L</mi><mo>,</mo><mtext>max</mtext></mrow></msub></mrow></mfrac></mrow></msqrt></mrow></math></div><p>Stall speed in level flight. A heavier aircraft stalls at a higher speed.</p></div>
-<div class="equation"><div class="w"><math display="block"><mrow><msub><mi>V</mi><mrow><mi>s</mi><mo>,</mo><mi>n</mi></mrow></msub><mo>=</mo><msub><mi>V</mi><mi>s</mi></msub><msqrt><mrow><mi>n</mi></mrow></msqrt></mrow></math></div><p>In a turn or pull-up with load factor n, the stall speed rises.</p></div>
+<div class="equation"><div class="w"><math display="block"><mrow><msub><mi>V</mi><mrow><mi>s</mi><mo>,</mo><mi>n</mi></mrow></msub><mo>=</mo><msub><mi>V</mi><mi>s</mi></msub><msqrt><mrow><mi>n</mi></mrow></msqrt></mrow></math></div><p>In a turn or pull-up with load factor n, the stall speed rises. In a steady, coordinated, level turn with bank angle φ, n is 1/cos φ.</p></div>
 <h3>Symbols</h3>
 <div class="w"><table class="t"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Unit</th></tr></thead><tbody>
 <tr><td><math><mrow><msub><mi>V</mi><mi>s</mi></msub></mrow></math></td><td>Stall speed in level flight</td><td>m/s</td></tr>
@@ -100,13 +100,14 @@
 <h3>Assumptions</h3>
 <ul class="tasks">
 <li>Lift equals weight times load factor.</li>
+<li>The same configuration and the same maximum lift coefficient in both cases. Reynolds and Mach number can change it a little.</li>
 <li>The curves beside the animation show the usual trend and carry no scale.</li>
 </ul>
 </div>
 </details>
 <section class="quiz">
 <h2>Check yourself</h2>
-<p>In a level 60° banked turn the load factor is 2. What happens to stall speed?</p>
+<p>In a steady, coordinated, level turn at 60° of bank the load factor is 2. What happens to stall speed?</p>
 <ol>
 <li><button type="button" class="answer" data-right="false">It stays the same</button></li>
 <li><button type="button" class="answer" data-right="true">It rises by about 41%</button></li>
@@ -119,7 +120,7 @@
 <ul class="related">
 <li><a href="angle-of-attack.html">Angle of attack</a><span>The tilt between wing and wind, and the main control over lift.</span></li>
 <li><a href="flow-separation.html">Flow separation</a><span>When the slowest air gives up, the flow leaves the surface.</span></li>
-<li><a href="washout.html">Washout</a><span>Twisting the tips down so that the wing stalls from the middle first.</span></li>
+<li><a href="washout.html">Washout</a><span>Twisting the tips down to help the wing stall from the middle first.</span></li>
 </ul>
 </section>
 <section>

@@ -29,7 +29,7 @@
     model: "analytic",
     still: 3,
     warm: 2,
-    note: "Two ideal line vortices and their mirror images below the ground, without decay or wind. Real wakes also fade, drift and break up, so this must not be used to judge safe spacing.",
+    note: "Two ideal line vortices and their mirror images below the ground, without decay or wind. Real wakes also fade, drift and break up, so this is not flight guidance and must not be used to judge safe spacing.",
     controls: (p) =>
       p.show === "ground"
         ? [

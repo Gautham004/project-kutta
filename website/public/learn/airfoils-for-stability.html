@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="What the section contributes to a steady aircraft, and what it does not.">
+<meta name="description" content="What the section contributes to a stable aircraft, and what it does not.">
 <meta name="theme-color" content="#08090C">
 <title>Airfoils for stability | Project Kutta</title>
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
@@ -42,7 +42,7 @@
 <article>
 <header class="lesson-head">
 <h1>Airfoils for stability</h1>
-<p class="facts"><span>Intermediate</span><span>About 3 min</span><button type="button" class="x js-only" data-bookmark aria-pressed="false">Bookmark</button></p>
+<p class="facts"><span>Intermediate</span><span>About 4 min</span><button type="button" class="x js-only" data-bookmark aria-pressed="false">Bookmark</button></p>
 <p class="question">Why does a dart fly point-first, whichever way you throw it?</p>
 <p>A dart has its weight in front and its feathers at the back. Turn it sideways and the feathers swing it straight again. Aircraft are arranged on the same principle.</p>
 </header>
@@ -51,18 +51,19 @@
 </figure>
 <section>
 <h2>What to watch</h2>
-<p>A gust lifts the nose at the start of each run. With the balance point ahead, the nose comes back. With it behind, the nose keeps going.</p>
+<p>A gust lifts the nose at the start of each run. With the balance point ahead, the first push turns the nose back. With it behind, the first push turns it further away. How the motion settles depends on damping, which this picture simply assumes.</p>
 </section>
 <section>
 <h2>What is going on</h2>
-<p>When a gust raises the nose, the aircraft gains extra lift. That extra lift acts at a fixed point called the <em>neutral point</em>. If the weight sits ahead of it, the extra lift is behind the weight, and it pushes the tail up and the nose back down. The aircraft corrects itself.</p>
+<p>When a gust raises the angle of attack, the aircraft gains extra lift. That extra lift acts at a fixed point called the <em>neutral point</em>. If the weight sits ahead of it, the extra lift is behind the weight, and it pushes the tail up and the nose back down. This first push toward the old angle is called <em>static stability</em>.</p>
 <p>If the weight is behind the neutral point, the same extra lift pushes the nose up even more.</p>
-<p>So stability is about balance and tail size. The section has only a supporting role: a small <a href="pitching-moment.html">pitching moment</a> means there is less twist to hold.</p>
+<p>Static stability is only about the first push. Whether the aircraft then settles, swings for a long time or swings ever wider is a question of <em>dynamic stability</em>. It depends on damping, on inertia and on how pitch, speed and height influence each other.</p>
+<p>So static stability in pitch is mostly about balance and tail size. The section has only a supporting role: a small <a href="pitching-moment.html">pitching moment</a> means there is less twist to hold.</p>
 </section>
 <section>
 <h2>Try it</h2>
 <ul class="tasks">
-<li>Move the balance point back one step at a time and find where the nose no longer returns.</li>
+<li>Move the balance point back one step at a time and find where the first push no longer turns the nose back.</li>
 </ul>
 </section>
 <section>
@@ -78,6 +79,7 @@
 <section>
 <h2>Easy to get wrong</h2>
 <dl class="myths">
+<div><dt>A positive static margin guarantees that the aircraft returns to its old angle.</dt><dd>It guarantees only the direction of the first push after a small disturbance. Poor damping can still let the motion grow or last.</dd></div>
 <div><dt>More stability is always better.</dt><dd>A very stable aircraft resists your controls as well as the gusts. It also needs a larger tail force, which adds drag.</dd></div>
 </dl>
 </section>
@@ -85,8 +87,8 @@
 <details class="math" id="engineering">
 <summary>Equations, assumptions and units</summary>
 <div>
-<div class="equation"><div class="w"><math display="block"><mrow><mtext>SM</mtext><mo>=</mo><mfrac><mrow><msub><mi>x</mi><mrow><mi>n</mi><mi>p</mi></mrow></msub><mo>−</mo><msub><mi>x</mi><mrow><mi>c</mi><mi>g</mi></mrow></msub></mrow><mrow><mover accent="true"><mrow><mi>c</mi></mrow><mo stretchy="true">‾</mo></mover></mrow></mfrac></mrow></math></div><p>Static margin. Positive means stable, and 5% to 15% is common for small aircraft.</p></div>
-<div class="equation"><div class="w"><math display="block"><mrow><mfrac><mrow><mi>d</mi><msub><mi>C</mi><mi>m</mi></msub></mrow><mrow><mi>d</mi><mi>α</mi></mrow></mfrac><mo>=</mo><mo>−</mo><msub><mi>C</mi><mrow><mi>L</mi><mi>α</mi></mrow></msub><mspace width="1.4em"/><mtext>SM</mtext></mrow></math></div><p>Stability means that raising the nose creates a nose-down moment.</p></div>
+<div class="equation"><div class="w"><math display="block"><mrow><mtext>SM</mtext><mo>=</mo><mfrac><mrow><msub><mi>x</mi><mrow><mi>n</mi><mi>p</mi></mrow></msub><mo>−</mo><msub><mi>x</mi><mrow><mi>c</mi><mi>g</mi></mrow></msub></mrow><mrow><mover accent="true"><mrow><mi>c</mi></mrow><mo stretchy="true">‾</mo></mover></mrow></mfrac></mrow></math></div><p>Static margin. Positive means statically stable in pitch. Values of 5% to 15% are common for small aircraft.</p></div>
+<div class="equation"><div class="w"><math display="block"><mrow><mfrac><mrow><mi>d</mi><msub><mi>C</mi><mi>m</mi></msub></mrow><mrow><mi>d</mi><mi>α</mi></mrow></mfrac><mo>=</mo><mo>−</mo><msub><mi>C</mi><mrow><mi>L</mi><mi>α</mi></mrow></msub><mspace width="1.4em"/><mtext>SM</mtext></mrow></math></div><p>With a positive lift slope and a positive margin, a larger angle of attack creates a nose-down moment.</p></div>
 <h3>Symbols</h3>
 <div class="w"><table class="t"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Unit</th></tr></thead><tbody>
 <tr><td><math><mrow><mtext>SM</mtext></mrow></math></td><td>Static margin</td><td>none</td></tr>
@@ -97,14 +99,14 @@
 </tbody></table></div>
 <h3>Assumptions</h3>
 <ul class="tasks">
-<li>Fixed controls and small disturbances.</li>
-<li>The motion in the animation is a simple spring-and-damper picture and not a flight simulation.</li>
+<li>Fixed controls, small changes in angle of attack around a trimmed condition, and a positive lift slope.</li>
+<li>The motion in the animation is a spring-and-damper analogy with an assumed amount of damping. It is not a flight simulation and does not show dynamic stability.</li>
 </ul>
 </div>
 </details>
 <section class="quiz">
 <h2>Check yourself</h2>
-<p>You load heavy baggage at the back of a small aircraft. What happens to stability?</p>
+<p>You load heavy baggage at the back of a small aircraft. What happens to static stability in pitch?</p>
 <ol>
 <li><button type="button" class="answer" data-right="false">It increases</button></li>
 <li><button type="button" class="answer" data-right="true">It decreases</button></li>
@@ -123,6 +125,7 @@
 <section>
 <h2>References</h2>
 <ul class="references">
+<li><a class="x" href="https://www.faa.gov/sites/faa.gov/files/07_phak_ch5_0.pdf">Aerodynamics of flight, Pilot’s Handbook of Aeronautical Knowledge, chapter 5</a><span>Federal Aviation Administration, FAA-H-8083-25C</span></li>
 <li><a class="x" href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/aerodynamic-center/">Aerodynamic center</a><span>NASA Glenn Research Center, Beginners Guide to Aeronautics</span></li>
 <li><a class="x" href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/center-of-pressure/">Center of pressure</a><span>NASA Glenn Research Center, Beginners Guide to Aeronautics</span></li>
 <li>Fundamentals of Aerodynamics<span>J. D. Anderson, McGraw-Hill</span></li>

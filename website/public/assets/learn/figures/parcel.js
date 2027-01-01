@@ -66,14 +66,14 @@
     // Used by the tests: follow one square until it is far behind the wave.
     areaRatio(k, kind) {
       let pts = square(-0.6, 0.25);
-      for (let i = 0; i < 6000; i++) pts = pts.map((p) => advance(k, kind, p, 0.001));
+      for (let i = 0; i < 14000; i++) pts = pts.map((p) => advance(k, kind, p, 0.001));
       return area(pts) / (SIDE * SIDE);
     },
     ratio: 0.56,
     narrow: 1.3,
     model: "analytic",
     still: 4.9,
-    note: "Oblique-shock and Prandtl–Meyer relations for a perfect gas with γ = 1.4. Every corner of a square moves with the calculated velocity, so its area shows the density. Friction is left out.",
+    note: "Oblique-shock and Prandtl–Meyer relations for a perfect gas with γ = 1.4. Every corner of a square moves with the calculated velocity, so its area shows the density. The Mach numbers and turns offered here all allow an attached shock. Friction is left out.",
     controls: () => [
       {
         key: "mach",

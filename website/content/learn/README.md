@@ -46,10 +46,10 @@ Each figure states below the picture whether it is **Calculated**, **Stored pred
 | `sbli`, `scales`, `mesh`, `pitch` | Illustration | Sketch; synthetic signal; meshes built for display; spring-and-damper motion |
 | `solver`, `refine` | Calculated | Laplace equation by successive over-relaxation; one-dimensional convection–diffusion against its exact solution |
 | `traffic` | Illustration | Cars with a fixed rate of arrival, so spacing follows speed. Invented numbers |
-| `pond` | Calculated | Circular ripples at one speed, μ = arcsin(1/M). Real water waves are dispersive, and the note says so |
+| `pond` | Calculated | Circular ripples at one speed, μ = arcsin(1/M), and a straight edge at exactly M = 1. Real water waves are dispersive, and the note says so |
 | `pump` | Calculated | Boyle's law for the closed outlet |
 | `parcel` | Calculated | Oblique shock and Prandtl–Meyer relations; corners move with the calculated velocity |
-| `balance` | Calculated | Linear theory for a thin biconvex section, below and above Mach 1. Not valid near Mach 1 |
+| `balance` | Calculated | Linear theory for a thin biconvex section, below and above Mach 1. Not valid near Mach 1. Thickness stops at 8%, so that the nose shock stays attached at Mach 1.4 |
 | `faucet` | Illustration with calculated readouts | Reynolds number for water in a 15 mm spout. The stream is drawn |
 | `polar` | Stored predictions | NeuralFoil section data already used by the website |
 

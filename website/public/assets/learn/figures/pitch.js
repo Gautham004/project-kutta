@@ -10,7 +10,7 @@
     model: "concept",
     still: 2.3,
     warm: 0.4,
-    note: "A simple spring-and-damper picture of pitch motion after a gust. It shows the direction of the effect and is not a flight-dynamics model.",
+    note: "A spring-and-damper analogy for a change in angle of attack after a gust. Static stability is only the direction of the first push. How a real aircraft settles depends on damping and on motions that are linked to each other, and this picture does not calculate that.",
     controls: () => [
       {
         key: "margin",
@@ -123,10 +123,10 @@
       D.text(
         g,
         m > 0.015
-          ? "Stable: the extra lift turns the nose back"
+          ? "Statically stable: the first push turns the nose back"
           : m > -0.02
-            ? "Neutral: it stays where the gust left it"
-            : "Unstable: the extra lift pushes the nose further",
+            ? "Neutral: no push either way"
+            : "Statically unstable: the first push turns it further",
         v.w / 2,
         20,
         { align: "center", weight: 600, size: v.narrow ? 12 : 15, view: v },

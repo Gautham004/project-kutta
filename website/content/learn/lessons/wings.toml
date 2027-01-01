@@ -18,7 +18,7 @@ Everything else is measured against the chord. A 12% thick airfoil is 12% as thi
 
 NACA four-digit names pack this into a code. In NACA 2412 the camber is 2% of the chord, its highest point is at 40%, and the thickness is 12%.
 """
-engineering = "Every coefficient is scaled by the chord, and doubling the chord doubles the [Reynolds number](reynolds-number). Narrow, high-aspect-ratio wings cut induced drag but also lower the chord Reynolds number. On small aircraft that can cost more than it saves."
+engineering = "For a section, lift and drag per meter of span are divided by dynamic pressure times chord, and pitching moment per meter of span by dynamic pressure times chord *squared*. For a whole wing the scales are its area, and area times a reference chord. Doubling the chord also doubles the [Reynolds number](reynolds-number). Narrow, high-aspect-ratio wings cut induced drag but also lower the chord Reynolds number. On small aircraft that can cost more than it saves."
 try = ["Set camber to zero. The two dashed lines become one, and the airfoil is symmetric.", "Set 2% camber and 12% thickness for something close in spirit to a NACA 2412."]
 explore = "re"
 explore_note = "Change the chord and see how the Reynolds number follows."
@@ -47,7 +47,7 @@ Camber is the curvature of the line midway between the two surfaces. A cambered 
 
 To get zero lift you have to tilt it nose-down a few degrees. From there, lift grows with angle at the same rate as for a symmetric section. Camber moves the whole lift curve up without making it steeper.
 
-It also moves the center of the force back, which leaves a nose-down twist.
+Ordinary camber also moves the center of the force back, which leaves a nose-down twist. Sections with an upturned trailing edge are the exception.
 """
 engineering = "More camber suits slow, high-lift flight. It usually brings a more nose-down [pitching moment](pitching-moment), which the aircraft has to trim. Aerobatic aircraft often use symmetric sections so they fly equally well upside down."
 demo = ["demos.html#uav/rankings", "Compare cambered sections"]
@@ -55,7 +55,7 @@ try = ["Set the angle to 0° and slide camber up from zero to see lift appear.",
 misconceptions = [["Lift needs a curved upper surface.", "A flat plate at an angle lifts too. Camber makes lift more efficient and shifts the useful range of angles."]]
 equations = [{ math = 'c_l = 2 \pi \left( \alpha - \alpha_{L0} \right)', note = "Thin-airfoil theory. Camber changes only the angle of zero lift." }, { math = '\alpha_{L0} \approx -2 \frac{f}{c}', note = "For a circular-arc mean line, in radians." }]
 definitions = [['c_l', "Section lift coefficient", "none"], ['\alpha', "Angle of attack", "rad"], ['\alpha_{L0}', "Angle of zero lift, negative for positive camber", "rad"], ['f', "Greatest height of the mean line", "m"], ['c', "Chord", "m"]]
-assumptions = ["Thin section, small angles, no friction, low speed."]
+assumptions = ["Thin section, small angles, attached two-dimensional flow without friction, low speed. Real slopes are often a little lower than 2π."]
 quiz = { q = "Adding camber to a section mainly", options = ["makes the lift curve steeper", "shifts the lift curve so there is more lift at each angle", "removes drag"], answer = 1, why = "The slope stays close to 2π per radian. The zero-lift angle moves." }
 refs = ["aoa-book", "nasa-liftfactors", "nasa-foilsim"]
 related = ["airfoil-geometry", "pitching-moment", "high-lift"]
@@ -101,19 +101,19 @@ params = { show = "angle" }
 alt = "An airfoil tilted against the oncoming air with the angle between the chord line and the wind marked."
 watch = "The two dashed lines are the chord and the direction of the wind. The angle between them is all the wing knows. The horizon does not come into it."
 intuition = """
-Angle of attack is the angle between the chord line and the oncoming air. Raising it turns the flow more and adds lift, by about 0.1 in cl per degree while the flow stays attached.
+Angle of attack is the angle between the chord line and the oncoming air. Raising it turns the flow more and adds lift. For a two-dimensional section at low speed that is about 0.1 in cl per degree, as long as the angle is small and the flow stays attached. A whole wing gains less.
 
 It is not the same as where the nose points. An aircraft coming down with its nose level meets air from below, so its angle of attack is larger than it looks.
 
 Push the angle too far and the flow can no longer follow the upper surface. That is [stall](stall).
 """
-engineering = "Aim for cruise a few degrees below stall and near the angle of best L/D. A section that must run close to stall leaves no margin for gusts, because an upward gust raises the angle at once."
+engineering = "How much angle to keep in reserve depends on the aircraft, its configuration and the mission. Gusts, turns and control errors all use up part of it, because an upward gust raises the angle at once. So the margin to stall has to be set and checked for each design. No single number of degrees is right for all."
 demo = ["demos.html#uav/rankings", "See it on a real section"]
 try = ["Go up one degree at a time and note how lift grows in equal steps.", "Find the angle of zero lift, then remove the camber and look for it again."]
 misconceptions = [["Angle of attack is the angle to the ground.", "That is pitch attitude. In a steady climb, pitch is the angle of attack plus the climb angle."]]
-equations = [{ math = 'c_l = 2 \pi \left( \alpha - \alpha_{L0} \right)', note = "Thin-airfoil theory: about 0.11 for each degree." }, { math = '\alpha = \theta - \gamma', note = "In still air, angle of attack is pitch attitude minus flight-path angle, for a wing mounted level." }]
+equations = [{ math = 'c_l = 2 \pi \left( \alpha - \alpha_{L0} \right)', note = "Thin-airfoil theory: about 0.11 for each degree. Valid for thin sections at small angles in attached, two-dimensional, low-speed flow." }, { math = '\alpha = \theta - \gamma', note = "In still air, angle of attack is pitch attitude minus flight-path angle, for a wing mounted level." }]
 definitions = [['c_l', "Section lift coefficient", "none"], ['\alpha', "Angle of attack", "rad"], ['\alpha_{L0}', "Zero-lift angle", "rad"], ['\theta', "Pitch attitude", "rad"], ['\gamma', "Flight-path angle", "rad"]]
-assumptions = ["Attached flow at low speed.", "The animated model has no friction, so it never stalls. Real sections lose lift beyond roughly 12° to 16°."]
+assumptions = ["Attached flow at low speed.", "The animated model has no friction, so it never stalls. Many sections reach their highest lift somewhere between 10° and 18°, depending on shape, Reynolds number and surface."]
 quiz = { q = "An aircraft descends at 3° with its nose 2° above the horizon. What is its angle of attack?", options = ["2°", "5°", "−1°"], answer = 1, why = "The air comes from 3° below the horizon and the nose points 2° above it, which makes 5°." }
 refs = ["nasa-liftfactors", "nasa-inclination", "nasa-foilsim"]
 related = ["lift", "stall", "camber"]
@@ -122,9 +122,9 @@ related = ["lift", "stall", "camber"]
 id = "lift-and-drag-coefficients"
 title = "Lift and drag coefficients"
 level = "Intermediate"
-summary = "Forces with speed, size and air density taken out, so that shapes can be compared."
+summary = "Forces with dynamic pressure and size divided out, so that fair comparisons are possible."
 question = "How can a 30 cm model tell you anything about a 30 m wing?"
-example = "Comparing two cars by the force on them makes no sense if one was tested in a hurricane. Divide by the strength of the wind and the size of the car, and what remains describes the shape."
+example = "Comparing two cars by the force on them makes no sense if one was tested in a hurricane. Divide by the strength of the wind and the size of the car, and the remaining number can be compared fairly."
 figure = "polar"
 still = { section = "naca6409" }
 alt = "An airfoil sweeping through angles of attack while dots trace its lift coefficient against angle and against drag coefficient."
@@ -134,7 +134,7 @@ Force depends on how fast you go, how big you are and how dense the air is. All 
 
 Lift coefficient mostly depends on angle. It climbs almost in a straight line, then bends over at its maximum. Drag coefficient combines skin friction with pressure drag. It stays low over a range of angles, then rises quickly as flow begins to separate.
 
-Coefficients are not quite pure shape. They still depend on [Reynolds number](reynolds-number), and on [Mach number](mach-number) at high speed.
+Coefficients do not describe shape alone. They change with angle of attack, [Reynolds number](reynolds-number), [Mach number](mach-number), surface roughness, where [transition](transition) happens, and the setting of flaps and controls. Quote these conditions along with the number.
 """
 engineering = "Start from the lift coefficient that weight, wing area and speed require, estimate the local section cl from it, and then look for sections that are efficient there. Judge drag at that cl and not at its lowest point, which often sits at a lift coefficient you never fly."
 demo = ["demos.html#uav/rankings", "Open lift curves"]
@@ -142,9 +142,9 @@ try = ["Compare NACA 0012 with 4412. The cambered one has lift at zero degrees."
 explore = "c:1"
 explore_note = "Section drag coefficient against angle of attack. Notice how flat the bottom is."
 misconceptions = [["A higher drag coefficient means more drag.", "Only for the same area and dynamic pressure. A large, smooth aircraft can have a small coefficient and an enormous drag force."]]
-equations = [{ math = 'c_l = \frac{L′}{q c} \; , \; c_d = \frac{D′}{q c}', note = "Section coefficients, from force per unit span." }, { math = 'C_L = \frac{L}{q S} \; , \; C_D = \frac{D}{q S}', note = "Coefficients of a whole wing or aircraft. See why the [two are not interchangeable](aircraft-and-section)." }]
-definitions = [['c_l, c_d', "Section lift and drag coefficients", "none"], ['C_L, C_D', "Wing or aircraft coefficients", "none"], ['q', "Dynamic pressure", "Pa"], ['c', "Chord", "m"], ['S', "Wing area", "m²"], ['L′, D′', "Lift and drag per unit span", "N/m"]]
-assumptions = ["The curves are stored NeuralFoil predictions for two-dimensional sections, not measurements.", "Two flows share coefficients only if shape, angle, Reynolds number and Mach number match."]
+equations = [{ math = 'c_l = \frac{L′}{q c} \; , \; c_d = \frac{D′}{q c}', note = "Section coefficients, from force per unit span." }, { math = 'c_m = \frac{M′}{q c^2} \; , \; C_M = \frac{M}{q S c_{\text{ref}}}', note = "A moment is a force times a length, so its coefficient needs one more length: the chord for a section, a reference chord for a wing or aircraft." }, { math = 'C_L = \frac{L}{q S} \; , \; C_D = \frac{D}{q S}', note = "Coefficients of a whole wing or aircraft. See why the [two are not interchangeable](aircraft-and-section)." }]
+definitions = [['c_l, c_d', "Section lift and drag coefficients", "none"], ['C_L, C_D', "Wing or aircraft coefficients", "none"], ['q', "Dynamic pressure", "Pa"], ['c', "Chord", "m"], ['S', "Wing area", "m²"], ['L′, D′', "Lift and drag per unit span", "N/m"], ['c_m, C_M', "Pitching-moment coefficient of a section, and of a wing or aircraft", "none"], ['M′, M', "Pitching moment per unit span, and in total", "N, N·m"], ['c_{\text{ref}}', "Reference chord, often the mean aerodynamic chord", "m"]]
+assumptions = ["The curves are stored NeuralFoil predictions for two-dimensional sections, not measurements.", "Two flows share coefficients only if shape, angle, Reynolds number, Mach number, surface finish and transition match."]
 quiz = { q = "A wing makes 500 N at a dynamic pressure of 500 Pa with an area of 2 m². What is its lift coefficient?", options = ["0.5", "1.0", "2.0"], answer = 0, why = "500 / (500 × 2) = 0.5." }
 refs = ["nasa-liftcoefficient", "nasa-dragcoefficient", "aoa-book", "neuralfoil"]
 related = ["dynamic-pressure", "drag-polar", "aircraft-and-section"]
@@ -164,7 +164,7 @@ CL describes the whole aircraft or wing: lift divided by dynamic pressure and wi
 
 Along a real wing the local cl varies with planform, twist and distance from the tip. [Downwash](downwash) lowers the angle each slice feels, and it does so by different amounts.
 
-So a wing at CL 0.5 may have slices working at 0.55 and others at 0.3. The hardest-working slice is the one that [stalls](washout) first.
+So a wing at CL 0.5 may have slices working at 0.55 and others at 0.3. A slice [stalls](washout) when its local cl reaches the largest cl that *this* slice can make. If section, Reynolds number and surface are the same along the span, that is the slice with the highest local cl. Otherwise it may be another one.
 """
 engineering = "Using CL in place of cl is a fair first guess for a simple untwisted wing. A lifting-line or AVL study gives the local values, which can then be used to choose sections. Never compare section drag with aircraft drag: the first has no induced drag and no fuselage."
 demo = ["demos.html#uav/performance", "See section cl for a mission"]
@@ -191,18 +191,18 @@ params = { show = "cp" }
 alt = "An airfoil with arrows for surface pressure beside a plot of pressure coefficient for the upper and lower surfaces."
 watch = "Match the arrows to the curves. The longest green arrows sit where the green curve peaks, close to the nose."
 intuition = """
-The pressure coefficient Cp compares local pressure with the oncoming air. Zero means the same as the surroundings. One means the air has been brought to rest. Negative means lower pressure, which goes with faster air.
+The pressure coefficient Cp compares local pressure with the oncoming air. Zero means the same as the surroundings. At low speed, one means the air has been brought to rest. Negative means lower pressure, which goes with faster air.
 
 By habit Cp is plotted upside down, so the upper surface appears on top. The gap between the two curves, added up along the chord, is the lift.
 
 Most of that gap is in the front half. Toward the back the curves close up, because both streams must leave the trailing edge at the same pressure.
 """
-engineering = "A steep pressure rise after the suction peak pushes the boundary layer toward [separation](flow-separation). Gentle recovery usually means gentler stall. Near the speed of sound the lowest Cp also tells you when [shocks](critical-mach) will form."
+engineering = "A steep pressure rise after the suction peak pushes the boundary layer toward [separation](flow-separation). Gentle recovery usually means gentler stall. At high subsonic speed the lowest Cp also shows when the local flow first reaches Mach 1, the [critical Mach number](critical-mach). Strong shocks usually follow at a somewhat higher speed."
 try = ["Raise the angle and watch the peak grow at the nose.", "Set zero camber and zero angle. The two curves lie on top of each other, so there is no lift."]
 misconceptions = [["A Cp of −1 means negative pressure.", "It means pressure is one dynamic pressure below the surroundings. At 50 m/s that is about 1.5% below normal air pressure."]]
 equations = [{ math = 'C_p = \frac{p - p_\infty}{q_\infty}', note = "Definition." }, { math = 'C_p = 1 - \left( \frac{V}{V_\infty} \right)^2', note = "From Bernoulli at low speed. It links pressure to local speed." }, { math = 'c_l \approx \int_0^1 \left( C_{p,l} - C_{p,u} \right) d\frac{x}{c}', note = "Lift is the area between the curves, for small angles." }]
 definitions = [['C_p', "Pressure coefficient", "none"], ['p, p_\infty', "Local and free-stream static pressure", "Pa"], ['q_\infty', "Free-stream dynamic pressure", "Pa"], ['V, V_\infty', "Local and free-stream speed", "m/s"], ['C_{p,u}, C_{p,l}', "Values on the upper and lower surface", "none"]]
-assumptions = ["The animation is ideal flow. In real flow the pressure at the trailing edge is a little lower, and the peak is limited by the boundary layer."]
+assumptions = ["Flow of constant density. Once air compresses, Cp at a stagnation point is larger than 1.", "The animation is ideal flow. In real flow the pressure at the trailing edge is a little lower, and the peak is limited by the boundary layer."]
 quiz = { q = "What is Cp at a stagnation point in low-speed flow?", options = ["0", "1", "−1"], answer = 1, why = "The local speed is zero, so Cp = 1 − 0 = 1." }
 refs = ["aoa-book", "nasa-bernoulli", "nasa-foilsim"]
 related = ["lift", "pressure-gradients", "center-of-pressure"]
@@ -223,12 +223,12 @@ Pressure acts all over the surface. The center of pressure is the point where a 
 
 On a cambered section it moves. At a high angle the suction near the nose dominates and the point sits far forward. At a low angle the camber lift near the middle dominates, so it moves back.
 
-As lift approaches zero, a small force is left with a twist that does not vanish. No nearby point can balance that, so the center runs off the airfoil.
+As lift approaches zero, a small force is left with a twist that does not vanish. No nearby point can balance that, so the center runs off the airfoil. At exactly zero lift there is no center of pressure at all, only a pure twist.
 """
 engineering = "Because it wanders, engineers rarely design with it. They use the fixed [aerodynamic center](aerodynamic-center) and a [pitching moment](pitching-moment) instead."
 try = ["Set camber to zero. The pink dot now stays at the quarter chord for every angle.", "Add camber and approach zero lift from above."]
 misconceptions = [["Lift acts at the middle of the wing.", "For ordinary angles the center of pressure is ahead of the middle, usually between a quarter and a half of the chord."]]
-equations = [{ math = '\frac{x_{cp}}{c} = \frac{1}{4} - \frac{c_{m,c/4}}{c_l}', note = "With a nose-down (negative) moment the center lies behind the quarter chord. As lift goes to zero it goes to infinity." }]
+equations = [{ math = '\frac{x_{cp}}{c} = \frac{1}{4} - \frac{c_{m,c/4}}{c_l}', note = "With a nose-down (negative) moment and positive lift the center lies behind the quarter chord. If a moment remains, it moves off to infinity as lift goes to zero, and at zero lift it is undefined." }]
 definitions = [['x_{cp}', "Distance of the center of pressure from the leading edge", "m"], ['c', "Chord", "m"], ['c_{m,c/4}', "Moment coefficient about the quarter chord", "none"], ['c_l', "Section lift coefficient", "none"]]
 assumptions = ["Small angles, so lift is nearly perpendicular to the chord.", "The animation adds up the ideal-flow pressures on the drawn section."]
 quiz = { q = "On a cambered airfoil the angle of attack is reduced. Where does the center of pressure go?", options = ["Forward", "Backward", "It stays still"], answer = 1, why = "The nose-down moment stays about the same while lift falls, so the force must act further back." }
@@ -270,16 +270,16 @@ title = "Pitching moment"
 level = "Intermediate"
 summary = "The twist a wing makes, and the tail’s reason for being there."
 question = "Let go of a model wing without a tail and it tumbles. Why?"
-example = "Balance a ruler on your finger and drop a coin on one end. It turns before it falls. A cambered wing behaves as if someone were always pressing on its back edge from below."
+example = "Balance a ruler on your finger and drop a coin on one end. It turns before it falls. A wing with ordinary camber behaves as if someone were always pressing on its back edge from below."
 figure = "section"
 still = { alpha = 0 }
 params = { show = "centers", camber0 = 5, alpha0 = 4 }
 alt = "An airfoil whose center of pressure lies behind the quarter chord, so the force twists the nose down."
 watch = "The pink force acts behind the purple dot. Imagine a pin through the purple dot: the nose would swing down."
 intuition = """
-Section cm measures the twisting tendency about the quarter chord. Cambered sections are usually negative, meaning nose-down.
+Section cm measures the twisting tendency about the quarter chord. Ordinary cambered sections are usually negative, meaning nose-down. Sections with a reflexed, upturned trailing edge can be near zero or positive.
 
-The reason is that camber makes its lift around the middle of the chord, behind the quarter-chord point. More camber means more twist.
+The reason is that camber makes its lift around the middle of the chord, behind the quarter-chord point. For the same type of camber line, more camber means more twist.
 
 Something has to hold the nose up. On most aircraft it is a tail that pushes down gently, and that costs a little extra lift and drag. Flying wings have to manage it within the wing itself.
 """
@@ -343,10 +343,10 @@ Wing tips leak, as the [tip vortices](wingtip-vortices) show. On a long wing the
 
 But long wings bend more and roll more slowly, and they need a heavier structure. They also do not fit through hedges or into airport gates.
 """
-engineering = "Doubling the aspect ratio halves [induced drag](induced-drag) at the same lift coefficient. The catch is weight, and on small aircraft also the lower chord [Reynolds number](reynolds-number). The best value depends on how much of the flight is spent slow and high."
+engineering = "At the same lift coefficient and span efficiency, doubling the aspect ratio halves the [induced drag](induced-drag) coefficient. With the same wing area, lift and speed, it also halves the force. The catch is weight, and on small aircraft also the lower chord [Reynolds number](reynolds-number). The best value depends on how much of the flight is spent slow and high."
 try = ["Go from 5 to 20 and see how many times smaller the induced drag gets.", "Change the taper and watch the span efficiency e move closer to 1 or away from it."]
-misconceptions = [["More wing area means less induced drag.", "At a given speed and weight, what matters is span. Adding chord without span does not help."]]
-equations = [{ math = '\text{AR} = \frac{b^2}{S}', note = "Definition. For a rectangular wing it is span divided by chord." }, { math = 'D_i = \frac{1}{\pi e q} \left( \frac{L}{b} \right)^2', note = "Written as a force, induced drag depends on lift per meter of span." }]
+misconceptions = [["More wing area means less induced drag.", "At a given speed, air density, weight and span efficiency, what matters is span. Adding chord without span does not help."]]
+equations = [{ math = '\text{AR} = \frac{b^2}{S}', note = "Definition. For a rectangular wing it is span divided by chord." }, { math = 'D_i = \frac{1}{\pi e q} \left( \frac{L}{b} \right)^2', note = "Written as a force, at a given dynamic pressure and span efficiency, induced drag depends on lift per meter of span." }]
 definitions = [['\text{AR}', "Aspect ratio", "none"], ['b', "Span", "m"], ['S', "Wing area", "m²"], ['D_i', "Induced drag", "N"], ['e', "Span efficiency factor", "none"], ['q', "Dynamic pressure", "Pa"]]
 assumptions = ["Straight wing, attached flow, low speed.", "Lifting-line theory loses accuracy below an aspect ratio of about 4."]
 quiz = { q = "A rectangular wing has a span of 10 m and a chord of 1.25 m. What is its aspect ratio?", options = ["8", "12.5", "0.125"], answer = 0, why = "Span divided by chord is 10 / 1.25 = 8." }
@@ -357,28 +357,30 @@ related = ["induced-drag", "washout", "reynolds-number"]
 id = "washout"
 title = "Washout"
 level = "Intermediate"
-summary = "Twisting the tips down so that the wing stalls from the middle first."
+summary = "Twisting the tips down to help the wing stall from the middle first."
 question = "If a wing has to stall, which part should go first?"
 example = "Look along the wing of a small trainer from the tip. The outer part is often twisted slightly nose-down. It is not bent, it was built that way."
 figure = "span"
 still = { washout = 5 }
 params = { taper0 = 40, washout0 = 3 }
 alt = "Lift along a tapered wing with a purple curve for the local lift coefficient that drops near the tips when washout is added."
-watch = "Follow the purple curve, the local cl. Where it is highest, the wing stalls first. Add washout and its peak moves inward."
+watch = "Follow the purple curve, the local cl. On this wing every slice has the same section, so the place where the curve is highest reaches its limit first. Add washout and the peak moves inward."
 intuition = """
 The ailerons, which control roll, are near the tips. If the tips [stall](stall) first, one side may drop and the controls that should catch it no longer work well.
 
-*Washout* means the tip is set at a smaller angle than the root. The tips then carry less, so they reach their limit later. The middle stalls first, the aircraft shudders in warning, and the ailerons keep working.
+*Washout* means the tip is set at a smaller angle than the root. The tips then carry less, so they have more margin. That helps the middle to stall first, which often shakes the aircraft as a warning while the ailerons still work.
+
+It is a help and not a guarantee. A slice stalls when it reaches its *own* largest cl, and that changes along the span with section, Reynolds number, surface and control setting. A narrow tip also has a lower Reynolds number, which tends to lower its limit.
 
 Narrow tips need this most. [Taper](aspect-ratio) makes them work harder for their size.
 """
 engineering = "A few degrees is typical. Too much makes the tips push down at high speed, which costs drag. Designers can get a similar effect by using a different section at the tip, or a small strip at the root that triggers an early stall there."
 try = ["Set the washout to zero with a 20% tip chord. The peak of the purple line is far out on the wing.", "Add washout until the peak sits near the middle, and watch what happens to induced drag."]
-misconceptions = [["Washout increases maximum lift.", "It usually lowers it slightly. The gain is a safer stall."]]
+misconceptions = [["Washout increases maximum lift.", "It usually lowers it slightly. The gain is more margin at the tips."]]
 equations = [{ math = '\alpha \left( y \right) = \alpha_{\text{root}} - \epsilon \frac{\left| y \right|}{b/2}', note = "Linear twist, as used in the animation." }]
 definitions = [['\alpha \left( y \right)', "Local geometric angle", "rad"], ['\alpha_{\text{root}}', "Angle at the root", "rad"], ['\epsilon', "Washout at the tip", "rad"], ['y', "Distance from the center line", "m"], ['b', "Span", "m"]]
-assumptions = ["Lifting-line theory in attached flow. It shows where the local cl is highest, but it does not calculate the stall itself.", "The section and its maximum cl are the same along the span."]
-quiz = { q = "Why should the root stall before the tips?", options = ["The root is stronger", "The ailerons near the tips keep working", "It reduces weight"], answer = 1, why = "Attached flow over the ailerons keeps roll control while the wing is starting to stall." }
+assumptions = ["Lifting-line theory in attached flow. It shows where the local cl is highest, but it does not calculate the stall itself.", "The section and its maximum cl are the same along the span. On a real wing they are not, and the first stall need not be where local cl is highest."]
+quiz = { q = "Why should the root stall before the tips?", options = ["The root is stronger", "The ailerons near the tips keep working", "It reduces weight"], answer = 1, why = "Attached flow over the ailerons helps to keep roll control while the wing is starting to stall." }
 refs = ["anderson", "nasa-geometry", "aoa-book"]
 related = ["stall", "aircraft-and-section", "aspect-ratio"]
 
@@ -406,10 +408,10 @@ explore = "sel"
 study = "highlift"
 explore_note = "Predicted L/D at the landing lift coefficient against cruise L/D, for the eligible sections of the UAV study. The ranking engine does not estimate maximum lift."
 misconceptions = [["Flaps are brakes.", "They do add drag at large settings, but their main job is to give enough lift at a safe, slow speed."]]
-equations = [{ math = 'V_{\text{land}} \propto \frac{1}{\sqrt{C_{L,\text{max}}}}', note = "Landing speed falls with the square root of the maximum lift coefficient." }]
-definitions = [['V_{\text{land}}', "Landing speed", "m/s"], ['C_{L,\text{max}}', "Maximum lift coefficient", "none"]]
-assumptions = ["The curves beside the animation show the usual trend and carry no scale.", "Predicted maximum lift is less certain than values in attached flow."]
-quiz = { q = "Flaps raise the maximum lift coefficient from 1.5 to 2.4. By about how much does the stall speed fall?", options = ["About 20%", "About 40%", "About 60%"], answer = 0, why = "The square root of 1.5/2.4 is 0.79, so the speed drops by about 21%." }
+equations = [{ math = 'V_{\text{land}} \propto \frac{1}{\sqrt{C_{L,\text{max}}}}', note = "At the same weight, wing area, air density and safety factor, landing speed falls with the square root of the maximum lift coefficient in the landing configuration." }]
+definitions = [['V_{\text{land}}', "Landing speed", "m/s"], ['C_{L,\text{max}}', "Maximum lift coefficient of the wing in the stated flap setting", "none"]]
+assumptions = ["Clean and flapped wings have different maximum lift coefficients. Always say which one is meant.", "The curves beside the animation show the usual trend and carry no scale.", "Predicted maximum lift is less certain than values in attached flow."]
+quiz = { q = "A wing reaches a maximum lift coefficient of 1.5 clean and 2.4 with landing flaps. Weight and wing area stay the same. By about how much does the stall speed fall?", options = ["About 20%", "About 40%", "About 60%"], answer = 0, why = "The square root of 1.5/2.4 is 0.79, so the speed drops by about 21%." }
 refs = ["aoa-book", "nasa-liftfactors", "anderson"]
 related = ["camber", "stall", "flow-separation"]
 
@@ -417,31 +419,33 @@ related = ["camber", "stall", "flow-separation"]
 id = "airfoils-for-stability"
 title = "Airfoils for stability"
 level = "Intermediate"
-summary = "What the section contributes to a steady aircraft, and what it does not."
+summary = "What the section contributes to a stable aircraft, and what it does not."
 question = "Why does a dart fly point-first, whichever way you throw it?"
 example = "A dart has its weight in front and its feathers at the back. Turn it sideways and the feathers swing it straight again. Aircraft are arranged on the same principle."
 figure = "pitch"
 alt = "An aircraft from the side with markers for its center of gravity and neutral point, and a trace of its nose angle after a gust."
-watch = "A gust lifts the nose at the start of each run. With the balance point ahead, the nose comes back. With it behind, the nose keeps going."
+watch = "A gust lifts the nose at the start of each run. With the balance point ahead, the first push turns the nose back. With it behind, the first push turns it further away. How the motion settles depends on damping, which this picture simply assumes."
 intuition = """
-When a gust raises the nose, the aircraft gains extra lift. That extra lift acts at a fixed point called the *neutral point*. If the weight sits ahead of it, the extra lift is behind the weight, and it pushes the tail up and the nose back down. The aircraft corrects itself.
+When a gust raises the angle of attack, the aircraft gains extra lift. That extra lift acts at a fixed point called the *neutral point*. If the weight sits ahead of it, the extra lift is behind the weight, and it pushes the tail up and the nose back down. This first push toward the old angle is called *static stability*.
 
 If the weight is behind the neutral point, the same extra lift pushes the nose up even more.
 
-So stability is about balance and tail size. The section has only a supporting role: a small [pitching moment](pitching-moment) means there is less twist to hold.
+Static stability is only about the first push. Whether the aircraft then settles, swings for a long time or swings ever wider is a question of *dynamic stability*. It depends on damping, on inertia and on how pitch, speed and height influence each other.
+
+So static stability in pitch is mostly about balance and tail size. The section has only a supporting role: a small [pitching moment](pitching-moment) means there is less twist to hold.
 """
 engineering = "Prefer low |cm| when the tail is short or absent. Reflexed sections, whose trailing edge turns slightly upward, exist for this case. But a small section moment removes only one contribution to trim. It does not make an aircraft stable."
 demo = ["demos.html#ga/trade/1", "Plot |cm| against L/D"]
-try = ["Move the balance point back one step at a time and find where the nose no longer returns."]
+try = ["Move the balance point back one step at a time and find where the first push no longer turns the nose back."]
 explore = "sel"
 study = "stability"
 explore_note = "Size of the pitching moment against cruise L/D for the sections in the example study."
-misconceptions = [["More stability is always better.", "A very stable aircraft resists your controls as well as the gusts. It also needs a larger tail force, which adds drag."]]
-equations = [{ math = '\text{SM} = \frac{x_{np} - x_{cg}}{\bar{c}}', note = "Static margin. Positive means stable, and 5% to 15% is common for small aircraft." }, { math = '\frac{d C_m}{d \alpha} = -C_{L\alpha} \; \text{SM}', note = "Stability means that raising the nose creates a nose-down moment." }]
+misconceptions = [["A positive static margin guarantees that the aircraft returns to its old angle.", "It guarantees only the direction of the first push after a small disturbance. Poor damping can still let the motion grow or last."], ["More stability is always better.", "A very stable aircraft resists your controls as well as the gusts. It also needs a larger tail force, which adds drag."]]
+equations = [{ math = '\text{SM} = \frac{x_{np} - x_{cg}}{\bar{c}}', note = "Static margin. Positive means statically stable in pitch. Values of 5% to 15% are common for small aircraft." }, { math = '\frac{d C_m}{d \alpha} = -C_{L\alpha} \; \text{SM}', note = "With a positive lift slope and a positive margin, a larger angle of attack creates a nose-down moment." }]
 definitions = [['\text{SM}', "Static margin", "none"], ['x_{np}', "Position of the neutral point", "m"], ['x_{cg}', "Position of the center of gravity", "m"], ['\bar{c}', "Mean chord", "m"], ['C_{L\alpha}', "Lift slope of the aircraft", "1/rad"]]
-assumptions = ["Fixed controls and small disturbances.", "The motion in the animation is a simple spring-and-damper picture and not a flight simulation."]
-quiz = { q = "You load heavy baggage at the back of a small aircraft. What happens to stability?", options = ["It increases", "It decreases", "It does not change"], answer = 1, why = "The center of gravity moves back toward the neutral point, so the static margin shrinks." }
-refs = ["nasa-ac", "nasa-cop", "anderson"]
+assumptions = ["Fixed controls, small changes in angle of attack around a trimmed condition, and a positive lift slope.", "The motion in the animation is a spring-and-damper analogy with an assumed amount of damping. It is not a flight simulation and does not show dynamic stability."]
+quiz = { q = "You load heavy baggage at the back of a small aircraft. What happens to static stability in pitch?", options = ["It increases", "It decreases", "It does not change"], answer = 1, why = "The center of gravity moves back toward the neutral point, so the static margin shrinks." }
+refs = ["faa-stability", "nasa-ac", "nasa-cop", "anderson"]
 related = ["pitching-moment", "aerodynamic-center", "structural-trade-offs"]
 
 [[lesson]]
@@ -470,9 +474,9 @@ explore = "sel"
 study = "tradeoffs"
 explore_note = "Thickness against cruise L/D for every eligible section in the example study. The edge of the cloud shows what each percent of thickness costs."
 misconceptions = [["A thicker airfoil gives a stronger wing.", "It gives more room for structure. Strength and stiffness depend on spar caps, skins, materials and loads."]]
-equations = [{ math = 'I \approx \frac{A_{\text{cap}} h^2}{2}', note = "Bending stiffness of two spar caps grows with the square of the distance between them." }]
-definitions = [['I', "Second moment of area", "m⁴"], ['A_{\text{cap}}', "Area of one spar cap", "m²"], ['h', "Distance between the caps", "m"]]
+equations = [{ math = 'I \approx \frac{A_{\text{cap}} h^2}{2}', note = "Second moment of area of two spar caps. Bending stiffness is E·I, so for the same material it grows with the square of the distance between them." }]
+definitions = [['I', "Second moment of area", "m⁴"], ['E', "Stiffness of the material (Young’s modulus)", "Pa"], ['A_{\text{cap}}', "Area of one spar cap", "m²"], ['h', "Distance between the caps", "m"]]
 assumptions = ["Two equal caps with a thin web between them.", "This is a geometric indication and not a structural analysis."]
-quiz = { q = "Spar caps are moved twice as far apart. How does bending stiffness change?", options = ["It doubles", "It becomes about four times larger", "It stays the same"], answer = 1, why = "Stiffness follows the square of the distance between the caps." }
+quiz = { q = "Spar caps of the same material and area are moved twice as far apart. How does bending stiffness change?", options = ["It doubles", "It becomes about four times larger", "It stays the same"], answer = 1, why = "Bending stiffness is E·I. The material, and so E, is unchanged, while I follows the square of the distance between the caps." }
 refs = ["aoa-book", "anderson", "neuralfoil"]
 related = ["thickness", "drag-polar", "aspect-ratio"]

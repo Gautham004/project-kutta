@@ -38,7 +38,7 @@
 <h1>Compressibility</h1>
 <p class="facts"><span>Beginner</span><span>About 4 min</span><button type="button" class="x js-only" data-bookmark aria-pressed="false">Bookmark</button></p>
 <p class="question">Air is easy to squeeze, so how can engineers get away with ignoring that?</p>
-<p>Close the end of a bicycle pump and push. The air shrinks. Now wave your hand. The air could shrink, but it simply moves out of the way instead.</p>
+<p>Picture a bicycle pump with its outlet closed. As the piston moves in, the air inside shrinks. Now wave your hand. The air could shrink, but it simply moves out of the way instead.</p>
 </header>
 <figure class="fig" id="animation" data-figure="squeeze" data-params="{}">
 <div class="stage"><img src="../assets/learn/posters/compressibility.webp" alt="Blocks of air approaching a rounded nose and becoming narrower and more orange as they slow, beside a curve of density against Mach number." width="960" height="500"></div>
@@ -51,11 +51,11 @@
 <h2>What is going on</h2>
 <p>Air is always compressible. The question is whether a flow actually squeezes it. Given the chance, air prefers to move aside, and at low speed it always has time.</p>
 <p>As speed approaches that of sound, there is less time to move aside and more momentum to stop. Pressure rises enough to change the density noticeably.</p>
-<p>At Mach 0.3 density changes by at most about 5%. That is why Mach 0.3 is the usual dividing line. It is a matter of the accuracy you want, not a physical switch.</p>
+<p>Bring air smoothly to rest from Mach 0.3 and its density rises by about 5%. That is why Mach 0.3 is the usual dividing line. It is a guide and not an upper limit: around a body the air can also speed up, and there the density changes by another amount. It is a matter of the accuracy you want, not a physical switch.</p>
 </section>
 <section>
-<h2>Two bicycle pumps</h2>
-<p>The same push does two different things. With the outlet closed, the air has nowhere to go and its density rises. With the outlet open, it simply leaves. Air around a slow aircraft is like the open pump. Near the speed of sound it has too little time to get away, and it starts to behave like the closed one.</p>
+<h2>A thought experiment with two pumps</h2>
+<p>This is a thought experiment, so there is no need to block a real pump and force it. The same push does two different things. With the outlet closed, the air has nowhere to go and its density rises. With the outlet open, it simply leaves. Air around a slow aircraft is like the open pump. Near the speed of sound it has too little time to get away, and it starts to behave like the closed one.</p>
 <figure class="fig" id="animation-2" data-figure="pump" data-params="{}">
 <div class="stage"><img src="../assets/learn/posters/compressibility-2.webp" alt="Two pumps pushed equally far. With the outlet closed the air is packed together, and with the outlet open it has moved out." width="960" height="480" loading="lazy"></div>
 </figure>
@@ -69,7 +69,7 @@
 </section>
 <section>
 <h2>Why engineers care</h2>
-<p>Below that line the simple forms of <a href="bernoulli.html">Bernoulli</a> and <a href="continuity.html">continuity</a> work well. Above it they give wrong answers, and temperature has to be tracked as well.</p>
+<p>Below that line the constant-density forms of <a href="bernoulli.html">Bernoulli</a> and <a href="continuity.html">continuity</a> work well. Above it they become inaccurate, and density and temperature have to be tracked. Mass is conserved at every speed. What fails is the shortcut that density stays the same.</p>
 </section>
 <section>
 <h2>Easy to get wrong</h2>
@@ -93,6 +93,7 @@
 <h3>Assumptions</h3>
 <ul class="tasks">
 <li>Ideal gas, slowed without friction, heat transfer or shocks.</li>
+<li>The closed pump is pushed slowly, so its air stays at room temperature. A quick push would heat it.</li>
 <li>Above Mach 1 a shock forms ahead of the nose, so the control stops there.</li>
 </ul>
 </div>

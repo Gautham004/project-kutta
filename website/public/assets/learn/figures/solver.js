@@ -45,8 +45,8 @@
     live: true,
     note: (p) =>
       p.show === "residual"
-        ? "This is a real iterative solve running in your browser: the Laplace equation for ideal flow, on a coarse grid. It has no friction or turbulence, so it teaches the procedure and predicts nothing about a real block."
-        : "The lines come from a small ideal-flow solve in your browser, with no friction or turbulence. The speed beside the block follows from continuity alone.",
+        ? "This is a real iterative solve running in your browser: the Laplace equation for ideal flow, on a coarse grid. A flat curve alone does not prove convergence. It must also be low enough, with steady results. It has no friction or turbulence, so it teaches the procedure and predicts nothing about a real block."
+        : "The lines come from a small ideal-flow solve in your browser, with no friction or turbulence. The top and bottom are closed walls, so this is a channel and not open air. The speed beside the block follows from continuity alone.",
     controls: (p) =>
       p.show === "residual"
         ? [
@@ -81,7 +81,7 @@
         : [
             [C.low, "Inlet: velocity is given"],
             [C.high, "Outlet: air may leave freely"],
-            [C.aux, "Top and bottom: no flow through"],
+            [C.aux, "Top and bottom: closed walls"],
             [C.solid, "Block: no flow through", "area"],
           ]),
     ],
@@ -177,7 +177,7 @@
       if (!res) {
         D.text(g, "Inlet", x0 + 10, y1 + 18, { color: C.low });
         D.text(g, "Outlet", x1 - 10, y1 + 18, { align: "right", color: C.high });
-        D.text(g, "Wall or symmetry plane", (x0 + x1) / 2, y1 - 16, { align: "center", color: C.aux });
+        D.text(g, "Closed side wall", (x0 + x1) / 2, y1 - 16, { align: "center", color: C.aux });
         D.text(g, "Block", X(s.cx), Y(s.cy), { align: "center", plate: false, size: v.narrow ? 10 : 13 });
         D.text(
           g,

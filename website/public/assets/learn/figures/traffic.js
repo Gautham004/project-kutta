@@ -83,7 +83,7 @@
         a = v.h * 0.1,
         b = v.h * (v.narrow ? 0.32 : 0.36);
       road(g, v, a, h, p.sight, s.phase, "Warned: like air ahead of a slow aircraft");
-      road(g, v, b, h, 0, s.phase, "No warning: like supersonic air");
+      road(g, v, b, h, 0, s.phase, "No warning: like air meeting a shock");
       const x = FRONT * v.w;
       D.line(g, x, b - 4, x, b + h + 4, C.high, 4);
       const box = { x: 46, y: v.h * (v.narrow ? 0.56 : 0.62), w: v.w - 70, h: v.h * (v.narrow ? 0.28 : 0.24) },

@@ -44,7 +44,7 @@
 <h1>Mach number</h1>
 <p class="facts"><span>Beginner</span><span>About 4 min</span><button type="button" class="x js-only" data-bookmark aria-pressed="false">Bookmark</button></p>
 <p class="question">What changes when you fly faster than your own noise?</p>
-<p>A duck paddling slowly sends ripples out ahead of itself. A speedboat outruns its waves, and they pile up into a V behind it. Air does the same with aircraft.</p>
+<p>Imagine a pond on which every ripple spreads at one fixed speed. A slow swimmer sends ripples out ahead. A swimmer faster than the ripples leaves them behind in a V. Weak sound waves in air behave like the ripples on this imaginary pond.</p>
 </header>
 <figure class="fig" id="animation" data-figure="waves" data-params="{&quot;start&quot;: 0.6}">
 <div class="stage"><img src="../assets/learn/posters/mach-number.webp" alt="Rings of sound spreading from a moving aircraft. Below Mach 1 they run ahead of it, and above Mach 1 they trail inside a wedge." width="960" height="500"></div>
@@ -56,8 +56,8 @@
 <section>
 <h2>What is going on</h2>
 <p>An aircraft sends out pressure waves all the time, and each one spreads at the <a href="speed-of-sound.html">speed of sound</a>. The <a class="term" href="glossary.html#mach-number">Mach number</a> is the aircraft’s speed divided by that.</p>
-<p>Below Mach 1 the waves run ahead, so the air in front has time to move aside. At Mach 1 they pile up at the nose. Above Mach 1 the aircraft outruns them. The air ahead knows nothing until the aircraft is there.</p>
-<p>In supersonic flight all the disturbed air lies inside a cone. Its edge is a <em>Mach wave</em>, the mark of a tiny disturbance. A <a href="normal-shocks.html">shock wave</a> is a different and much stronger thing, in which pressure jumps by a finite amount.</p>
+<p>Below Mach 1 the waves run ahead, so the air in front has time to move aside. At Mach 1 the front of each wave keeps pace with the aircraft, and they pile up at the nose. Above Mach 1 the aircraft outruns these weak waves, so they cannot warn the air ahead.</p>
+<p>A tiny disturbance in a uniform supersonic stream can reach only the air inside a cone. The edge of that cone is a <em>Mach wave</em>. A <a href="normal-shocks.html">shock wave</a> is a different and much stronger thing, in which pressure jumps by a finite amount. It stands at a steeper angle, and ahead of a blunt nose it can stand in front of the body.</p>
 </section>
 <section>
 <h2>Try it</h2>
@@ -86,7 +86,7 @@
 <summary>Equations, assumptions and units</summary>
 <div>
 <div class="equation"><div class="w"><math display="block"><mrow><mi>M</mi><mo>=</mo><mfrac><mrow><mi>V</mi></mrow><mrow><mi>a</mi></mrow></mfrac><mspace width="1.4em"/><mo>,</mo><mspace width="1.4em"/><mi>a</mi><mo>=</mo><msqrt><mrow><mi>γ</mi><mi>R</mi><mi>T</mi></mrow></msqrt></mrow></math></div><p>Definition.</p></div>
-<div class="equation"><div class="w"><math display="block"><mrow><mi>μ</mi><mo>=</mo><mspace width="0.15em"/><mi>arcsin</mi><mspace width="0.15em"/><mrow><mo>(</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>M</mi></mrow></mfrac><mo>)</mo></mrow></mrow></math></div><p>Mach angle, the half-angle of the cone. It exists only at Mach 1 and above.</p></div>
+<div class="equation"><div class="w"><math display="block"><mrow><mi>μ</mi><mo>=</mo><mspace width="0.15em"/><mi>arcsin</mi><mspace width="0.15em"/><mrow><mo>(</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>M</mi></mrow></mfrac><mo>)</mo></mrow></mrow></math></div><p>Mach angle, the half-angle of the cone for weak disturbances. At exactly Mach 1 it is 90°, a flat front. Below Mach 1 there is no such cone.</p></div>
 <div class="equation"><div class="w"><math display="block"><mrow><msub><mi>c</mi><mi>l</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>c</mi><mrow><mi>l</mi><mo>,</mo><mn>0</mn></mrow></msub></mrow><mrow><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mi>M</mi><mn>2</mn></msup></mrow></msqrt></mrow></mfrac></mrow></math></div><p>Prandtl–Glauert rule for thin sections in subsonic flow without shocks.</p></div>
 <h3>Symbols</h3>
 <div class="w"><table class="t"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Unit</th></tr></thead><tbody>
@@ -99,7 +99,7 @@
 <h3>Assumptions</h3>
 <ul class="tasks">
 <li>Ideal gas.</li>
-<li>The speedboat is only a picture. Water waves of different lengths travel at different speeds, so the angle of a boat’s wake does not follow the Mach-angle formula.</li>
+<li>The pond with one fixed ripple speed is an idealization. On real water, ripples of different lengths travel at different speeds, so the wake of a duck or a boat does not follow the Mach-angle formula.</li>
 <li>The rings are weak disturbances from a small source. A real aircraft also makes shock waves of finite strength, at a slightly steeper angle.</li>
 </ul>
 </div>

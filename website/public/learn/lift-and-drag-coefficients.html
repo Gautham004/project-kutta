@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Forces with speed, size and air density taken out, so that shapes can be compared.">
+<meta name="description" content="Forces with dynamic pressure and size divided out, so that fair comparisons are possible.">
 <meta name="theme-color" content="#08090C">
 <title>Lift and drag coefficients | Project Kutta</title>
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
@@ -44,7 +44,7 @@
 <h1>Lift and drag coefficients</h1>
 <p class="facts"><span>Intermediate</span><span>About 4 min</span><button type="button" class="x js-only" data-bookmark aria-pressed="false">Bookmark</button></p>
 <p class="question">How can a 30 cm model tell you anything about a 30 m wing?</p>
-<p>Comparing two cars by the force on them makes no sense if one was tested in a hurricane. Divide by the strength of the wind and the size of the car, and what remains describes the shape.</p>
+<p>Comparing two cars by the force on them makes no sense if one was tested in a hurricane. Divide by the strength of the wind and the size of the car, and the remaining number can be compared fairly.</p>
 </header>
 <figure class="fig" id="animation" data-figure="polar" data-params="{}">
 <div class="stage"><img src="../assets/learn/posters/lift-and-drag-coefficients.webp" alt="An airfoil sweeping through angles of attack while dots trace its lift coefficient against angle and against drag coefficient." width="960" height="500"></div>
@@ -57,7 +57,7 @@
 <h2>What is going on</h2>
 <p>Force depends on how fast you go, how big you are and how dense the air is. All of that is contained in <a class="term" href="glossary.html#dynamic-pressure">dynamic pressure</a> and area. Divide it out and you get a <em>coefficient</em> with no units.</p>
 <p>Lift coefficient mostly depends on angle. It climbs almost in a straight line, then bends over at its maximum. Drag coefficient combines skin friction with pressure drag. It stays low over a range of angles, then rises quickly as flow begins to separate.</p>
-<p>Coefficients are not quite pure shape. They still depend on <a href="reynolds-number.html">Reynolds number</a>, and on <a href="mach-number.html">Mach number</a> at high speed.</p>
+<p>Coefficients do not describe shape alone. They change with angle of attack, <a href="reynolds-number.html">Reynolds number</a>, <a href="mach-number.html">Mach number</a>, surface roughness, where <a href="transition.html">transition</a> happens, and the setting of flaps and controls. Quote these conditions along with the number.</p>
 </section>
 <section>
 <h2>Try it</h2>
@@ -87,6 +87,7 @@
 <summary>Equations, assumptions and units</summary>
 <div>
 <div class="equation"><div class="w"><math display="block"><mrow><msub><mi>c</mi><mi>l</mi></msub><mo>=</mo><mfrac><mrow><mi>L</mi><mo>′</mo></mrow><mrow><mi>q</mi><mi>c</mi></mrow></mfrac><mspace width="1.4em"/><mo>,</mo><mspace width="1.4em"/><msub><mi>c</mi><mi>d</mi></msub><mo>=</mo><mfrac><mrow><mi>D</mi><mo>′</mo></mrow><mrow><mi>q</mi><mi>c</mi></mrow></mfrac></mrow></math></div><p>Section coefficients, from force per unit span.</p></div>
+<div class="equation"><div class="w"><math display="block"><mrow><msub><mi>c</mi><mi>m</mi></msub><mo>=</mo><mfrac><mrow><mi>M</mi><mo>′</mo></mrow><mrow><mi>q</mi><msup><mi>c</mi><mn>2</mn></msup></mrow></mfrac><mspace width="1.4em"/><mo>,</mo><mspace width="1.4em"/><msub><mi>C</mi><mi>M</mi></msub><mo>=</mo><mfrac><mrow><mi>M</mi></mrow><mrow><mi>q</mi><mi>S</mi><msub><mi>c</mi><mrow><mtext>ref</mtext></mrow></msub></mrow></mfrac></mrow></math></div><p>A moment is a force times a length, so its coefficient needs one more length: the chord for a section, a reference chord for a wing or aircraft.</p></div>
 <div class="equation"><div class="w"><math display="block"><mrow><msub><mi>C</mi><mi>L</mi></msub><mo>=</mo><mfrac><mrow><mi>L</mi></mrow><mrow><mi>q</mi><mi>S</mi></mrow></mfrac><mspace width="1.4em"/><mo>,</mo><mspace width="1.4em"/><msub><mi>C</mi><mi>D</mi></msub><mo>=</mo><mfrac><mrow><mi>D</mi></mrow><mrow><mi>q</mi><mi>S</mi></mrow></mfrac></mrow></math></div><p>Coefficients of a whole wing or aircraft. See why the <a href="aircraft-and-section.html">two are not interchangeable</a>.</p></div>
 <h3>Symbols</h3>
 <div class="w"><table class="t"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Unit</th></tr></thead><tbody>
@@ -96,11 +97,14 @@
 <tr><td><math><mrow><mi>c</mi></mrow></math></td><td>Chord</td><td>m</td></tr>
 <tr><td><math><mrow><mi>S</mi></mrow></math></td><td>Wing area</td><td>m²</td></tr>
 <tr><td><math><mrow><mi>L</mi><mo>′</mo><mo>,</mo><mi>D</mi><mo>′</mo></mrow></math></td><td>Lift and drag per unit span</td><td>N/m</td></tr>
+<tr><td><math><mrow><msub><mi>c</mi><mi>m</mi></msub><mo>,</mo><msub><mi>C</mi><mi>M</mi></msub></mrow></math></td><td>Pitching-moment coefficient of a section, and of a wing or aircraft</td><td>none</td></tr>
+<tr><td><math><mrow><mi>M</mi><mo>′</mo><mo>,</mo><mi>M</mi></mrow></math></td><td>Pitching moment per unit span, and in total</td><td>N, N·m</td></tr>
+<tr><td><math><mrow><msub><mi>c</mi><mrow><mtext>ref</mtext></mrow></msub></mrow></math></td><td>Reference chord, often the mean aerodynamic chord</td><td>m</td></tr>
 </tbody></table></div>
 <h3>Assumptions</h3>
 <ul class="tasks">
 <li>The curves are stored NeuralFoil predictions for two-dimensional sections, not measurements.</li>
-<li>Two flows share coefficients only if shape, angle, Reynolds number and Mach number match.</li>
+<li>Two flows share coefficients only if shape, angle, Reynolds number, Mach number, surface finish and transition match.</li>
 </ul>
 </div>
 </details>

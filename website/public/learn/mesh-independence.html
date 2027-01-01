@@ -50,7 +50,7 @@
 <h2>What is going on</h2>
 <p>Every mesh blurs the flow a little, because each cell can hold only a simple picture of what happens inside it. Smaller cells blur less.</p>
 <p>To find out how much is left, solve the same problem on at least three meshes, each clearly finer than the last. If the result changes by less and less, you can estimate where it is heading, and how far off you still are.</p>
-<p>Good schemes reward refinement. With a second-order scheme, halving the cell size cuts the error to about a quarter. With a first-order scheme, only to about half.</p>
+<p>Good schemes reward refinement. If the solution is smooth and the mesh is already fine enough, halving the cell size cuts the error of a second-order scheme to about a quarter. With a first-order scheme, only to about half. On coarse meshes, or near shocks, the gain is usually smaller.</p>
 </section>
 <section>
 <h2>Try it</h2>
@@ -83,14 +83,14 @@
 </tbody></table></div>
 <h3>Assumptions</h3>
 <ul class="tasks">
-<li>The same refinement ratio between meshes, and results that change steadily.</li>
+<li>The same refinement ratio between meshes, a smooth solution, and results that change steadily. The meshes must be fine enough for the error to follow the order of the scheme.</li>
 <li>The animated problem is steady one-dimensional convection and diffusion with a Péclet number of 20, chosen because its exact solution is known.</li>
 </ul>
 </div>
 </details>
 <section class="quiz">
 <h2>Check yourself</h2>
-<p>Halving the cell size cuts the error from 8% to 2%. What order is the scheme?</p>
+<p>On already fine meshes and a smooth solution, halving the cell size cuts the error from 8% to 2%. What order is the scheme?</p>
 <ol>
 <li><button type="button" class="answer" data-right="false">First</button></li>
 <li><button type="button" class="answer" data-right="true">Second</button></li>
@@ -103,7 +103,7 @@
 <ul class="related">
 <li><a href="meshes.html">Structured and unstructured meshes</a><span>Two ways to divide space, and why most real meshes mix them.</span></li>
 <li><a href="verification-and-validation.html">Verification and validation</a><span>Solving the equations right, and solving the right equations.</span></li>
-<li><a href="residuals.html">Residuals and convergence</a><span>How a solver shows that it has finished its homework, and what it does not show.</span></li>
+<li><a href="residuals.html">Residuals and convergence</a><span>How to judge whether a solver has finished its homework, and what that does not show.</span></li>
 </ul>
 </section>
 <section>

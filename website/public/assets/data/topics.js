@@ -26,8 +26,8 @@ window.KUTTA_TOPICS={
    "group": 0,
    "name": "Angle of attack",
    "model": "flow",
-   "text": "Angle of attack is the angle between the chord line and the oncoming air. Raising it turns the flow more and adds lift, by about 0.1 in cl per degree while the flow stays attached.",
-   "takeaway": "Aim for cruise a few degrees below stall and near the angle of best L/D. A section that must run close to stall leaves no margin for gusts.",
+   "text": "Angle of attack is the angle between the chord line and the oncoming air. Raising it turns the flow more and adds lift, by about 0.1 in cl per degree for a section at small angles in attached, low-speed flow.",
+   "takeaway": "Keep a margin to stall for gusts and turns. How large it has to be depends on the aircraft, its configuration and the mission.",
    "link": [
     "demos.html#uav/rankings",
     "See it on a real section"
@@ -65,7 +65,7 @@ window.KUTTA_TOPICS={
    "group": 0,
    "name": "Chord length",
    "model": "re",
-   "text": "The chord is the straight line from leading edge to trailing edge. Every coefficient is scaled by it, and doubling the chord doubles the Reynolds number.",
+   "text": "The chord is the straight line from leading edge to trailing edge. Section lift and drag coefficients are scaled by it, the moment coefficient by its square. Doubling the chord doubles the Reynolds number.",
    "takeaway": "Narrow, high-aspect-ratio wings cut induced drag but also lower the chord Reynolds number. On small aircraft that can cost more than it saves."
   },
   {
@@ -96,7 +96,7 @@ window.KUTTA_TOPICS={
    "group": 1,
    "name": "Aircraft CL and section cl",
    "model": "c:0",
-   "text": "CL describes the whole aircraft or wing: weight divided by dynamic pressure and wing area. Lowercase cl describes one slice of the wing. Along a real wing the local cl varies with planform, twist and distance from the tip.",
+   "text": "CL describes the whole aircraft or wing: lift divided by dynamic pressure and wing area. Lowercase cl describes one slice of the wing. Along a real wing the local cl varies with planform, twist and distance from the tip.",
    "takeaway": "Using CL in place of cl is a fair first guess for a simple untwisted wing. A lifting-line or AVL study gives the local values, which a study can then use directly.",
    "link": [
     "demos.html#uav/performance",
@@ -135,7 +135,7 @@ window.KUTTA_TOPICS={
    "group": 1,
    "name": "Pitching moment",
    "model": "c:4",
-   "text": "Section cm measures the twisting tendency about the quarter chord. Cambered sections are usually negative, meaning nose-down.",
+   "text": "Section cm measures the twisting tendency about the quarter chord. Ordinary cambered sections are usually negative, meaning nose-down.",
    "takeaway": "A strongly negative cm is a sign that trim will need attention. The tail load and trim drag themselves depend on tail arm, center of gravity and the whole aircraft. Tailless designs usually look for values near zero.",
    "link": [
     "demos.html#uav/trade/1",
@@ -262,7 +262,7 @@ window.KUTTA_TOPICS={
    "group": 3,
    "name": "Airfoils for stability",
    "model": "sel",
-   "text": "A small section pitching moment removes one contribution to trim, but the section alone does not make an aircraft stable. Tail size and center of gravity decide that.",
+   "text": "A small section pitching moment removes one contribution to trim, but the section alone does not make an aircraft statically stable. That depends mostly on tail size and center of gravity.",
    "takeaway": "Prefer low |cm| when the tail is short or absent. Reflexed sections, whose trailing edge turns slightly upward, exist for this case.",
    "link": [
     "demos.html#ga/trade/1",
@@ -294,7 +294,7 @@ window.KUTTA_TOPICS={
    "id": "tie",
    "name": "Near ties",
    "text": "Scores that lie close together are flagged so that you do not read too much into the order. These studies use 3 points.",
-   "takeaway": "The threshold is a reading aid. It has not been derived from a statistical uncertainty model."
+   "takeaway": "The threshold is a reading aid. It has not been derived from a statistical uncertainty model. Small differences in score are not robust."
   },
   {
    "id": "method",

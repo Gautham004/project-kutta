@@ -49,7 +49,8 @@
 <section>
 <h2>What is going on</h2>
 <p>Right at a wall there is a very thin sleeve of sluggish air. If the bumps are buried inside it, the outer flow never meets them and the surface counts as smooth.</p>
-<p>Taller bumps poke through. Each one leaves a tiny wake and has its own little pressure drag, so friction rises. Roughness can also trip a laminar layer into turbulence.</p>
+<p>Taller bumps poke through. Each one leaves a tiny wake and has its own little pressure drag, so the friction of a turbulent layer rises.</p>
+<p>A laminar layer is more delicate. Even bumps that would count as smooth under a turbulent layer can trip it into turbulence.</p>
 <p>The faster the flow, the thinner that sleeve. A finish that is smooth enough for a slow aircraft may be too rough for a fast one.</p>
 </section>
 <section>
@@ -73,18 +74,19 @@
 <details class="math" id="engineering">
 <summary>Equations, assumptions and units</summary>
 <div>
-<div class="equation"><div class="w"><math display="block"><mrow><msup><mi>k</mi><mo>+</mo></msup><mo>=</mo><mfrac><mrow><mi>k</mi><msub><mi>u</mi><mi>τ</mi></msub></mrow><mrow><mi>ν</mi></mrow></mfrac></mrow></math></div><p>Roughness height in wall units. Below about 5 the surface acts as smooth, and above about 70 it is fully rough.</p></div>
+<div class="equation"><div class="w"><math display="block"><mrow><msup><mi>k</mi><mo>+</mo></msup><mo>=</mo><mfrac><mrow><mi>k</mi><msub><mi>u</mi><mi>τ</mi></msub></mrow><mrow><mi>ν</mi></mrow></mfrac></mrow></math></div><p>Roughness height in wall units, for the friction of a turbulent layer. Below about 5 the surface acts as smooth, and above about 70 it is fully rough. These limits say nothing about tripping a laminar layer.</p></div>
 <div class="equation"><div class="w"><math display="block"><mrow><msub><mi>u</mi><mi>τ</mi></msub><mo>=</mo><msqrt><mrow><mfrac><mrow><msub><mi>τ</mi><mi>w</mi></msub></mrow><mrow><mi>ρ</mi></mrow></mfrac></mrow></msqrt></mrow></math></div><p>The friction velocity turns wall friction into a speed.</p></div>
 <h3>Symbols</h3>
 <div class="w"><table class="t"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Unit</th></tr></thead><tbody>
-<tr><td><math><mrow><mi>k</mi></mrow></math></td><td>Equivalent sand-grain roughness height</td><td>m</td></tr>
+<tr><td><math><mrow><mi>k</mi></mrow></math></td><td>Equivalent sand-grain roughness height, often written k_s</td><td>m</td></tr>
 <tr><td><math><mrow><msub><mi>u</mi><mi>τ</mi></msub></mrow></math></td><td>Friction velocity</td><td>m/s</td></tr>
 <tr><td><math><mrow><mi>ν</mi></mrow></math></td><td>Kinematic viscosity</td><td>m²/s</td></tr>
 <tr><td><math><mrow><msub><mi>τ</mi><mi>w</mi></msub></mrow></math></td><td>Wall shear stress</td><td>Pa</td></tr>
 </tbody></table></div>
 <h3>Assumptions</h3>
 <ul class="tasks">
-<li>The limits come from experiments with uniform sand grains. Other kinds of roughness need an equivalent height.</li>
+<li>The limits come from experiments with uniform sand grains under turbulent flow. Other kinds of roughness need an equivalent sand-grain height.</li>
+<li>Transition caused by roughness needs its own criteria.</li>
 </ul>
 </div>
 </details>

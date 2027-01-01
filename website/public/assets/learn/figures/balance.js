@@ -9,7 +9,7 @@
     narrow: 1.15,
     model: "analytic",
     still: 1,
-    note: "Linear theory for a thin biconvex section without lift or friction: Prandtl–Glauert below Mach 1, Ackeret above it. It fails close to Mach 1, so the control skips that range. At the two sharp edges the theory gives infinite pressure, and the picture leaves those points out.",
+    note: "Linear theory for a thin biconvex section without lift or friction: Prandtl–Glauert below Mach 1, Ackeret above it. The values are estimates for small disturbances, not design predictions, and they are roughest for thick sections at Mach 1.4. The theory fails close to Mach 1, so the control skips that range. Below Mach 1 it gives infinite pressure at the two sharp edges, and the picture leaves those points out. Above Mach 1 the pressure there is finite.",
     controls: () => [
       {
         key: "mach",
@@ -27,9 +27,9 @@
         key: "thickness",
         label: "Thickness",
         min: 4,
-        max: 12,
+        max: 8, // thicker sections would detach the nose shock at Mach 1.4
         step: 1,
-        value: 8,
+        value: 6,
         format: (x) => x + "% of chord",
       },
     ],
@@ -41,7 +41,9 @@
     readouts: (p) => [
       ["Front half", p.mach > 1 ? "pushes backward" : "pulls forward and pushes backward"],
       ["Rear half", p.mach > 1 ? "pulls backward" : "mirrors the front and cancels it"],
-      ["Wave-drag coefficient", B.drag(p.thickness / 100, p.mach).toFixed(4)],
+      p.mach > 1
+        ? ["Wave drag, linear-theory estimate", B.drag(p.thickness / 100, p.mach).toFixed(4)]
+        : ["Pressure drag in this ideal model", "0, unlike a real section"],
     ],
     init: () => ({ t: 0 }),
     step(s, dt) {
@@ -124,7 +126,7 @@
         const L = Math.min(18 + cd * 1500, v.w - X(1) - 20);
         D.arrow(g, X(1) + 8, cy, X(1) + 8 + L, cy, C.force, 5, 13);
       }
-      D.text(g, fast ? "Above Mach 1: pushed in front, pulled behind" : "Below Mach 1: front and back cancel", v.w / 2, 22, {
+      D.text(g, fast ? "Above Mach 1: pushed in front, pulled behind" : "Below Mach 1, ideal flow: front and back cancel", v.w / 2, 22, {
         align: "center",
         weight: 600,
         size: 15,

@@ -37,7 +37,7 @@
 <h1>Swept wings</h1>
 <p class="facts"><span>Intermediate</span><span>About 4 min</span><button type="button" class="x js-only" data-bookmark aria-pressed="false">Bookmark</button></p>
 <p class="question">Why do airliners sweep their wings back, while small aircraft don’t bother?</p>
-<p>Slice a carrot straight across, then at a slant. The slanted slice is longer and looks thinner for its length. Air crossing a swept wing meets that longer, thinner shape.</p>
+<p>Lay a ruler across a sheet of paper at a slant and draw an arrow straight up the page toward it. Now split the arrow in two: one part at right angles to the ruler, one part along it. The more the ruler slants, the shorter the part that meets it head-on. The ruler is the leading edge, and the arrow is the wind.</p>
 </header>
 <figure class="fig" id="animation" data-figure="sweep" data-params="{}">
 <div class="stage"><img src="../assets/learn/posters/swept-wings.webp" alt="A straight and a swept wing from above, with the incoming velocity split into a part across and a part along the leading edge." width="960" height="518"></div>
@@ -74,10 +74,12 @@
 <details class="math" id="engineering">
 <summary>Equations, assumptions and units</summary>
 <div>
+<div class="equation"><div class="w"><math display="block"><mrow><msub><mi>V</mi><mi>n</mi></msub><mo>=</mo><msub><mi>V</mi><mo>∞</mo></msub><mspace width="0.15em"/><mi>cos</mi><mspace width="0.15em"/><mi>Λ</mi></mrow></math></div><p>Part of the wind that crosses the leading edge at right angles.</p></div>
 <div class="equation"><div class="w"><math display="block"><mrow><msub><mi>M</mi><mi>n</mi></msub><mo>=</mo><msub><mi>M</mi><mo>∞</mo></msub><mspace width="0.15em"/><mi>cos</mi><mspace width="0.15em"/><mi>Λ</mi></mrow></math></div><p>Part of the free-stream Mach number that crosses the leading edge.</p></div>
 <div class="equation"><div class="w"><math display="block"><mrow><msub><mi>M</mi><mi>t</mi></msub><mo>=</mo><msub><mi>M</mi><mo>∞</mo></msub><mspace width="0.15em"/><mi>sin</mi><mspace width="0.15em"/><mi>Λ</mi></mrow></math></div><p>Part along the leading edge.</p></div>
 <h3>Symbols</h3>
 <div class="w"><table class="t"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Unit</th></tr></thead><tbody>
+<tr><td><math><mrow><msub><mi>V</mi><mi>n</mi></msub><mo>,</mo><msub><mi>V</mi><mo>∞</mo></msub></mrow></math></td><td>Normal part of the wind, and the full wind</td><td>m/s</td></tr>
 <tr><td><math><mrow><msub><mi>M</mi><mi>n</mi></msub></mrow></math></td><td>Normal Mach number</td><td>none</td></tr>
 <tr><td><math><mrow><msub><mi>M</mi><mi>t</mi></msub></mrow></math></td><td>Tangential Mach number</td><td>none</td></tr>
 <tr><td><math><mrow><msub><mi>M</mi><mo>∞</mo></msub></mrow></math></td><td>Free-stream Mach number</td><td>none</td></tr>
@@ -104,7 +106,7 @@
 <h2>Related lessons</h2>
 <ul class="related">
 <li><a href="critical-mach.html">Critical Mach number</a><span>The flight speed at which air somewhere on the wing first reaches Mach 1.</span></li>
-<li><a href="wave-drag.html">Wave drag</a><span>The energy a body spends on making shock waves.</span></li>
+<li><a href="wave-drag.html">Wave drag</a><span>Drag from the pressure changes of supersonic flow: shocks and expansions together.</span></li>
 <li><a href="aspect-ratio.html">Aspect ratio</a><span>Long, narrow wings lose less to the tips.</span></li>
 </ul>
 </section>

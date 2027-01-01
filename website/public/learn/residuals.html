@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="How a solver shows that it has finished its homework, and what it does not show.">
+<meta name="description" content="How to judge whether a solver has finished its homework, and what that does not show.">
 <meta name="theme-color" content="#08090C">
 <title>Residuals and convergence | Project Kutta</title>
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
@@ -35,7 +35,7 @@
 <article>
 <header class="lesson-head">
 <h1>Residuals and convergence</h1>
-<p class="facts"><span>Intermediate</span><span>About 3 min</span><button type="button" class="x js-only" data-bookmark aria-pressed="false">Bookmark</button></p>
+<p class="facts"><span>Intermediate</span><span>About 4 min</span><button type="button" class="x js-only" data-bookmark aria-pressed="false">Bookmark</button></p>
 <p class="question">The error curve has dropped a million times. Is the answer right?</p>
 <p>Tune a guitar by ear and each turn of the peg brings you closer to the right note. When you stop hearing a difference, you stop. But you may still have the wrong song.</p>
 </header>
@@ -49,8 +49,8 @@
 <section>
 <h2>What is going on</h2>
 <p>The solver starts with a guess and improves it again and again. After each pass it checks how badly the current numbers violate the equations. That mismatch is the <a class="term" href="glossary.html#residual">residual</a>.</p>
-<p>When residuals fall and level off at a small value, the solution is said to have <em>converged</em>. More passes would not change it.</p>
-<p>This tells you that the equations <em>on this mesh</em> have been solved. It tells you nothing about whether the mesh was fine enough or the models suited the flow.</p>
+<p>A curve that has gone flat is not enough. It may have got stuck while the mismatch is still large. A solution counts as <em>converged</em> when several things are true together: the scaled residuals have fallen far below their starting value and below a limit set in advance, the results you care about no longer change, and mass, momentum and energy balance over the whole domain.</p>
+<p>Then the equations <em>on this mesh</em> have been solved well enough. It tells you nothing about whether the mesh was fine enough or the models suited the flow.</p>
 </section>
 <section>
 <h2>Try it</h2>
@@ -61,11 +61,12 @@
 </section>
 <section>
 <h2>Why engineers care</h2>
-<p>Watch lift and drag as well as residuals. They should settle to a steady value. If they keep swinging, the flow itself may be unsteady, as in <a href="vortex-shedding.html">vortex shedding</a>, and a steady solver is the wrong tool.</p>
+<p>Watch lift, drag and the overall mass balance as well as residuals. If they keep swinging, there are two possible causes. The numerics may be unstable: check mesh quality, step size, relaxation and scheme first. Or the flow itself may be unsteady, as in <a href="vortex-shedding.html">vortex shedding</a>, and then it needs a time-accurate simulation.</p>
 </section>
 <section>
 <h2>Easy to get wrong</h2>
 <dl class="myths">
+<div><dt>A residual curve that levels off has converged.</dt><dd>Only if it levels off low enough and the results are steady too. A high plateau means that the solver has stalled.</dd></div>
 <div><dt>Small residuals mean a correct result.</dt><dd>They mean a finished calculation. A wrong angle of attack converges just as nicely as the right one.</dd></div>
 </dl>
 </section>
@@ -94,10 +95,10 @@
 <p>Residuals are tiny, but drag still oscillates. What is the best next step?</p>
 <ol>
 <li><button type="button" class="answer" data-right="false">Report the last value</button></li>
-<li><button type="button" class="answer" data-right="true">Consider that the flow may be unsteady</button></li>
+<li><button type="button" class="answer" data-right="true">Check the numerics, then consider that the flow may be unsteady</button></li>
 <li><button type="button" class="answer" data-right="false">Make the domain smaller</button></li>
 </ol>
-<p class="why" role="status">A force that never settles often means the flow itself changes with time.</p>
+<p class="why" role="status">The swinging can come from an unstable calculation or from a flow that really changes with time. Rule out the first, then use a time-accurate simulation for the second.</p>
 </section>
 <section>
 <h2>Related lessons</h2>
@@ -110,6 +111,7 @@
 <section>
 <h2>References</h2>
 <ul class="references">
+<li><a class="x" href="https://www.grc.nasa.gov/WWW/wind/valid/tutorial/iterconv.html">Examining iterative convergence</a><span>NPARC Alliance CFD Verification and Validation, NASA Glenn Research Center</span></li>
 <li><a class="x" href="https://www.grc.nasa.gov/WWW/wind/valid/tutorial/errors.html">Uncertainty and error in CFD simulations</a><span>NPARC Alliance, hosted by NASA Glenn Research Center</span></li>
 <li><a class="x" href="https://www.grc.nasa.gov/WWW/wind/valid/tutorial/verassess.html">Verification assessment</a><span>NPARC Alliance, hosted by NASA Glenn Research Center</span></li>
 <li><a class="x" href="https://www.grc.nasa.gov/www/wind/valid/tutorial/tutorial.html">Tutorial on CFD verification and validation</a><span>NPARC Alliance, hosted by NASA Glenn Research Center</span></li>

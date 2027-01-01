@@ -35,7 +35,7 @@
 <article>
 <header class="lesson-head">
 <h1>Aerodynamic heating</h1>
-<p class="facts"><span>Intermediate</span><span>About 3 min</span><button type="button" class="x js-only" data-bookmark aria-pressed="false">Bookmark</button></p>
+<p class="facts"><span>Intermediate</span><span>About 4 min</span><button type="button" class="x js-only" data-bookmark aria-pressed="false">Bookmark</button></p>
 <p class="question">The air at 20 km is about −56 °C. How could Concorde’s nose get hotter than boiling water?</p>
 <p>Pump up a bicycle tire quickly and the pump gets warm. Squeezing air heats it, and at Mach 3 the aircraft itself is the pump.</p>
 </header>
@@ -48,20 +48,20 @@
 </section>
 <section>
 <h2>What is going on</h2>
-<p>Moving air carries energy of motion. Bring it to rest and that energy has nowhere to go but into heat. The faster it was moving, the hotter it becomes.</p>
+<p>Moving air carries energy of motion. Bring it to rest without taking energy away and that energy warms the air. The faster it was moving, the hotter it becomes.</p>
 <p>This happens in two ways: squeezing at the nose, where the air stops, and rubbing in the <a class="term" href="glossary.html#boundary-layer">boundary layer</a> along the sides, where it is slowed by friction. The nose is hottest, but the whole skin warms.</p>
-<p>The skin is usually cooler than the air at rest, because it radiates heat away. How hot it becomes also depends on time, material and paint.</p>
+<p>Do not read the temperature of the air at rest as the temperature of the skin. Even an insulated wall stays a little cooler. A real one also radiates heat, stores it and passes it on inside, so time, material and paint matter.</p>
 </section>
 <section>
 <h2>Try it</h2>
 <ul class="tasks">
 <li>Set Mach 2 in −56 °C air. The result is about 117 °C, above the boiling point of water.</li>
-<li>Try Mach 6, and remember the note about real air.</li>
+<li>Try Mach 6, and remember the note about hot, real air.</li>
 </ul>
 </section>
 <section>
 <h2>Why engineers care</h2>
-<p>Aluminum loses strength well below 200 °C, so sustained flight much beyond Mach 2.2 needs titanium or steel. Returning spacecraft use heat shields and a <a href="bow-shocks.html">blunt shape</a> that leaves most of the heat in the air.</p>
+<p>There is no single Mach number at which one metal stops working. The choice depends on how long the flight lasts, altitude, loads, cooling, and how each material holds its strength when warm. Common aluminum alloys weaken at temperatures that long supersonic flights can reach, so designers look at titanium, steel or protection for such parts. Returning spacecraft use heat shields and a <a href="bow-shocks.html">blunt shape</a> that leaves most of the heat in the air.</p>
 </section>
 <section>
 <h2>Easy to get wrong</h2>
@@ -75,7 +75,7 @@
 <div>
 <div class="equation"><div class="w"><math display="block"><mrow><msub><mi>T</mi><mn>0</mn></msub><mo>=</mo><mi>T</mi><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mfrac><mrow><mi>γ</mi><mo>−</mo><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mi>M</mi><mn>2</mn></msup><mo>)</mo></mrow></mrow></math></div><p>Stagnation temperature. It is the same before and after a shock.</p></div>
 <div class="equation"><div class="w"><math display="block"><mrow><msub><mi>T</mi><mrow><mi>a</mi><mi>w</mi></mrow></msub><mo>=</mo><mi>T</mi><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>r</mi><mfrac><mrow><mi>γ</mi><mo>−</mo><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mi>M</mi><mn>2</mn></msup><mo>)</mo></mrow></mrow></math></div><p>Temperature an insulated wall would reach. The recovery factor r is about 0.85 for laminar and 0.89 for turbulent air.</p></div>
-<div class="equation"><div class="w"><math display="block"><mrow><mover accent="true"><mrow><mi>q</mi></mrow><mo stretchy="true">˙</mo></mover><mo>∝</mo><mfrac><mrow><msup><mi>V</mi><mn>3</mn></msup></mrow><mrow><msqrt><mrow><msub><mi>R</mi><mi>n</mi></msub></mrow></msqrt></mrow></mfrac></mrow></math></div><p>Rule for heat flow at the nose in very fast flight: strongly up with speed, down with nose radius.</p></div>
+<div class="equation"><div class="w"><math display="block"><mrow><mover accent="true"><mrow><mi>q</mi></mrow><mo stretchy="true">˙</mo></mover><mo>≈</mo><mi>k</mi><msqrt><mrow><mfrac><mrow><msub><mi>ρ</mi><mo>∞</mo></msub></mrow><mrow><msub><mi>R</mi><mi>n</mi></msub></mrow></mfrac></mrow></msqrt><mspace width="0.3em"/><msubsup><mi>V</mi><mo>∞</mo><mn>3</mn></msubsup></mrow></math></div><p>Sutton–Graves estimate of convective heat flow at a blunt nose in hypersonic flight. It rises with speed and air density and falls with nose radius. In SI units k is about 1.74 × 10⁻⁴ for Earth’s air, and other gases have other values.</p></div>
 <h3>Symbols</h3>
 <div class="w"><table class="t"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Unit</th></tr></thead><tbody>
 <tr><td><math><mrow><msub><mi>T</mi><mn>0</mn></msub></mrow></math></td><td>Stagnation temperature</td><td>K</td></tr>
@@ -83,11 +83,15 @@
 <tr><td><math><mrow><msub><mi>T</mi><mrow><mi>a</mi><mi>w</mi></mrow></msub></mrow></math></td><td>Adiabatic wall temperature</td><td>K</td></tr>
 <tr><td><math><mrow><mi>r</mi></mrow></math></td><td>Recovery factor</td><td>none</td></tr>
 <tr><td><math><mrow><mover accent="true"><mrow><mi>q</mi></mrow><mo stretchy="true">˙</mo></mover></mrow></math></td><td>Heat flow per area</td><td>W/m²</td></tr>
+<tr><td><math><mrow><mi>k</mi></mrow></math></td><td>Constant that depends on the gas</td><td>kg^0.5/m</td></tr>
+<tr><td><math><mrow><msub><mi>ρ</mi><mo>∞</mo></msub></mrow></math></td><td>Air density ahead of the shock</td><td>kg/m³</td></tr>
+<tr><td><math><mrow><msub><mi>V</mi><mo>∞</mo></msub></mrow></math></td><td>Flight speed</td><td>m/s</td></tr>
 <tr><td><math><mrow><msub><mi>R</mi><mi>n</mi></msub></mrow></math></td><td>Nose radius</td><td>m</td></tr>
 </tbody></table></div>
 <h3>Assumptions</h3>
 <ul class="tasks">
-<li>Perfect gas with γ = 1.4. Above about Mach 5 real air absorbs energy in vibration and by breaking molecules apart, so it stays cooler than this formula says.</li>
+<li>Perfect gas with γ = 1.4. When air gets hot enough, molecules vibrate and later break apart. That absorbs energy, so the air stays cooler than this formula says. What counts is the temperature and pressure the air reaches, not a fixed Mach number.</li>
+<li>The heat-flow formula covers convection at the stagnation point of a blunt body with a cool wall. It leaves out heat radiated by the hot gas.</li>
 </ul>
 </div>
 </details>
@@ -114,6 +118,7 @@
 <ul class="references">
 <li><a class="x" href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/isentrop/">Isentropic flow equations</a><span>NASA Glenn Research Center, Beginners Guide to Aeronautics</span></li>
 <li><a class="x" href="https://www.nasa.gov/aeronautics/aeronautics-stem/bga/guide-to-hypersonics/">Guide to hypersonics</a><span>NASA</span></li>
+<li><a class="x" href="https://ntrs.nasa.gov/citations/19720003329">A general stagnation-point convective heating equation for arbitrary gas mixtures</a><span>K. Sutton and R. A. Graves, NASA, 1971</span></li>
 <li><a class="x" href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/conservation-of-energy/">Conservation of energy</a><span>NASA Glenn Research Center, Beginners Guide to Aeronautics</span></li>
 <li><a class="x" href="https://ntrs.nasa.gov/citations/19930091059">Equations, tables, and charts for compressible flow</a><span>Ames Research Staff, NACA Report 1135, 1953</span></li>
 </ul>
