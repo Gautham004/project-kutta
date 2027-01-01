@@ -3,7 +3,7 @@
 The ranking engine compares local candidate section geometries at the
 required **local section lift coefficient** in every named mission phase. It
 runs in the Python engine, not the site. It consumes the Phase 4 mission
-calculator and Phase 3 section-solver interface. Currently the CLI uses
+calculator and Phase 3 section-solver interface. The default CLI provider is
 NeuralFoil; the core remains importable without the optional solver.
 
 ## Run it
@@ -193,3 +193,7 @@ structure and trim require separate models. Website demonstrations are
 unchanged and are not yet outputs of this engine.
 
 See [software verification](PHASE_5_VERIFICATION.md).
+
+## Experimental cached predictions (Phase 7B)
+
+The optional `--experimental-dataset` mode uses one verified local Phase 7A polar dataset with the same ranking policy and target-lift search. It cannot replace live ranking for engineering decisions: a sample-grid screen found coverage and eligibility differences. See the [Phase 7B verification report](PHASE_7B_VERIFICATION.md) for exact input restrictions, provenance, grid findings and reproduction commands. The default live solver and existing live report shape are unchanged.

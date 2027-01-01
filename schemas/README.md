@@ -19,3 +19,5 @@ by the Python engine. See [ranking engine](../docs/RANKING_ENGINE.md) and the
 [example policy](../verification/fixtures/ranking-policy-example-v1.json).
 
 `polar-dataset-manifest-v1.schema.json` and `polar-query-result-v1.schema.json` define the local-only Phase 7A dataset metadata and query result. SQLite user_version 1 stores the indexed nodes; runtime validation enforces cardinality, fixed settings, sorted axes, coefficient/status coherence, solver bounds, checksums and recomputed coverage. See [polar datasets](../docs/POLAR_DATASETS.md).
+
+Phase 7B adds optional `cached_dataset` metadata to ranking result v1 exclusively for explicit experimental cache-only requests. The existing live result remains unchanged. Cached point records retain dataset and source solver identity and node evidence; no physical validity is claimed. See [Phase 7B verification](../docs/PHASE_7B_VERIFICATION.md).

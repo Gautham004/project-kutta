@@ -67,7 +67,10 @@ Each phase is a separate scope. A phase is complete only when its acceptance che
 ## Phase 7 — Local desktop datasets and website demonstrations
 - [x] Define versioned local polar dataset and query schemas, explicit fixed transition settings and stored grid envelope.
 - [x] Build deterministic local generation, compression, checksums, coverage and guarded interpolation; execute the 42-section pilot. See [Phase 7A polar datasets](POLAR_DATASETS.md).
-- [ ] Extend grid-resolution verification and connect cached datasets to desktop rankings through a separately verified interface.
+- [x] Compare three nested grids against 1,920 same-solver off-grid queries and add explicitly experimental cache-only ranking, with guarded geometry/condition matching. See [Phase 7B report](PHASE_7B_VERIFICATION.md).
+- [ ] Qualify a production grid and ranking applicability; the fine grid passed aggregate sampled screens but one section missed the coverage target and one mission candidate's eligibility differed.
+- [ ] Audit and populate the local geometry catalog (Phase 7C), review outstanding UIUC rejections and provenance; no geometry redistribution without verified rights.
+- [ ] Investigate compact/adaptive grids and dataset sharding before large-catalog polar generation; retain the live solver default.
 - [ ] Prepare separately curated, precomputed website demonstrations with provenance and clear illustrative labeling.
 - [x] Document local-only dataset generation and compressed transfer; actual distribution is deferred until source/solver rights and packaging are reviewed.
 - Acceptance: Desktop identifies source/version/range and refuses unsupported interpolation; website demos are fixed precomputed content and do not calculate, rank, or access an engineering database.

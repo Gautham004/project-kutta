@@ -6,9 +6,10 @@ import math
 from collections import Counter
 from collections.abc import Sequence
 from dataclasses import asdict, replace
-from typing import Any
+from typing import Any, Protocol
 
-from kutta_core.aero.base import AeroSolver
+from kutta_core.aero.base import SolverCapabilities
+from kutta_core.aero.geometry import SectionGeometry
 from kutta_core.aero.models import AnalysisStatus, OperatingPoint, SectionResult
 from kutta_core.aero.validation import check_conditions
 from kutta_core.airfoils.geometry import GeometryError
@@ -25,6 +26,23 @@ from kutta_core.ranking.models import (
     finite,
     normalized,
 )
+
+
+class RankingSolver(Protocol):
+    """Common ranking input: live evaluation or explicit cached estimates."""
+
+    name: str
+    model: str | None
+    adapter_version: str
+    capabilities: SolverCapabilities
+
+    def analyze(
+        self, geometry: SectionGeometry, point: OperatingPoint
+    ) -> SectionResult: ...
+    def analyze_points(
+        self, geometry: SectionGeometry, points: Sequence[OperatingPoint]
+    ) -> tuple[SectionResult, ...]: ...
+
 
 MAX_REFINEMENTS = 32
 LIMITATIONS = [
@@ -89,7 +107,7 @@ def _summary(result: SectionResult) -> dict:
     def safe(value):
         return value if value is not None and math.isfinite(value) else None
 
-    return {
+    summary = {
         "alpha_deg": result.conditions.alpha_deg,
         "status": result.status.value,
         "failure_reason": result.failure_reason,
@@ -98,16 +116,32 @@ def _summary(result: SectionResult) -> dict:
         "solver": result.solver.to_dict(),
         "warning_codes": [warning.code for warning in result.warnings],
     }
+    # Cached failures need as much node-level evidence as successful queries,
+    # but without repeating all of the source records and coefficient payloads.
+    if result.solver.name == "CachedPolarDataset" and result.preprocessing:
+        data = result.preprocessing
+        summary["cached_query"] = {
+            "dataset_id": data["dataset_id"],
+            "status": data["query_status"],
+            "corners": [
+                {
+                    key: c[key]
+                    for key in ("conditions", "weight", "status", "failure_reason")
+                }
+                for c in data.get("corners", [])
+            ],
+        }
+    return summary
 
 
 def _match_target(
-    solver: AeroSolver,
+    solver: RankingSolver,
     candidate: Candidate,
     points: tuple[OperatingPoint, ...],
     target: float,
     policy: RankingPolicy,
 ) -> tuple[SectionResult | None, dict]:
-    """Search the first contiguous strictly rising branch; refine with real calls."""
+    """Search the first contiguous rising branch using the selected provider."""
     samples = solver.analyze_points(candidate.geometry, points)
     evidence: dict[str, Any] = {
         "requested_grid_points": len(points),
@@ -231,7 +265,7 @@ def rank_mission(
     mission: MissionInput,
     candidates: Sequence[Candidate],
     policy: RankingPolicy,
-    solver: AeroSolver,
+    solver: RankingSolver,
 ) -> dict[str, Any]:
     """Calculate mission conditions and rank only complete, eligible candidates.
 

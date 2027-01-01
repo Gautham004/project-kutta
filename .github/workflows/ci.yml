@@ -95,3 +95,7 @@ jobs:
         run: |
           kutta dataset build --output /tmp/kutta-polar.sqlite3 --naca 0012 2412 --reynolds 200000 1000000 --mach 0 0.1 --alpha-min -2 --alpha-max 4 --alpha-step 2 > /tmp/kutta-dataset.json
           kutta dataset inspect /tmp/kutta-polar.sqlite3 > /tmp/kutta-verified-dataset.json
+      - name: Exercise explicit cached ranking (not validation)
+        run: |
+          kutta dataset build --output /tmp/kutta-cached.sqlite3 --naca 0012 2412 --reynolds 100000 200000 500000 1000000 --mach 0 0.1 0.2 --alpha-min -4 --alpha-max 12 --alpha-step 1 >/tmp/kutta-cached-manifest.json
+          kutta rank evaluate ../verification/fixtures/mission-example-v1.json ../verification/fixtures/ranking-policy-example-v1.json --naca 0012 2412 --experimental-dataset /tmp/kutta-cached.sqlite3 >/tmp/kutta-cached-ranking.json

@@ -98,6 +98,19 @@
           },
           "additionalProperties": false
         },
+        "cached_dataset": {
+          "type": "object",
+          "required": ["dataset_id", "node_sha256", "source_solver", "grid", "validation_status", "mode"],
+          "properties": {
+            "dataset_id": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+            "node_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+            "source_solver": {"type": "object"},
+            "grid": {"type": "object"},
+            "validation_status": {"const": "NOT_ESTABLISHED"},
+            "mode": {"const": "EXPERIMENTAL"}
+          },
+          "additionalProperties": false
+        },
         "candidate_count": {
           "type": "integer",
           "minimum": 1
@@ -149,7 +162,12 @@
           }
         }
       },
-      "additionalProperties": false
+      "additionalProperties": false,
+      "if": {
+        "properties": {"solver": {"properties": {"name": {"const": "CachedPolarDataset"}}}}
+      },
+      "then": {"required": ["cached_dataset"]},
+      "else": {"not": {"required": ["cached_dataset"]}}
     },
     {
       "type": "object",

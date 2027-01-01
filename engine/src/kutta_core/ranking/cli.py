@@ -12,7 +12,9 @@ from kutta_core.aero.neuralfoil_adapter import (
     MODEL_SIZES,
     NeuralFoilSolver,
 )
+from kutta_core.datasets import PolarDataset
 from kutta_core.mission.io import read_mission
+from kutta_core.ranking.cached import rank_cached_mission
 from kutta_core.ranking.candidates import from_dat, from_database, from_naca
 from kutta_core.ranking.engine import rank_mission
 from kutta_core.ranking.io import read_policy
@@ -50,7 +52,13 @@ def add_parser(subparsers: argparse._SubParsersAction) -> None:
     evaluate.add_argument(
         "--trailing-edge", choices=("open", "closed"), default="closed"
     )
-    evaluate.add_argument("--model", choices=MODEL_SIZES, default=DEFAULT_MODEL_SIZE)
+    source = evaluate.add_mutually_exclusive_group()
+    source.add_argument("--model", choices=MODEL_SIZES, default=None)
+    source.add_argument(
+        "--experimental-dataset",
+        type=Path,
+        help="use one verified local polar dataset; no live solver/fallback",
+    )
 
 
 def run(args: argparse.Namespace) -> int:
@@ -65,7 +73,16 @@ def run(args: argparse.Namespace) -> int:
             *(from_database(args.db, i) for i in args.airfoil_id),
             *(from_dat(p) for p in args.dat),
         ]
-        result = rank_mission(mission, candidates, policy, NeuralFoilSolver(args.model))
+        if args.experimental_dataset is not None:
+            with PolarDataset(args.experimental_dataset) as dataset:
+                result = rank_cached_mission(mission, candidates, policy, dataset)
+        else:
+            result = rank_mission(
+                mission,
+                candidates,
+                policy,
+                NeuralFoilSolver(args.model or DEFAULT_MODEL_SIZE),
+            )
         code = 0 if result["status"] == "SUCCESS" else 2
     except (OSError, ValueError, sqlite3.Error) as exc:
         result = {
