@@ -39,13 +39,14 @@
   }
   // A stored polar: coefficients at each whole degree, and the indexes [lowest, near stall, highest lift, best L/D].
   const ratio = (polar, i) => polar.cl[i] / polar.cd[i];
-  function charts(list, ask, marks) {
+  // `tail` names the dotted part of the curves. Without it, that part is the estimate beyond highest lift.
+  function charts(list, ask, marks, tail) {
     const one = list.length === 1 || marks,
       first = list[0].polar,
       [, near, top, best] = first.k,
       ALPHA = "Angle of attack α (deg)";
     const bands =
-      list.length === 1 ? [{ x0: ANGLES[near], x1: ANGLES[top], fill: "#2A2318", l: "near stall" }] : [];
+      list.length === 1 && !tail ? [{ x0: ANGLES[near], x1: ANGLES[top], fill: "#2A2318", l: "near stall" }] : [];
     const chart = (title, xl, yl, xs, ys, point, options, lesson) => ({
       title,
       xl,
@@ -53,6 +54,7 @@
       xs,
       ys,
       learn: ask && ask(lesson),
+      tail,
       series: list.map((entry) => ({
         name: entry.name,
         color: entry.color,
@@ -74,7 +76,7 @@
         {
           yd: 2,
           bands,
-          marks: one
+          marks: one && !tail
             ? [{ x: ANGLES[top], y: first.cl[top], label: "est. cl,max " + first.cl[top].toFixed(2), dy: 20 }]
             : [],
         },

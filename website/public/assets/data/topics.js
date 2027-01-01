@@ -165,7 +165,7 @@ window.KUTTA_TOPICS={
    "takeaway": "For trainers and hand-launched models, a gradual lift loss can matter more than a high peak. Predicted cl,max is less certain than attached-flow values, and anything past it is only indicative.",
    "link": [
     "demos.html#ga/rankings",
-    "Check cl,max in a ranking"
+    "See the largest angle each section needs"
    ]
   },
   {
@@ -237,7 +237,7 @@ window.KUTTA_TOPICS={
    "name": "Airfoils for endurance",
    "model": "sel",
    "text": "For a propeller aircraft, staying up longest means using the least power. That favors a high value of CL^1.5/CD, reached at a higher lift coefficient than best L/D. Jets do best near maximum L/D.",
-   "takeaway": "Weight low-speed performance above cruise, and check that the loiter cl keeps a margin below cl,max.",
+   "takeaway": "Weight low-speed performance above cruise, and check separately that the loiter cl keeps a margin below cl,max. Kutta’s ranking does not measure that margin.",
    "link": [
     "demos.html#uav",
     "Open the UAV study"
@@ -252,8 +252,8 @@ window.KUTTA_TOPICS={
    "text": "High-lift sections combine strong camber with a shape that keeps the flow attached. They allow slower landings or a smaller wing.",
    "takeaway": "Expect a larger pitching moment and more drag at low lift. Flaps on a moderate section may do the same job with less compromise.",
    "link": [
-    "demos.html#ga/trade/0",
-    "Plot maximum lift against efficiency"
+    "demos.html#uav/trade/0",
+    "Plot landing L/D against cruise L/D"
    ]
   },
   {
@@ -276,7 +276,7 @@ window.KUTTA_TOPICS={
    "name": "Structural and aerodynamic trade-offs",
    "model": "sel",
    "text": "A deeper section leaves more room for spars, fuel or batteries. Whether that saves weight depends on loads, materials and layout. More thickness usually costs some drag.",
-   "takeaway": "Look at the thickness where the spars will sit, not only the maximum. If a structural study gives you a minimum depth, enter it as a mandatory constraint.",
+   "takeaway": "Look at the thickness where the spars will sit, not only the maximum. The engine can use maximum thickness as a limit and as a preference.",
    "link": [
     "demos.html#ga/trade/2",
     "Plot thickness against efficiency"
@@ -286,8 +286,8 @@ window.KUTTA_TOPICS={
  "terms": [
   {
    "id": "conf",
-   "name": "Solver convergence confidence",
-   "text": "NeuralFoil reports roughly how likely XFOIL would be to converge at a point. It drops far from the data the network was trained on.",
+   "name": "Solver confidence",
+   "text": "NeuralFoil reports roughly how likely XFOIL would be to converge at a point. It drops far from the data the network was trained on. The ranking engine refuses a section when this value falls below 90% on the way to a target cl.",
    "takeaway": "It is not an error estimate. A value of 98% does not mean the numbers are within 2% of a wind tunnel."
   },
   {
@@ -298,21 +298,15 @@ window.KUTTA_TOPICS={
   },
   {
    "id": "method",
-   "name": "Relative and target-based scoring",
-   "text": "Relative scoring places each airfoil between the weakest and strongest passing candidate. Target-based scoring compares it with fixed limits. These studies use relative scoring.",
-   "takeaway": "Use relative scoring to separate a fixed list. Use targets when scores must stay the same as candidates come and go, or when “good enough” is known in advance."
+   "name": "How the score is made",
+   "text": "The engine first finds the angle of attack that gives each section the target cl in every phase. It then scores lift-to-drag ratio, pitching moment and thickness between two fixed reference values, one worth 0 and one worth 100. The phase weights and preference weights turn these into one number.",
+   "takeaway": "The reference values and weights are choices made for this example. A different mission needs its own. The score orders the sections within one study and has no meaning outside it."
   },
   {
    "id": "pareto",
    "name": "Pareto frontier",
-   "text": "A candidate is on the frontier when no other passing candidate is at least as good on both axes and better on one.",
-   "takeaway": "Every point on the frontier is a reasonable choice. Which one to take depends on how much of one quality you would give up for the other."
-  },
-  {
-   "id": "spar",
-   "name": "Spar packaging",
-   "text": "The section thickness at the chordwise positions where the spars sit. Multiplied by the local chord, it gives the depth available.",
-   "takeaway": "It is a geometric indicator only. Strength and stiffness depend on loads, materials, spar caps and skin, which need a structural analysis."
+   "text": "A candidate is on the frontier when no other eligible candidate is at least as good on both axes and better on one.",
+   "takeaway": "Every point on the frontier is a reasonable choice. Which one to take depends on how much of one quality you would give up for the other. The comparison is drawn for this page from the engine’s results. It does not change the score."
   }
  ]
 };
