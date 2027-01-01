@@ -49,6 +49,8 @@ jobs:
         run: kutta mission calculate ../verification/fixtures/mission-example-v1.json
       - name: Check ranking CLI
         run: kutta rank --help
+      - name: Check dataset CLI
+        run: kutta dataset --help
       - name: Lint
         run: ruff check .
       - name: Check formatting
@@ -89,3 +91,7 @@ jobs:
         run: python ../verification/benchmarks/neuralfoil_benchmark.py
       - name: Run initial experimental comparison
         run: python ../verification/benchmarks/ladson_validation.py --output /tmp/kutta-ladson-report.json
+      - name: Exercise local polar dataset generation and verification
+        run: |
+          kutta dataset build --output /tmp/kutta-polar.sqlite3 --naca 0012 2412 --reynolds 200000 1000000 --mach 0 0.1 --alpha-min -2 --alpha-max 4 --alpha-step 2 > /tmp/kutta-dataset.json
+          kutta dataset inspect /tmp/kutta-polar.sqlite3 > /tmp/kutta-verified-dataset.json

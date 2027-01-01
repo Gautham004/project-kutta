@@ -7,3 +7,5 @@ Add reviewed fixtures under `fixtures/` and documented, sourced expected values 
 Run `python verification/benchmarks/ladson_validation.py --output ladson-report.json` from the repository root with the optional solver to reproduce Phase 6A's initial experimental comparison. The pinned data are measured, predictions are separate, and a complete run is not necessarily a passing screen. See the [Phase 6A report](../docs/PHASE_6_VERIFICATION.md) for criteria, results and limitations.
 
 Phase 6B adds `benchmarks/experimental_extension.py` for the user-supplied UIUC clean drag files and bundled NASA sensitivity cases. See the [Phase 6B report](../docs/PHASE_6B_VERIFICATION.md) for acquisition/checksums, limitations, reproduction and exit codes. The UIUC source files are not bundled or automatically downloaded.
+
+Phase 7A adds `benchmarks/dataset_benchmark.py --directory <empty-directory>` for a 42-section local generation, gzip round trip and interpolation comparison against live NeuralFoil. See [the recorded pilot](../docs/POLAR_DATASETS.md). This is software verification, not physical validation.

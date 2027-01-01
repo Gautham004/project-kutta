@@ -17,3 +17,5 @@ input outcomes; embedded solver and mission records keep their own contracts.
 Cross-field bounds, weight/mission matching and unique preferences are checked
 by the Python engine. See [ranking engine](../docs/RANKING_ENGINE.md) and the
 [example policy](../verification/fixtures/ranking-policy-example-v1.json).
+
+`polar-dataset-manifest-v1.schema.json` and `polar-query-result-v1.schema.json` define the local-only Phase 7A dataset metadata and query result. SQLite user_version 1 stores the indexed nodes; runtime validation enforces cardinality, fixed settings, sorted axes, coefficient/status coherence, solver bounds, checksums and recomputed coverage. See [polar datasets](../docs/POLAR_DATASETS.md).

@@ -1,0 +1,478 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Kutta polar query result v1",
+  "type": "object",
+  "properties": {
+    "polar_query_schema_version": {
+      "const": 1
+    },
+    "dataset_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "data_classification": {
+      "const": "predicted"
+    },
+    "validation_status": {
+      "const": "NOT_ESTABLISHED"
+    },
+    "geometry": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "geometry_id": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "name": {
+              "type": "string"
+            },
+            "aliases": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "airfoil_id": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "contour_status": {
+              "const": "validated"
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "contour_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "coverage": {
+              "type": "object",
+              "properties": {
+                "requested": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "success": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "coverage": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "status_counts": {
+                  "type": "object",
+                  "propertyNames": {
+                    "enum": [
+                      "SUCCESS",
+                      "LOW_CONFIDENCE",
+                      "INVALID_INPUT",
+                      "UNSUPPORTED_CONDITION",
+                      "INVALID_GEOMETRY",
+                      "SOLVER_UNAVAILABLE",
+                      "PREPROCESSING_ERROR",
+                      "SOLVER_ERROR"
+                    ]
+                  },
+                  "additionalProperties": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              },
+              "required": [
+                "requested",
+                "success",
+                "coverage",
+                "status_counts"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "geometry_id",
+            "name",
+            "aliases",
+            "airfoil_id",
+            "contour_status",
+            "sources",
+            "contour_sha256",
+            "coverage"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "solver": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "model": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "adapter_version": {
+          "type": "string"
+        },
+        "dependencies": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "name",
+        "version",
+        "model",
+        "adapter_version",
+        "dependencies"
+      ],
+      "additionalProperties": false
+    },
+    "conditions": {
+      "type": "object",
+      "properties": {
+        "alpha_deg": {
+          "type": [
+            "number",
+            "string",
+            "null"
+          ]
+        },
+        "reynolds": {
+          "type": [
+            "number",
+            "string",
+            "null"
+          ]
+        },
+        "mach": {
+          "type": [
+            "number",
+            "string",
+            "null"
+          ]
+        },
+        "n_crit": {
+          "type": [
+            "number",
+            "string",
+            "null"
+          ]
+        },
+        "xtr_upper": {
+          "type": [
+            "number",
+            "string",
+            "null"
+          ]
+        },
+        "xtr_lower": {
+          "type": [
+            "number",
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "alpha_deg",
+        "reynolds",
+        "mach",
+        "n_crit",
+        "xtr_upper",
+        "xtr_lower"
+      ],
+      "additionalProperties": false
+    },
+    "status": {
+      "enum": [
+        "EXACT",
+        "INTERPOLATED",
+        "INVALID_INPUT",
+        "GEOMETRY_NOT_FOUND",
+        "CONDITION_MISMATCH",
+        "OUTSIDE_ENVELOPE",
+        "UNUSABLE_NODE"
+      ]
+    },
+    "reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "outputs": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "cl": {
+              "type": "number"
+            },
+            "cd": {
+              "type": "number"
+            },
+            "cm": {
+              "type": "number"
+            },
+            "confidence": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            },
+            "transition_upper": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            },
+            "transition_lower": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            },
+            "cl_over_cd": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "cl",
+            "cd",
+            "cm",
+            "confidence",
+            "transition_upper",
+            "transition_lower",
+            "cl_over_cd"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "minimum_corner_confidence": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "corners": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "properties": {
+          "conditions": {
+            "type": "object",
+            "properties": {
+              "alpha_deg": {
+                "type": "number"
+              },
+              "reynolds": {
+                "type": "number"
+              },
+              "mach": {
+                "type": "number"
+              },
+              "n_crit": {
+                "type": "number"
+              },
+              "xtr_upper": {
+                "type": "number"
+              },
+              "xtr_lower": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "alpha_deg",
+              "reynolds",
+              "mach",
+              "n_crit",
+              "xtr_upper",
+              "xtr_lower"
+            ],
+            "additionalProperties": false
+          },
+          "weight": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1
+          },
+          "status": {
+            "enum": [
+              "SUCCESS",
+              "LOW_CONFIDENCE",
+              "INVALID_INPUT",
+              "UNSUPPORTED_CONDITION",
+              "INVALID_GEOMETRY",
+              "SOLVER_UNAVAILABLE",
+              "PREPROCESSING_ERROR",
+              "SOLVER_ERROR"
+            ]
+          },
+          "outputs": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "cl": {
+                    "type": "number"
+                  },
+                  "cd": {
+                    "type": "number"
+                  },
+                  "cm": {
+                    "type": "number"
+                  },
+                  "confidence": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "transition_upper": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "transition_lower": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                },
+                "required": [
+                  "cl",
+                  "cd",
+                  "cm",
+                  "confidence",
+                  "transition_upper",
+                  "transition_lower"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "failure_reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "preprocessing": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "conditions",
+          "weight",
+          "status",
+          "outputs",
+          "failure_reason",
+          "warnings",
+          "preprocessing"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "mach_treatment": {
+      "type": "string"
+    },
+    "solver_limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "polar_query_schema_version",
+    "dataset_id",
+    "data_classification",
+    "validation_status",
+    "geometry",
+    "solver",
+    "conditions",
+    "status",
+    "reason",
+    "outputs",
+    "minimum_corner_confidence",
+    "corners",
+    "limitations",
+    "mach_treatment",
+    "solver_limitations"
+  ],
+  "additionalProperties": false
+}

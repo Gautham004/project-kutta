@@ -11,7 +11,7 @@ With Kutta, I want to automate much of that process while giving users full cont
 
 I named the project after the **Kutta condition**, a fundamental concept in aerodynamics and circulation theory.
 
-> **Development status:** Currently in early development. The Python engine supports local airfoil geometry imports, bulk ingestion, and analytical NACA four-digit geometry. External coordinate dataset permissions have not yet been verified, so no third-party airfoil geometry is bundled or automatically downloaded. The small experimental fixture is separately attributed. An optional NeuralFoil adapter predicts two-dimensional section coefficients locally. Initial limited comparisons against measured NACA 0012, 2414 and 2415 lift and drag failed the predeclared screens; physical validity is not established. Phase 4 calculates atmospheric and mission operating conditions, aircraft lift requirements, and explicitly supplied or derived section lift targets. Phase 5 adds deterministic local mission-specific section ranking using explicit constraints, weights and target-lift matching. XFOIL, full mission performance analysis, the desktop interface, and public releases are still in development.
+> **Development status:** Currently in early development. The Python engine supports local airfoil geometry imports, bulk ingestion, and analytical NACA four-digit geometry. External coordinate dataset permissions have not yet been verified, so no third-party airfoil geometry is bundled or automatically downloaded. The small experimental fixture is separately attributed. An optional NeuralFoil adapter predicts two-dimensional section coefficients locally. Initial limited comparisons against measured NACA 0012, 2414 and 2415 lift and drag failed the predeclared screens; physical validity is not established. Phase 4 calculates atmospheric and mission operating conditions, aircraft lift requirements, and explicitly supplied or derived section lift targets. Phase 5 adds deterministic local mission-specific section ranking using explicit constraints, weights and target-lift matching. Phase 7A adds immutable local predicted polar datasets with verified compression and bounded interpolation. XFOIL, full mission performance analysis, the desktop interface, and public releases are still in development.
 
 ## Why Kutta?
 
@@ -176,6 +176,7 @@ I'm aiming to keep Project Kutta completely free to develop, distribute, and use
 - [x] Implement mission operating-condition calculations (Phase 4)
 - [x] Develop multi-objective airfoil ranking (Phase 5; software verification only)
 - [ ] Establish engineering verification and validation cases (Phase 6A/B experimental comparisons completed; broader validation pending)
+- [x] Implement local polar dataset generation, integrity checks and lookup (Phase 7A)
 - [ ] Integrate the desktop interface
 - [ ] Implement guided analysis
 - [ ] Develop airfoil library and comparison tools
@@ -203,6 +204,7 @@ I've implemented the Python package, diagnostic CLI, local airfoil database, off
 - [Ranking Engine (Phase 5)](docs/RANKING_ENGINE.md)
 - [Initial experimental comparison (Phase 6A)](docs/PHASE_6_VERIFICATION.md)
 - [Low-Reynolds-number experiment and sensitivity (Phase 6B)](docs/PHASE_6B_VERIFICATION.md)
+- [Local polar datasets (Phase 7A)](docs/POLAR_DATASETS.md)
 
 I keep the aerodynamic solver optional. To install it and analyze a section:
 
