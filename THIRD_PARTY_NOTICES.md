@@ -74,3 +74,16 @@ the report as US Government work with public use permitted. Only the pinned
 SHA-256: `78cd2f6aa4968e80f44cbf6c96f699bd9c6e45681d958ec528a10cf72ed23357`.
 The [Phase 6A report](docs/PHASE_6_VERIFICATION.md) documents the experimental
 conditions, modeling assumptions, and limitations.
+
+## Phase 6B UIUC experimental comparison (local-only)
+
+Data produced under the **UIUC Low-Speed Airfoil Test program**: *Summary of
+Low-Speed Airfoil Data*, Volume 2. [Official data page](https://m-selig.ae.illinois.edu/pd.html)
+states that the source data may be used and redistributed subject to its
+published conditions, including the GPL, copyright notice and LSAT Manifesto.
+Kutta does not bundle the DRG files, any UIUC geometry, or generated reports
+containing the source data. The two original DRG files were acquired locally
+from matching pinned mirrors; the checksums and attribution are documented
+in [Phase 6B verification](docs/PHASE_6B_VERIFICATION.md). Full source license
+and required notices have not been assembled for redistribution. Keep local
+files in ignored `data/raw/`. No new runtime dependencies.

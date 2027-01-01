@@ -58,7 +58,8 @@ Each phase is a separate scope. A phase is complete only when its acceptance che
 ## Phase 6 — Engineering verification and validation
 - [x] Assemble analytical references and an initial sourced experimental case (NASA TM 4074).
 - [x] Implement and execute a reproducible comparison with predeclared scope and screening thresholds. See [Phase 6A report](PHASE_6_VERIFICATION.md): screen failed on lift; physical validity not established.
-- [ ] Expand experimental cases across the intended operating envelope and analyze model discrepancies.
+- [x] Add two lower-Re cambered sections, investigate the initial geometry/transition sensitivity, and examine limited drag-only ordering against measurements. [Phase 6B report](PHASE_6B_VERIFICATION.md): both independent screens failed; two of nine drag preferences differed.
+- [ ] Expand independent experiments across the intended envelope; verify measured geometry, uncertainty, and full mission-ranking robustness.
 - [ ] Define tolerances, applicability, uncertainty, and review requirements.
 - [ ] Compare predictions to evidence without conflating verification and validation.
 - Acceptance: reports identify data provenance, method, operating envelope, discrepancies, and limitations; no validation claim exceeds evidence.
