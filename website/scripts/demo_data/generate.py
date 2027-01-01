@@ -57,8 +57,8 @@ STUDIES = (
         ],
         "measured": "For NACA 2414 and 2415 at Reynolds numbers of 100k to 300k, "
         "predicted cl differed from wind-tunnel data by 0.095 on average, and cd by "
-        "0.0015. Differences between sections that are smaller than that are not "
-        "resolved.",
+        "0.0015. Those averages belong to that sample of 60 points. They are not error "
+        "bars for the sections ranked here. Small differences in score are not robust.",
     },
     {
         "id": "ga",
@@ -69,14 +69,17 @@ STUDIES = (
             "Example mission and priorities. Not a real aircraft.",
             "Every section cl target is approximated by the aircraft CL. The local "
             "value depends on planform, twist, trim load and spanwise position.",
-            "Takeoff and landing are left out on purpose. They would need cl 1.43 and "
-            "1.53, which this aircraft would reach with flaps, and the engine has only "
-            "clean sections. Run with clean takeoff and landing included, it finds no "
-            "eligible section. That run is one of the sensitivity cases.",
+            "Takeoff and landing are left out on purpose. With clean-section targets of "
+            "cl 1.43 and 1.53 for those phases, none of these 42 sections is eligible "
+            "under this study’s bounds, solver settings and confidence policy. That run "
+            "is one of the sensitivity cases. It does not show that a real aircraft "
+            "needs flaps, or that a particular flap would reach these targets.",
         ],
         "measured": "For NACA 0012 at a Reynolds number of 6M, predicted cl differed "
-        "from wind-tunnel data by 0.038 on average, and cd by 0.0002. No cambered "
-        "section has been compared near this study’s conditions.",
+        "from wind-tunnel data by 0.038 on average, and cd by 0.0002. Those "
+        "averages belong to that sample of 29 points. They are not error bars for the "
+        "sections ranked here. No cambered section has been compared near this study’s "
+        "conditions, and small differences in score are not robust.",
     },
 )
 METRICS = {
