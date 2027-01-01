@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Project Kutta local catalog audit v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["audit_version", "schema_version", "sqlite_integrity", "geometry_count", "local_geometry_ready_count", "review_required_count", "source_status_counts", "provider_source_counts", "historical_import_session_counts", "historical_rejection_attempts", "ambiguous_aliases", "candidate_airfoil_ids", "records", "physical_validity", "redistribution_permission"],
+  "properties": {
+    "audit_version": {"const": 1},
+    "schema_version": {"const": 4},
+    "sqlite_integrity": {"const": "PASSED"},
+    "geometry_count": {"$ref": "#/$defs/count"},
+    "local_geometry_ready_count": {"$ref": "#/$defs/count"},
+    "review_required_count": {"$ref": "#/$defs/count"},
+    "source_status_counts": {"$ref": "#/$defs/counts"},
+    "provider_source_counts": {"$ref": "#/$defs/counts"},
+    "historical_import_session_counts": {"$ref": "#/$defs/counts"},
+    "historical_rejection_attempts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["reason", "attempts"],
+        "properties": {
+          "reason": {"$ref": "#/$defs/nullableText"},
+          "attempts": {"$ref": "#/$defs/count"}
+        }
+      }
+    },
+    "ambiguous_aliases": {
+      "type": "object",
+      "additionalProperties": {"$ref": "#/$defs/ids"}
+    },
+    "candidate_airfoil_ids": {"$ref": "#/$defs/ids"},
+    "records": {"type": "array", "items": {"$ref": "#/$defs/record"}},
+    "physical_validity": {"const": "NOT_ESTABLISHED"},
+    "redistribution_permission": {"const": "NOT_DETERMINED"}
+  },
+  "$defs": {
+    "count": {"type": "integer", "minimum": 0},
+    "counts": {"type": "object", "additionalProperties": {"$ref": "#/$defs/count"}},
+    "ids": {"type": "array", "uniqueItems": true, "items": {"type": "integer", "minimum": 1}},
+    "nullableText": {"type": ["string", "null"]},
+    "textList": {"type": "array", "items": {"type": "string"}},
+    "nullableNumber": {"type": ["number", "null"]},
+    "record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["airfoil_id", "geometry_id", "aliases", "ambiguous_aliases", "contour_status", "contour_sha256", "geometry_metrics", "source_records", "local_geometry_ready", "reasons"],
+      "properties": {
+        "airfoil_id": {"type": "integer", "minimum": 1},
+        "geometry_id": {"type": "string"},
+        "aliases": {"$ref": "#/$defs/textList"},
+        "ambiguous_aliases": {"$ref": "#/$defs/textList"},
+        "contour_status": {"type": "string"},
+        "contour_sha256": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"},
+        "geometry_metrics": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["max_thickness", "max_thickness_x", "max_camber", "max_camber_x"],
+          "properties": {
+            "max_thickness": {"$ref": "#/$defs/nullableNumber"},
+            "max_thickness_x": {"$ref": "#/$defs/nullableNumber"},
+            "max_camber": {"$ref": "#/$defs/nullableNumber"},
+            "max_camber_x": {"$ref": "#/$defs/nullableNumber"}
+          }
+        },
+        "source_records": {"type": "array", "items": {"$ref": "#/$defs/source"}},
+        "local_geometry_ready": {"type": "boolean"},
+        "reasons": {"$ref": "#/$defs/textList"}
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_id", "provider_id", "filename", "dataset_version", "file_sha256", "license", "attribution", "reference", "status", "reason", "matches_ordered_contour"],
+      "properties": {
+        "source_id": {"type": "integer", "minimum": 1},
+        "provider_id": {"type": "string"},
+        "filename": {"$ref": "#/$defs/nullableText"},
+        "dataset_version": {"$ref": "#/$defs/nullableText"},
+        "file_sha256": {"$ref": "#/$defs/nullableText"},
+        "license": {"$ref": "#/$defs/nullableText"},
+        "attribution": {"$ref": "#/$defs/nullableText"},
+        "reference": {"$ref": "#/$defs/nullableText"},
+        "status": {"enum": ["VERIFIED", "UNVERIFIABLE", "MISMATCH"]},
+        "reason": {"$ref": "#/$defs/nullableText"},
+        "matches_ordered_contour": {"type": "boolean"}
+      }
+    }
+  }
+}
