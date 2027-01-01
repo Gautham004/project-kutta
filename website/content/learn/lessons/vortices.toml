@@ -192,7 +192,7 @@ misconceptions = [["Wake turbulence is the blast of the engines.", "Jet blast is
 equations = [{ math = 'w_0 = \frac{\Gamma_0}{2 \pi b_0}', note = "Sinking speed of the pair, which comes from each vortex pushing on the other." }]
 definitions = [['w_0', "Sinking speed", "m/s"], ['\Gamma_0', "Circulation of each vortex", "m²/s"], ['b_0', "Distance between them", "m"]]
 assumptions = ["Ideal vortices without decay, in still air.", "The ground is represented by mirror-image vortices below it.", "This is a teaching model. It must not be used to judge safe distances."]
-quiz = { q = "Why does a vortex pair sink?", options = ["The air in it is heavier", "Each vortex pushes the other one down", "The engines blow it down"], answer = 1, why = "In the space between them both turn downward, so each carries its partner down." }
+quiz = { q = "Why does a vortex pair sink?", options = ["The air in it is heavier", "Each vortex pushes the other one down", "The engines blow it down"], answer = 1, why = "Each vortex moves with the air its partner stirs up, and at that place the partner’s swirl points down. So the two carry each other downward." }
 refs = ["nasa-downwash", "nasa-shed", "anderson"]
 related = ["wingtip-vortices", "ground-effect", "downwash"]
 

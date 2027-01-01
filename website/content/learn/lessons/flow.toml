@@ -100,6 +100,7 @@ The smoke starts smooth because it is slow and thin, so viscosity calms any wobb
 There is no fixed height where this happens. A draft, a person walking past or an unsteady flame starts it sooner. Turbulence is irregular but it is not random noise: it still obeys the same laws of motion.
 """
 engineering = "Turbulent air mixes well. That adds friction to a wing, but it also cools an engine, blends fuel with air and helps flow [stay attached](flow-separation) to a surface. Engineers sometimes work hard to avoid it and sometimes cause it on purpose."
+second = { figure = "faucet", still = { litres = 1 }, title = "See it at the kitchen sink", alt = "Water from a tap as a clear, smooth stream that narrows as it falls, beside a Reynolds number scale.", text = "Open a tap just a little, and the water falls like a glass rod. Open it further, and the stream turns rough and cloudy. Nothing about the water has changed except its speed. Taps with a fine mesh at the end mix in air bubbles and hide the effect, so a plain spout or a garden hose shows it best." }
 try = ["Turn the disturbance up and see where the smooth part ends.", "Turn it down as far as it goes. The smoke still becomes turbulent, only later."]
 misconceptions = [["Laminar flow is good and turbulent flow is bad.", "Laminar flow has less friction. Turbulent flow resists separation. A golf ball flies farther because its dimples make the air next to it turbulent."]]
 equations = [{ math = '\text{Re} = \frac{V L}{\nu}', note = "The Reynolds number says which side is winning. Low values favor laminar flow, and high values allow turbulence." }, { math = 'u = \bar{u} + u′', note = "Engineers often split a turbulent speed into a steady average and a fluctuation around it." }]
@@ -231,7 +232,7 @@ title = "Bernoulli and its limits"
 level = "Intermediate"
 summary = "Speed up air smoothly and its pressure falls, but only under certain conditions."
 question = "Does fast air have low pressure, or does low pressure make air fast?"
-example = "Hold two sheets of paper a finger’s width apart and blow between them. They move together, not apart, because the pressure in the moving air between them drops below the still air outside."
+example = "Hold two sheets of paper a finger’s width apart and blow between them. They move together, not apart, because the air squeezes through the narrowest part of the gap fastest, and its pressure there drops below that of the still air outside."
 figure = "duct"
 params = { show = "pressure" }
 alt = "Air moving through a narrowing duct with five pressure columns above it. The column at the narrow part is the shortest."

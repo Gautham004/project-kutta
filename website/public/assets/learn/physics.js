@@ -108,6 +108,19 @@
     return (low + high) / 2;
   }
 
+  /* Thin biconvex section, y = 2 tau x (1 - x) on each side, at zero lift. Linear theory: the Prandtl-Glauert rule below
+   * Mach 1 and Ackeret's rule above it. Not valid close to Mach 1. Derivation and symmetry are checked in the tests. */
+  const biconvex = {
+    slope: (x, tau) => 2 * tau * (1 - 2 * x),
+    cp: (x, tau, M) =>
+      M > 1
+        ? (2 * biconvex.slope(x, tau)) / Math.sqrt(M * M - 1)
+        : ((-4 * tau) / Math.PI / Math.sqrt(1 - M * M)) * (2 + (1 - 2 * x) * Math.log(x / (1 - x))),
+    drag: (tau, M) => (M > 1 ? (16 * tau * tau) / (3 * Math.sqrt(M * M - 1)) : 0),
+  };
+  // Reynolds number in a round pipe from the volume flow (m3/s), diameter (m) and kinematic viscosity (m2/s).
+  const pipeReynolds = (flow, diameter, nu) => (4 * flow) / (Math.PI * diameter * nu);
+
   // International Standard Atmosphere below 11 km, Sutherland viscosity.
   function atmosphere(altitude) {
     const T = 288.15 - 0.0065 * clamp(altitude, 0, 11000);
@@ -218,6 +231,8 @@
     criticalCp,
     glauert,
     criticalMach,
+    biconvex,
+    pipeReynolds,
     atmosphere,
     viscosity,
     LAMINAR,

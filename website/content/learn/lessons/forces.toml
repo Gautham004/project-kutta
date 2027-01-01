@@ -272,12 +272,12 @@ Power is drag times speed. Flying slower than the best-glide speed adds some dra
 
 For a propeller aircraft the best endurance comes at a higher lift coefficient than the best L/D. Jets burn fuel in proportion to thrust and not power, so they do best near maximum L/D.
 """
-engineering = "Weight low-speed performance above cruise, and check that the loiter cl keeps a margin below cl,max. Gusts and turns need it. You can see such a study in the long-endurance UAV demonstration on this website."
+engineering = "Weight low-speed performance above cruise, and check that the loiter cl keeps a margin below cl,max. Gusts and turns need it. The long-endurance UAV demonstration on this website gives loiter the largest weight, but it does not measure that margin."
 demo = ["demos.html#uav", "Open the UAV study"]
 try = ["Read off L/D at a few angles, and multiply it by the square root of cl. The best angle moves up."]
 explore = "sel"
 study = "endurance"
-explore_note = "Every section that passed the example study. Those furthest right cruise best, and those highest up need the least power."
+explore_note = "Every section that is eligible in the example study. Those furthest right cruise best, and those highest up have the best lift-to-drag ratio at loiter."
 misconceptions = [["The most efficient speed is the same for range and endurance.", "For a propeller aircraft, the speed for longest time aloft is clearly lower than the speed for longest distance."]]
 equations = [{ math = 'P = W \sqrt{\frac{2 W}{\rho S}} \, \frac{C_D}{C_L^{1.5}}', note = "Power for level flight. The aircraft needs the least when C_L^1.5 / C_D is largest." }]
 definitions = [['P', "Power to stay level", "W"], ['W', "Weight", "N"], ['S', "Wing area", "m²"], ['\rho', "Air density", "kg/m³"], ['C_L, C_D', "Aircraft coefficients", "none"]]

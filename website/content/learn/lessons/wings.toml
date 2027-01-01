@@ -400,11 +400,11 @@ A strongly bent flap would normally [separate](flow-separation). The slot helps:
 Many flaps also slide back and make the wing larger. On big aircraft, slats at the front let the wing reach a higher angle.
 """
 engineering = "High-lift sections combine strong camber with a shape that keeps the flow attached. They allow slower landings or a smaller wing. Expect a larger pitching moment and more drag at low lift. Flaps on a moderate section may do the same job with less compromise."
-demo = ["demos.html#ga/trade/0", "Plot maximum lift against efficiency"]
+demo = ["demos.html#uav/trade/0", "Plot landing L/D against cruise L/D"]
 try = ["Compare the takeoff and landing settings. Landing adds more drag as well as lift, and for landing that is welcome."]
 explore = "sel"
 study = "highlift"
-explore_note = "Maximum lift against cruise L/D for every section that passed the example study."
+explore_note = "Predicted L/D at the landing lift coefficient against cruise L/D, for the eligible sections of the UAV study. The ranking engine does not estimate maximum lift."
 misconceptions = [["Flaps are brakes.", "They do add drag at large settings, but their main job is to give enough lift at a safe, slow speed."]]
 equations = [{ math = 'V_{\text{land}} \propto \frac{1}{\sqrt{C_{L,\text{max}}}}', note = "Landing speed falls with the square root of the maximum lift coefficient." }]
 definitions = [['V_{\text{land}}', "Landing speed", "m/s"], ['C_{L,\text{max}}', "Maximum lift coefficient", "none"]]
@@ -468,7 +468,7 @@ demo = ["demos.html#ga/trade/2", "Plot thickness against efficiency"]
 try = ["Compare 8% and 18% thickness. The lift hardly changes, but the room inside more than doubles."]
 explore = "sel"
 study = "tradeoffs"
-explore_note = "Thickness against cruise L/D for every section that passed the example study. The edge of the cloud shows what each percent of thickness costs."
+explore_note = "Thickness against cruise L/D for every eligible section in the example study. The edge of the cloud shows what each percent of thickness costs."
 misconceptions = [["A thicker airfoil gives a stronger wing.", "It gives more room for structure. Strength and stiffness depend on spar caps, skins, materials and loads."]]
 equations = [{ math = 'I \approx \frac{A_{\text{cap}} h^2}{2}', note = "Bending stiffness of two spar caps grows with the square of the distance between them." }]
 definitions = [['I', "Second moment of area", "m⁴"], ['A_{\text{cap}}', "Area of one spar cap", "m²"], ['h', "Distance between the caps", "m"]]

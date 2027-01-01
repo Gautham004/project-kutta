@@ -131,6 +131,22 @@ near(
 near("induced drag identity", L.CDi, L.CL ** 2 / (Math.PI * 6 * L.e), 1e-12);
 near("circulation is zero at the tip", L.circulation(1), 0, 1e-12);
 
+// Thin biconvex section: no drag below Mach 1, Ackeret's 16/3 tau^2 / sqrt(M^2 - 1) above it.
+const pressureDrag = (M, tau, n = 20000) => {
+    let sum = 0;
+    for (let i = 0; i < n; i++) {
+        const x = (i + 0.5) / n;
+        sum += (2 * P.biconvex.cp(x, tau, M) * P.biconvex.slope(x, tau)) / n;
+    }
+    return sum;
+};
+near("subsonic biconvex section has no pressure drag", pressureDrag(0.6, 0.08), 0, 1e-9);
+near("supersonic biconvex wave drag", pressureDrag(2, 0.08), P.biconvex.drag(0.08, 2), 1e-7);
+near("biconvex wave drag at Mach sqrt 2", P.biconvex.drag(0.06, Math.SQRT2), (16 / 3) * 0.0036, 1e-12);
+// Incompressible mid-chord value: u/U = 4 tau / pi, so Cp = -8 tau / pi.
+near("biconvex mid-chord suction", P.biconvex.cp(0.5, 0.1, 0), -0.8 / Math.PI, 1e-12);
+near("pipe Reynolds number is V D / nu", P.pipeReynolds(Math.PI * 1e-4, 0.02, 1e-6), 20000, 1e-6);
+
 // Figures with their own calculation, loaded the way the pages load them.
 const fs = require("node:fs"),
     path = require("node:path"),
@@ -141,7 +157,7 @@ global.window = {
     KuttaFigure: { define: (name, definition) => (figures[name] = definition) },
 };
 const run = (file) => new Function("window", fs.readFileSync(path.join(assets, file), "utf8"))(global.window);
-["learn/draw.js", ...["section", "refine", "polar"].map((n) => `learn/figures/${n}.js`)].forEach(run);
+["learn/draw.js", ...["section", "refine", "polar", "parcel", "traffic"].map((n) => `learn/figures/${n}.js`)].forEach(run);
 const shown = (name, p, row) => parseFloat(figures[name].readouts(p)[row][1].replace("−", "-"));
 
 // Ideal section: lift from circulation, thin-airfoil limits, and the center of pressure.
@@ -160,6 +176,23 @@ near("no camber, no angle, no lift", shown("section", { ...flat, alpha: 0 }, 0),
 const error = (n, scheme) => figures.refine.solve(n, scheme).error;
 near("second-order scheme", Math.log2(error(200, "central") / error(400, "central")), 2, 0.05);
 near("first-order scheme", Math.log2(error(800, "upwind") / error(1600, "upwind")), 1, 0.05);
+
+// Parcels keep their mass: the drawn area divided by the first area is one over the density ratio.
+["shock", "fan"].forEach((kind) =>
+    [
+        [1.8, 8],
+        [3, 20],
+    ].forEach(([mach, turn]) => {
+        const k = figures.parcel.solve({ mach, turn }),
+            wave = kind === "shock" ? k.shock : k.fan;
+        near(`${kind} parcel area at Mach ${mach}`, figures.parcel.areaRatio(k, kind) * wave.rho, 1, 0.02);
+    }),
+);
+// Cars pass every point at the same rate, so spacing follows speed.
+[0, 1].forEach((sight) => {
+    const gap = figures.traffic.gap;
+    near("traffic spacing follows speed", gap(0.99, sight) / gap(0.01, sight), 1 / figures.traffic.PACK, 0.02);
+});
 
 // The replayed predictions start at the same angle as the stored data.
 ["data/sections.js", "data/learn.js"].forEach(run);

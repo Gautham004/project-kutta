@@ -39,6 +39,7 @@ REQUIRED = (
     "assumptions", "quiz", "refs", "related",
 )  # fmt: skip
 OPTIONAL = (
+    "second",
     "params",
     "still",
     "demo",
@@ -48,6 +49,8 @@ OPTIONAL = (
     "also",
     "keywords",
 )
+# A second animation that shows the same principle from another side.
+SECOND = {"figure", "title", "text", "alt"}
 # Figures that replay stored predictions need the data file as well.
 FIGURE_DATA = {"polar": ("data/learn.js",)}
 EXPLORE_SCRIPTS = (
@@ -102,6 +105,12 @@ class Curriculum:
                 problems.append("unknown level")
             if not (FIGURES / f"{lesson['figure']}.js").exists():
                 problems.append(f"no figure named {lesson['figure']}")
+            second = lesson.get("second")
+            if second:
+                if not SECOND <= set(second) <= SECOND | {"params", "still"}:
+                    problems.append("second needs figure, title, text and alt")
+                elif not (FIGURES / f"{second['figure']}.js").exists():
+                    problems.append(f"no figure named {second['figure']}")
             problems += [
                 f"unknown reference {r}"
                 for r in lesson["refs"]
@@ -151,6 +160,7 @@ def words(lesson: dict) -> int:
     fields = ("question", "example", "watch", "intuition", "engineering")
     text = " ".join(lesson[f] for f in fields) + " ".join(lesson["try"])
     text += " ".join(" ".join(pair) for pair in lesson["misconceptions"])
+    text += " " + lesson.get("second", {}).get("text", "")
     return len(re.findall(r"\w+", text))
 
 
@@ -180,8 +190,8 @@ def head(title: str, description: str, scripts, root: str) -> str:
 """
 
 
-def poster(lesson: dict, small: bool = False) -> str:
-    name = f"{lesson['id']}{'-s' if small else ''}.webp"
+def poster(lesson: dict, small: bool = False, suffix: str = "") -> str:
+    name = f"{lesson['id']}{'-s' if small else suffix}.webp"
     if not (POSTERS / name).exists():
         print(f"missing picture {name}; run capture_figures.py", file=sys.stderr)
     return f"assets/learn/posters/{name}"
@@ -221,6 +231,20 @@ def lesson_page(book: Curriculum, lesson: dict) -> str:
         "learn/physics.js", "learn/draw.js", *FIGURE_DATA.get(name, ()),
         "learn/player.js", f"learn/figures/{name}.js",
     ]  # fmt: skip
+    second = ""
+    if "second" in lesson:
+        other = lesson["second"]
+        scripts.append(f"learn/figures/{other['figure']}.js")
+        settings = escape(json.dumps(other.get("params", {}), ensure_ascii=False))
+        wide, high = size(POSTERS / f"{here}-2.webp")
+        second = f"""<section>
+<h2>{rich(other["title"])}</h2>
+{book.paragraphs(other["text"], here)}
+<figure class="fig" id="animation-2" data-figure="{other["figure"]}" data-params="{settings}">
+<div class="stage"><img src="../{poster(lesson, suffix="-2")}" alt="{escape(other["alt"])}" width="{wide}" height="{high}" loading="lazy"></div>
+</figure>
+</section>
+"""
     explore = ""
     if "explore" in lesson:
         scripts += [s for s in EXPLORE_SCRIPTS if s not in scripts]
@@ -302,7 +326,7 @@ def lesson_page(book: Curriculum, lesson: dict) -> str:
 <h2>What is going on</h2>
 {book.paragraphs(lesson["intuition"], here)}
 </section>
-<section>
+{second}<section>
 <h2>Try it</h2>
 <ul class="tasks">
 {tries}

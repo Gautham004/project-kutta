@@ -192,7 +192,7 @@ At some angle the slow air near the surface cannot manage that rise and the flow
 What counts is the *angle*, not the speed. Slow flight needs a large angle, so stalls often happen then. A hard pull at high speed can reach the same angle.
 """
 engineering = "A rounded lift peak means a gradual stall, and a sharp one means a sudden loss. For trainers and hand-launched models, a gradual loss can matter more than a high peak. Predicted cl,max is less certain than values in attached flow, and anything beyond it is only indicative."
-demo = ["demos.html#ga/rankings", "Check cl,max in a ranking"]
+demo = ["demos.html#ga/rankings", "See the largest angle each section needs"]
 try = ["Find the top of the lift curve, then go one step further.", "Watch the drag curve during the same step."]
 explore = "c:0"
 explore_note = "Stored lift curves. Compare how rounded the peaks are."

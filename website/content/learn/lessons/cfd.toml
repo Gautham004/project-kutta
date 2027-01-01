@@ -242,7 +242,8 @@ intuition = """
 
 The order matters. Until you know how large the numerical error is, agreement with an experiment could be luck: two errors that happen to cancel.
 """
-engineering = "Neither is a one-time stamp. A setup validated for attached flow at Mach 0.2 says little about stall or about Mach 0.85. Kutta labels its present values as predictions, because a comparison with measurements at matching conditions has not been completed."
+engineering = "Neither is a one-time stamp. A setup validated for attached flow at Mach 0.2 says little about stall or about Mach 0.85. Kutta’s solver has been compared with wind-tunnel data for three sections, and it missed the agreed limits in both comparisons. So its values are labeled as predictions."
+demo = ["validation.html", "See how the predictions compare"]
 try = ["Switch to the first-order scheme and check that the error falls more slowly, as theory says it should."]
 misconceptions = [["Validated software gives valid results.", "Validation belongs to a use and a range of conditions. Each new use has to be examined again."], ["The experiment is always right.", "Tunnel walls, supports, surface finish and instruments all add error. A fair comparison includes the uncertainty of both sides."]]
 equations = [{ math = 'E = S - D', note = "Comparison error between simulation and measurement." }, { math = 'U_{\text{val}} = \sqrt{U_{\text{num}}^2 + U_{\text{in}}^2 + U_D^2}', note = "Validation uncertainty. If E is much larger than this, the model itself is likely at fault." }]
