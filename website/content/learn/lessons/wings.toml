@@ -18,7 +18,7 @@ Everything else is measured against the chord. A 12% thick airfoil is 12% as thi
 
 NACA four-digit names pack this into a code. In NACA 2412 the camber is 2% of the chord, its highest point is at 40%, and the thickness is 12%.
 """
-engineering = "For a section, lift and drag per meter of span are divided by dynamic pressure times chord, and pitching moment per meter of span by dynamic pressure times chord *squared*. For a whole wing the scales are its area, and area times a reference chord. Doubling the chord also doubles the [Reynolds number](reynolds-number). Narrow, high-aspect-ratio wings cut induced drag but also lower the chord Reynolds number. On small aircraft that can cost more than it saves."
+engineering = "For a section, lift and drag per meter of span are divided by dynamic pressure times chord, and pitching moment per meter of span by dynamic pressure times chord *squared*. For a whole wing, forces are divided by dynamic pressure times wing area (qS), and moments by dynamic pressure times wing area times a reference chord (qSc_ref). Doubling the chord also doubles the [Reynolds number](reynolds-number). Narrow, high-aspect-ratio wings cut induced drag but also lower the chord Reynolds number. On small aircraft that can cost more than it saves."
 try = ["Set camber to zero. The two dashed lines become one, and the airfoil is symmetric.", "Set 2% camber and 12% thickness for something close in spirit to a NACA 2412."]
 explore = "re"
 explore_note = "Change the chord and see how the Reynolds number follows."
