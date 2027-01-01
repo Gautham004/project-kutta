@@ -1,0 +1,354 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Kutta polar dataset manifest v1",
+  "type": "object",
+  "properties": {
+    "dataset_schema_version": {
+      "const": 1
+    },
+    "dataset_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "data_classification": {
+      "const": "predicted"
+    },
+    "validation_status": {
+      "const": "NOT_ESTABLISHED"
+    },
+    "solver": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "model": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "adapter_version": {
+          "type": "string"
+        },
+        "dependencies": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "name",
+        "version",
+        "model",
+        "adapter_version",
+        "dependencies"
+      ],
+      "additionalProperties": false
+    },
+    "solver_capabilities": {
+      "type": "object"
+    },
+    "grid": {
+      "type": "object",
+      "properties": {
+        "alpha_deg": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "number"
+          }
+        },
+        "reynolds": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "number"
+          }
+        },
+        "mach": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "number"
+          }
+        },
+        "n_crit": {
+          "type": "number"
+        },
+        "xtr_upper": {
+          "type": "number"
+        },
+        "xtr_lower": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "alpha_deg",
+        "reynolds",
+        "mach",
+        "n_crit",
+        "xtr_upper",
+        "xtr_lower"
+      ],
+      "additionalProperties": false
+    },
+    "geometries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "geometry_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "airfoil_id": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "contour_status": {
+            "const": "validated"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "contour_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "coverage": {
+            "type": "object",
+            "properties": {
+              "requested": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "success": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "coverage": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "status_counts": {
+                "type": "object",
+                "propertyNames": {
+                  "enum": [
+                    "SUCCESS",
+                    "LOW_CONFIDENCE",
+                    "INVALID_INPUT",
+                    "UNSUPPORTED_CONDITION",
+                    "INVALID_GEOMETRY",
+                    "SOLVER_UNAVAILABLE",
+                    "PREPROCESSING_ERROR",
+                    "SOLVER_ERROR"
+                  ]
+                },
+                "additionalProperties": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            },
+            "required": [
+              "requested",
+              "success",
+              "coverage",
+              "status_counts"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "geometry_id",
+          "name",
+          "aliases",
+          "airfoil_id",
+          "contour_status",
+          "sources",
+          "contour_sha256",
+          "coverage"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "properties": {
+        "requested": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "success": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "coverage": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "status_counts": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "SUCCESS",
+              "LOW_CONFIDENCE",
+              "INVALID_INPUT",
+              "UNSUPPORTED_CONDITION",
+              "INVALID_GEOMETRY",
+              "SOLVER_UNAVAILABLE",
+              "PREPROCESSING_ERROR",
+              "SOLVER_ERROR"
+            ]
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "required": [
+        "requested",
+        "success",
+        "coverage",
+        "status_counts"
+      ],
+      "additionalProperties": false
+    },
+    "node_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "interpolation": {
+      "type": "object",
+      "properties": {
+        "alpha_deg": {
+          "const": "linear"
+        },
+        "reynolds": {
+          "const": "log-linear"
+        },
+        "mach": {
+          "const": "linear"
+        },
+        "fixed_conditions": {
+          "const": "exact-only"
+        },
+        "usable_status": {
+          "const": "SUCCESS"
+        }
+      },
+      "required": [
+        "alpha_deg",
+        "reynolds",
+        "mach",
+        "fixed_conditions",
+        "usable_status"
+      ],
+      "additionalProperties": false
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "coverage_by_condition": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "mach",
+          "reynolds",
+          "requested",
+          "success",
+          "coverage",
+          "status_counts"
+        ],
+        "properties": {
+          "mach": {
+            "type": "number"
+          },
+          "reynolds": {
+            "type": "number"
+          },
+          "requested": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "success": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "coverage": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "status_counts": {
+            "type": "object",
+            "propertyNames": {
+              "enum": [
+                "SUCCESS",
+                "LOW_CONFIDENCE",
+                "INVALID_INPUT",
+                "UNSUPPORTED_CONDITION",
+                "INVALID_GEOMETRY",
+                "SOLVER_UNAVAILABLE",
+                "PREPROCESSING_ERROR",
+                "SOLVER_ERROR"
+              ]
+            },
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "dataset_schema_version",
+    "dataset_id",
+    "data_classification",
+    "validation_status",
+    "solver",
+    "solver_capabilities",
+    "grid",
+    "geometries",
+    "coverage",
+    "node_sha256",
+    "interpolation",
+    "limitations",
+    "coverage_by_condition"
+  ],
+  "additionalProperties": false
+}

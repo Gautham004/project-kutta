@@ -65,10 +65,11 @@ Each phase is a separate scope. A phase is complete only when its acceptance che
 - Acceptance: reports identify data provenance, method, operating envelope, discrepancies, and limitations; no validation claim exceeds evidence.
 
 ## Phase 7 — Local desktop datasets and website demonstrations
-- [ ] Define versioned desktop dataset schemas and supported analysis envelopes.
-- [ ] Build deterministic local dataset generation, compression, checksums, and coverage metadata.
+- [x] Define versioned local polar dataset and query schemas, explicit fixed transition settings and stored grid envelope.
+- [x] Build deterministic local generation, compression, checksums, coverage and guarded interpolation; execute the 42-section pilot. See [Phase 7A polar datasets](POLAR_DATASETS.md).
+- [ ] Extend grid-resolution verification and connect cached datasets to desktop rankings through a separately verified interface.
 - [ ] Prepare separately curated, precomputed website demonstrations with provenance and clear illustrative labeling.
-- [ ] Document separate distribution for large desktop data bundles.
+- [x] Document local-only dataset generation and compressed transfer; actual distribution is deferred until source/solver rights and packaging are reviewed.
 - Acceptance: Desktop identifies source/version/range and refuses unsupported interpolation; website demos are fixed precomputed content and do not calculate, rank, or access an engineering database.
 
 ## Phase 8 — Desktop guided mode and UI integration
