@@ -71,7 +71,8 @@ Each phase is a separate scope. A phase is complete only when its acceptance che
 - [ ] Qualify a production grid and ranking applicability; the fine grid passed aggregate sampled screens but one section missed the coverage target and one mission candidate's eligibility differed.
 - [x] Populate and audit the analytical local geometry catalog ([Phase 7C](PHASE_7C_CATALOG.md)); review outstanding UIUC rejections and provenance separately before redistribution.
 - [x] Implement explicit bounded, resumable whole-geometry shard planning and generation; compare to equivalent single-file storage ([Phase 7D](PHASE_7D_SHARDS.md)).
-- [ ] Investigate compact/adaptive grids and qualify coverage/accuracy before mass polar generation; retain the live solver default.
+- [x] Investigate per-geometry anisotropic grid selection and compact lossless storage ([Phase 7E](PHASE_7E_GRID_STORAGE.md)); adaptive holdouts failed for multiple shapes and compact encoding remains research-only.
+- [ ] Implement and verify a supported compact polar format; broaden grid/coverage/accuracy and physical qualification before mass generation. Retain the live solver default.
 - [ ] Prepare separately curated, precomputed website demonstrations with provenance and clear illustrative labeling.
 - [x] Document local-only dataset generation and compressed transfer; actual distribution is deferred until source/solver rights and packaging are reviewed.
 - Acceptance: Desktop identifies source/version/range and refuses unsupported interpolation; website demos are fixed precomputed content and do not calculate, rank, or access an engineering database.
