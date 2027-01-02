@@ -1,0 +1,10 @@
+{
+  "ranking_policy_schema_version": 1,
+  "alpha_min_deg": -4,
+  "alpha_max_deg": 12,
+  "alpha_step_deg": 1,
+  "phase_weights": { "Cruise": 5, "High-altitude transit": 2, "Slow approach": 2, "Descent": 1 },
+  "preferences": [
+    { "metric": "cd", "weight": 1, "good": 0.006, "bad": 0.03 }
+  ]
+}

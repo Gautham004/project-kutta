@@ -1,0 +1,38 @@
+name: Desktop UI prototype checks
+
+on:
+  pull_request:
+    paths:
+      - "frontend/**"
+      - "schemas/**"
+      - "verification/fixtures/**"
+      - ".github/workflows/frontend-checks.yml"
+  push:
+    branches: [main]
+    paths:
+      - "frontend/**"
+      - "schemas/**"
+      - "verification/fixtures/**"
+      - ".github/workflows/frontend-checks.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - name: Contracts, types, tests and build
+        run: npm run check

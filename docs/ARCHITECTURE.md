@@ -2,7 +2,7 @@
 
 ## Boundaries
 
-Project Kutta is planned as one repository with a content-only project website and a local-compute Desktop engineering application. The website presents precomputed demonstrations, tutorials, Learn content, documentation, and download links. It does not execute engineering calculations. All engineering calculations, airfoil ranking, database operations, and simulations run in the desktop application. Engineering logic and data validation belong in testable Python domain modules, not presentation code. The repository contains the Python package foundation, the local airfoil geometry database, an optional NeuralFoil section solver, a mission operating-point calculator, and a local multi-objective section ranking engine. Desktop UI, shell, the XFOIL solver, and portable project schemas remain unimplemented.
+Project Kutta is planned as one repository with a content-only project website and a local-compute Desktop engineering application. The website presents precomputed demonstrations, tutorials, Learn content, documentation, and download links. It does not execute engineering calculations. All engineering calculations, airfoil ranking, database operations, and simulations run in the desktop application. Engineering logic and data validation belong in testable Python domain modules, not presentation code. The repository contains the Python package foundation, the local airfoil geometry database, an optional NeuralFoil section solver, a mission operating-point calculator, and a local multi-objective section ranking engine. A desktop UI prototype in `frontend/` replays recorded engine output; it is not connected to the engine. The desktop shell, the UI-to-engine bridge, the XFOIL solver, and portable project schemas remain unimplemented.
 
 ```text
 Project website                         Kutta Desktop
@@ -24,7 +24,7 @@ Desktop packaging and Windows-specific testing are deferred until the project ow
 
 ## Shared contracts and calculations
 
-Desktop UI and the Python engine must share versioned mission/project schemas, stable airfoil identifiers, geometry definitions, dataset versions, objective definitions, scoring conventions, and verification fixtures. Keep physical calculations in the Python engine; the UI presents inputs/results and does not reimplement engineering calculations. Test the local interface and shared schema behavior against common fixtures.
+Desktop UI and the Python engine must share versioned mission/project schemas, stable airfoil identifiers, geometry definitions, dataset versions, objective definitions, scoring conventions, and verification fixtures. Keep physical calculations in the Python engine; the UI presents inputs/results and does not reimplement engineering calculations. The prototype generates its TypeScript types from `/schemas` and reaches the engine only through the interface proposed in [Phase 8A](PHASE_8A_DESKTOP_UI.md). Test the local interface and shared schema behavior against common fixtures.
 
 Internal physical quantities use SI units. Angles of attack use degrees in user-facing/project interchange fields and radians only at numerical API boundaries, with conversion explicit. Airfoil coordinates are normalized x/c and y/c. Two-dimensional section coefficients remain explicitly separate from aircraft-level coefficients.
 
