@@ -206,7 +206,7 @@ of low-confidence corners and the direct solver also reported low confidence.
 
 The pilot is a small software demonstration, not an interpolation accuracy
 guarantee. Larger grid convergence and error analysis remain necessary
-before connecting cached results to ranking. Phase 6A/B physical discrepancies
+before treating cached results as production ranking inputs. [Phase 7B](PHASE_7B_VERIFICATION.md) subsequently adds an explicitly experimental ranking interface and a larger grid screen. Phase 6A/B physical discrepancies
 are not corrected by precomputation.
 
 ## Distribution and next work
@@ -216,6 +216,4 @@ local. Do not commit catalog-derived data or publish bundles unless the
 underlying geometry source rights and solver distribution terms have been
 reviewed. No generated SQLite files, gzip bundles or third-party geometry
 are included in this change. The website remains a separate static companion;
-its precomputed demonstration work is independent. UI integration, automatic
-dataset selection, full ranking use, desktop packaging, large catalog generation
-and broad grid convergence remain separate tasks.
+its precomputed demonstration work is independent. UI integration, automatic dataset selection, production ranking use, desktop packaging and large catalog generation remain separate tasks. See the [Phase 7B report](PHASE_7B_VERIFICATION.md) for the new grid-resolution screen and experimental cache-only ranking.

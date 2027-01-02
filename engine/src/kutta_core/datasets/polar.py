@@ -59,6 +59,11 @@ def _digest(value: Any) -> str:
     return hashlib.sha256(canonical(value).encode("utf-8")).hexdigest()
 
 
+def contour_sha256(geometry: SectionGeometry) -> str:
+    """Checksum the exact solver-facing contour, independent of source aliases."""
+    return _digest(geometry.contour())
+
+
 def _number(value: Any) -> bool:
     return (
         isinstance(value, (float, int))
@@ -336,7 +341,7 @@ def build_dataset(
             geometry_meta.append(
                 {
                     **geometry.identity(),
-                    "contour_sha256": _digest(geometry.contour()),
+                    "contour_sha256": contour_sha256(geometry),
                     "coverage": _count_summary(counts, grid.node_count),
                 }
             )
