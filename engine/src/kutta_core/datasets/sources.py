@@ -38,6 +38,11 @@ def catalog_section(database: Path, record_id: int) -> SectionGeometry:
     record = get_airfoil(database, record_id)
     if not record:
         raise DatasetError(f"catalog geometry {record_id} not found")
+    return catalog_record_section(record)
+
+
+def catalog_record_section(record: dict) -> SectionGeometry:
+    """Preserve catalog metadata from an already-read record."""
     geometry = SectionGeometry.from_record(record)
     return replace(
         geometry,

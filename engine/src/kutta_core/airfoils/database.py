@@ -913,50 +913,57 @@ def list_airfoils(
 def get_airfoil(database: str | Path, airfoil_id: int) -> dict[str, Any] | None:
     """Read one canonical geometry with all aliases and source-specific raw input."""
     with closing(connect(database)) as connection:
-        row = connection.execute(
-            "SELECT * FROM airfoils WHERE id = ?", (airfoil_id,)
-        ).fetchone()
-        if row is None:
-            return None
-        result = dict(row)
-        result["aliases"] = [
-            alias["name"]
-            for alias in connection.execute(
-                "SELECT name FROM airfoil_aliases WHERE airfoil_id = ? "
-                "ORDER BY name COLLATE NOCASE",
-                (airfoil_id,),
+        return read_airfoil(connection, airfoil_id)
+
+
+def read_airfoil(
+    connection: sqlite3.Connection, airfoil_id: int
+) -> dict[str, Any] | None:
+    """Read an airfoil using the caller’s existing transaction and row factory."""
+    row = connection.execute(
+        "SELECT * FROM airfoils WHERE id = ?", (airfoil_id,)
+    ).fetchone()
+    if row is None:
+        return None
+    result = dict(row)
+    result["aliases"] = [
+        alias["name"]
+        for alias in connection.execute(
+            "SELECT name FROM airfoil_aliases WHERE airfoil_id = ? "
+            "ORDER BY name COLLATE NOCASE",
+            (airfoil_id,),
+        )
+    ]
+    result["normalized_coordinates"] = {
+        surface: [
+            [coordinate["x_over_c"], coordinate["y_over_c"]]
+            for coordinate in connection.execute(
+                """
+                SELECT x_over_c, y_over_c FROM normalized_coordinates
+                WHERE airfoil_id = ? AND surface = ? ORDER BY sequence
+                """,
+                (airfoil_id, surface),
             )
         ]
-        result["normalized_coordinates"] = {
-            surface: [
-                [coordinate["x_over_c"], coordinate["y_over_c"]]
-                for coordinate in connection.execute(
-                    """
-                    SELECT x_over_c, y_over_c FROM normalized_coordinates
-                    WHERE airfoil_id = ? AND surface = ? ORDER BY sequence
-                    """,
-                    (airfoil_id, surface),
-                )
-            ]
-            for surface in ("upper", "lower")
-        }
-        result["sources"] = []
-        for source in connection.execute(
-            """
-            SELECT s.*, a.name AS airfoil_name FROM airfoil_sources s
-            JOIN airfoil_aliases a ON a.id = s.alias_id
-            WHERE s.airfoil_id = ? ORDER BY s.id
-            """,
-            (airfoil_id,),
-        ):
-            source_record = dict(source)
-            source_record["raw_coordinates"] = [
-                [point["x"], point["y"]]
-                for point in connection.execute(
-                    "SELECT x, y FROM raw_coordinates "
-                    "WHERE source_id = ? ORDER BY sequence",
-                    (source["id"],),
-                )
-            ]
-            result["sources"].append(source_record)
-        return result
+        for surface in ("upper", "lower")
+    }
+    result["sources"] = []
+    for source in connection.execute(
+        """
+        SELECT s.*, a.name AS airfoil_name FROM airfoil_sources s
+        JOIN airfoil_aliases a ON a.id = s.alias_id
+        WHERE s.airfoil_id = ? ORDER BY s.id
+        """,
+        (airfoil_id,),
+    ):
+        source_record = dict(source)
+        source_record["raw_coordinates"] = [
+            [point["x"], point["y"]]
+            for point in connection.execute(
+                "SELECT x, y FROM raw_coordinates "
+                "WHERE source_id = ? ORDER BY sequence",
+                (source["id"],),
+            )
+        ]
+        result["sources"].append(source_record)
+    return result

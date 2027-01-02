@@ -178,6 +178,8 @@ I'm aiming to keep Project Kutta completely free to develop, distribute, and use
 - [ ] Establish engineering verification and validation cases (Phase 6A/B experimental comparisons completed; broader validation pending)
 - [x] Implement local polar dataset generation, integrity checks and lookup (Phase 7A)
 - [x] Compare grid resolution and implement explicitly experimental cached ranking (Phase 7B)
+- [x] Populate and audit the analytical geometry catalog (Phase 7C)
+- [x] Implement bounded, resumable local polar shards (Phase 7D; experimental)
 - [ ] Audit/populate the geometry catalog and qualify grid applicability before large-scale polar generation
 - [ ] Integrate the desktop interface
 - [ ] Implement guided analysis
@@ -208,6 +210,8 @@ I've implemented the Python package, diagnostic CLI, local airfoil database, off
 - [Low-Reynolds-number experiment and sensitivity (Phase 6B)](docs/PHASE_6B_VERIFICATION.md)
 - [Local polar datasets (Phase 7A)](docs/POLAR_DATASETS.md)
 - [Grid-resolution screen and experimental cached ranking (Phase 7B)](docs/PHASE_7B_VERIFICATION.md)
+- [Local catalog audit (Phase 7C)](docs/PHASE_7C_CATALOG.md)
+- [Bounded local polar shards (Phase 7D)](docs/PHASE_7D_SHARDS.md)
 
 I keep the aerodynamic solver optional. To install it and analyze a section:
 
