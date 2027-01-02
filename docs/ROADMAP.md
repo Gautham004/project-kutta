@@ -77,7 +77,8 @@ Each phase is a separate scope. A phase is complete only when its acceptance che
 - Acceptance: Desktop identifies source/version/range and refuses unsupported interpolation; website demos are fixed precomputed content and do not calculate, rank, or access an engineering database.
 
 ## Phase 8 — Desktop guided mode and UI integration
-- [ ] Import the existing desktop UI prototype, if available, and record its dependencies/licenses.
+- [x] Phase 8A: design and prototype the desktop UI in `frontend/` with recorded engine output, and record its dependencies/licenses ([Phase 8A](PHASE_8A_DESKTOP_UI.md)). It is not connected to the engine.
+- [ ] Review the proposed UI-to-engine interface and add schemas for the contracts that have none.
 - [ ] Define deterministic guided questionnaire rules and versioned UI/engine contracts.
 - [ ] Connect desktop mission inputs to Python calculations and explicit errors/limitations.
 - Acceptance: the UI delegates engineering behavior to the local Python engine; no language-model API or paid service is required.

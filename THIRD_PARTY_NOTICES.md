@@ -87,3 +87,27 @@ from matching pinned mirrors; the checksums and attribution are documented
 in [Phase 6B verification](docs/PHASE_6B_VERIFICATION.md). Full source license
 and required notices have not been assembled for redistribution. Keep local
 files in ignored `data/raw/`. No new runtime dependencies.
+
+## Desktop UI prototype (Phase 8A)
+
+Versions and licenses were read from `frontend/package-lock.json` on 2027-01-01. `node_modules/` and
+the built `dist/` folder are not in the repository. A future desktop build would contain the run-time packages
+and must carry their notices.
+
+| Run-time package | Version | License |
+| --- | --- | --- |
+| [react](https://github.com/facebook/react), react-dom, scheduler | 19.3.1, 19.3.1, 0.28.0 | MIT |
+| [ajv](https://github.com/ajv-validator/ajv) | 8.21.0 | MIT |
+| fast-deep-equal, json-schema-traverse, require-from-string (used by ajv) | 3.1.5, 1.1.0, 2.0.2 | MIT |
+| fast-uri (used by ajv) | 3.1.9 | BSD-3-Clause |
+
+Vite, Vitest, TypeScript (Apache-2.0), json-schema-to-typescript and their dependencies are development
+tools and are not part of the built interface. Their licenses are MIT, ISC, Apache-2.0, BSD-3-Clause,
+MPL-2.0, and PSF-2.0. TypeScript runs as a tool and is not combined with project code.
+
+`frontend/src/assets/fonts/` holds the same unmodified Geist and Geist Mono files as the website, with
+the SIL Open Font License text in `OFL.txt`.
+
+The recorded data in `frontend/src/fixtures/` is output of this project's own engine for sections
+generated from the NACA four-digit equations and for sample coordinate files made from those equations.
+It contains no third-party coordinates and no measurements.

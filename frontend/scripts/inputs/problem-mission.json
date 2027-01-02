@@ -1,0 +1,33 @@
+{
+  "mission_schema_version": 1,
+  "name": "Input problems example (made to fail, not a real aircraft)",
+  "phases": [
+    {
+      "name": "Cruise",
+      "true_airspeed_m_s": 19.0,
+      "section_chord_m": 0.3,
+      "atmosphere": { "model": "standard_1976", "geopotential_altitude_m": 500.0 },
+      "section_target": { "method": "specified_cl", "cl": 0.65 }
+    },
+    {
+      "name": "High-altitude transit",
+      "true_airspeed_m_s": 60.0,
+      "section_chord_m": 0.3,
+      "atmosphere": { "model": "standard_1976", "geopotential_altitude_m": 24000.0 },
+      "section_target": { "method": "specified_cl", "cl": 0.5 }
+    },
+    {
+      "name": "Slow approach",
+      "true_airspeed_m_s": 9.0,
+      "section_chord_m": 0.12,
+      "atmosphere": { "model": "standard_1976", "geopotential_altitude_m": 100.0 },
+      "section_target": { "method": "specified_cl", "cl": 0.9 }
+    },
+    {
+      "name": "Descent",
+      "true_airspeed_m_s": 18.0,
+      "section_chord_m": 0.3,
+      "atmosphere": { "model": "standard_1976", "geopotential_altitude_m": 100.0 }
+    }
+  ]
+}
