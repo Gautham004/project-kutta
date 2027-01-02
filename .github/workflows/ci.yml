@@ -101,3 +101,7 @@ jobs:
           kutta rank evaluate ../verification/fixtures/mission-example-v1.json ../verification/fixtures/ranking-policy-example-v1.json --naca 0012 2412 --experimental-dataset /tmp/kutta-cached.sqlite3 >/tmp/kutta-cached-ranking.json
       - name: Exercise resumable polar shards (not validation)
         run: python ../verification/benchmarks/shard_benchmark.py --directory /tmp/kutta-shard-benchmark
+      - name: Exercise adaptive-grid and lossless encoding research (not validation)
+        run: |
+          python ../verification/benchmarks/adaptive_grid.py --directory /tmp/kutta-adaptive-study --smoke > /tmp/kutta-adaptive-report.json
+          python ../verification/benchmarks/compact_polar.py --source-directory /tmp/kutta-adaptive-study --directory /tmp/kutta-compact-study > /tmp/kutta-compact-report.json

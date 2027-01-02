@@ -183,3 +183,5 @@ committed. Third-party geometry acquisition/distribution remains deferred.
 Full local regression suite: **458 passed** (solver installed, explicit
 local source path); Ruff lint/format and diff checks passed. GitHub
 Python 3.11 CI is the separate merge gate.
+
+[Phase 7E](PHASE_7E_GRID_STORAGE.md) subsequently investigated mixed axis resolutions and lossless metadata deduplication. Neither a production grid nor a supported compact format is qualified yet.
