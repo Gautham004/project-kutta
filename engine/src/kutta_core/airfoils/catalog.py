@@ -158,130 +158,135 @@ def audit_catalog(database: str | Path) -> dict[str, Any]:
     ) as conn:
         conn.row_factory = sqlite3.Row
         conn.execute("BEGIN")
-        version = conn.execute(
-            "SELECT value FROM schema_metadata WHERE key = 'schema_version'"
-        ).fetchone()
-        if version is None or version["value"] != str(SCHEMA_VERSION):
-            raise ValueError(
-                f"audit requires schema {SCHEMA_VERSION}; back up and migrate "
-                "using an existing database command before auditing"
-            )
-        integrity = [row[0] for row in conn.execute("PRAGMA quick_check")]
-        foreign_keys = list(conn.execute("PRAGMA foreign_key_check"))
-        if integrity != ["ok"] or foreign_keys:
-            raise ValueError("catalog failed SQLite quick_check or foreign_key_check")
+        return audit_catalog_connection(conn)
 
-        aliases: dict[int, list[str]] = defaultdict(list)
-        alias_ids: dict[str, set[int]] = defaultdict(set)
-        for row in conn.execute(
-            "SELECT airfoil_id, name FROM airfoil_aliases ORDER BY name, airfoil_id"
+
+def audit_catalog_connection(conn: sqlite3.Connection) -> dict[str, Any]:
+    """Audit within a caller-managed read transaction with sqlite3.Row rows."""
+    version = conn.execute(
+        "SELECT value FROM schema_metadata WHERE key = 'schema_version'"
+    ).fetchone()
+    if version is None or version["value"] != str(SCHEMA_VERSION):
+        raise ValueError(
+            f"audit requires schema {SCHEMA_VERSION}; back up and migrate "
+            "using an existing database command before auditing"
+        )
+    integrity = [row[0] for row in conn.execute("PRAGMA quick_check")]
+    foreign_keys = list(conn.execute("PRAGMA foreign_key_check"))
+    if integrity != ["ok"] or foreign_keys:
+        raise ValueError("catalog failed SQLite quick_check or foreign_key_check")
+
+    aliases: dict[int, list[str]] = defaultdict(list)
+    alias_ids: dict[str, set[int]] = defaultdict(set)
+    for row in conn.execute(
+        "SELECT airfoil_id, name FROM airfoil_aliases ORDER BY name, airfoil_id"
+    ):
+        aliases[row["airfoil_id"]].append(row["name"])
+        alias_ids[row["name"].casefold()].add(row["airfoil_id"])
+    ambiguous = {
+        name: sorted(ids) for name, ids in sorted(alias_ids.items()) if len(ids) > 1
+    }
+    records = []
+    source_counts: Counter[str] = Counter()
+    provider_counts: Counter[str] = Counter()
+    for row in conn.execute("SELECT * FROM airfoils ORDER BY geometry_id"):
+        local_id = row["id"]
+        names = aliases[local_id]
+        section = SectionGeometry(
+            geometry_id=row["geometry_id"],
+            name=names[0] if names else row["geometry_id"][:12],
+            upper_surface=_points(conn, local_id, "upper"),
+            lower_surface=_points(conn, local_id, "lower"),
+            contour_status=row["contour_status"],
+        )
+        reasons = []
+        contour_sha256 = None
+        try:
+            section.validate()
+            contour_sha256 = _digest(section.contour())
+        except (TypeError, ValueError) as error:
+            reasons.append(f"stored contour: {error}")
+        reports = []
+        metrics = []
+        for source in conn.execute(
+            "SELECT * FROM airfoil_sources WHERE airfoil_id = ? ORDER BY id",
+            (local_id,),
         ):
-            aliases[row["airfoil_id"]].append(row["name"])
-            alias_ids[row["name"].casefold()].add(row["airfoil_id"])
-        ambiguous = {
-            name: sorted(ids) for name, ids in sorted(alias_ids.items()) if len(ids) > 1
-        }
-        records = []
-        source_counts: Counter[str] = Counter()
-        provider_counts: Counter[str] = Counter()
-        for row in conn.execute("SELECT * FROM airfoils ORDER BY geometry_id"):
-            local_id = row["id"]
-            names = aliases[local_id]
-            section = SectionGeometry(
-                geometry_id=row["geometry_id"],
-                name=names[0] if names else row["geometry_id"][:12],
-                upper_surface=_points(conn, local_id, "upper"),
-                lower_surface=_points(conn, local_id, "lower"),
-                contour_status=row["contour_status"],
+            status, reason, matches, source_metrics = _source_check(
+                conn, source, section
             )
-            reasons = []
-            contour_sha256 = None
-            try:
-                section.validate()
-                contour_sha256 = _digest(section.contour())
-            except (TypeError, ValueError) as error:
-                reasons.append(f"stored contour: {error}")
-            reports = []
-            metrics = []
-            for source in conn.execute(
-                "SELECT * FROM airfoil_sources WHERE airfoil_id = ? ORDER BY id",
-                (local_id,),
-            ):
-                status, reason, matches, source_metrics = _source_check(
-                    conn, source, section
-                )
-                if source_metrics is not None:
-                    metrics.append(source_metrics)
-                source_counts[status] += 1
-                provider_counts[source["provider_id"]] += 1
-                reports.append(
-                    {
-                        "source_id": source["id"],
-                        "provider_id": source["provider_id"],
-                        "filename": source["original_filename"],
-                        "dataset_version": source["dataset_version"],
-                        "file_sha256": source["file_checksum"],
-                        "license": source["license"],
-                        "attribution": source["attribution"],
-                        "reference": source["source_url"] or source["source_reference"],
-                        "status": status,
-                        "reason": reason,
-                        "matches_ordered_contour": matches,
-                    }
-                )
-            if not metrics:
-                reasons.append("no verified source reproduces the ordered contour")
-            keys = ("max_thickness", "max_thickness_x", "max_camber", "max_camber_x")
-            values = tuple(row[key] for key in keys)
-            if metrics and not any(
-                all(
-                    isinstance(value, (int, float))
-                    and math.isclose(value, expected, rel_tol=1e-10, abs_tol=1e-12)
-                    for value, expected in zip(values, candidate, strict=True)
-                )
-                for candidate in metrics
-            ):
-                reasons.append("stored geometry metrics disagree with matching source")
-            if any(source["status"] == "MISMATCH" for source in reports):
-                reasons.append("one or more source records failed integrity checks")
-            if not names:
-                reasons.append("no stored alias")
-            records.append(
+            if source_metrics is not None:
+                metrics.append(source_metrics)
+            source_counts[status] += 1
+            provider_counts[source["provider_id"]] += 1
+            reports.append(
                 {
-                    "airfoil_id": local_id,
-                    "geometry_id": section.geometry_id,
-                    "aliases": names,
-                    "ambiguous_aliases": [
-                        name for name in names if name.casefold() in ambiguous
-                    ],
-                    "contour_status": section.contour_status,
-                    "contour_sha256": contour_sha256,
-                    "geometry_metrics": {
-                        key: value
-                        if isinstance(value, (int, float)) and math.isfinite(value)
-                        else None
-                        for key, value in zip(keys, values, strict=True)
-                    },
-                    "source_records": reports,
-                    "local_geometry_ready": not reasons,
-                    "reasons": reasons,
+                    "source_id": source["id"],
+                    "provider_id": source["provider_id"],
+                    "filename": source["original_filename"],
+                    "dataset_version": source["dataset_version"],
+                    "file_sha256": source["file_checksum"],
+                    "license": source["license"],
+                    "attribution": source["attribution"],
+                    "reference": source["source_url"] or source["source_reference"],
+                    "status": status,
+                    "reason": reason,
+                    "matches_ordered_contour": matches,
                 }
             )
+        if not metrics:
+            reasons.append("no verified source reproduces the ordered contour")
+        keys = ("max_thickness", "max_thickness_x", "max_camber", "max_camber_x")
+        values = tuple(row[key] for key in keys)
+        if metrics and not any(
+            all(
+                isinstance(value, (int, float))
+                and math.isclose(value, expected, rel_tol=1e-10, abs_tol=1e-12)
+                for value, expected in zip(values, candidate, strict=True)
+            )
+            for candidate in metrics
+        ):
+            reasons.append("stored geometry metrics disagree with matching source")
+        if any(source["status"] == "MISMATCH" for source in reports):
+            reasons.append("one or more source records failed integrity checks")
+        if not names:
+            reasons.append("no stored alias")
+        records.append(
+            {
+                "airfoil_id": local_id,
+                "geometry_id": section.geometry_id,
+                "aliases": names,
+                "ambiguous_aliases": [
+                    name for name in names if name.casefold() in ambiguous
+                ],
+                "contour_status": section.contour_status,
+                "contour_sha256": contour_sha256,
+                "geometry_metrics": {
+                    key: value
+                    if isinstance(value, (int, float)) and math.isfinite(value)
+                    else None
+                    for key, value in zip(keys, values, strict=True)
+                },
+                "source_records": reports,
+                "local_geometry_ready": not reasons,
+                "reasons": reasons,
+            }
+        )
 
-        # Attempts are historical counts, not counts of distinct geometries.
-        session_counts = {
-            row["status"]: row["n"]
-            for row in conn.execute(
-                "SELECT status, COUNT(*) AS n FROM import_sessions GROUP BY status"
-            )
-        }
-        rejection_counts = [
-            {"reason": row["reason"], "attempts": row["n"]}
-            for row in conn.execute(
-                "SELECT reason, COUNT(*) AS n FROM import_session_items "
-                "WHERE status = 'rejected' GROUP BY reason ORDER BY n DESC, reason"
-            )
-        ]
+    # Attempts are historical counts, not counts of distinct geometries.
+    session_counts = {
+        row["status"]: row["n"]
+        for row in conn.execute(
+            "SELECT status, COUNT(*) AS n FROM import_sessions GROUP BY status"
+        )
+    }
+    rejection_counts = [
+        {"reason": row["reason"], "attempts": row["n"]}
+        for row in conn.execute(
+            "SELECT reason, COUNT(*) AS n FROM import_session_items "
+            "WHERE status = 'rejected' GROUP BY reason ORDER BY n DESC, reason"
+        )
+    ]
     eligible = [record for record in records if record["local_geometry_ready"]]
     return {
         "audit_version": AUDIT_VERSION,

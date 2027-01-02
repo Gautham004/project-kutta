@@ -11,3 +11,5 @@ Phase 6B adds `benchmarks/experimental_extension.py` for the user-supplied UIUC 
 Phase 7A adds `benchmarks/dataset_benchmark.py --directory <empty-directory>` for a 42-section local generation, gzip round trip and interpolation comparison against live NeuralFoil. See [the recorded pilot](../docs/POLAR_DATASETS.md). This is software verification, not physical validation.
 
 Phase 7B adds `benchmarks/grid_resolution.py --directory <empty-directory>` for three nested grids, 1,920 independent off-grid query conditions and an illustrative mission ranking comparison. See [Phase 7B verification](../docs/PHASE_7B_VERIFICATION.md) for provisional screen criteria, reproduced identities, sampled failures and limitations. It checks interpolation against the same solver, not physical accuracy.
+
+Phase 7D: `benchmarks/shard_benchmark.py --directory <new-local-directory>` compares every node payload and twelve query reports against one equivalent monolithic dataset, measures SQLite/gzip bytes, and checks resume preservation. Same-solver software verification only; see [Phase 7D report](../docs/PHASE_7D_SHARDS.md).

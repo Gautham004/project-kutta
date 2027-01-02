@@ -22,6 +22,16 @@ from kutta_core.datasets.polar import (
     PolarGrid,
     build_dataset,
 )
+from kutta_core.datasets.shards import (
+    DEFAULT_SHARD_NODES,
+    DEFAULT_TOTAL_NODES,
+    build_shards,
+    create_plan,
+    inspect_shards,
+    load_plan,
+    lookup_shards,
+    write_plan,
+)
 from kutta_core.datasets.sources import analytical_section, catalog_section
 
 
@@ -69,6 +79,41 @@ def add_parser(subparsers: argparse._SubParsersAction) -> None:
     unpack.add_argument("bundle", type=Path)
     unpack.add_argument("--sha256", required=True)
     unpack.add_argument("--output", type=Path, required=True)
+    plan = commands.add_parser("plan-shards", help="pin an audited local shard plan")
+    plan.add_argument("--output", type=Path, required=True)
+    plan.add_argument("--db", type=Path, required=True)
+    selection = plan.add_mutually_exclusive_group(required=True)
+    selection.add_argument("--airfoil-id", type=int, nargs="+")
+    selection.add_argument("--all-ready", action="store_true")
+    plan.add_argument("--model", choices=MODEL_SIZES, default=DEFAULT_MODEL_SIZE)
+    plan.add_argument("--alpha-min", type=float, default=-4.0)
+    plan.add_argument("--alpha-max", type=float, default=12.0)
+    plan.add_argument("--alpha-step", type=float, default=1.0)
+    plan.add_argument("--reynolds", type=float, nargs="+", required=True)
+    plan.add_argument("--mach", type=float, nargs="+", default=[0.0])
+    plan.add_argument("--shard-nodes", type=int, default=DEFAULT_SHARD_NODES)
+    plan.add_argument("--total-node-budget", type=int, default=DEFAULT_TOTAL_NODES)
+    _transition(plan)
+    generate = commands.add_parser(
+        "build-shards", help="resume bounded shard generation"
+    )
+    generate.add_argument("plan", type=Path)
+    generate.add_argument("--db", type=Path, required=True)
+    generate.add_argument("--directory", type=Path, required=True)
+    generate.add_argument("--max-new-shards", type=int, default=1)
+    status = commands.add_parser(
+        "inspect-shards", help="verify and report shard coverage"
+    )
+    status.add_argument("plan", type=Path)
+    status.add_argument("--directory", type=Path, required=True)
+    query = commands.add_parser("lookup-shards", help="lookup in one pinned shard")
+    query.add_argument("plan", type=Path)
+    query.add_argument("--directory", type=Path, required=True)
+    query.add_argument("--geometry-id", required=True)
+    query.add_argument("--alpha", type=float, required=True)
+    query.add_argument("--reynolds", type=float, required=True)
+    query.add_argument("--mach", type=float, default=0.0)
+    _transition(query)
 
 
 def _geometries(args):
@@ -86,7 +131,7 @@ def _geometries(args):
 def run(args: argparse.Namespace) -> int:
     command = args.dataset_command
     try:
-        if command == "build":
+        if command in ("build", "plan-shards"):
             grid = PolarGrid(
                 alpha_grid(args.alpha_min, args.alpha_max, args.alpha_step),
                 tuple(args.reynolds),
@@ -95,8 +140,56 @@ def run(args: argparse.Namespace) -> int:
                 args.xtr_upper,
                 args.xtr_lower,
             )
-            result = build_dataset(
-                args.output, _geometries(args), grid, NeuralFoilSolver(args.model)
+            if command == "build":
+                result = build_dataset(
+                    args.output, _geometries(args), grid, NeuralFoilSolver(args.model)
+                )
+            else:
+                plan = create_plan(
+                    args.db,
+                    args.airfoil_id,
+                    grid,
+                    NeuralFoilSolver(args.model),
+                    shard_nodes=args.shard_nodes,
+                    total_node_budget=args.total_node_budget,
+                )
+                write_plan(args.output, plan)
+                count = len(plan["geometries"])
+                per_shard = args.shard_nodes // grid.node_count
+                result = {
+                    "plan_version": plan["plan_version"],
+                    "plan_id": plan["plan_id"],
+                    "mode": plan["mode"],
+                    "physical_validity": plan["physical_validity"],
+                    "geometry_count": count,
+                    "requested_nodes": count * grid.node_count,
+                    "shard_count": (count + per_shard - 1) // per_shard,
+                    "shard_node_limit": args.shard_nodes,
+                }
+        elif command == "build-shards":
+            plan = load_plan(args.plan)
+            result = build_shards(
+                plan,
+                args.db,
+                args.directory,
+                NeuralFoilSolver(plan["solver"]["model"]),
+                max_new_shards=args.max_new_shards,
+            )
+        elif command == "inspect-shards":
+            result = inspect_shards(load_plan(args.plan), args.directory)
+        elif command == "lookup-shards":
+            result = lookup_shards(
+                load_plan(args.plan),
+                args.directory,
+                args.geometry_id,
+                OperatingPoint(
+                    args.alpha,
+                    args.reynolds,
+                    args.mach,
+                    args.n_crit,
+                    args.xtr_upper,
+                    args.xtr_lower,
+                ),
             )
         elif command == "inspect":
             with PolarDataset(args.dataset) as dataset:
@@ -130,8 +223,13 @@ def run(args: argparse.Namespace) -> int:
     ) as error:
         print(f"error: {error}", file=sys.stderr)
         return 2
-    if command == "lookup" and result["status"] not in ("EXACT", "INTERPOLATED"):
+    if command in ("lookup", "lookup-shards") and result["status"] not in (
+        "EXACT",
+        "INTERPOLATED",
+    ):
         return 2
     if command == "build" and not result["coverage"]["success"]:
+        return 2
+    if command == "inspect-shards" and result["invalid_shards"]:
         return 2
     return 0

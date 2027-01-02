@@ -217,3 +217,5 @@ underlying geometry source rights and solver distribution terms have been
 reviewed. No generated SQLite files, gzip bundles or third-party geometry
 are included in this change. The website remains a separate static companion;
 its precomputed demonstration work is independent. UI integration, automatic dataset selection, production ranking use, desktop packaging and large catalog generation remain separate tasks. See the [Phase 7B report](PHASE_7B_VERIFICATION.md) for the new grid-resolution screen and experimental cache-only ranking.
+
+Phase 7D adds [audit-backed deterministic shard plans, bounded resume and single-shard lookup](PHASE_7D_SHARDS.md). Shards retain the v1 SQLite and query contracts; no production grid or automatic multi-shard ranking is implied.

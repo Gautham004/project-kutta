@@ -1,0 +1,190 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Project Kutta experimental polar shard plan v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "plan_version",
+    "audit_version",
+    "mode",
+    "data_classification",
+    "physical_validity",
+    "redistribution_permission",
+    "solver",
+    "solver_capabilities",
+    "grid",
+    "shard_node_limit",
+    "total_node_budget",
+    "geometries",
+    "plan_id"
+  ],
+  "properties": {
+    "plan_version": {
+      "const": 1
+    },
+    "audit_version": {
+      "const": 1
+    },
+    "mode": {
+      "const": "EXPERIMENTAL"
+    },
+    "data_classification": {
+      "const": "predicted"
+    },
+    "physical_validity": {
+      "const": "NOT_ESTABLISHED"
+    },
+    "redistribution_permission": {
+      "const": "NOT_DETERMINED"
+    },
+    "solver": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "version",
+        "model",
+        "adapter_version",
+        "dependencies"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "adapter_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dependencies": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "solver_capabilities": {
+      "type": "object"
+    },
+    "grid": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "alpha_deg",
+        "reynolds",
+        "mach",
+        "n_crit",
+        "xtr_upper",
+        "xtr_lower"
+      ],
+      "properties": {
+        "alpha_deg": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "number"
+          }
+        },
+        "reynolds": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "number"
+          }
+        },
+        "mach": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "number"
+          }
+        },
+        "n_crit": {
+          "type": "number"
+        },
+        "xtr_upper": {
+          "type": "number"
+        },
+        "xtr_lower": {
+          "type": "number"
+        }
+      }
+    },
+    "shard_node_limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 200000
+    },
+    "total_node_budget": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20000000
+    },
+    "geometries": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "geometry_id",
+          "name",
+          "aliases",
+          "airfoil_id",
+          "contour_status",
+          "sources",
+          "contour_sha256"
+        ],
+        "properties": {
+          "geometry_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "airfoil_id": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9223372036854775807
+          },
+          "contour_status": {
+            "const": "validated"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "contour_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "plan_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}

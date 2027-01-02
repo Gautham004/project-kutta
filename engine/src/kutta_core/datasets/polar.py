@@ -297,6 +297,8 @@ def build_dataset(
     connection = None
     try:
         connection = sqlite3.connect(temporary)
+        page_size = connection.execute("PRAGMA page_size").fetchone()[0]
+        connection.execute(f"PRAGMA max_page_count={MAX_FILE_BYTES // page_size}")
         connection.execute(f"PRAGMA application_id={APPLICATION_ID}")
         connection.execute(f"PRAGMA user_version={SCHEMA_VERSION}")
         connection.executescript(_SCHEMA)

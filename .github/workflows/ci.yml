@@ -99,3 +99,5 @@ jobs:
         run: |
           kutta dataset build --output /tmp/kutta-cached.sqlite3 --naca 0012 2412 --reynolds 100000 200000 500000 1000000 --mach 0 0.1 0.2 --alpha-min -4 --alpha-max 12 --alpha-step 1 >/tmp/kutta-cached-manifest.json
           kutta rank evaluate ../verification/fixtures/mission-example-v1.json ../verification/fixtures/ranking-policy-example-v1.json --naca 0012 2412 --experimental-dataset /tmp/kutta-cached.sqlite3 >/tmp/kutta-cached-ranking.json
+      - name: Exercise resumable polar shards (not validation)
+        run: python ../verification/benchmarks/shard_benchmark.py --directory /tmp/kutta-shard-benchmark
