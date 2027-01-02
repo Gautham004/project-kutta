@@ -30,6 +30,9 @@ kutta airfoil --db ./airfoils.sqlite3 import-directory ./coordinates --dry-run
 kutta airfoil --db ./airfoils.sqlite3 import-archive ./airfoils.zip
 kutta airfoil --db ./airfoils.sqlite3 import-uiuc ./coord_seligFmt.zip --dry-run
 kutta airfoil --db ./airfoils.sqlite3 generate-naca 2412 --points 401
+kutta airfoil --db ./airfoils.sqlite3 generate-naca-family --profile expanded --dry-run
+kutta airfoil --db ./airfoils.sqlite3 generate-naca-family --profile expanded
+kutta airfoil --db ./airfoils.sqlite3 audit > catalog-audit.json
 kutta airfoil --db ./airfoils.sqlite3 list --query section
 kutta airfoil --db ./airfoils.sqlite3 inspect 1
 kutta airfoil --db ./airfoils.sqlite3 import-report SESSION_ID
@@ -40,3 +43,6 @@ kutta rank evaluate verification/fixtures/mission-example-v1.json \
 kutta aero status
 kutta aero --db ./airfoils.sqlite3 analyze --airfoil-id 1 --reynolds 1e6 --alpha 4
 ```
+
+See [Phase 7C catalog population and audit](../docs/PHASE_7C_CATALOG.md) for
+reproducible geometry population and local-only solver-input readiness.

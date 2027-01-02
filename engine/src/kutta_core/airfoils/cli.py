@@ -8,6 +8,11 @@ import sqlite3
 import sys
 from pathlib import Path
 
+from kutta_core.airfoils.catalog import (
+    CATALOG_PROFILES,
+    NacaFamilyProvider,
+    audit_catalog,
+)
 from kutta_core.airfoils.database import (
     database_stats,
     get_airfoil,
@@ -88,6 +93,16 @@ def add_parser(subparsers: argparse._SubParsersAction) -> None:
     )
     naca_parser.add_argument(
         "--trailing-edge", choices=("open", "closed"), default="closed"
+    )
+
+    family_parser = commands.add_parser(
+        "generate-naca-family", help="populate a versioned analytical NACA family"
+    )
+    family_parser.add_argument("--profile", choices=CATALOG_PROFILES, default="starter")
+    family_parser.add_argument("--dry-run", action="store_true")
+
+    commands.add_parser(
+        "audit", help="audit an existing catalog and report local geometry readiness"
     )
 
     commands.add_parser("sources", help="list registered data sources")
@@ -180,6 +195,16 @@ def run(args: argparse.Namespace) -> int:
                 )
             print(json.dumps(manifest, indent=2, sort_keys=True))
             return 0
+        if args.airfoil_command == "audit":
+            report = audit_catalog(args.db)
+            print(json.dumps(report, indent=2, sort_keys=True, allow_nan=False))
+            return 0 if report["review_required_count"] == 0 else 2
+        if args.airfoil_command == "generate-naca-family":
+            report = import_provider(
+                args.db, NacaFamilyProvider(args.profile), dry_run=args.dry_run
+            )
+            print(report_json(report))
+            return 0 if report["rejected"] == 0 else 2
         if args.airfoil_command == "generate-naca":
             provider = AnalyticalNacaProvider(
                 args.designation,

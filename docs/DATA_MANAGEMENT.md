@@ -130,3 +130,15 @@ review and explicit release approval.
 The desktop application owns database operations. Website content may include
 only curated, precomputed demonstrations, tutorials, Learn content,
 documentation, and download links.
+
+
+## Local catalog population and audit (Phase 7C)
+
+Use `generate-naca-family --profile starter` for the 42-section demonstration
+family or `--profile expanded` for 703 analytical geometries. Both support
+`--dry-run` and preserve individual records, generation settings, and the
+single-section generator's source identity in one import session.
+`kutta airfoil --db PATH audit` checks an existing database read-only and
+reports local geometry readiness, provenance checks, ambiguous aliases and
+historical rejection attempts. It does not certify solver accuracy or
+redistribution rights. See [Phase 7C](PHASE_7C_CATALOG.md).
