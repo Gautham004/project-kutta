@@ -12,7 +12,7 @@
     model: "analytic",
     still: 4,
     warm: 2,
-    note: "Exact simple flows. The vortex is a Rankine vortex: its core turns like a solid disc, and outside it the speed falls as 1/r. Each paddle turns at half the local vorticity.",
+    note: "Exact simple flows. The vortex is an ideal Rankine vortex, and real ones have no sharp edge between core and surroundings. Its core turns like a solid disc, and outside it the speed falls as 1/r. Each paddle turns at half the local vorticity.",
     controls: (p) => [
       { key: "flow", label: "Flow", options: Object.entries(FLOWS), value: p.flow0 || "vortex" },
       {

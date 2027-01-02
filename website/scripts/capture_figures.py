@@ -55,17 +55,26 @@ def main() -> int:
         )
         for name in chosen:
             page.goto(f"http://127.0.0.1:{server.server_port}/learn/{name}.html")
-            page.wait_for_function("document.querySelector('.fig').player")
+            page.wait_for_function(
+                "[...document.querySelectorAll('.fig')].every((f) => f.player)"
+            )
             page.evaluate("document.fonts.ready")
-            still = book.lessons[name].get("still", {})
-            pictures = page.locator(".fig").evaluate(TAKE, still)
-            for suffix, data in zip(("", "-s"), pictures, strict=True):
+            lesson = book.lessons[name]
+            first = page.locator("#animation")
+            pictures = first.evaluate(TAKE, lesson.get("still", {}))
+            names = ["", "-s"]
+            if "second" in lesson:
+                other = page.locator("#animation-2")
+                still = lesson["second"].get("still", {})
+                pictures.append(other.evaluate(TAKE, still)[0])
+                names.append("-2")
+            for suffix, data in zip(names, pictures, strict=True):
                 raw = base64.b64decode(data)
                 total += len(raw)
                 (POSTERS / f"{name}{suffix}.webp").write_bytes(raw)
         browser.close()
     server.shutdown()
-    print(f"{len(chosen)} pictures in two sizes, {total / 1024:.0f} KB")
+    print(f"{len(chosen)} lessons, {total / 1024:.0f} KB")
     return 0
 
 

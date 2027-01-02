@@ -6,6 +6,7 @@
     P = window.KuttaPhysics,
     EVERY = 0.42,
     kelvin = (p) => p.temperature + 273.15;
+  const sonic = (M) => Math.abs(M - 1) < 1e-6;
   const regime = (M) => (M < 0.8 ? "subsonic" : M < 1.2 ? "transonic" : M < 5 ? "supersonic" : "hypersonic");
   function plane(g, x, y, S) {
     D.path(
@@ -41,7 +42,7 @@
     model: "analytic",
     still: 6,
     warm: 4,
-    note: "Each ring grows at the speed of sound while the air carries it back past the aircraft. The Mach angle and speed of sound use the ideal-gas formulas for air (γ = 1.4, R = 287 J/(kg·K)). Ring spacing is not to scale.",
+    note: "Each ring grows at the speed of sound while the air carries it back past the aircraft. The Mach angle and speed of sound use the ideal-gas formulas for air (γ = 1.4, R = 287 J/(kg·K)). Ring spacing is not to scale. The rings are weak disturbances in uniform air. Shocks from a real aircraft stand at a steeper angle.",
     controls: (p) => [
       {
         key: "mach",
@@ -64,7 +65,7 @@
     ],
     legend: () => [
       [C.flow, "Pressure rings traveling at the speed of sound"],
-      [C.high, "Mach wave: the edge of the disturbed air", "dash"],
+      [C.high, "Mach wave: the edge that weak disturbances reach", "dash"],
     ],
     readouts: (p) => {
       const a = P.soundSpeed(kelvin(p)),
@@ -72,7 +73,7 @@
       return [
         ["Speed of sound", a.toFixed(0) + " m/s"],
         ["Aircraft speed", (a * p.mach).toFixed(0) + " m/s, " + (a * p.mach * 3.6).toFixed(0) + " km/h"],
-        ["Mach angle", mu ? ((mu * 180) / Math.PI).toFixed(1) + "°" : "none below Mach 1"],
+        ["Mach angle", sonic(p.mach) ? "90°, a flat front" : mu ? ((mu * 180) / Math.PI).toFixed(1) + "°" : "none below Mach 1"],
         ["Regime", regime(p.mach)],
       ];
     },
@@ -104,7 +105,8 @@
         g.stroke();
         D.dot(g, X(q.x), ny, 1.6, D.rgba(C.flow, 0.5));
       });
-      if (mu && p.mach > 1.001) {
+      if (sonic(p.mach)) D.line(g, nx, 44, nx, v.h - 44, C.high, 2.6, [10, 6]);
+      else if (mu) {
         const L = v.w * 1.3;
         [1, -1].forEach((k) =>
           D.line(g, nx, ny, nx + L * Math.cos(mu), ny + k * L * Math.sin(mu), C.high, 2.6, [10, 6]),
@@ -134,12 +136,12 @@
         p.mach < 0.97
           ? "The rings run ahead. Air in front is warned."
           : p.mach <= 1.03
-            ? "The rings travel as fast as the aircraft."
-            : "The aircraft outruns its own sound. Air in front gets no warning.";
+            ? "The front of each ring keeps pace with the aircraft."
+            : "The aircraft outruns its own sound. Weak waves cannot warn the air ahead.";
       D.text(g, m, v.w / 2, 22, { align: "center", weight: 600, size: v.narrow ? 13 : 15, view: v });
       D.arrow(g, 74, v.h - 24, 18, v.h - 24, C.solid, 2.5);
       D.text(g, "Direction of flight", 84, v.h - 24, { color: C.muted });
-      if (mu && p.mach > 1.15) D.text(g, "Undisturbed\nair", 12, v.h * 0.27, { color: C.muted });
+      if (mu && p.mach > 1.15) D.text(g, "Not reached by\nweak waves", 12, v.h * 0.27, { color: C.muted });
     },
   });
 })();

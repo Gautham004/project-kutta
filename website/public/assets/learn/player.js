@@ -63,6 +63,8 @@
       frame = 0,
       last = 0,
       rate = 1,
+      sharpness = 2, // most canvas pixels per CSS pixel
+      cost = 0, // recent time for one frame, in milliseconds
       lastReadout = 0;
     const view = { w: 0, h: 0, narrow: false, t: 0 },
       fields = [];
@@ -202,8 +204,8 @@
       if (!w) return;
       view.narrow = w < 620;
       const h = Math.round(w * (view.narrow ? definition.narrow || 0.95 : definition.ratio || 0.52)),
-        density = Math.min(2, window.devicePixelRatio || 1);
-      if (w === view.w && h === view.h) return;
+        density = Math.min(sharpness, window.devicePixelRatio || 1);
+      if (w === view.w && h === view.h && canvas.width === Math.round(w * density)) return;
       view.w = w;
       view.h = h;
       canvas.width = Math.round(w * density);
@@ -216,8 +218,16 @@
       frame = 0;
       const dt = Math.min(0.05, (now - last) / 1000 || 0);
       last = now;
+      const begun = performance.now();
       advance(dt * rate);
       draw();
+      // On a slow device, a less sharp picture keeps the motion smooth.
+      cost += 0.05 * (performance.now() - begun - cost);
+      if (cost > 12 && sharpness > 1) {
+        sharpness = Math.max(1, sharpness - 0.5);
+        cost = 0;
+        size();
+      }
       showReadouts(false);
       schedule();
     }

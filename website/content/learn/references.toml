@@ -338,3 +338,23 @@ url = "https://github.com/peterdsharpe/NeuralFoil"
 [aoa-book]
 title = "Theory of Wing Sections"
 by = "I. H. Abbott and A. E. von Doenhoff, Dover"
+
+[faa-wake]
+title = "Wake turbulence, Aeronautical Information Manual, chapter 7, section 4"
+by = "Federal Aviation Administration"
+url = "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_4.html"
+
+[faa-stability]
+title = "Aerodynamics of flight, Pilot’s Handbook of Aeronautical Knowledge, chapter 5"
+by = "Federal Aviation Administration, FAA-H-8083-25C"
+url = "https://www.faa.gov/sites/faa.gov/files/07_phak_ch5_0.pdf"
+
+[vv-iterative]
+title = "Examining iterative convergence"
+by = "NPARC Alliance CFD Verification and Validation, NASA Glenn Research Center"
+url = "https://www.grc.nasa.gov/WWW/wind/valid/tutorial/iterconv.html"
+
+[sutton-graves]
+title = "A general stagnation-point convective heating equation for arbitrary gas mixtures"
+by = "K. Sutton and R. A. Graves, NASA, 1971"
+url = "https://ntrs.nasa.gov/citations/19720003329"

@@ -1,5 +1,6 @@
-/* Read-only study viewer. Every number, rank and explanation comes from data/studies.js, which was frozen offline.
- * This file selects, sorts, filters and formats stored values. It does not predict, grade or rank. */
+/* Read-only study viewer. Every number, rank and explanation comes from data/studies.js: output of the Kutta
+ * ranking engine, frozen offline. This file selects, sorts, filters and formats stored values. It does not
+ * predict, score or rank. */
 (function () {
   "use strict";
   const K = window.Kutta,
@@ -14,6 +15,13 @@
     ["sensitivity", "Sensitivity"],
     ["excluded", "Excluded"],
   ];
+  const TAIL = "Outside the accepted range";
+  // Conditions with the same Reynolds and Mach number share one set of curves.
+  STUDIES.forEach((study) =>
+    Object.keys(study.polars).forEach((key) => {
+      if (typeof study.polars[key] === "string") study.polars[key] = study.polars[study.polars[key]];
+    }),
+  );
   const host = document.getElementById("study"),
     template = document.getElementById("study-template"),
     drawer = document.getElementById("drawer"),
@@ -69,6 +77,8 @@
     const study = STUDIES.find((item) => item.id === id) || STUDIES[0];
     const change = { ...fresh(), study: study.id };
     if (TABS.some((item) => item[0] === tab)) change.tab = tab;
+    const condition = study.conditions.some((item) => item.n === "Cruise") ? "Cruise" : study.conditions[0].n;
+    change.condition = condition;
     if (tab === "trade") change.axes = study.pareto[+last] ? +last : 0;
     else if (study.pass.concat(study.out).some((row) => row.id === last))
       Object.assign(change, { selected: last, detail: true });
@@ -96,14 +106,14 @@
       set: () => choose(option[0]),
     }));
 
+  const cruiseOf = (study) => study.conditions.find((item) => item.n === "Cruise") || study.conditions[0];
   function detailValues(study, row) {
     const section = byId[row.id],
-      ranked = row.rank != null,
-      craft = study.aircraft;
-    const condition = study.conditions.find((item) => item.n === state.condition) || study.conditions[2];
+      ranked = row.rank != null;
+    const condition = study.conditions.find((item) => item.n === state.condition) || cruiseOf(study);
     const polar = study.polars[condition.n][row.id],
       point = row.pts[condition.n],
-      charts = K.charts([{ name: section.name, ...STYLES[0], polar }], ask);
+      charts = K.charts([{ name: section.name, ...STYLES[0], polar }], ask, null, TAIL);
     const X = (x) => 30 + 800 * x,
       Y = (y) => 142 - 800 * y;
     const [top, bottom] = K.surfaces(section, section.xt / 100),
@@ -121,15 +131,15 @@
         ];
       });
     }
-    Object.values(charts).forEach((chart) => {
-      chart.legend = false;
-    });
-    const zone = (value) => (!value ? "Cannot reach this cl" : value.near ? "Near stall" : "Attached flow");
+    const points = Object.values(row.pts).filter(Boolean),
+      most = points.length ? Math.max(...points.map((p) => Math.abs(p.err))) : null,
+      steepest = points.length ? Math.max(...points.map((p) => p.a)) : null;
+    const state2 = (p) => (!p ? "No match" : p.ok ? "Met" : "Over a limit");
     return {
       name: section.name,
       line: ranked
         ? `Rank ${row.rank} of ${study.pass.length}, score ${row.score.toFixed(1)}`
-        : "Excluded by mandatory constraints",
+        : "Excluded by the engine",
       ok: ranked,
       bad: !ranked,
       fails: row.fails || [],
@@ -148,26 +158,29 @@
         ["Cruise L/D", fixed(row.ld, 0)],
         ["Cruise cd", fixed(row.cd, 5)],
         ["cm at cruise", fixed(row.cm, 3)],
-        ["Estimated cl,max", fixed(row.clmax, 2)],
-        ["t/c", `${section.t.toFixed(1)}% at ${section.xt.toFixed(0)}% c`],
-        ["Spar stations", row.spar.map((v) => v.toFixed(1) + "%").join(" and ") + " c"],
-        ["Spar depth", row.spar.map((v) => (10 * craft.chord * v).toFixed(0)).join(" and ") + " mm"],
-        ["Convergence confidence", fixed(row.conf, 0) + "%"],
+        ["Largest angle used", steepest == null ? "–" : fixed(steepest, 1) + "°"],
+        ["Maximum thickness", row.t.toFixed(1) + "% c"],
+        ["Lowest confidence", row.conf == null ? "–" : row.conf.toFixed(1) + "%"],
+        ["Largest cl mismatch", fixed(most, 4)],
       ].map(([k, v]) => ({ k, v })),
       why: row.why,
       trade: row.trade,
-      poor: row.poor,
+      poor: points.length
+        ? "Section data only. Drag of the wing, trim, stall margin and structure are not assessed."
+        : "",
       st: (row.strengths || []).map((t) => ({ t })),
       li: (row.limits || []).map((t) => ({ t })),
       score: ranked ? row.score.toFixed(1) : "",
       bars: ranked
         ? study.objectives.map((o) => {
-            const [value, score, points] = row.obj[o.k];
+            const [[low, high], score, points] = row.obj[o.k],
+              from = fixed(low, o.digits),
+              to = fixed(high, o.digits);
             return {
               n: o.n,
-              u: o.unit,
+              u: `${fixed(o.bad, o.digits)} scores 0, ${fixed(o.good, o.digits)} scores 100`,
               rel: o.rel,
-              v: fixed(value, o.digits),
+              v: from === to ? from : from + "–" + to,
               s: score.toFixed(0),
               pct: score + "%",
               c: score < 40 ? "#FFC76B" : "#38C9F5",
@@ -177,7 +190,7 @@
             };
           })
         : [],
-      dirn: "Each objective runs from 0 for the weakest passing candidate to 100 for the strongest, so scores depend on the candidate set.",
+      dirn: "Each preference is scored between two fixed reference values, so adding or removing a candidate does not change any other score. Values are the range over the mission phases. Scores are averaged with the phase weights.",
       hasCh: true,
       cs: segments(
         study.conditions.map((c) => [c.n, c.n]),
@@ -196,30 +209,32 @@
           cd: fixed(p && p.cd, 5),
           ld: fixed(p && p.ld, 0),
           cm: fixed(p && p.cm, 3),
-          z: zone(p),
-          bg: p && !p.near ? "transparent" : "#3F2F14",
+          cf: p ? p.conf.toFixed(0) + "%" : "–",
+          pt: p ? p.score.toFixed(0) : "–",
+          z: state2(p),
+          bg: p && p.ok ? "transparent" : "#3F2F14",
         };
       }),
-      prov: `Geometry: ${meta.geometry}. Coefficients: ${meta.solver.name} ${meta.solver.version}, “${meta.solver.model}” model, through the Kutta engine adapter v${meta.solver.adapter_version}. ${study.transition}.`,
-      confT: `${fixed(row.conf, 0)}% at the least certain mission condition. This is convergence confidence, not an error estimate.${row.near && row.near.length ? ` Near stall at ${row.near.join(", ").toLowerCase()}, where predictions are less dependable.` : ""}`,
+      prov: `Geometry: ${meta.geometry}. Coefficients: ${meta.solver.name} ${meta.solver.version}, “${meta.solver.model}” model, through the Kutta engine adapter v${meta.solver.adapter_version}. Ranking: ${meta.ranking}. ${study.transition}.`,
+      confT: `${row.conf == null ? "No prediction was made." : row.conf.toFixed(1) + "% at the least certain mission condition."} It tells how likely XFOIL is to converge there. It is not an error estimate.`,
+      meas: study.measured,
     };
   }
 
   function overview(study, rs) {
     const leader = study.pass[0],
-      [worst, label, always] = study.sensitivity.first;
+      S = study.sensitivity;
     rs.short = study.pass.slice(0, 3).map((row) => {
-      const best = study.objectives.slice().sort((a, b) => row.obj[b.k][2] - row.obj[a.k][2])[0],
-        [low, high, outs, cases] = row.range;
+      const [low, high, outs, cases] = row.range;
       return {
         rank: row.rank,
         name: name(row.id),
         d: K.path(byId[row.id], 330, 5, 58),
         score: row.score.toFixed(1),
         ld: row.ld.toFixed(0),
-        clm: row.clmax.toFixed(2),
-        tc: byId[row.id].t.toFixed(1),
-        best: `Gains most from ${best.n.toLowerCase()}.${row.near.length ? ` Near stall at ${row.near.join(", ").toLowerCase()}.` : ""}`,
+        am: fixed(row.amax, 1),
+        tc: row.t.toFixed(1),
+        best: `Scores best on ${row.best.toLowerCase()}.${row.tie ? " Near tie with first place." : ""}`,
         sens: `Ranks ${low === high ? low : low + " to " + high} across ${cases} sensitivity cases${outs ? `, excluded in ${outs}` : ""}.`,
         pick: () => {
           keep({ tab: "rankings" });
@@ -227,40 +242,83 @@
         },
       };
     });
+    const has = (row, ...codes) => row.fails.some((f) => codes.includes(f.code)),
+      matched =
+        study.count - study.geometryExcluded - study.out.filter((row) => has(row, "lift", "confidence")).length;
     rs.disc = [
       [study.count, "Start from the candidates", "NACA four-digit sections in this study"],
-      [study.count, "Retrieve stored predictions", "computed offline at these conditions"],
       [
         study.count - study.geometryExcluded,
-        "Apply geometric limits",
-        study.geometryExcluded + " removed by the thickness limit",
+        "Check the geometry",
+        study.geometryExcluded + " are thinner than the limit",
       ],
-      [study.pass.length, "Apply aerodynamic limits", "can fly every condition within the limits"],
-      [study.pass.length, "Grade and rank", "ordered by the study’s priorities"],
+      [matched, "Match the lift", "reach every target cl with accepted predictions"],
+      [study.pass.length, "Apply the limits", "stay within the angle limit in every phase"],
+      [study.pass.length, "Score and rank", "ordered by the study’s preferences"],
     ].map(([v, n, d]) => ({ v, n, d }));
     rs.drive = study.drive.map((item) => ({ n: item.n, pct: item.pct + "%", ask: ask(item.learn) }));
-    const colors = { attached: "#38C9F5", geometry: "#8A90A6", near: "#FFC76B", post: "#B5622B" };
-    rs.rel = study.share.map((item) => ({ n: item.n, d: item.d, pct: item.pct + "%", c: colors[item.k] }));
-    rs.relAria =
-      "Share of the score by prediction type: " + rs.rel.map((item) => item.n + " " + item.pct).join(", ");
-    rs.relWarn = !!study.shareLow;
-    if (study.shareLow)
-      rs.relWarnT = `${study.shareLow[0]}% of the score rests on lower-confidence predictions (${study.shareLow[1]}% near stall, ${study.shareLow[2]}% post-stall). Treat this order as provisional.`;
+    const errors = study.pass.flatMap((row) => Object.values(row.pts).map((p) => Math.abs(p.err)));
+    rs.rel = [
+      [
+        Math.min(...study.pass.map((row) => row.conf)).toFixed(1) + "%",
+        "Lowest solver confidence",
+        "among ranked sections. At least 90% is required.",
+      ],
+      [
+        (study.flagged.low_reynolds || 0) + "%",
+        "Low-Reynolds warning",
+        "share of the phase weight where laminar separation can spoil predictions",
+      ],
+      [
+        (study.flagged.outside_published_accuracy_conditions || 0) + "%",
+        "Outside published accuracy tests",
+        "share of the phase weight that NeuralFoil’s own comparison with XFOIL does not cover",
+      ],
+      [
+        Math.max(...errors).toFixed(4),
+        "Largest cl mismatch",
+        "numerical tolerance of the lift matching, not a prediction error",
+      ],
+    ].map(([v, n, d]) => ({ v, n, d }));
+    rs.meas = study.measured;
+    rs.req = study.conditions.map((c) => ({
+      n: c.n,
+      v: c.v,
+      re: reynolds(c.re),
+      mach: c.mach.toFixed(2),
+      cl: c.cl.toFixed(2),
+      w: +c.weight.toFixed(1) + "%",
+    }));
+    const [from, to, step] = study.limits.search;
+    rs.lim = [
+      ["≥ " + study.limits.tmin.toFixed(0) + "% c", "maximum thickness"],
+      ["≤ " + study.limits.angle + "°", "angle of attack at each target cl"],
+      ["≥ " + study.limits.confidence + "%", "solver confidence up to the target"],
+      [minus(from) + "° to " + to + "°", `angles searched, every ${step}°`],
+    ].map(([v, n]) => ({ v, n }));
+    rs.bounds = study.objectives.map((o) => ({
+      t: `${o.n}, weight ${o.weight.toFixed(0)}%. ${o.unit}: ${fixed(o.bad, o.digits)} scores 0 and ${fixed(o.good, o.digits)} scores 100.`,
+    }));
+    rs.caveats = study.engine.limitations.map((t) => ({ t }));
+    rs.fm = `assets/studies/${study.id}-mission.json`;
+    rs.fp = `assets/studies/${study.id}-policy.json`;
+    rs.cmd = `kutta rank evaluate ${study.id}-mission.json ${study.id}-policy.json \\\n  --naca ${[...new Set(study.pass.concat(study.out).map((row) => row.id.replace("naca", "")))].sort().join(" ").replace(/((?:\d{4} ){14})/g, "$1\\\n  ")}`;
     const ties = study.pass.filter((row) => row.tie).map((row) => name(row.id));
     rs.tieT = ties.length
       ? `${ties.join(", ")} ${ties.length > 1 ? "are" : "is"} within ${study.tie} points of first place. That is a chosen threshold, not a measured uncertainty.`
       : `No section is within ${study.tie} points of first place, the near-tie threshold.`;
-    rs.sensT = always
-      ? `${name(leader.id)} keeps first place in every sensitivity case.`
-      : `${name(leader.id)} falls to ${worst == null ? "exclusion" : "rank " + worst} in its worst case: ${label.toLowerCase().replace("reynolds", "Reynolds")}.`;
+    const out = S.lost.filter((item) => item[1] == null).length;
+    rs.sensT = S.lost.length
+      ? `${name(leader.id)} loses first place in ${S.lost.length} of ${S.cases.length} sensitivity cases${out ? `, and is excluded in ${out} of them` : ""}.`
+      : `${name(leader.id)} keeps first place in every sensitivity case.`;
   }
 
   function rankings(study, rs, selected) {
     const columns = [
       ["rank", "Score", "", (r) => r.rank],
-      ["t", "t/c, %", "r", (r) => -byId[r.id].t],
+      ["t", "t/c, %", "r", (r) => -r.t],
       ["ld", "Cruise L/D", "r", (r) => -r.ld],
-      ["clm", "est. cl,max", "r", (r) => -r.clmax],
+      ["am", "largest α", "r", (r) => r.amax],
       ["cm", "cm cruise", "r", (r) => Math.abs(r.cm)],
       ["conf", "Convergence", "r", (r) => -r.conf],
     ];
@@ -269,8 +327,8 @@
     const filters = {
       "": () => true,
       tie: (r) => r.tie || r.rank === 1,
-      clear: (r) => !r.near.length,
-      conf: (r) => r.conf >= 90,
+      firm: (r) => r.range[2] <= 1,
+      conf: (r) => r.conf >= 95,
     };
     const rows = study.pass
       .filter((r) => plain(name(r.id)).includes(plain(state.query)) && filters[state.filter](r))
@@ -281,7 +339,7 @@
       score: r.score.toFixed(1),
       pct: r.score.toFixed(0) + "%",
       ld: r.ld.toFixed(0),
-      clm: r.clmax.toFixed(2),
+      am: fixed(r.amax, 1) + "°",
       cm: fixed(r.cm, 3),
       conf: r.conf.toFixed(0) + "%",
       tie: r.tie,
@@ -311,20 +369,20 @@
       sorts: [
         ["rank", "Sort by rank"],
         ["ld", "Sort by cruise L/D"],
-        ["clm", "Sort by est. cl,max"],
+        ["am", "Sort by smallest angle"],
         ["cm", "Sort by smallest |cm|"],
         ["t", "Sort by thickness"],
         ["conf", "Sort by confidence"],
       ].map(([k, n]) => ({ k, n })),
       rfs: [
-        ["", "All passing sections"],
+        ["", "All eligible"],
         ["tie", "Near ties with first"],
-        ["clear", "Clear of stall everywhere"],
-        ["conf", "Confidence 90% or more"],
+        ["firm", "Excluded in one case at most"],
+        ["conf", "Confidence 95% or more"],
       ].map(([k, n]) => ({ k, n })),
       shown:
         rows.length === study.pass.length
-          ? rows.length + " passed"
+          ? rows.length + " eligible"
           : `${rows.length} of ${study.pass.length} shown`,
       lw: state.width,
       cols: state.width + "px 12px minmax(0, 1fr)",
@@ -361,9 +419,9 @@
       rows: rows.slice(0, state.everyRow ? undefined : 12).map((r) => ({
         ...common(r),
         d: K.path(byId[r.id], 112, 4, 20),
-        t: byId[r.id].t.toFixed(1),
+        t: r.t.toFixed(1),
         range: r.range[0] + "–" + (r.range[2] ? "out" : r.range[1]),
-        rbg: r.range[2] || r.range[1] - r.rank >= 5 ? "#3F2F14" : "transparent",
+        rbg: r.range[2] || r.range[1] - r.rank >= 3 ? "#3F2F14" : "transparent",
         bg: r.id === selected.id ? "#33202E" : "transparent",
         pick: () => {
           set({ view: "split" });
@@ -395,7 +453,7 @@
   }
 
   function performance(study, rs, selected) {
-    const q = study.conditions.find((c) => c.n === state.condition) || study.conditions[2],
+    const q = study.conditions.find((c) => c.n === state.condition) || cruiseOf(study),
       rows = study.pass.slice().sort((a, b) => b.pts[q.n].ld - a.pts[q.n].ld),
       best = rows[0].pts[q.n].ld;
     const top = study.pass.slice(0, 3).concat(selected.rank > 3 ? [selected] : []),
@@ -410,9 +468,9 @@
     const shown = state.all ? rows : rows.slice(0, 10).concat(rows.indexOf(selected) >= 10 ? [selected] : []);
     rs.prows = shown.map((row) => {
       const p = row.pts[q.n],
-        z = polar(row);
+        bg = row === selected ? "#33202E" : "transparent";
       return {
-        bg: row === selected ? "#33202E" : "transparent",
+        bg,
         rank: row.rank,
         name: name(row.id),
         a: fixed(p.a, 1) + "°",
@@ -420,12 +478,12 @@
         ld: p.ld.toFixed(0),
         pct: ((100 * p.ld) / best).toFixed(0) + "%",
         cm: fixed(p.cm, 3),
-        mar: (z.cl[z.k[2]] - q.cl).toFixed(2),
-        z: p.near ? "Near stall" : "Attached flow",
-        zb: p.near ? "#3F2F14" : "transparent",
+        pt: p.score.toFixed(0),
+        cf: p.conf.toFixed(1) + "%",
         pick: () => keep({ selected: row.id }),
       };
     });
+    rs.more = rows.length > 10;
     rs.togPerf = () => set({ all: !state.all });
     rs.perfL = state.all ? "Show the best 10" : "Show all " + rows.length;
     const n = study.conditions.length;
@@ -463,6 +521,7 @@
       x1: 0.04,
       xn: 4,
       learn: ask("polar"),
+      tail: TAIL,
       series: top.map((row, i) => {
         const z = polar(row);
         return {
@@ -519,13 +578,13 @@
         onPick: (id) => set({ selected: id }),
       },
       key: [
-        [circle, "#2E86A3", "#ECEEF4", 1, "Passes"],
+        [circle, "#2E86A3", "#ECEEF4", 1, "Eligible"],
         [circle, "#15161C", "#62677A", 1, "Excluded"],
         [diamond, "#A08BFF", "#ECEEF4", 1.5, "Pareto-optimal"],
         [circle, "#FF3695", "#ECEEF4", 1, "Top three (pink)"],
       ].map(([d, f, s, w, t]) => ({ d, f, s, w, t })),
-      text: `${count} of ${study.pass.length} passing candidates cannot be beaten on both axes at once. Choosing between them is a judgment about which quality matters more. The dashed line only joins the points.`,
-      miss: pair.missing ? pair.missing + " sections have no value for these axes and are not drawn." : "",
+      text: `${count} of ${study.pass.length} eligible sections cannot be beaten on both axes at once. Choosing between them is a judgment about which quality matters more. The dashed line only joins the points. This comparison is drawn from the engine’s results. It is not part of the score.`,
+      miss: pair.missing ? pair.missing + " sections have no matched prediction for these axes and are not drawn." : "",
       list: pair.front.map((id) => ({
         name: name(id),
         v: fixed(at[id][1], pair.x.d) + " / " + fixed(at[id][2], pair.y.d),
@@ -548,7 +607,7 @@
       const move = rank - row.rank;
       return {
         v: String(rank),
-        t: `${c.l}: rank ${rank}, score ${c.score[row.id].toFixed(1)} (stored ${row.score.toFixed(1)})`,
+        t: `${c.l}: rank ${rank}, score ${c.score[row.id].toFixed(1)} (study ${row.score.toFixed(1)})`,
         bg:
           move >= 5
             ? "#8A5A14"
@@ -597,7 +656,7 @@
         : "No section stays in the top five in at least 80% of cases.",
       touchy: S.touchy.length
         ? S.touchy.map(([id, from, to, label]) => ({
-            t: `${name(id)}: ${from} → ${to || "excluded"} when ${label.toLowerCase().replace("ncrit", "Ncrit").replace("reynolds", "Reynolds").replace(" × ", " is × ")}.`,
+            t: `${name(id)}: ${from} → ${to || "excluded"} in the case “${label}”.`,
           }))
         : [{ t: "None of the top ten falls five places or more." }],
       cols: S.cases.map((c) => ({ s: c.s, l: c.l })),
@@ -655,8 +714,8 @@
     const names = {
         lift: "Lift capability",
         thickness: "Thickness",
-        moment: "Pitching moment",
-        confidence: "Convergence confidence",
+        angle: "Angle-of-attack limit",
+        confidence: "Solver confidence",
       },
       counts = {};
     study.out.forEach((row) =>
@@ -676,7 +735,7 @@
 
   function values() {
     const study = STUDIES.find((item) => item.id === state.study),
-      cruise = study.conditions.find((c) => c.n === "Cruise"),
+      cruise = cruiseOf(study),
       craft = study.aircraft,
       tab = (k) => () => keep({ tab: k });
     const selected = study.pass.concat(study.out).find((row) => row.id === state.selected) || study.pass[0],
@@ -684,13 +743,13 @@
       [first, second] = study.pass;
     const rs = {
       name: study.title,
-      lead: `${name(first.id)} is the closest match, ${(first.score - second.score).toFixed(1)} points ahead of ${name(second.id)}.`,
+      lead: `${name(first.id)} ranks first, ${(first.score - second.score).toFixed(1)} points ahead of ${name(second.id)}.`,
       brief: true,
-      briefT: `${cruise.v} m/s, Re ${reynolds(cruise.re)}, M ${cruise.mach.toFixed(2)}, cl ${cruise.cl.toFixed(2)}. ${study.pass.length} of ${study.count} pass.`,
+      briefT: `${cruise.v} m/s, Re ${reynolds(cruise.re)}, M ${cruise.mach.toFixed(2)}, cl ${cruise.cl.toFixed(2)}. ${study.pass.length} of ${study.count} are eligible.`,
       long: state.long,
       sumL: state.long ? "Hide conditions and method" : "Conditions and method",
       togSum: () => set({ long: !state.long }),
-      notes: [study.note].concat(study.notes).map((t) => ({ t })),
+      notes: study.notes.map((t) => ({ t })),
       sum: [
         [
           "Aircraft",
@@ -706,11 +765,11 @@
         ],
         [
           "Limits",
-          `Thickness at least ${study.limits.tmin}%\nConfidence at least ${study.limits.confidence}%`,
+          `Thickness at least ${study.limits.tmin.toFixed(0)}%\nAngle at most ${study.limits.angle}°\nConfidence at least ${study.limits.confidence}%`,
         ],
         [
           "Method",
-          `${meta.solver.name} ${meta.solver.version}, precomputed\n${study.transitionShort}, relative scoring`,
+          `${meta.solver.name} ${meta.solver.version}, precomputed\n${study.transition}\nFixed scoring bounds`,
         ],
       ].map(([k, v]) => ({ k, v })),
       tabs: TABS.map(([k, label], i) => ({

@@ -5,7 +5,7 @@
 
 Pages stay plain HTML files that need no build step to host. Blocks between
 <!-- static:name --> and <!-- /static:name --> are owned by this script: the header,
-the footer, and the figures and tables taken from the frozen studies.
+the footer, and the figures and tables taken from the frozen studies and comparisons.
 They keep the content readable without JavaScript. Standard library only.
 """
 
@@ -18,6 +18,8 @@ import sys
 from html import escape
 from pathlib import Path
 
+import validation_page
+
 PUBLIC = Path(__file__).resolve().parents[1] / "public"
 DATA = PUBLIC / "assets" / "data"
 REPOSITORY = "https://github.com/Gautham004/project-kutta"
@@ -26,6 +28,7 @@ NAVIGATION = (
     ("demos.html", "Demonstrations"),
     ("learn.html", "Learn"),
     ("guide.html", "Tutorial"),
+    ("validation.html", "Verification"),
     (f"{REPOSITORY}/tree/main/docs", "Documentation"),
 )
 MARK = (
@@ -113,6 +116,8 @@ def footer(page: str) -> str:
     solver = load("sections.js")["meta"]["solver"]
     width = "wrap wide" if page == "demos.html" else "wrap"
     note = f"Demonstration data. Coefficients are precomputed {solver['name']} {solver['version']} predictions, not wind-tunnel measurements. Verify before any design decision."
+    if page == "validation.html":
+        note = "Measured values come from the cited wind-tunnel reports. Predicted values come from NeuralFoil. The comparison does not establish validity for any design."
     if page.startswith("learn"):
         note = "Lessons teach principles with simplified models and sketches. They are not CFD, and they are not design data. Verify before any design decision."
     return f"""<footer class="{width}"><div class="s" style="border-top: 1px solid #272933; margin-top: 12px; padding: 18px 0 40px; display: flex; flex-wrap: wrap; gap: 8px 40px"><span style="flex: 1 1 420px">{note}</span><span>Geometry: NACA four-digit equations</span><span style="display: flex; flex-wrap: wrap; gap: 0 20px"><a class="x" href="{REPOSITORY}">Source</a><a class="x" href="{DOCUMENTS}/ENGINEERING_METHODOLOGY.md">Methodology</a><a class="x" href="{REPOSITORY}/issues">Feedback</a><a class="x" href="{REPOSITORY}/blob/main/LICENSE">License</a><a class="x" href="{REPOSITORY}/blob/main/THIRD_PARTY_NOTICES.md">Third-party notices</a></span></div></footer>"""
@@ -255,7 +260,7 @@ def how(page: str) -> str:
                 "constraint",
                 cut,
                 "3. Apply mandatory constraints",
-                f"{passed} of {count} pass. Every exclusion keeps its reason.",
+                f"{passed} of {count} are eligible. Every exclusion keeps its reason.",
             ),
             figure(
                 "Predicted lift-to-drag curves at the cruise condition",
@@ -267,7 +272,7 @@ def how(page: str) -> str:
                 f"Top four: {leaders}",
                 bars,
                 "5. Rank and compare",
-                "Scored by the study’s priorities, with strengths and trade-offs.",
+                "Scored against fixed limits with the study’s weights.",
             ),
         ]
     )
@@ -320,11 +325,15 @@ def studies(page: str) -> str:
     """Plain summary of both studies, shown when JavaScript is unavailable."""
     blocks = []
     for study in STUDIES.values():
+        why = "".join(
+            f"<li>{SECTIONS[r['id']]['name']}: {r['fails'][0]['t']}</li>"
+            for r in study["out"]
+        )
         cruise = next(c for c in study["conditions"] if c["n"] == "Cruise")
         rows = "".join(
             f'<tr><td class="m">{r["rank"]}</td><td style="font-weight: 600">'
             f'{SECTIONS[r["id"]]["name"]}</td><td class="m r">{r["score"]:.1f}</td>'
-            f'<td class="m r">{r["ld"]:.0f}</td><td class="m r">{r["clmax"]:.2f}</td>'
+            f'<td class="m r">{r["ld"]:.0f}</td><td class="m r">{r["amax"]:.1f}°</td>'
             f'<td class="m r">{minus(format(r["cm"], ".3f"))}</td></tr>'
             for r in study["pass"]
         )
@@ -334,12 +343,14 @@ def studies(page: str) -> str:
             f'style="font-size: 32px; font-weight: 500">{study["title"]}</h2><p '
             f'class="m s">{cruise["v"]} m/s at {study["aircraft"]["altitude"]} m, Re '
             f"{cruise['re']:,}, cl {cruise['cl']:.2f}. {len(study['pass'])} of "
-            f'{study["count"]} pass.</p><div class="p"><div class="w"><table '
+            f'{study["count"]} are eligible.</p><div class="p"><div class="w"><table '
             'class="t" style="min-width: 620px"><thead><tr><th scope="col">Rank</th>'
             '<th scope="col">Airfoil</th><th scope="col" class="r">Score</th><th '
-            'scope="col" class="r">Cruise L/D</th><th scope="col" class="r">est. '
-            'cl,max</th><th scope="col" class="r">cm cruise</th></tr></thead><tbody>'
-            f"{rows}</tbody></table></div></div></section>"
+            'scope="col" class="r">Cruise L/D</th><th scope="col" class="r">'
+            'Largest α</th><th scope="col" class="r">cm cruise</th></tr></thead><tbody>'
+            f'{rows}</tbody></table></div></div><p class="s">{study["measured"]}</p>'
+            f"<details><summary>Excluded sections and the first reason</summary>"
+            f'<ul class="s">{why}</ul></details></section>'
         )
     return "\n".join(blocks)
 
@@ -351,6 +362,10 @@ BLOCKS = {
     "how": how,
     "aircraft": aircraft,
     "studies": studies,
+    **{
+        name: (lambda page, draw=draw: draw())
+        for name, draw in validation_page.BLOCKS.items()
+    },
 }
 
 

@@ -24,9 +24,9 @@
 <a class="skip" href="#main">Skip to content</a>
 <div class="hd" data-l="0" data-sc="0"><header class="fh">
 <a class="lg" href="../index.html" aria-label="Project Kutta home"><svg viewBox="0 0 34 14" width="34" height="14" aria-hidden="true"><path d="M1.5 8.2C2.4 3.4 8.6 1.4 15 2.2C21.6 3 27.6 5.8 32.5 9.4C24 10.6 5 12.6 1.5 8.2Z" fill="none" stroke="#ECEEF4" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Project Kutta</span></a>
-<nav class="nl" aria-label="Main"><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a></nav>
+<nav class="nl" aria-label="Main"><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="../validation.html">Verification</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a></nav>
 <div class="ac"><a class="od" href="../download.html">Get the desktop app</a><span class="dv" aria-hidden="true"></span><a class="ib tx" href="https://github.com/Gautham004/project-kutta" aria-label="Project Kutta on GitHub"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.61-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1.01.07 1.54 1.03 1.54 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.52 9.52 0 0 1 5 0c1.9-1.29 2.74-1.02 2.74-1.02.55 1.38.2 2.4.1 2.65a3.85 3.85 0 0 1 1.03 2.68c0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.86v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg><span>GitHub</span></a><button type="button" class="ib mb" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6H17M3 10H17M3 14H17"/></svg></button></div>
-<nav class="pn mn" id="menu" aria-label="Menu" hidden><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a><a class="ni" href="../download.html">Get the desktop app</a></nav>
+<nav class="pn mn" id="menu" aria-label="Menu" hidden><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="../validation.html">Verification</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a><a class="ni" href="../download.html">Get the desktop app</a></nav>
 </header></div>
 <!-- /static:header -->
 <main id="main" class="wrap lesson-page" data-lesson="pressure-drag">
@@ -37,7 +37,7 @@
 <h1>Pressure drag</h1>
 <p class="facts"><span>Beginner</span><span>About 4 min</span><button type="button" class="x js-only" data-bookmark aria-pressed="false">Bookmark</button></p>
 <p class="question">Two bodies have the same frontal area. Why can one have several times the drag of the other?</p>
-<p>Tuck in behind a bus on a bike and pedaling gets easier. You are riding in the wake, the same region of low pressure that is holding the bus back. (It is also a dangerous place to ride.)</p>
+<p>Stand a wide can in front of a desk fan and hold a strip of tissue paper behind it. The strip flutters and even swings back toward the can. That is the wake, a region of low pressure that pulls the can backward. Behind a slim, tapered shape the strip trails out straight.</p>
 </header>
 <figure class="fig" id="animation" data-figure="bluff" data-params="{}">
 <div class="stage"><img src="../assets/learn/posters/pressure-drag.webp" alt="A cylinder and a teardrop shape side by side in the same flow, with pressure arrows and wakes of very different size." width="960" height="480"></div>
@@ -61,7 +61,7 @@
 </section>
 <section>
 <h2>Why engineers care</h2>
-<p>Streamlining is a trade. A longer tail cuts pressure drag but adds skin to rub against. For a simple rounded shape the lowest total usually comes at a length of three to four times the thickness.</p>
+<p>Streamlining is a trade. A longer tail cuts pressure drag but adds skin to rub against. Where the lowest total lies depends on the body, its Reynolds number, and whether you compare equal frontal area or equal volume. A length of a few times the thickness is a common starting point and not a rule.</p>
 </section>
 <section>
 <h2>Easy to get wrong</h2>
@@ -73,13 +73,14 @@
 <details class="math" id="engineering">
 <summary>Equations, assumptions and units</summary>
 <div>
-<div class="equation"><div class="w"><math display="block"><mrow><msub><mi>D</mi><mi>p</mi></msub><mo>=</mo><mo>∮</mo><mi>p</mi><mspace width="0.3em"/><msub><mi>n</mi><mi>x</mi></msub><mspace width="0.3em"/><mi>d</mi><mi>A</mi></mrow></math></div><p>Add up the streamwise part of pressure over the whole surface.</p></div>
+<div class="equation"><div class="w"><math display="block"><mrow><msub><mi>D</mi><mi>p</mi></msub><mo>=</mo><mo>−</mo><mo>∮</mo><mi>p</mi><mspace width="0.3em"/><msub><mi>n</mi><mi>x</mi></msub><mspace width="0.3em"/><mi>d</mi><mi>A</mi></mrow></math></div><p>Add up the streamwise part of pressure over the whole surface. Pressure pushes inward, against the outward normal, which gives the minus sign.</p></div>
 <div class="equation"><div class="w"><math display="block"><mrow><msub><mi>C</mi><mi>D</mi></msub><mo>=</mo><mfrac><mrow><mi>D</mi></mrow><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>ρ</mi><msup><mi>V</mi><mn>2</mn></msup><mi>A</mi></mrow></mfrac></mrow></math></div><p>For blunt bodies the reference area A is usually the frontal area.</p></div>
 <h3>Symbols</h3>
 <div class="w"><table class="t"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Unit</th></tr></thead><tbody>
 <tr><td><math><mrow><msub><mi>D</mi><mi>p</mi></msub></mrow></math></td><td>Pressure drag</td><td>N</td></tr>
 <tr><td><math><mrow><mi>p</mi></mrow></math></td><td>Surface pressure</td><td>Pa</td></tr>
-<tr><td><math><mrow><msub><mi>n</mi><mi>x</mi></msub></mrow></math></td><td>Streamwise part of the surface direction</td><td>none</td></tr>
+<tr><td><math><mrow><msub><mi>n</mi><mi>x</mi></msub></mrow></math></td><td>Streamwise part of the unit vector that points out of the surface. x points the way the air flows</td><td>none</td></tr>
+<tr><td><math><mrow><mi>d</mi><mi>A</mi></mrow></math></td><td>Small piece of the surface</td><td>m²</td></tr>
 <tr><td><math><mrow><mi>A</mi></mrow></math></td><td>Reference area</td><td>m²</td></tr>
 </tbody></table></div>
 <h3>Assumptions</h3>

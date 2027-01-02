@@ -11,7 +11,14 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1] / "public"
 SCRIPTS = Path(__file__).resolve().parent
-EXPECTED = {"index.html", "demos.html", "learn.html", "guide.html", "download.html"}
+EXPECTED = {
+    "index.html",
+    "demos.html",
+    "learn.html",
+    "guide.html",
+    "download.html",
+    "validation.html",
+}
 
 
 class Page(HTMLParser):
@@ -87,6 +94,19 @@ def check_data():
             issues.append(f"{name}: scores are not in rank order")
         if [row["rank"] for row in study["pass"]] != list(range(1, len(scores) + 1)):
             issues.append(f"{name}: ranks are not consecutive")
+        for kind in ("mission", "policy"):
+            path = ROOT / "assets" / "studies" / f"{name}-{kind}.json"
+            if not path.is_file():
+                issues.append(f"{name}: {kind} file is missing")
+        if not study["engine"]["limitations"] or not study["measured"]:
+            issues.append(f"{name}: engine limitations or measured error missing")
+        for o in study["objectives"]:
+            for row in study["pass"]:
+                low, high = sorted((o["good"], o["bad"]))
+                if not (low < high and 0 <= row["obj"][o["k"]][1] <= 100):
+                    issues.append(f"{name}: {row['id']} {o['k']} score is out of range")
+        if abs(sum(c["weight"] for c in study["conditions"]) - 100) > 0.2:
+            issues.append(f"{name}: phase weights do not add up to 100%")
         if not all(row["fails"] for row in study["out"]):
             issues.append(f"{name}: an excluded section has no reason")
         for row in study["pass"]:
@@ -97,8 +117,55 @@ def check_data():
                 issues.append(f"{name}: {c['n']} is outside the engine limits")
             for row in study["pass"]:
                 point = row["pts"][c["n"]]
+                limits = study["limits"]
+                if (
+                    abs(point["err"]) > limits["tolerance"]
+                    or point["a"] > limits["angle"]
+                    or point["conf"] < limits["confidence"]
+                ):
+                    issues.append(f"{name}: {row['id']} breaks a limit of the study")
                 if abs(point["ld"] * point["cd"] - c["cl"]) > 0.01:
                     issues.append(f"{name}: {row['id']} L/D and cd disagree")
+    return issues
+
+
+def check_validation():
+    """Transcribed UIUC figures match the report, and the NASA rows add up."""
+    issues = []
+    data = json.loads((SCRIPTS / "validation_data.json").read_text(encoding="utf-8"))
+    used = [row for row in data["rows"] if "cl_error" in row]
+    passed = sum(row["status"] == "PASS" for row in used)
+    summary = data["summary"]
+    if (len(data["rows"]), len(used), passed) != (
+        summary["observations"],
+        summary["in_scope"],
+        summary["passed"],
+    ):
+        issues.append("validation_data.json: rows do not match the summary")
+    for key, digits in (("cl", 4), ("cd", 5)):
+        for row in used:
+            error = row[f"{key}_predicted"] - row[key]
+            if abs(error - row[f"{key}_error"]) > 1.1 * 10**-digits:
+                issues.append(f"validation_data.json: {key} error at {row['alpha']}")
+    report = ROOT.parents[1] / "docs" / "PHASE_6B_VERIFICATION.md"
+    if report.is_file():
+        text = re.sub(r"[ ]*\|[ ]*", "|", report.read_text(encoding="utf-8"))
+        for key in ("sections", "groups", "variants"):
+            for row in data["uiuc"][key]:
+                cells = [str(v) if isinstance(v, int) else v for v in row]
+                cells = [
+                    f"{v:.{6 if v < 0.01 else 5}f}" if isinstance(v, float) else v
+                    for v in cells
+                ]
+                if key == "groups":
+                    cells[-2:] = [f"{cells[-2]}/{cells[-1]}"]
+                if "|".join(cells) not in text:
+                    issues.append(
+                        f"validation_data.json: {row[0]} is not in the report"
+                    )
+    page = (ROOT / "validation.html").read_text(encoding="utf-8")
+    if "not experimentally validated" not in page:
+        issues.append("validation.html: the validation status is missing")
     return issues
 
 
@@ -108,6 +175,9 @@ def check_lessons(lessons):
     posters = ROOT / "assets" / "learn" / "posters"
     names = {f.stem for f in lessons} - {"glossary"}
     wanted = {f"{name}{size}.webp" for name in names for size in ("", "-s")}
+    for lesson in lessons:  # lessons with a second animation
+        if 'id="animation-2"' in lesson.read_text(encoding="utf-8"):
+            wanted.add(f"{lesson.stem}-2.webp")
     found = {picture.name for picture in posters.glob("*")}
     for name in sorted(wanted ^ found):
         state = "missing" if name in wanted else "unused"
@@ -176,6 +246,7 @@ def check():
             if subprocess.run(command, capture_output=True).returncode:
                 issues.append(f"{script.name}: syntax error")
     issues.extend(check_data())
+    issues.extend(check_validation())
     for builder in ("build_static.py", "build_learn.py"):
         command = [sys.executable, str(SCRIPTS / builder), "--check"]
         result = subprocess.run(command, capture_output=True, text=True)
@@ -193,7 +264,8 @@ def check():
     count = sum(len(page.links) for page in pages.values())
     print(
         f"PASS: {len(pages)} pages with {len(lessons) - 1} lessons, {count} checked "
-        "link/asset references, two frozen studies; no external runtime dependencies."
+        "link/asset references, two frozen ranking-engine studies; no external runtime "
+        "dependencies."
     )
     return 0
 

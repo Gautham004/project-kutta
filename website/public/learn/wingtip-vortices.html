@@ -24,9 +24,9 @@
 <a class="skip" href="#main">Skip to content</a>
 <div class="hd" data-l="0" data-sc="0"><header class="fh">
 <a class="lg" href="../index.html" aria-label="Project Kutta home"><svg viewBox="0 0 34 14" width="34" height="14" aria-hidden="true"><path d="M1.5 8.2C2.4 3.4 8.6 1.4 15 2.2C21.6 3 27.6 5.8 32.5 9.4C24 10.6 5 12.6 1.5 8.2Z" fill="none" stroke="#ECEEF4" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Project Kutta</span></a>
-<nav class="nl" aria-label="Main"><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a></nav>
+<nav class="nl" aria-label="Main"><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="../validation.html">Verification</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a></nav>
 <div class="ac"><a class="od" href="../download.html">Get the desktop app</a><span class="dv" aria-hidden="true"></span><a class="ib tx" href="https://github.com/Gautham004/project-kutta" aria-label="Project Kutta on GitHub"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.61-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1.01.07 1.54 1.03 1.54 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.52 9.52 0 0 1 5 0c1.9-1.29 2.74-1.02 2.74-1.02.55 1.38.2 2.4.1 2.65a3.85 3.85 0 0 1 1.03 2.68c0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.86v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg><span>GitHub</span></a><button type="button" class="ib mb" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6H17M3 10H17M3 14H17"/></svg></button></div>
-<nav class="pn mn" id="menu" aria-label="Menu" hidden><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a><a class="ni" href="../download.html">Get the desktop app</a></nav>
+<nav class="pn mn" id="menu" aria-label="Menu" hidden><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="../validation.html">Verification</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a><a class="ni" href="../download.html">Get the desktop app</a></nav>
 </header></div>
 <!-- /static:header -->
 <main id="main" class="wrap lesson-page" data-lesson="wingtip-vortices">
@@ -35,7 +35,7 @@
 <article>
 <header class="lesson-head">
 <h1>Wingtip vortices</h1>
-<p class="facts"><span>Beginner</span><span>About 3 min</span><button type="button" class="x js-only" data-bookmark aria-pressed="false">Bookmark</button></p>
+<p class="facts"><span>Beginner</span><span>About 4 min</span><button type="button" class="x js-only" data-bookmark aria-pressed="false">Bookmark</button></p>
 <p class="question">What are the thin white ropes that sometimes stream from the wingtips of a landing jet?</p>
 <p>On a damp day you can see them: threads of mist trailing from the tips. The air there spins so fast that pressure and temperature drop, and water vapor turns into tiny droplets.</p>
 </header>
@@ -50,12 +50,12 @@
 <h2>What is going on</h2>
 <p>A wing that makes <a href="lift.html">lift</a> has higher pressure below than above. Along most of the span the wing keeps the two apart. At the tip nothing does, and air spills around the end.</p>
 <p>The wing is moving forward, so this curling air is left behind as a spiral. The rest of the wing sheds weaker swirls too, and they soon roll up into the same two vortices.</p>
-<p>More lift means a bigger pressure difference and stronger vortices. No lift, no vortices.</p>
+<p>On the same wing at the same speed, more lift means a bigger pressure difference and stronger vortices. With no lift anywhere along the span, the lifting vortices vanish. A real wing at zero <em>total</em> lift can still leave swirls, for example when the root lifts up while twisted tips push down, or where the flow separates.</p>
 </section>
 <section>
 <h2>Try it</h2>
 <ul class="tasks">
-<li>Reduce the angle until the spirals disappear.</li>
+<li>Reduce the angle until the spirals disappear. This simple model has no twist and no separation.</li>
 <li>Raise it and count how tightly they wind.</li>
 </ul>
 </section>
@@ -74,7 +74,7 @@
 <details class="math" id="engineering">
 <summary>Equations, assumptions and units</summary>
 <div>
-<div class="equation"><div class="w"><math display="block"><mrow><msub><mi>Γ</mi><mn>0</mn></msub><mo>≈</mo><mfrac><mrow><mi>W</mi></mrow><mrow><mi>ρ</mi><mi>V</mi><msub><mi>b</mi><mn>0</mn></msub></mrow></mfrac></mrow></math></div><p>Strength of each trailing vortex. Heavy, slow aircraft with short wings make the strongest.</p></div>
+<div class="equation"><div class="w"><math display="block"><mrow><msub><mi>Γ</mi><mn>0</mn></msub><mo>≈</mo><mfrac><mrow><mi>W</mi></mrow><mrow><mi>ρ</mi><mi>V</mi><msub><mi>b</mi><mn>0</mn></msub></mrow></mfrac></mrow></math></div><p>Strength of each trailing vortex in level flight. At the same air density, heavy, slow aircraft with short wings make the strongest.</p></div>
 <h3>Symbols</h3>
 <div class="w"><table class="t"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Unit</th></tr></thead><tbody>
 <tr><td><math><mrow><msub><mi>Γ</mi><mn>0</mn></msub></mrow></math></td><td>Circulation of each vortex</td><td>m²/s</td></tr>
@@ -92,13 +92,13 @@
 </details>
 <section class="quiz">
 <h2>Check yourself</h2>
-<p>Which aircraft leaves the strongest vortices?</p>
+<p>Three aircraft have the same span and fly in the same air. Which one leaves the strongest vortices?</p>
 <ol>
 <li><button type="button" class="answer" data-right="false">Light and fast</button></li>
 <li><button type="button" class="answer" data-right="true">Heavy and slow</button></li>
 <li><button type="button" class="answer" data-right="false">Heavy and fast</button></li>
 </ol>
-<p class="why" role="status">The strength grows with weight and falls with speed.</p>
+<p class="why" role="status">At the same span and air density, the strength grows with weight and falls with speed.</p>
 </section>
 <section>
 <h2>Related lessons</h2>

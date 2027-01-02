@@ -45,6 +45,12 @@ Each figure states below the picture whether it is **Calculated**, **Stored pred
 | `area` | Illustration | Areas measured from a generic drawing, with a Sears–Haack reference. No drag claim |
 | `sbli`, `scales`, `mesh`, `pitch` | Illustration | Sketch; synthetic signal; meshes built for display; spring-and-damper motion |
 | `solver`, `refine` | Calculated | Laplace equation by successive over-relaxation; one-dimensional convection–diffusion against its exact solution |
+| `traffic` | Illustration | Cars with a fixed rate of arrival, so spacing follows speed. Invented numbers |
+| `pond` | Calculated | Circular ripples at one speed, μ = arcsin(1/M), and a straight edge at exactly M = 1. Real water waves are dispersive, and the note says so |
+| `pump` | Calculated | Boyle's law for the closed outlet |
+| `parcel` | Calculated | Oblique shock and Prandtl–Meyer relations; corners move with the calculated velocity |
+| `balance` | Calculated | Linear theory for a thin biconvex section, below and above Mach 1. Not valid near Mach 1. Thickness stops at 8%, so that the nose shock stays attached at Mach 1.4 |
+| `faucet` | Illustration with calculated readouts | Reynolds number for water in a 15 mm spout. The stream is drawn |
 | `polar` | Stored predictions | NeuralFoil section data already used by the website |
 
 The formulas are in `public/assets/learn/physics.js`. `scripts/test_learn.cjs` compares them with NACA Report 1135 and other reference cases.
@@ -58,7 +64,7 @@ The formulas are in `public/assets/learn/physics.js`. `scripts/test_learn.cjs` c
 
 Text accepts `[shown text](lesson-id)`, `[[glossary term]]` or `[[term|shown text]]`, `*emphasis*` and inline formulas between `$` signs. Formulas use the small LaTeX subset described in `scripts/mathml.py`. Put them in single quotes.
 
-Optional fields: `params` (settings for the figure), `still` (settings for its preview picture), `explore`, `explore_note` and `study` (a second chart of stored data), `demo` (address and label of a matching page in the demonstrations), `also` (list the lesson in more categories), `keywords` (extra search words).
+Optional fields: `second` (a second animation on the same principle, with `figure`, `title`, `text`, `alt` and if needed `params` and `still`), `params` (settings for the figure), `still` (settings for its preview picture), `explore`, `explore_note` and `study` (a second chart of stored data), `demo` (address and label of a matching page in the demonstrations), `also` (list the lesson in more categories), `keywords` (extra search words).
 
 Sources go in `references.toml` and terms in `glossary.toml`. To add a category, add a `[[category]]` table to `curriculum.toml` and a lesson file with the same name.
 

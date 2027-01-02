@@ -131,6 +131,22 @@ near(
 near("induced drag identity", L.CDi, L.CL ** 2 / (Math.PI * 6 * L.e), 1e-12);
 near("circulation is zero at the tip", L.circulation(1), 0, 1e-12);
 
+// Thin biconvex section: no drag below Mach 1, Ackeret's 16/3 tau^2 / sqrt(M^2 - 1) above it.
+const pressureDrag = (M, tau, n = 20000) => {
+    let sum = 0;
+    for (let i = 0; i < n; i++) {
+        const x = (i + 0.5) / n;
+        sum += (2 * P.biconvex.cp(x, tau, M) * P.biconvex.slope(x, tau)) / n;
+    }
+    return sum;
+};
+near("subsonic biconvex section has no pressure drag", pressureDrag(0.6, 0.08), 0, 1e-9);
+near("supersonic biconvex wave drag", pressureDrag(2, 0.08), P.biconvex.drag(0.08, 2), 1e-7);
+near("biconvex wave drag at Mach sqrt 2", P.biconvex.drag(0.06, Math.SQRT2), (16 / 3) * 0.0036, 1e-12);
+// Incompressible mid-chord value: u/U = 4 tau / pi, so Cp = -8 tau / pi.
+near("biconvex mid-chord suction", P.biconvex.cp(0.5, 0.1, 0), -0.8 / Math.PI, 1e-12);
+near("pipe Reynolds number is V D / nu", P.pipeReynolds(Math.PI * 1e-4, 0.02, 1e-6), 20000, 1e-6);
+
 // Figures with their own calculation, loaded the way the pages load them.
 const fs = require("node:fs"),
     path = require("node:path"),
@@ -141,7 +157,7 @@ global.window = {
     KuttaFigure: { define: (name, definition) => (figures[name] = definition) },
 };
 const run = (file) => new Function("window", fs.readFileSync(path.join(assets, file), "utf8"))(global.window);
-["learn/draw.js", ...["section", "refine", "polar"].map((n) => `learn/figures/${n}.js`)].forEach(run);
+["learn/draw.js", ...fs.readdirSync(path.join(assets, "learn/figures")).map((n) => `learn/figures/${n}`)].forEach(run);
 const shown = (name, p, row) => parseFloat(figures[name].readouts(p)[row][1].replace("−", "-"));
 
 // Ideal section: lift from circulation, thin-airfoil limits, and the center of pressure.
@@ -161,8 +177,142 @@ const error = (n, scheme) => figures.refine.solve(n, scheme).error;
 near("second-order scheme", Math.log2(error(200, "central") / error(400, "central")), 2, 0.05);
 near("first-order scheme", Math.log2(error(800, "upwind") / error(1600, "upwind")), 1, 0.05);
 
-// The replayed predictions start at the same angle as the stored data.
+// Parcels keep their mass: the drawn area divided by the first area is one over the density ratio.
+["shock", "fan"].forEach((kind) =>
+    [
+        [1.8, 2],
+        [1.8, 8],
+        [1.8, 18],
+        [3.5, 2],
+        [3.5, 18],
+    ].forEach(([mach, turn]) => {
+        const k = figures.parcel.solve({ mach, turn }),
+            wave = kind === "shock" ? k.shock : k.fan;
+        near(`${kind} parcel area at Mach ${mach}`, figures.parcel.areaRatio(k, kind) * wave.rho, 1, 0.02);
+    }),
+);
+// Cars pass every point at the same rate, so spacing follows speed.
+[0, 1].forEach((sight) => {
+    const gap = figures.traffic.gap;
+    near("traffic spacing follows speed", gap(0.99, sight) / gap(0.01, sight), 1 / figures.traffic.PACK, 0.02);
+});
+
+// The pond at, just below and just above the ripple speed. At the ripple speed the edge is straight, never tan(90 degrees).
+const edge = figures.pond.edge;
+const is = (name, value, expected) => {
+    count++;
+    if (value !== expected) {
+        failed++;
+        console.error(`${name}: ${value}, expected ${expected}`);
+    }
+};
+is("pond below ripple speed", edge(0.9).kind, "none");
+is("pond at ripple speed", edge(1).kind, "straight");
+near("pond edge at ripple speed", edge(1).degrees, 90, 0);
+isNull("no slope for the straight edge", edge(1).slope);
+is("pond above ripple speed", edge(1.1).kind, "wedge");
+near("pond edge at twice the ripple speed", edge(2).degrees, 30, 1e-9);
+near("pond edge slope is 1 / sqrt(M^2 - 1)", edge(3).slope, 1 / Math.sqrt(8), 1e-12);
+{
+    // At the ripple speed the front of every ring is level with the bug.
+    const s = figures.pond.init(),
+        view = { narrow: false };
+    for (let i = 0; i < 120; i++) figures.pond.step(s, 1 / 60, { ratio: 1 }, view);
+    s.rings.forEach((q) => near("ring front keeps pace with the bug", q.x + q.r, s.x, 1e-9));
+}
+is("three pond captions", new Set(Object.values(figures.pond.CAPTION)).size, 3);
+near("Mach angle at Mach 1", P.machAngle(1), Math.PI / 2, 1e-12);
+
+// Every thickness and supersonic Mach number on offer keeps the nose shock attached, so the picture is not misleading.
+const choice = (name, key) => figures[name].controls({}).find((c) => c.key === key);
+const supersonic = choice("balance", "mach").options.map((o) => o[0]).filter((M) => M > 1);
+supersonic.forEach((M) =>
+    ["min", "max"].forEach((end) => {
+        const nose = Math.atan(P.biconvex.slope(0, choice("balance", "thickness")[end] / 100));
+        is(`biconvex nose shock is attached at Mach ${M}, ${end}`, P.obliqueShock(M, nose) !== null, true);
+    }),
+);
+["min", "max"].forEach((a) =>
+    ["min", "max"].forEach((b) => {
+        const p = { mach: choice("parcel", "mach")[a], turn: choice("parcel", "turn")[b] };
+        is(`parcel shock is attached at Mach ${p.mach}, ${p.turn} degrees`, figures.parcel.solve(p).shock !== null, true);
+    }),
+);
+// Pump, tap and traffic at the ends of their controls.
+near("closed pump at 75%", parseFloat(figures.pump.readouts({ push: 75 })[0][1].slice(2)), 4, 1e-9);
+is("tap at the lowest flow", figures.faucet.readouts({ litres: 0.4 })[2][1], "likely laminar");
+is("tap at the highest flow", figures.faucet.readouts({ litres: 9 })[2][1], "likely turbulent");
+
 ["data/sections.js", "data/learn.js"].forEach(run);
+/* Draw every figure at the ends of its controls, on a stand-in canvas, and look for numbers that are not finite.
+ * It finds divisions by zero and missing cases. It does not check how a figure looks. */
+const canvas = (report) =>
+    new Proxy(
+        { measureText: (t) => ({ width: 7 * String(t).length }), canvas: { width: 960, height: 540 } },
+        {
+            get: (target, key) =>
+                key in target
+                    ? target[key]
+                    : (...args) => {
+                          if (args.some((v) => typeof v === "number" && !Number.isFinite(v))) report(key, args);
+                          return { addColorStop() {} };
+                      },
+            set: (target, key, value) => {
+                if (typeof value === "number" && !Number.isFinite(value)) report(key, [value]);
+                if (typeof value !== "function") target[key] = value;
+                return true;
+            },
+        },
+    );
+const values = (c) =>
+    c.options
+        ? c.options.map((o) => o[0])
+        : [...new Set([c.min, c.value, c.max, ...(c.min < 1 && c.max > 1 && /mach|ratio/.test(c.key) ? [1] : [])])];
+const lessonParams = new Map();
+fs.readdirSync(path.join(__dirname, "../public/learn")).forEach((file) => {
+    const html = fs.readFileSync(path.join(__dirname, "../public/learn", file), "utf8");
+    for (const [, name, params] of html.matchAll(/data-figure="([^"]+)" data-params="([^"]*)"/g)) {
+        const text = params.replace(/&quot;/g, '"').replace(/&amp;/g, "&");
+        lessonParams.set(`${name} ${text}`, [name, JSON.parse(text || "{}")]);
+    }
+});
+let pictures = 0;
+lessonParams.forEach(([name, base]) => {
+    const figure = figures[name];
+    let sets = [{ ...base }];
+    (figure.controls ? figure.controls(base) : []).forEach((c) => {
+        sets = sets.flatMap((set) => values(c).map((v) => ({ ...set, [c.key]: v })));
+    });
+    sets.forEach((p) =>
+        [false, true].forEach((narrow) => {
+            const view = { w: narrow ? 345 : 960, narrow },
+                bad = [];
+            view.h = view.w * ((narrow && figure.narrow) || figure.ratio);
+            count++;
+            pictures++;
+            try {
+                const g = canvas((key, args) => bad.push(`${String(key)}(${args})`)),
+                    s = figure.init ? figure.init(p, view) : {};
+                for (let i = 0; i < 90; i++) if (figure.step) figure.step(s, 1 / 30, p, view);
+                figure.draw(g, s, p, view);
+                const words = JSON.stringify([
+                    figure.readouts ? figure.readouts(p, s) : [],
+                    figure.legend ? figure.legend(p) : [],
+                ]);
+                if (/NaN|Infinity|"undefined"/.test(words)) bad.push(words);
+            } catch (e) {
+                bad.push(e.stack.split("\n").slice(0, 3).join(" "));
+            }
+            if (bad.length) {
+                failed++;
+                console.error(`${name} ${JSON.stringify(p)} ${narrow ? "narrow" : "wide"}: ${bad[0].slice(0, 300)}`);
+            }
+        }),
+    );
+});
+console.log(`${pictures} figure settings drawn without a browser`);
+
+// The replayed predictions start at the same angle as the stored data.
 const stored = Object.entries(global.window).find(([, v]) => v && v.meta && v.meta.alphas)[1];
 near("first stored angle", stored.meta.alphas[0], -8, 0);
 near(

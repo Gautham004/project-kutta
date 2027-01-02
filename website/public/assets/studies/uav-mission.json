@@ -1,0 +1,96 @@
+{
+  "mission_schema_version": 1,
+  "name": "Long-endurance UAV example (not a real aircraft)",
+  "phases": [
+    {
+      "name": "Takeoff",
+      "true_airspeed_m_s": 13.0,
+      "section_chord_m": 0.3,
+      "atmosphere": {
+        "model": "standard_1976",
+        "geopotential_altitude_m": 500.0
+      },
+      "aircraft_lift": {
+        "method": "mass_load_factor",
+        "mass_kg": 12.0,
+        "reference_area_m2": 0.96,
+        "load_factor": 1.0
+      },
+      "section_target": {
+        "method": "aircraft_cl_approximation"
+      }
+    },
+    {
+      "name": "Climb",
+      "true_airspeed_m_s": 15.0,
+      "section_chord_m": 0.3,
+      "atmosphere": {
+        "model": "standard_1976",
+        "geopotential_altitude_m": 500.0
+      },
+      "aircraft_lift": {
+        "method": "mass_load_factor",
+        "mass_kg": 12.0,
+        "reference_area_m2": 0.96,
+        "load_factor": 1.0
+      },
+      "section_target": {
+        "method": "aircraft_cl_approximation"
+      }
+    },
+    {
+      "name": "Cruise",
+      "true_airspeed_m_s": 19.0,
+      "section_chord_m": 0.3,
+      "atmosphere": {
+        "model": "standard_1976",
+        "geopotential_altitude_m": 500.0
+      },
+      "aircraft_lift": {
+        "method": "mass_load_factor",
+        "mass_kg": 12.0,
+        "reference_area_m2": 0.96,
+        "load_factor": 1.0
+      },
+      "section_target": {
+        "method": "aircraft_cl_approximation"
+      }
+    },
+    {
+      "name": "Loiter",
+      "true_airspeed_m_s": 15.0,
+      "section_chord_m": 0.3,
+      "atmosphere": {
+        "model": "standard_1976",
+        "geopotential_altitude_m": 500.0
+      },
+      "aircraft_lift": {
+        "method": "mass_load_factor",
+        "mass_kg": 12.0,
+        "reference_area_m2": 0.96,
+        "load_factor": 1.0
+      },
+      "section_target": {
+        "method": "aircraft_cl_approximation"
+      }
+    },
+    {
+      "name": "Landing",
+      "true_airspeed_m_s": 12.5,
+      "section_chord_m": 0.3,
+      "atmosphere": {
+        "model": "standard_1976",
+        "geopotential_altitude_m": 500.0
+      },
+      "aircraft_lift": {
+        "method": "mass_load_factor",
+        "mass_kg": 12.0,
+        "reference_area_m2": 0.96,
+        "load_factor": 1.0
+      },
+      "section_target": {
+        "method": "aircraft_cl_approximation"
+      }
+    }
+  ]
+}

@@ -15,14 +15,14 @@ A [[vortex]] is fluid turning around a center. Near the middle it usually turns 
 
 [[Vorticity]] is a more precise idea. Imagine a tiny paddle wheel drifting with the flow. If the wheel itself spins, there is vorticity at that spot. If it only travels around in a circle while pointing the same way, there is none.
 
-So a vortex has a core with vorticity, surrounded by air that circles without spinning. And a straight flow next to a wall can have vorticity everywhere, because one side of the paddle is pushed faster than the other.
+The simplest model, the *Rankine vortex*, has a core that turns like a solid disc, surrounded by air that circles without spinning. In real vortices the two blend into each other, and some vorticity spreads outward with time. A straight flow next to a wall can have vorticity everywhere, because one side of the paddle is pushed faster than the other.
 """
 engineering = "Vortices are useful and harmful. They delay [separation](vortex-generators) and give delta wings extra lift, and they also carry away energy as [induced drag](induced-drag), shake structures and endanger small aircraft that fly into them."
 try = ["Choose a single scene and slow it down.", "Find the scene in which a vortex is made on purpose."]
-misconceptions = [["Any curved flow has vorticity.", "Air outside a vortex core moves in circles with no vorticity at all."], ["Straight flow has none.", "The straight flow in a boundary layer is full of it."]]
+misconceptions = [["Any curved flow has vorticity.", "Outside the core of an ideal vortex, air moves in circles with no vorticity at all. Around real vortices it is often close to none."], ["Straight flow has none.", "The straight flow in a boundary layer is full of it."]]
 equations = [{ math = '\omega = \frac{\partial v}{\partial x} - \frac{\partial u}{\partial y}', note = "Vorticity in two dimensions. It equals twice the rate at which a small parcel spins." }, { math = 'u_\theta = \frac{\Gamma}{2 \pi r}', note = "Speed around an ideal vortex, outside its core." }]
 definitions = [['\omega', "Vorticity", "1/s"], ['u, v', "Velocity along x and y", "m/s"], ['u_\theta', "Speed around the center", "m/s"], ['\Gamma', "Circulation, the strength of the vortex", "m²/s"], ['r', "Distance from the center", "m"]]
-assumptions = ["The scenes are illustrations, not calculated flows.", "The 1/r law ignores viscosity, which spreads a real core over time."]
+assumptions = ["The scenes are illustrations, not calculated flows.", "The core with a sharp edge and the 1/r law describe an ideal Rankine vortex. In a real one viscosity and turbulence spread the core over time."]
 quiz = { q = "A paddle wheel drifts around a vortex, always pointing the same way. What does that tell you about the air there?", options = ["It has strong vorticity", "It has no vorticity", "It is not moving"], answer = 1, why = "Traveling in a circle is not spinning. Only a turning wheel shows vorticity." }
 refs = ["films", "white", "vandyke"]
 related = ["circulation", "wingtip-vortices", "vortex-shedding"]
@@ -44,15 +44,15 @@ Walk once around a closed loop and add up how much the flow helps you along. Tha
 
 Around a lifting wing the air above is faster than the air below, so the two sides do not cancel. No parcel of air actually orbits the wing. The circulation is what is left after you subtract the plain wind.
 
-It has a beautiful property. Any loop around the wing gives the same answer, as long as it does not cut through the wake. So one number captures the lift of the whole section.
+It has a beautiful property. Any loop around the wing gives the same answer, as long as there is no vorticity in the air between one loop and the next. In practice that means staying outside the boundary layer and not cutting through the wake. So one number captures the lift of the whole section.
 """
 engineering = "Fast design methods, from lifting-line theory to panel codes, replace a wing with vortices of the right strength. The sharp [[trailing edge]] fixes that strength, because air must leave it smoothly. This is the Kutta condition, and it gave this project its name."
 try = ["Shrink the loop until it is inside the core and watch the readout fall.", "Choose shear. There a bigger loop always finds more."]
 misconceptions = [["Air travels around the wing in a circle.", "Every parcel moves from front to back. Circulation measures the imbalance between top and bottom."]]
-equations = [{ math = '\Gamma = \oint \vec{V} \cdot d\vec{s}', note = "Add the flow speed along the loop, step by step." }, { math = 'L′ = \rho V \Gamma', note = "Kutta–Joukowski theorem, with lift per unit span and Γ counted positive when it goes with upward lift." }, { math = 'c_l = \frac{2 \Gamma}{V c}', note = "The same relation written as a section lift coefficient." }]
+equations = [{ math = '\Gamma = \oint \vec{V} \cdot d\vec{s}', note = "Add the flow speed along the loop, step by step. The sign depends on the direction in which you walk, so state it." }, { math = 'L′ = \rho V \Gamma', note = "Kutta–Joukowski theorem, with lift per unit span and Γ counted positive when it goes with upward lift." }, { math = 'c_l = \frac{2 \Gamma}{V c}', note = "The same relation written as a section lift coefficient." }]
 definitions = [['\Gamma', "Circulation", "m²/s"], ['\vec{V}', "Velocity", "m/s"], ['d\vec{s}', "Small step along the loop", "m"], ['L′', "Lift per unit span", "N/m"], ['c', "Chord", "m"]]
-assumptions = ["The lift theorem needs steady flow without friction outside the body and wake.", "The animated vortex is a Rankine vortex, an idealized core inside an irrotational outer flow."]
-quiz = { q = "A wing in a given wind has twice the circulation it had before. What happened to its lift?", options = ["It doubled", "It became four times larger", "Nothing"], answer = 0, why = "Lift per unit span is density times speed times circulation, so it follows circulation directly." }
+assumptions = ["The lift theorem needs steady, two-dimensional flow at constant density, without friction outside the body and wake.", "Two loops agree only if the region between them has no vorticity.", "The animated vortex is a Rankine vortex, an idealized core inside an irrotational outer flow."]
+quiz = { q = "A wing in a given wind has twice the circulation it had before. At the same speed and air density, what happened to its lift?", options = ["It doubled", "It became four times larger", "Nothing"], answer = 0, why = "Lift per unit span is density times speed times circulation, so it follows circulation directly." }
 refs = ["anderson", "nasa-shed", "films"]
 related = ["lift", "vorticity", "downwash"]
 keywords = ["Kutta", "Magnus"]
@@ -129,15 +129,15 @@ A wing that makes [lift](lift) has higher pressure below than above. Along most 
 
 The wing is moving forward, so this curling air is left behind as a spiral. The rest of the wing sheds weaker swirls too, and they soon roll up into the same two vortices.
 
-More lift means a bigger pressure difference and stronger vortices. No lift, no vortices.
+On the same wing at the same speed, more lift means a bigger pressure difference and stronger vortices. With no lift anywhere along the span, the lifting vortices vanish. A real wing at zero *total* lift can still leave swirls, for example when the root lifts up while twisted tips push down, or where the flow separates.
 """
 engineering = "The vortices carry the energy lost to [induced drag](induced-drag). They also linger: a [wake](wake-turbulence) can last for minutes, which is why airports keep aircraft apart."
-try = ["Reduce the angle until the spirals disappear.", "Raise it and count how tightly they wind."]
+try = ["Reduce the angle until the spirals disappear. This simple model has no twist and no separation.", "Raise it and count how tightly they wind."]
 misconceptions = [["Vortices come only from the exact tip.", "Vorticity leaves the whole trailing edge and then rolls up. The tip is simply where most of it ends."], ["The white trails high in the sky are wingtip vortices.", "Those are contrails, frozen water from the engine exhaust. The vortices then twist them together."]]
-equations = [{ math = '\Gamma_0 \approx \frac{W}{\rho V b_0}', note = "Strength of each trailing vortex. Heavy, slow aircraft with short wings make the strongest." }]
+equations = [{ math = '\Gamma_0 \approx \frac{W}{\rho V b_0}', note = "Strength of each trailing vortex in level flight. At the same air density, heavy, slow aircraft with short wings make the strongest." }]
 definitions = [['\Gamma_0', "Circulation of each vortex", "m²/s"], ['W', "Aircraft weight", "N"], ['V', "Airspeed", "m/s"], ['b_0', "Distance between the rolled-up vortices", "m"]]
 assumptions = ["Level flight, with lift equal to weight.", "The two vortices are fully rolled up.", "The animation is a simplified picture and not a solved wake."]
-quiz = { q = "Which aircraft leaves the strongest vortices?", options = ["Light and fast", "Heavy and slow", "Heavy and fast"], answer = 1, why = "The strength grows with weight and falls with speed." }
+quiz = { q = "Three aircraft have the same span and fly in the same air. Which one leaves the strongest vortices?", options = ["Light and fast", "Heavy and slow", "Heavy and fast"], answer = 1, why = "At the same span and air density, the strength grows with weight and falls with speed." }
 refs = ["nasa-downwash", "nasa-winglets", "nasa-induced"]
 related = ["induced-drag", "downwash", "wake-turbulence"]
 
@@ -147,7 +147,7 @@ title = "Downwash"
 level = "Intermediate"
 summary = "The sinking air behind a wing, and how it changes the wing that made it."
 question = "How can a wing be affected by air that it has already left behind?"
-example = "Stand well under a hovering helicopter and you feel a strong wind from above. A wing makes the same kind of downward wind. It just spreads it along its path."
+example = "Sit below a ceiling fan and you feel a steady wind from above. Its blades are small wings. A wing makes the same kind of downward wind. It just spreads it along its path."
 figure = "wingtip"
 still = { alpha = 9 }
 alt = "A lifting wing with purple arrows showing air moving down behind it, and an inset with the local wind tilted downward."
@@ -175,7 +175,7 @@ title = "Wake turbulence"
 level = "Beginner"
 summary = "Invisible, long-lived swirls that keep airplanes apart."
 question = "Why does a small plane have to wait minutes before taking off behind a big one?"
-example = "The runway looks empty and the air looks clear. But a large jet has just left two sideways tornadoes on it, and they can roll a small aircraft faster than its controls can stop it."
+example = "In videos of landing jets filmed through mist or smoke, two large swirls stay behind long after the aircraft has left the picture. In clear air they are just as strong and nobody can see them. They can roll a small aircraft harder than its controls can resist."
 figure = "wake"
 alt = "Two counter-rotating vortices seen from behind an aircraft. They sink together and spread apart above the ground."
 watch = "The aircraft fades away and the vortices stay. First they sink together. Near the ground they turn and move apart."
@@ -184,16 +184,16 @@ Each vortex sits in the wind of the other one. Both push down in the middle, so 
 
 Near the ground the air cannot go through the surface. The flow turns sideways, and each vortex drifts away from the other. With a light crosswind, one of them can end up standing still right over the runway.
 
-A wake fades as it stretches, twists and mixes. In calm air that takes longest, so a still evening can be worse than a windy afternoon.
+A wake fades as it stretches, twists and mixes. Turbulent air usually speeds that up, and very calm air lets a wake last longer.
 """
-engineering = "Air traffic control separates aircraft by weight class for this reason. Pilots of small aircraft plan to stay above the path of a larger one, and to touch down beyond the point where it landed."
+engineering = "Air traffic control keeps extra distance between aircraft for this reason. This lesson explains why wakes form and move. It is not flight instruction. For procedures, use the official FAA guidance, which is the first source below."
 try = ["Start lower and see how soon the vortices begin to spread.", "Watch the direction of the air between them."]
 misconceptions = [["Wake turbulence is the blast of the engines.", "Jet blast is a separate hazard close behind an aircraft. The long-lasting wake comes from [lift](wingtip-vortices), so a glider leaves one too."]]
 equations = [{ math = 'w_0 = \frac{\Gamma_0}{2 \pi b_0}', note = "Sinking speed of the pair, which comes from each vortex pushing on the other." }]
 definitions = [['w_0', "Sinking speed", "m/s"], ['\Gamma_0', "Circulation of each vortex", "m²/s"], ['b_0', "Distance between them", "m"]]
-assumptions = ["Ideal vortices without decay, in still air.", "The ground is represented by mirror-image vortices below it.", "This is a teaching model. It must not be used to judge safe distances."]
-quiz = { q = "Why does a vortex pair sink?", options = ["The air in it is heavier", "Each vortex pushes the other one down", "The engines blow it down"], answer = 1, why = "In the space between them both turn downward, so each carries its partner down." }
-refs = ["nasa-downwash", "nasa-shed", "anderson"]
+assumptions = ["Ideal vortices without decay, in still air.", "The ground is represented by mirror-image vortices below it.", "This is a teaching model. It must not be used to judge safe distances or to plan a flight."]
+quiz = { q = "Why does a vortex pair sink?", options = ["The air in it is heavier", "Each vortex pushes the other one down", "The engines blow it down"], answer = 1, why = "Each vortex moves with the air its partner stirs up, and at that place the partner’s swirl points down. So the two carry each other downward." }
+refs = ["faa-wake", "nasa-downwash", "nasa-shed", "anderson"]
 related = ["wingtip-vortices", "ground-effect", "downwash"]
 
 [[lesson]]

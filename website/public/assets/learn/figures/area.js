@@ -52,7 +52,7 @@
     model: "concept",
     still: 4.6,
     warm: 1,
-    note: "The areas are measured from this generic drawing. The dashed curve is the Sears–Haack shape with the same length and volume, a classic smooth reference. No drag value is predicted.",
+    note: "The areas are measured from this generic drawing. The dashed curve is the Sears–Haack shape with the same length and volume, a classic smooth reference from linear theory for slender bodies. No drag value is predicted.",
     controls: () => [
       {
         key: "waist",

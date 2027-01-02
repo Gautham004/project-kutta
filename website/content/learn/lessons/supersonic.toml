@@ -33,7 +33,7 @@ title = "Mach number"
 level = "Beginner"
 summary = "Speed compared with sound, the number that decides how air behaves."
 question = "What changes when you fly faster than your own noise?"
-example = "A duck paddling slowly sends ripples out ahead of itself. A speedboat outruns its waves, and they pile up into a V behind it. Air does the same with aircraft."
+example = "Imagine a pond on which every ripple spreads at one fixed speed. A slow swimmer sends ripples out ahead. A swimmer faster than the ripples leaves them behind in a V. Weak sound waves in air behave like the ripples on this imaginary pond."
 figure = "waves"
 params = { start = 0.6 }
 alt = "Rings of sound spreading from a moving aircraft. Below Mach 1 they run ahead of it, and above Mach 1 they trail inside a wedge."
@@ -41,18 +41,18 @@ watch = "Move the slider slowly from 0.2 to 3. The rings bunch up in front, then
 intuition = """
 An aircraft sends out pressure waves all the time, and each one spreads at the [speed of sound](speed-of-sound). The [[Mach number]] is the aircraft’s speed divided by that.
 
-Below Mach 1 the waves run ahead, so the air in front has time to move aside. At Mach 1 they pile up at the nose. Above Mach 1 the aircraft outruns them. The air ahead knows nothing until the aircraft is there.
+Below Mach 1 the waves run ahead, so the air in front has time to move aside. At Mach 1 the front of each wave keeps pace with the aircraft, and they pile up at the nose. Above Mach 1 the aircraft outruns these weak waves, so they cannot warn the air ahead.
 
-In supersonic flight all the disturbed air lies inside a cone. Its edge is a *Mach wave*, the mark of a tiny disturbance. A [shock wave](normal-shocks) is a different and much stronger thing, in which pressure jumps by a finite amount.
+A tiny disturbance in a uniform supersonic stream can reach only the air inside a cone. The edge of that cone is a *Mach wave*. A [shock wave](normal-shocks) is a different and much stronger thing, in which pressure jumps by a finite amount. It stands at a steeper angle, and ahead of a blunt nose it can stand in front of the body.
 """
 engineering = "Below about Mach 0.3 the effect of compressibility is small. As the number grows, the same section makes more lift per degree, until shock waves form. Kutta’s engine limits its predictions to Mach 0.3. Transonic aircraft need sections and solvers built for shocks."
 try = ["Stop at exactly 1.0 and look at the nose.", "Fly at Mach 2, then change the temperature. The Mach angle stays the same, but the speed in km/h does not."]
 explore = "mach"
 explore_note = "The Prandtl–Glauert rule, a simple correction for how lift grows with Mach number in subsonic flow."
 misconceptions = [["Mach 1 is a fixed speed.", "It is about 1,225 km/h in air at 15 °C and only about 1,060 km/h in the cold air at airliner height."]]
-equations = [{ math = 'M = \frac{V}{a} \; , \; a = \sqrt{\gamma R T}', note = "Definition." }, { math = '\mu = \arcsin \left( \frac{1}{M} \right)', note = "Mach angle, the half-angle of the cone. It exists only at Mach 1 and above." }, { math = 'c_l = \frac{c_{l,0}}{\sqrt{1 - M^2}}', note = "Prandtl–Glauert rule for thin sections in subsonic flow without shocks." }]
+equations = [{ math = 'M = \frac{V}{a} \; , \; a = \sqrt{\gamma R T}', note = "Definition." }, { math = '\mu = \arcsin \left( \frac{1}{M} \right)', note = "Mach angle, the half-angle of the cone for weak disturbances. At exactly Mach 1 it is 90°, a flat front. Below Mach 1 there is no such cone." }, { math = 'c_l = \frac{c_{l,0}}{\sqrt{1 - M^2}}', note = "Prandtl–Glauert rule for thin sections in subsonic flow without shocks." }]
 definitions = [['M', "Mach number", "none"], ['V', "Speed of the aircraft", "m/s"], ['a', "Local speed of sound", "m/s"], ['\mu', "Mach angle", "rad"], ['c_{l,0}', "Section lift coefficient at low speed", "none"]]
-assumptions = ["Ideal gas.", "The rings are weak disturbances from a small source. A real aircraft also makes shock waves of finite strength, at a slightly steeper angle."]
+assumptions = ["Ideal gas.", "The pond with one fixed ripple speed is an idealization. On real water, ripples of different lengths travel at different speeds, so the wake of a duck or a boat does not follow the Mach-angle formula.", "The rings are weak disturbances from a small source. A real aircraft also makes shock waves of finite strength, at a slightly steeper angle."]
 quiz = { q = "What is the Mach angle at Mach 2?", options = ["30°", "45°", "60°"], answer = 0, why = "arcsin(1/2) = 30°. The faster you fly, the narrower the cone." }
 refs = ["nasa-mach", "nasa-sound", "naca-1135", "nasa-compressible"]
 related = ["speed-of-sound", "mach-waves", "flow-regimes"]
@@ -63,7 +63,7 @@ title = "Compressibility"
 level = "Beginner"
 summary = "When air can be treated like water, and when it cannot."
 question = "Air is easy to squeeze, so how can engineers get away with ignoring that?"
-example = "Close the end of a bicycle pump and push. The air shrinks. Now wave your hand. The air could shrink, but it simply moves out of the way instead."
+example = "Picture a bicycle pump with its outlet closed. As the piston moves in, the air inside shrinks. Now wave your hand. The air could shrink, but it simply moves out of the way instead."
 figure = "squeeze"
 alt = "Blocks of air approaching a rounded nose and becoming narrower and more orange as they slow, beside a curve of density against Mach number."
 watch = "Every block holds the same mass of air. At low Mach number they keep their size all the way to the nose. At higher Mach number they get visibly squeezed."
@@ -72,14 +72,15 @@ Air is always compressible. The question is whether a flow actually squeezes it.
 
 As speed approaches that of sound, there is less time to move aside and more momentum to stop. Pressure rises enough to change the density noticeably.
 
-At Mach 0.3 density changes by at most about 5%. That is why Mach 0.3 is the usual dividing line. It is a matter of the accuracy you want, not a physical switch.
+Bring air smoothly to rest from Mach 0.3 and its density rises by about 5%. That is why Mach 0.3 is the usual dividing line. It is a guide and not an upper limit: around a body the air can also speed up, and there the density changes by another amount. It is a matter of the accuracy you want, not a physical switch.
 """
-engineering = "Below that line the simple forms of [Bernoulli](bernoulli) and [continuity](continuity) work well. Above it they give wrong answers, and temperature has to be tracked as well."
+engineering = "Below that line the constant-density forms of [Bernoulli](bernoulli) and [continuity](continuity) work well. Above it they become inaccurate, and density and temperature have to be tracked. Mass is conserved at every speed. What fails is the shortcut that density stays the same."
+second = { figure = "pump", title = "A thought experiment with two pumps", alt = "Two pumps pushed equally far. With the outlet closed the air is packed together, and with the outlet open it has moved out.", text = "This is a thought experiment, so there is no need to block a real pump and force it. The same push does two different things. With the outlet closed, the air has nowhere to go and its density rises. With the outlet open, it simply leaves. Air around a slow aircraft is like the open pump. Near the speed of sound it has too little time to get away, and it starts to behave like the closed one." }
 try = ["Find the Mach number at which the solid curve crosses the dashed 5% line.", "Go to Mach 1 and read how much denser the air at the nose becomes."]
 misconceptions = [["Air becomes compressible at Mach 0.3.", "It always was. Mach 0.3 is only where the error of ignoring it reaches a few percent."]]
 equations = [{ math = '\frac{\rho_0}{\rho} = \left( 1 + \frac{\gamma - 1}{2} M^2 \right)^{\frac{1}{\gamma - 1}}', note = "Density where air is brought smoothly to rest, compared with the free stream." }, { math = '\frac{T_0}{T} = 1 + \frac{\gamma - 1}{2} M^2', note = "Temperature rises too, because the energy of motion turns into heat." }]
 definitions = [['\rho_0, T_0', "Density and temperature at rest", "kg/m³, K"], ['\rho, T', "Free-stream density and temperature", "kg/m³, K"], ['\gamma', "Ratio of specific heats, 1.4", "none"], ['M', "Mach number", "none"]]
-assumptions = ["Ideal gas, slowed without friction, heat transfer or shocks.", "Above Mach 1 a shock forms ahead of the nose, so the control stops there."]
+assumptions = ["Ideal gas, slowed without friction, heat transfer or shocks.", "The closed pump is pushed slowly, so its air stays at room temperature. A quick push would heat it.", "Above Mach 1 a shock forms ahead of the nose, so the control stops there."]
 quiz = { q = "Which flow can fairly be treated as having constant density?", options = ["Wind around a house", "Air over an airliner in cruise", "Gas in a rocket nozzle"], answer = 0, why = "Even storm winds stay near Mach 0.1. Airliners cruise at around Mach 0.8, and nozzles go far beyond Mach 1." }
 refs = ["nasa-isentropic", "nasa-mach", "naca-1135"]
 related = ["mach-number", "bernoulli", "aerodynamic-heating"]
@@ -102,14 +103,14 @@ intuition = """
 
 *Supersonic*, about 1.2 to 5: shocks stand at the nose and tail, and slender shapes with sharp edges win.
 
-*Hypersonic*, above about 5: air behind the shock gets so hot that [heating](aerodynamic-heating), not drag, shapes the vehicle. Blunt noses return, because they push the hot shock away.
+*Hypersonic*, above about 5: air behind a strong shock gets so hot that [heating](aerodynamic-heating) shapes the vehicle along with drag. Blunt noses return where heating matters most, because they push the hot shock away. Slender hypersonic shapes exist too, where low drag matters more.
 """
 engineering = "Methods change along with the regime. A tool that is accurate at Mach 0.2 can be useless at 0.85. Always ask which range a formula, a data set or a program was made for."
 try = ["Step through 0.6, 1.0, 1.6 and 3.0, and describe in one sentence what the air ahead knows in each case."]
 misconceptions = [["The borders between regimes are exact.", "They are rounded guides. A thick wing can enter the transonic range at Mach 0.65, and a thin one only near 0.85."]]
 equations = [{ math = 'M < 0.8 \; , \; 0.8 < M < 1.2 \; , \; 1.2 < M < 5 \; , \; M > 5', note = "Common limits for the four regimes, in order." }]
 definitions = [['M', "Free-stream Mach number", "none"]]
-assumptions = ["The limits are conventions. What matters is whether both slower and faster flow than sound exist around the body."]
+assumptions = ["The limits are conventions. Nothing switches on at exactly Mach 5: how hot the gas becomes depends on speed, air temperature and altitude.", "For the transonic range, what matters is whether both slower and faster flow than sound exist around the body."]
 quiz = { q = "What defines transonic flow?", options = ["The aircraft flies at exactly Mach 1", "Regions slower and faster than sound exist at the same time", "The air is very cold"], answer = 1, why = "The mix of the two is what makes this range so difficult." }
 refs = ["nasa-mach", "nasa-compressible", "nasa-hypersonics"]
 related = ["mach-number", "critical-mach", "aerodynamic-heating"]
@@ -126,15 +127,15 @@ params = { start = 0.7 }
 alt = "Flow over an airfoil with a supersonic pocket ended by a shock, beside a plot where two curves cross at the critical Mach number."
 watch = "Increase the Mach number and follow the five steps on the right: all subsonic, one sonic spot, a growing pocket, a shock, and rising losses."
 intuition = """
-Air speeds up as it passes over a wing. So the fastest air is always ahead of the aircraft’s own Mach number.
+Air speeds up as it passes over a wing. So for a wing with thickness or lift, the fastest air is ahead of the aircraft’s own Mach number.
 
-Raise the flight speed until that fastest air just reaches the speed of sound. The flight Mach number at that moment is the *critical Mach number*. It is always below 1.
+Raise the flight speed until that fastest air just reaches the speed of sound. The flight Mach number at that moment is the *critical Mach number*. For practical wings it is below 1.
 
 Nothing dramatic happens right there. Go a little faster and a pocket of supersonic flow grows. It has to slow down again before the trailing edge, and it usually does so through a [shock](normal-shocks).
 """
 engineering = "There is no universal value. Thick sections and high lift speed the air up more, so they reach it sooner. Designers raise it with thinner sections, [sweep](swept-wings), and *supercritical* sections with a flat top that keep the pocket’s speed low."
 try = ["Choose a thicker section (more negative Cp) and watch the crossing point move left.", "Set the freestream just below and just above the critical value."]
-misconceptions = [["The critical Mach number is the speed limit of the aircraft.", "It is only where sonic flow first appears. Airliners cruise beyond it, with a weak and carefully managed shock."]]
+misconceptions = [["The critical Mach number is the speed limit of the aircraft.", "It is only where sonic flow first appears. Airliners cruise beyond it, with a weak and carefully managed shock."], ["The critical Mach number is where drag shoots up.", "That happens later, at the [drag-divergence](drag-divergence) Mach number. At the critical value itself little changes."]]
 equations = [{ math = 'C_{p,cr} = \frac{2}{\gamma M^2} \left[ \left( \frac{2 + \left( \gamma - 1 \right) M^2}{\gamma + 1} \right)^{\frac{\gamma}{\gamma - 1}} - 1 \right]', note = "The pressure coefficient at which local flow is exactly sonic (dashed curve)." }, { math = 'C_p = \frac{C_{p,0}}{\sqrt{1 - M^2}}', note = "Prandtl–Glauert estimate of how the lowest pressure deepens with Mach number (solid curve). The curves cross at the critical Mach number." }]
 definitions = [['C_{p,cr}', "Critical pressure coefficient", "none"], ['C_{p,0}', "Lowest pressure coefficient at low speed", "none"], ['M', "Free-stream Mach number", "none"], ['\gamma', "Ratio of specific heats, 1.4", "none"]]
 assumptions = ["Prandtl–Glauert is a small-disturbance rule for thin sections, so the crossing point is an estimate.", "Beyond the critical value the size of the pocket and the shock position are drawn as a sketch."]
@@ -176,7 +177,7 @@ title = "Mach waves and Mach cones"
 level = "Intermediate"
 summary = "The edge of what a supersonic body can influence."
 question = "A supersonic jet passes overhead without a sound. Where is its noise?"
-example = "A fast boat leaves a V-shaped wake, and a swimmer to the side feels nothing until the V arrives. A supersonic aircraft trails a cone of sound in the same way."
+example = "On an imaginary pond where all ripples spread at one speed, a fast swimmer trails a V. A floating leaf to the side stays still until the V arrives. A supersonic aircraft trails a cone of sound in the same way."
 figure = "waves"
 params = { start = 1.7 }
 alt = "A supersonic aircraft at the tip of a wedge formed by the edges of many sound rings."
@@ -184,16 +185,17 @@ watch = "Each ring touches the dashed line. The line is made of nothing but the 
 intuition = """
 Every point on the aircraft sends out small pressure waves. Above Mach 1 the aircraft is always ahead of them, so the circles overlap, and their common edge forms a cone.
 
-Inside the cone the air has been disturbed. Outside it has not, and it is completely silent. The faster the flight, the narrower the cone.
+Weak disturbances from that point can be felt only inside the cone. Outside it, they have not arrived yet. The faster the flight, the narrower the cone.
 
 A *Mach wave* is the edge made by an extremely weak disturbance. Pressure hardly changes across it. A body with real thickness makes [shock waves](oblique-shocks), which stand at a steeper angle and carry a real jump in pressure.
 """
-engineering = "This zone of silence simplifies supersonic design. A disturbance can affect only what lies downstream inside its cone, so a tail cannot change the flow over a wing in front of it."
+engineering = "In a uniform supersonic stream, a small disturbance affects only what lies downstream inside its Mach cone. Simple design methods use this. It has limits. A detached shock stands ahead of its body, and wherever the flow is locally subsonic, such as behind a strong shock or inside a [boundary layer](shock-boundary-layer), influence can travel upstream. So parts behind can still affect parts ahead."
+second = { figure = "pond", title = "Who finds out first?", alt = "A bug swimming faster than its ripples. Leaves inside the wedge of ripples bob, and leaves ahead of it lie still.", text = "Picture leaves floating beside the path of a swimming bug. A leaf can only move once a ripple reaches it. If the bug is slower than its ripples, every leaf ahead is warned. At exactly the same speed, the front of the ripples keeps pace with the bug and forms a straight edge beside it. If the bug is faster, no leaf moves until the edge of the wedge sweeps over it. Weak sound waves do the same in uniform air. On a real pond ripples have many speeds, so only this idealized one follows the rule." }
 try = ["Compare the angle at Mach 1.2 and at Mach 3.", "Find the Mach number that gives an angle of 45°."]
 misconceptions = [["A Mach wave and a shock wave are the same.", "A Mach wave is the limit of a vanishingly weak shock. Real shocks are always steeper than the Mach angle for the same speed."]]
 equations = [{ math = '\sin \mu = \frac{a t}{V t} = \frac{1}{M}', note = "While sound travels a distance a·t, the aircraft travels V·t. Their ratio sets the angle." }]
 definitions = [['\mu', "Mach angle", "rad"], ['a', "Speed of sound", "m/s"], ['V', "Speed of the aircraft", "m/s"], ['M', "Mach number, at least 1", "none"]]
-assumptions = ["Weak disturbances in uniform air at rest.", "Level flight at constant speed."]
+assumptions = ["Weak disturbances in uniform air at rest.", "Shocks of finite strength spread faster than weak waves, so the disturbed region around a real body is somewhat wider than the Mach cone.", "All ripples on the pond travel at one speed. Real water waves do not.", "Level flight at constant speed."]
 quiz = { q = "A shock and a Mach wave appear in the same Mach 2 flow. Which is steeper to the flow?", options = ["The Mach wave", "The shock", "They are equal"], answer = 1, why = "The Mach angle is the smallest angle any shock can have. A finite jump needs a steeper one." }
 refs = ["nasa-mach", "nasa-sound", "naca-1135"]
 related = ["mach-number", "oblique-shocks", "sonic-booms"]
@@ -202,25 +204,26 @@ related = ["mach-number", "oblique-shocks", "sonic-booms"]
 id = "normal-shocks"
 title = "Normal shocks"
 level = "Intermediate"
-summary = "Supersonic flow slams on the brakes in less than a thousandth of a millimeter."
+summary = "Supersonic flow slams on the brakes within a few molecular collisions."
 question = "How does supersonic air slow down if it never gets a warning?"
-example = "On a freeway in fog, drivers cannot see the jam ahead. They arrive at full speed and stop abruptly, and the cars pack closely together. The back edge of that jam is much like a shock."
+example = "Watch a traffic jam from a bridge. Cars arrive fast and far apart, and behind the back edge of the jam they are slow and packed together. Seen from above, that edge is a sharp line, much like a shock."
 figure = "shock"
 alt = "Air dots crossing an orange line. They are fast and spread out before it and slow and crowded after it, with bars comparing both sides."
 watch = "Follow one dot across the orange line. It slows at once, and the dots behind the line are closer together. The bars show what rises and what falls."
 intuition = """
-When supersonic air meets something, no message has run ahead to prepare it. The change has to happen suddenly, in a layer thinner than a hair is wide by a factor of about a hundred or more. That is a [[shock wave]].
+When supersonic air meets something, no message has run ahead to prepare it. The change has to happen suddenly, in a layer only a few times as thick as the average distance a molecule travels between collisions. In air at sea level that is a few hundred billionths of a meter. In thin air high up it is more. That is a [[shock wave]].
 
 If the shock stands at right angles to the flow, the air behind it is always subsonic. Speed drops, while pressure, density and temperature jump up.
 
 Energy is not lost: the total temperature is the same on both sides. But some of the ability to do work is gone for good, and this shows as a drop in *total pressure*. The stronger the shock, the more is lost.
 """
 engineering = "That loss matters in engine inlets, where every bit of total pressure is thrust. Supersonic inlets use several [oblique shocks](oblique-shocks) to slow the air in steps before a final weak normal shock."
+second = { figure = "traffic", title = "A jam with and without warning", alt = "Two roads seen from above. On the first, cars slow down gradually. On the second, they keep full speed up to the back of a jam.", text = "On the upper road drivers see the jam from far away and ease off, so the cars close up gradually. That is how air behaves ahead of a slow aircraft. On the lower road nobody sees it, and the change happens in one place. In both cases as many cars leave as arrive, which is why slower always means closer together." }
 try = ["Set Mach 1.05. The shock is so weak that hardly anything changes.", "Go to Mach 5. Density rises by a factor of five and can never go beyond six, but pressure keeps growing."]
-misconceptions = [["Shocks need a solid object right there.", "The shock stands in open air, often well ahead of the body that causes it."], ["Air can jump from subsonic to supersonic through a shock.", "That would make disorder shrink by itself, which the second law of thermodynamics forbids. Shocks only slow the flow."]]
+misconceptions = [["Shocks need a solid object right there.", "The shock stands in open air, often well ahead of the body that causes it."], ["Air can jump from subsonic to supersonic through a shock.", "That would make disorder shrink by itself, which the second law of thermodynamics forbids. A shock always slows the part of the flow that crosses it at right angles."]]
 equations = [{ math = 'M_2^2 = \frac{1 + \frac{\gamma - 1}{2} M_1^2}{\gamma M_1^2 - \frac{\gamma - 1}{2}}', note = "Mach number behind the shock, always below 1." }, { math = '\frac{p_2}{p_1} = 1 + \frac{2 \gamma}{\gamma + 1} \left( M_1^2 - 1 \right)', note = "Static pressure ratio." }, { math = '\frac{\rho_2}{\rho_1} = \frac{\left( \gamma + 1 \right) M_1^2}{2 + \left( \gamma - 1 \right) M_1^2}', note = "Density ratio. The temperature ratio is pressure ratio divided by density ratio." }, { math = '\frac{p_{02}}{p_{01}} = \left[ \frac{\left( \gamma + 1 \right) M_1^2}{2 + \left( \gamma - 1 \right) M_1^2} \right]^{\frac{\gamma}{\gamma - 1}} \left[ \frac{\gamma + 1}{2 \gamma M_1^2 - \left( \gamma - 1 \right)} \right]^{\frac{1}{\gamma - 1}}', note = "Share of total pressure that survives." }]
 definitions = [['M_1, M_2', "Mach number before and after", "none"], ['p', "Static pressure", "Pa"], ['\rho', "Density", "kg/m³"], ['p_0', "Total pressure", "Pa"], ['\gamma', "Ratio of specific heats, 1.4 for air", "none"]]
-assumptions = ["Perfect gas with constant γ, no heat added.", "Steady flow, seen by someone moving with the shock.", "Above about Mach 5 the air gets hot enough for γ to change."]
+assumptions = ["Perfect gas with constant γ, no heat added.", "Steady flow, seen by someone moving with the shock. Mach numbers are measured at right angles to it.", "Once the air gets hot enough, γ changes. How soon depends on its temperature before the shock as well as on Mach number."]
 quiz = { q = "What happens to static pressure and total pressure across a normal shock?", options = ["Both rise", "Static pressure rises and total pressure falls", "Static pressure falls and total pressure rises"], answer = 1, why = "The air is squeezed, so static pressure jumps up, but the sudden process wastes some of the flow’s ability to do work." }
 refs = ["nasa-normal", "naca-1135", "nasa-compressible"]
 related = ["oblique-shocks", "mach-number", "bow-shocks"]
@@ -260,7 +263,7 @@ title = "Detached bow shocks"
 level = "Intermediate"
 summary = "A blunt body pushes its shock out in front."
 question = "Sharp noses make weaker shocks, so why is a space capsule as blunt as a teacup?"
-example = "Look at a bridge pier in a fast river. The water piles up in a curved wave that stands just ahead of the pier without touching it. A bow shock is the same idea in air."
+example = "Let a thin, fast sheet of water run down a tilted tray and stand a cork in it. A curved step of water stands just ahead of the cork. This works only if the water runs faster than its own waves, which engineers call a Froude number above 1. A bow shock is a similar idea in air."
 figure = "wedge"
 params = { theta0 = 32, mach0 = 2 }
 alt = "A dashed, curved shock standing ahead of a steep corner in supersonic flow."
@@ -272,12 +275,12 @@ Straight ahead it is a [normal shock](normal-shocks), the strongest kind, and th
 
 Further out the shock leans back and weakens, until far away it is only a Mach wave.
 """
-engineering = "This costs a lot of drag, which is why fast aircraft are sharp. For a capsule returning from space, drag is welcome, and there is a bigger gain: the detached shock keeps the hottest air away from the surface. A larger nose radius means less [heating](aerodynamic-heating)."
+engineering = "This costs a lot of drag, which is why supersonic aircraft usually have slender noses. For a capsule returning from space, drag is welcome, and there is a bigger gain: the detached shock keeps the hottest air away from the surface. A larger nose radius means less [heating](aerodynamic-heating)."
 try = ["At 32°, raise the Mach number until the shock attaches.", "Then lower it and watch the moment it lets go."]
 misconceptions = [["A detached shock has a shock angle that you can look up for the wedge.", "The attached-shock equation has no solution there. The shape and distance have to come from experiments or a full simulation, so the animation shows a sketch without numbers."]]
 equations = [{ math = '\theta > \theta_{\text{max}} \left( M_1 \right)', note = "The condition for detachment. At Mach 2 the limit is about 23° for a wedge." }]
 definitions = [['\theta', "Turn demanded by the surface", "rad"], ['\theta_{\text{max}}', "Largest turn an attached shock allows", "rad"], ['M_1', "Upstream Mach number", "none"]]
-assumptions = ["The limit is calculated for a wedge in a perfect gas with γ = 1.4.", "The curved shock itself is an illustration."]
+assumptions = ["The limit is calculated for a wedge in a perfect gas with γ = 1.4.", "The curved shock itself is an illustration.", "Shallow water is an analogy. Its steps follow different equations."]
 quiz = { q = "Directly in front of a blunt nose in supersonic flight, the flow behind the shock is", options = ["supersonic", "subsonic", "exactly sonic"], answer = 1, why = "There the shock is perpendicular to the flow, and a normal shock always leaves subsonic flow behind it." }
 refs = ["nasa-oblique", "nasa-hypersonics", "vandyke"]
 related = ["oblique-shocks", "aerodynamic-heating", "normal-shocks"]
@@ -300,8 +303,9 @@ Each wave turns the air slightly, speeds it up slightly and lowers its pressure 
 Because the change is gentle, nothing is wasted. [[Total pressure]] stays the same, which is never true of a shock.
 """
 engineering = "Fans form at the shoulder of a supersonic wing and at the lip of a rocket nozzle. A shock on the front and a fan over the back of a thin section are what create both supersonic lift and [wave drag](wave-drag)."
+second = { figure = "parcel", title = "Squeezed by a shock, stretched by a fan", alt = "Squares of air shrink abruptly as they cross a shock on the left, and stretch gradually as they cross an expansion fan on the right.", text = "Follow equal parcels of air through the same turning angle, once into a ramp and once away from a corner. The shock shrinks each parcel along one line. The fan stretches it little by little. Compare the total pressure below: the gentle change costs nothing, while the sudden one always does." }
 try = ["Make the turn larger and watch the fan open.", "Start at Mach 1.05 and compare with Mach 3 for the same turn."]
-misconceptions = [["Air always slows down when it has more room.", "Subsonic air does. Supersonic air speeds up, because its density falls faster than its space grows."]]
+misconceptions = [["Air always slows down when it has more room.", "In a smooth duct without losses, subsonic air does. Supersonic air speeds up, because its density falls faster than the space for it grows."]]
 equations = [{ math = '\nu \left( M \right) = \sqrt{\frac{\gamma + 1}{\gamma - 1}} \arctan \sqrt{\frac{\gamma - 1}{\gamma + 1} \left( M^2 - 1 \right)} - \arctan \sqrt{M^2 - 1}', note = "The Prandtl–Meyer function: the angle a sonic flow must turn to reach Mach M." }, { math = '\nu \left( M_2 \right) = \nu \left( M_1 \right) + \theta', note = "Add the turn, then look up the new Mach number." }, { math = '\frac{p_2}{p_1} = \left( \frac{1 + \frac{\gamma - 1}{2} M_1^2}{1 + \frac{\gamma - 1}{2} M_2^2} \right)^{\frac{\gamma}{\gamma - 1}}', note = "Pressure follows from the isentropic relations." }]
 definitions = [['\nu', "Prandtl–Meyer angle (not viscosity here)", "rad"], ['\theta', "Turn away from the flow", "rad"], ['M_1, M_2', "Mach number before and after", "none"], ['p', "Static pressure", "Pa"], ['\gamma', "Ratio of specific heats, 1.4", "none"]]
 assumptions = ["Two-dimensional, isentropic flow of a perfect gas around a sharp corner.", "The boundary layer is ignored."]
@@ -314,15 +318,15 @@ id = "sonic-booms"
 title = "Sonic booms"
 level = "Beginner"
 summary = "Not a single bang at Mach 1, but a cone of sound that sweeps the ground."
-question = "If a jet breaks the sound barrier over the sea, why is the boom heard hours later on land?"
-example = "People under the path of a supersonic aircraft see it pass overhead in silence. Seconds later comes a sharp double thump, when the aircraft is already far away."
+question = "If a jet passes Mach 1 over the sea, why can people far inland hear a boom as well?"
+example = "People below a supersonic aircraft may see it pass overhead in silence. Seconds later comes a sharp double thump, when the aircraft is already far away."
 figure = "boom"
 alt = "A supersonic aircraft trailing slanted shocks that reach the ground far behind it and pass a person standing there."
 watch = "Watch the person on the ground. Nothing happens when the aircraft is directly above. The pink trace jumps only when the slanted line reaches them."
 intuition = """
-A supersonic aircraft drags a cone of [shock waves](oblique-shocks) with it all the time, much like a boat drags its wake. The boom is what you hear when the edge of that cone passes you.
+A supersonic aircraft drags a cone of [shock waves](oblique-shocks) with it all the time, for as long as it flies supersonically. The boom is what you hear when the edge of that cone passes you.
 
-So it is not one event at the moment of reaching Mach 1. Everyone along the route hears a boom, each at a different time, for as long as the aircraft stays supersonic.
+So it is not one event at the moment of reaching Mach 1. The cone sweeps a strip of ground along the route, called the *boom footprint*. People inside it may hear a boom, each at a different time. How wide the strip is, how loud the boom is, and whether it reaches the ground at all depend on altitude, speed, aircraft and weather.
 
 The pressure rises suddenly, falls steadily and jumps back. Drawn over time it looks like the letter N. Your ear notices the two jumps, and that makes the double thump.
 """
@@ -331,8 +335,8 @@ try = ["Raise the Mach number. The cone narrows, so the boom lands further behin
 misconceptions = [["The cone of mist around a jet is the sonic boom.", "That is water vapor condensing where pressure and temperature drop. It often appears *below* Mach 1 and has no direct link to the boom."], ["The pilot hears the boom.", "The cone trails behind the cockpit, so it never passes the pilot."]]
 equations = [{ math = 'd = \frac{h}{\tan \mu} = h \sqrt{M^2 - 1}', note = "How far behind the aircraft the cone meets the ground." }, { math = 't = \frac{h \sqrt{M^2 - 1}}{M a}', note = "Delay between passing overhead and the boom." }]
 definitions = [['d', "Distance behind the aircraft", "m"], ['h', "Altitude", "m"], ['\mu', "Mach angle", "rad"], ['M', "Mach number", "none"], ['a', "Speed of sound, 300 m/s in the animation", "m/s"], ['t', "Delay", "s"]]
-assumptions = ["Level flight at constant speed through uniform, still air. In the real atmosphere the rays bend, because the air is warmer near the ground.", "The pressure trace shows the ideal N shape and has no scale."]
-quiz = { q = "An aircraft flies supersonically from one coast to the other. Who hears a boom?", options = ["Only people below the point where it passed Mach 1", "People along the whole route, one after another", "Only the pilot"], answer = 1, why = "The shock cone travels with the aircraft and sweeps the ground continuously." }
+assumptions = ["Level flight at constant speed through uniform, still air. In the real atmosphere temperature and wind bend the sound. It can miss the ground entirely, especially just above Mach 1.", "The pressure trace shows the ideal N shape and has no scale."]
+quiz = { q = "An aircraft flies supersonically from one coast to the other. Who hears a boom?", options = ["Only people below the point where it passed Mach 1", "People inside the boom footprint along the route, one after another", "Only the pilot"], answer = 1, why = "The shocks travel with the aircraft and sweep a strip of ground. Outside that strip the boom is weak or never arrives." }
 refs = ["boom", "x59", "nasa-mach"]
 related = ["mach-waves", "oblique-shocks", "area-rule"]
 
@@ -340,25 +344,26 @@ related = ["mach-waves", "oblique-shocks", "area-rule"]
 id = "wave-drag"
 title = "Wave drag"
 level = "Intermediate"
-summary = "The energy a body spends on making shock waves."
+summary = "Drag from the pressure changes of supersonic flow: shocks and expansions together."
 question = "Remove every trace of friction, and a supersonic wing still has drag. Why?"
-example = "A boat needs a lot of power just to raise its bow wave, even with a freshly polished hull. An aircraft above the speed of sound pays the same kind of toll in air."
+example = "Pull a toy boat through a tub. Part of your effort goes into the waves it makes, even if the hull is perfectly smooth. An aircraft above the speed of sound also pays for the waves it sends out, although waves in air follow other rules."
 figure = "diamond"
 alt = "Supersonic flow over a thin diamond section with shocks at its front and back and expansion fans at its shoulders."
 watch = "Orange arrows push on the front faces and green arrows pull on the rear faces. Both point backward, and their sum is the pink arrow."
 intuition = """
-In subsonic flow the high pressure on the front of a smooth body is balanced by recovered pressure at the back. In supersonic flow that balance is gone.
+In ideal subsonic flow the high pressure on the front of a smooth body is balanced by recovered pressure at the back. In supersonic flow that balance is gone.
 
 The front faces turn the flow inward, so a [shock](oblique-shocks) raises the pressure there. At the shoulder the flow turns away through an [expansion fan](expansion-fans), and the rear faces sit in low pressure. High pressure in front and low pressure behind push the body backward.
 
 The energy leaves with the waves, which spread far from the aircraft.
 """
 engineering = "Thickness is costly: twice the thickness gives about four times the wave drag. That is why supersonic wings are thin and bodies are slender. How cross-section changes along the aircraft matters as well, and that is the [area rule](area-rule)."
+second = { figure = "balance", title = "The same wing, slower and faster than sound", still = { mach = 2 }, alt = "Pressure arrows on a thin, smooth section at Mach 2: they push on the front half and pull on the rear half.", text = "Below Mach 1 the air parts in front of a smooth, slender shape and closes again behind it. Without friction, the pressure on the front half is mirrored on the rear half, and the two cancel. Switch to a Mach number above 1. In this simple theory, the pressure now depends only on which way the surface faces, so nothing cancels." }
 try = ["Double the thickness from 4% to 8% and compare the drag coefficients.", "Increase the Mach number at the same thickness. The coefficient falls."]
-misconceptions = [["Wave drag starts at Mach 1.", "It starts when shocks appear anywhere on the aircraft, which can be well below [Mach 1](critical-mach)."]]
+misconceptions = [["Wave drag starts at Mach 1.", "It starts once shocks form in regions of local supersonic flow, which can happen [below Mach 1](critical-mach)."]]
 equations = [{ math = 'c_{d,w} = \frac{4}{\sqrt{M^2 - 1}} \left( \frac{t}{c} \right)^2', note = "Linear theory for a diamond section at zero lift. The animation solves the shocks and fans in full and shows this value for comparison." }, { math = 'c_{d,w} = \left( C_{p2} - C_{p3} \right) \frac{t}{c}', note = "From the pressures on the front and rear faces." }]
 definitions = [['c_{d,w}', "Section wave-drag coefficient", "none"], ['M', "Free-stream Mach number", "none"], ['t/c', "Thickness as a share of chord", "none"], ['C_{p2}, C_{p3}', "Pressure coefficients on front and rear faces", "none"]]
-assumptions = ["Two-dimensional section at zero lift, attached shocks, no friction.", "The value describes a section and not a whole aircraft."]
+assumptions = ["Two-dimensional section at zero lift, attached shocks, no friction.", "The value describes a section and not a whole aircraft.", "Linear theory needs thin sections, small angles and a Mach number clearly above 1. The second animation uses it, so its values are a teaching estimate and not a design prediction.", "Zero drag below Mach 1 belongs to ideal flow. A real section still has friction and some pressure drag."]
 quiz = { q = "You make a supersonic wing section half as thick. What does linear theory say about its wave drag?", options = ["Half", "One quarter", "The same"], answer = 1, why = "It depends on thickness squared: one half squared is one quarter." }
 refs = ["naca-1135", "anderson", "nasa-crossed"]
 related = ["area-rule", "swept-wings", "drag"]
@@ -370,7 +375,7 @@ title = "Swept wings"
 level = "Intermediate"
 summary = "Sweep a wing back, and part of the airflow stops counting."
 question = "Why do airliners sweep their wings back, while small aircraft don’t bother?"
-example = "Slice a carrot straight across, then at a slant. The slanted slice is longer and looks thinner for its length. Air crossing a swept wing meets that longer, thinner shape."
+example = "Lay a ruler across a sheet of paper at a slant and draw an arrow straight up the page toward it. Now split the arrow in two: one part at right angles to the ruler, one part along it. The more the ruler slants, the shorter the part that meets it head-on. The ruler is the leading edge, and the arrow is the wind."
 figure = "sweep"
 alt = "A straight and a swept wing from above, with the incoming velocity split into a part across and a part along the leading edge."
 watch = "The blue arrow is the same on both sides. On the swept wing it splits in two, and only the orange part crosses the leading edge."
@@ -384,8 +389,8 @@ There is no free lunch. At low speed the same trick wastes part of the wind, so 
 engineering = "Sweep also sends the boundary layer drifting toward the tips, so they tend to [stall](stall) first, and it twists the wing as it bends. Slow aircraft avoid all of that, because they never get close to Mach 1."
 try = ["At Mach 0.85, find the sweep that brings the normal Mach number down to 0.70.", "At Mach 2, find the sweep that makes the normal part subsonic."]
 misconceptions = [["Sweep makes aircraft fast because it looks like an arrowhead.", "The benefit is a lower Mach number across the wing. Below about Mach 0.6 to 0.7 there is little to gain."], ["Mₙ = M cos Λ predicts the exact gain.", "It is for an endless wing. On real wings the root and tip spoil part of the effect, so the gain is smaller."]]
-equations = [{ math = 'M_n = M_\infty \cos \Lambda', note = "Part of the free-stream Mach number that crosses the leading edge." }, { math = 'M_t = M_\infty \sin \Lambda', note = "Part along the leading edge." }]
-definitions = [['M_n', "Normal Mach number", "none"], ['M_t', "Tangential Mach number", "none"], ['M_\infty', "Free-stream Mach number", "none"], ['\Lambda', "Leading-edge sweep", "rad"]]
+equations = [{ math = 'V_n = V_\infty \cos \Lambda', note = "Part of the wind that crosses the leading edge at right angles." }, { math = 'M_n = M_\infty \cos \Lambda', note = "Part of the free-stream Mach number that crosses the leading edge." }, { math = 'M_t = M_\infty \sin \Lambda', note = "Part along the leading edge." }]
+definitions = [['V_n, V_\infty', "Normal part of the wind, and the full wind", "m/s"], ['M_n', "Normal Mach number", "none"], ['M_t', "Tangential Mach number", "none"], ['M_\infty', "Free-stream Mach number", "none"], ['\Lambda', "Leading-edge sweep", "rad"]]
 assumptions = ["Endless wing with constant sweep and section (simple sweep theory).", "An introduction only. It is not a performance prediction."]
 quiz = { q = "A wing is swept 60° at Mach 1.6. What is the normal Mach number?", options = ["0.80", "1.39", "1.60"], answer = 0, why = "cos 60° = 0.5, so the normal part is 0.8 and the flow across the wing is subsonic." }
 refs = ["anderson", "nasa-geometry", "nasa-mach"]
@@ -405,16 +410,16 @@ watch = "The pink line scans along the aircraft and the dot follows its area bel
 intuition = """
 Near the speed of sound disturbances spread almost straight out to the side. Far from the aircraft the air cannot tell a wing from a fuselage. It only feels how the *total* cross-section grows and shrinks along the length.
 
-A smooth change pushes the air aside gently. A sudden bump pushes it hard and makes stronger shocks.
+A smooth change pushes the air aside gently. A sudden bump pushes it harder and tends to make stronger shocks.
 
 So where the wing adds area, take some away from the body. The waist is not there to help the air squeeze past the wing. It is there to keep the sum smooth.
 """
 engineering = "Richard Whitcomb of NACA showed this in wind-tunnel tests. You can see it in fuselage waists, in bumps added behind a wing, and in the placement of engines. At supersonic speed the slices must be tilted along the Mach angle, which makes the bookkeeping harder."
 try = ["Set the waist to zero and find the two places with orange lines.", "Slide it to full and compare the white curve with the green one."]
 misconceptions = [["The pinched waist reduces frontal area.", "The largest cross-section matters, but the *smoothness* of the whole curve matters just as much."]]
-equations = [{ math = 'D_w = -\frac{\rho V^2}{4 \pi} \int_0^l \int_0^l S″ \left( x \right) S″ \left( \xi \right) \ln \left| x - \xi \right| \, dx \, d\xi', note = "Wave drag of a slender body depends on the second derivative of its area: how abruptly it changes." }, { math = 'S \left( x \right) = S_{\text{max}} \left[ 4 \frac{x}{l} \left( 1 - \frac{x}{l} \right) \right]^{3/2}', note = "The Sears–Haack shape, which has the least wave drag for a given length and volume. It is the dashed curve." }]
+equations = [{ math = 'D_w = -\frac{\rho V^2}{4 \pi} \int_0^l \int_0^l S″ \left( x \right) S″ \left( \xi \right) \ln \frac{\left| x - \xi \right|}{l} \, dx \, d\xi', note = "In slender-body theory, wave drag depends on the second derivative of the area: how abruptly it changes. Dividing by the length keeps the logarithm free of units." }, { math = 'S \left( x \right) = S_{\text{max}} \left[ 4 \frac{x}{l} \left( 1 - \frac{x}{l} \right) \right]^{3/2}', note = "The Sears–Haack shape, which has the least wave drag in this theory for a given length and volume. It is the dashed curve." }]
 definitions = [['D_w', "Wave drag", "N"], ['S \left( x \right)', "Cross-section area", "m²"], ['S″', "Its second derivative along the length", "none"], ['l', "Length", "m"], ['x, \xi', "Positions along the body", "m"]]
-assumptions = ["Slender body close to Mach 1.", "The aircraft is a generic drawing. Areas are measured from it, and no drag value or percentage is claimed."]
+assumptions = ["The integral and the Sears–Haack result belong to linear theory for slender, smooth bodies that are pointed or closed at both ends. Length and volume are held fixed.", "The area rule in its simplest form is for Mach numbers close to 1.", "The aircraft is a generic drawing. Areas are measured from it, and no drag value or percentage is claimed."]
 quiz = { q = "What does the area rule ask a designer to keep smooth?", options = ["The surface finish", "The total cross-section area along the length", "The wing’s upper surface"], answer = 1, why = "Wing, body, tail and engines all count toward one curve, and that curve should have no sudden bumps." }
 refs = ["naca-1273", "anderson", "nasa-compressible"]
 related = ["wave-drag", "drag-divergence", "interference-drag"]
@@ -425,7 +430,7 @@ title = "Shock–boundary-layer interaction"
 level = "Advanced"
 summary = "A sudden pressure jump meets the slowest air on the wing."
 question = "What happens where a razor-thin shock touches a layer of air that is barely moving?"
-example = "Drive over a sharp curb at speed and you are over it. Try it at walking pace and you may be stopped. A shock is such a step, and the air near the wall arrives at walking pace."
+example = "Roll a marble toward the edge of a thin book lying flat. A fast marble hops over the step, and a slow one is stopped or rolls back. A shock is such a step in pressure, and the air near the wall arrives slowly."
 figure = "sbli"
 alt = "A shock striking a wall beneath supersonic flow, with the slow layer thickening into a separated pocket under it."
 watch = "Turn up the strength. The slow layer swells ahead of the shock, a pocket forms underneath, and the single shock splits into several."
@@ -458,18 +463,18 @@ figure = "heating"
 alt = "Supersonic flow stopping at a rounded nose with a glow around it, beside a curve of temperature against Mach number."
 watch = "Follow the dot on the curve. Because it depends on Mach number squared, the climb is gentle at first and then steep."
 intuition = """
-Moving air carries energy of motion. Bring it to rest and that energy has nowhere to go but into heat. The faster it was moving, the hotter it becomes.
+Moving air carries energy of motion. Bring it to rest without taking energy away and that energy warms the air. The faster it was moving, the hotter it becomes.
 
 This happens in two ways: squeezing at the nose, where the air stops, and rubbing in the [[boundary layer]] along the sides, where it is slowed by friction. The nose is hottest, but the whole skin warms.
 
-The skin is usually cooler than the air at rest, because it radiates heat away. How hot it becomes also depends on time, material and paint.
+Do not read the temperature of the air at rest as the temperature of the skin. Along a surface with a moving boundary layer, even an insulated wall generally settles at a *recovery temperature* a little below it. At an ideal, insulated stagnation point, the wall can approach the full value. The temperature of a real wall depends on how fast heat arrives, how much it radiates, and how much is stored or conducted away.
 """
-engineering = "Aluminum loses strength well below 200 °C, so sustained flight much beyond Mach 2.2 needs titanium or steel. Returning spacecraft use heat shields and a [blunt shape](bow-shocks) that leaves most of the heat in the air."
-try = ["Set Mach 2 in −56 °C air. The result is about 117 °C, above the boiling point of water.", "Try Mach 6, and remember the note about real air."]
+engineering = "There is no single Mach number at which one metal stops working. The choice depends on how long the flight lasts, altitude, loads, cooling, and how each material holds its strength when warm. Common aluminum alloys weaken at temperatures that long supersonic flights can reach, so designers look at titanium, steel or protection for such parts. Returning spacecraft use heat shields and a [blunt shape](bow-shocks) that leaves most of the heat in the air."
+try = ["Set Mach 2 in −56 °C air. The result is about 117 °C, above the boiling point of water.", "Try Mach 6, and remember the note about hot, real air."]
 misconceptions = [["The heat comes mostly from friction, like rubbing your hands.", "At a blunt nose it comes mainly from compression. Friction does more along the sides."]]
-equations = [{ math = 'T_0 = T \left( 1 + \frac{\gamma - 1}{2} M^2 \right)', note = "Stagnation temperature. It is the same before and after a shock." }, { math = 'T_{aw} = T \left( 1 + r \frac{\gamma - 1}{2} M^2 \right)', note = "Temperature an insulated wall would reach. The recovery factor r is about 0.85 for laminar and 0.89 for turbulent air." }, { math = '\dot{q} \propto \frac{V^3}{\sqrt{R_n}}', note = "Rule for heat flow at the nose in very fast flight: strongly up with speed, down with nose radius." }]
-definitions = [['T_0', "Stagnation temperature", "K"], ['T', "Air temperature", "K"], ['T_{aw}', "Adiabatic wall temperature", "K"], ['r', "Recovery factor", "none"], ['\dot{q}', "Heat flow per area", "W/m²"], ['R_n', "Nose radius", "m"]]
-assumptions = ["Perfect gas with γ = 1.4. Above about Mach 5 real air absorbs energy in vibration and by breaking molecules apart, so it stays cooler than this formula says."]
+equations = [{ math = 'T_0 = T \left( 1 + \frac{\gamma - 1}{2} M^2 \right)', note = "Stagnation temperature. It is the same before and after a shock." }, { math = 'T_{aw} = T \left( 1 + r \frac{\gamma - 1}{2} M^2 \right)', note = "Recovery temperature, which an insulated wall under a moving boundary layer would approach. T and M are the values just outside that layer. The recovery factor r is about 0.85 for laminar and 0.89 for turbulent air." }, { math = '\dot{q} \approx k \sqrt{\frac{\rho_\infty}{R_n}} \, V_\infty^3', note = "Sutton–Graves estimate of convective heat flow at a blunt nose in hypersonic flight. It rises with speed and air density and falls with nose radius. In SI units k is about 1.74 × 10⁻⁴ for Earth’s air, and other gases have other values." }]
+definitions = [['T_0', "Stagnation temperature", "K"], ['T', "Air temperature", "K"], ['T_{aw}', "Adiabatic wall temperature", "K"], ['r', "Recovery factor", "none"], ['\dot{q}', "Heat flow per area", "W/m²"], ['k', "Constant that depends on the gas", "kg^0.5/m"], ['\rho_\infty', "Air density ahead of the shock", "kg/m³"], ['V_\infty', "Flight speed", "m/s"], ['R_n', "Nose radius", "m"]]
+assumptions = ["Perfect gas with γ = 1.4. When air gets hot enough, molecules vibrate and later break apart. That absorbs energy, so the air stays cooler than this formula says. What counts is the temperature and pressure the air reaches, not a fixed Mach number.", "The heat-flow formula covers convection at the stagnation point of a blunt body with a cool wall. It leaves out heat radiated by the hot gas."]
 quiz = { q = "Air at 217 K meets an aircraft at Mach 3. What is its stagnation temperature?", options = ["About 390 K", "About 608 K", "About 1,950 K"], answer = 1, why = "217 × (1 + 0.2 × 9) = 217 × 2.8 = 608 K, which is about 335 °C." }
-refs = ["nasa-isentropic", "nasa-hypersonics", "nasa-energy", "naca-1135"]
+refs = ["nasa-isentropic", "nasa-hypersonics", "sutton-graves", "nasa-energy", "naca-1135"]
 related = ["compressibility", "bow-shocks", "flow-regimes"]

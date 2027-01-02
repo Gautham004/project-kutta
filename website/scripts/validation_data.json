@@ -1,0 +1,794 @@
+{
+ "source": {
+  "publication": "C. L. Ladson, NASA TM 4074 (1988)",
+  "publication_url": "https://ntrs.nasa.gov/citations/19880019495",
+  "curation_url": "https://tmbwg.github.io/turbmodels/naca0012_val.html",
+  "data_url": "https://github.com/TMBWG/turbmodels/blob/20a39f549dbff988a6accc421ac84dafc4487695/NACA0012_validation/CLCD_Ladson_expdata.dat",
+  "git_blob_sha": "336d2e1bebb65a9613d65a2d36d9d942bd745acf",
+  "sha256": "78cd2f6aa4968e80f44cbf6c96f699bd9c6e45681d958ec528a10cf72ed23357",
+  "original_rights": "US government work; public use permitted per NTRS",
+  "curation_license": "CC0-1.0",
+  "measurement_uncertainty": null,
+  "classification": "published experimental measurements"
+ },
+ "solver": {
+  "name": "NeuralFoil",
+  "version": "0.4.10",
+  "model": "large",
+  "adapter_version": "1",
+  "dependencies": {
+   "numpy": "2.4.6"
+  }
+ },
+ "conditions": {
+  "reynolds": 6000000.0,
+  "mach": 0.15,
+  "n_crit": 9.0,
+  "xtr_upper": 0.05,
+  "xtr_lower": 0.05
+ },
+ "criteria": {
+  "alpha_range_deg": [
+   -4.1,
+   12.0
+  ],
+  "absolute_cl_tolerance": 0.05,
+  "absolute_cd_tolerance": 0.002,
+  "required_coverage": 1.0,
+  "require_all_eligible_points_pass": true,
+  "units": {
+   "alpha": "degrees",
+   "cl": "dimensionless",
+   "cd": "dimensionless"
+  },
+  "basis": "Project exploratory absolute-error thresholds, not uncertainty",
+  "error_sign": "predicted minus measured"
+ },
+ "summary": {
+  "observations": 53,
+  "in_scope": 29,
+  "outside_scope": 24,
+  "eligible": 29,
+  "coverage": 1.0,
+  "passed": 20,
+  "failed": 9,
+  "unusable": 0,
+  "cl": {
+   "count": 29,
+   "bias": 0.0319930714341899,
+   "mae": 0.03836234924723082,
+   "rmse": 0.04705350754141432,
+   "max_abs": 0.08806704814980759,
+   "within_tolerance": 20
+  },
+  "cd": {
+   "count": 29,
+   "bias": 7.137720239428714e-05,
+   "mae": 0.00019423541648320422,
+   "rmse": 0.00024383873355297373,
+   "max_abs": 0.0005475798912253811,
+   "within_tolerance": 29
+  }
+ },
+ "series": {
+  "80 grit": {
+   "observations": 17,
+   "in_scope": 9,
+   "outside_scope": 8,
+   "eligible": 9,
+   "coverage": 1.0,
+   "passed": 6,
+   "failed": 3,
+   "unusable": 0,
+   "cl": {
+    "count": 9,
+    "bias": 0.03494381278916366,
+    "mae": 0.04300226883813681,
+    "rmse": 0.051196403231463364,
+    "max_abs": 0.08806704814980759,
+    "within_tolerance": 6
+   },
+   "cd": {
+    "count": 9,
+    "bias": -6.548047197379232e-06,
+    "mae": 0.00018465017911314631,
+    "rmse": 0.0002175112076345725,
+    "max_abs": 0.00034371410616058223,
+    "within_tolerance": 9
+   }
+  },
+  "120 grit": {
+   "observations": 18,
+   "in_scope": 10,
+   "outside_scope": 8,
+   "eligible": 10,
+   "coverage": 1.0,
+   "passed": 7,
+   "failed": 3,
+   "unusable": 0,
+   "cl": {
+    "count": 10,
+    "bias": 0.032162786407793645,
+    "mae": 0.03647774270562755,
+    "rmse": 0.04454006208573999,
+    "max_abs": 0.08200653376995692,
+    "within_tolerance": 7
+   },
+   "cd": {
+    "count": 10,
+    "bias": 7.983106029622686e-05,
+    "mae": 0.00019369468733575738,
+    "rmse": 0.00026051105241984337,
+    "max_abs": 0.0005475798912253811,
+    "within_tolerance": 10
+   }
+  },
+  "180 grit": {
+   "observations": 18,
+   "in_scope": 10,
+   "outside_scope": 8,
+   "eligible": 10,
+   "coverage": 1.0,
+   "passed": 7,
+   "failed": 3,
+   "unusable": 0,
+   "cl": {
+    "count": 10,
+    "bias": 0.02916768924110975,
+    "mae": 0.036071028157018695,
+    "rmse": 0.04558412875769923,
+    "max_abs": 0.08346704814980788,
+    "within_tolerance": 7
+   },
+   "cd": {
+    "count": 10,
+    "bias": 0.00013305606912484714,
+    "mae": 0.00020340285926370317,
+    "rmse": 0.00024895828929602455,
+    "max_abs": 0.0004897673134009999,
+    "within_tolerance": 10
+   }
+  }
+ },
+ "case": "ladson-naca0012-tripped-v1",
+ "screen": "SCREEN_FAILED",
+ "validation": "NOT_ESTABLISHED",
+ "limitations": [
+  "One nominal geometry, Reynolds number and Mach number; no extrapolation.",
+  "Analytical nominal open-edge NACA 0012, not the measured tunnel contour.",
+  "Nominal test conditions, not per-run measured Reynolds or Mach numbers.",
+  "Transition at 5% chord approximates grit strips; grit size and roughness drag are not modeled separately. Ncrit=9 is an assumption.",
+  "Measurement uncertainty is not supplied with the curated data file.",
+  "Only lift and drag are compared; no moment, transition or ranking validation.",
+  "Angles outside the predeclared screen are retained but not predicted.",
+  "Re=6e6 exceeds the adapter's published XFOIL comparison range (up to 5e6).",
+  "Passing the project screening tolerances does not establish physical validity."
+ ],
+ "rows": [
+  {
+   "grit": "80",
+   "alpha": -4.04,
+   "cl": -0.4417,
+   "cd": 0.00871,
+   "status": "PASS",
+   "cl_predicted": -0.46831,
+   "cd_predicted": 0.008393,
+   "cl_error": -0.02661,
+   "cd_error": -0.000317,
+   "confidence": 0.9699
+  },
+  {
+   "grit": "80",
+   "alpha": -2.14,
+   "cl": -0.2385,
+   "cd": 0.008,
+   "status": "PASS",
+   "cl_predicted": -0.24815,
+   "cd_predicted": 0.008145,
+   "cl_error": -0.00965,
+   "cd_error": 0.000145,
+   "confidence": 0.9838
+  },
+  {
+   "grit": "80",
+   "alpha": -0.05,
+   "cl": -0.0126,
+   "cd": 0.00809,
+   "status": "PASS",
+   "cl_predicted": -0.00579,
+   "cd_predicted": 0.008089,
+   "cl_error": 0.00681,
+   "cd_error": -1e-06,
+   "confidence": 0.9861
+  },
+  {
+   "grit": "80",
+   "alpha": 2.05,
+   "cl": 0.2125,
+   "cd": 0.00816,
+   "status": "PASS",
+   "cl_predicted": 0.23771,
+   "cd_predicted": 0.008139,
+   "cl_error": 0.02521,
+   "cd_error": -2.1e-05,
+   "confidence": 0.9841
+  },
+  {
+   "grit": "80",
+   "alpha": 4.04,
+   "cl": 0.4316,
+   "cd": 0.00823,
+   "status": "PASS",
+   "cl_predicted": 0.46831,
+   "cd_predicted": 0.008393,
+   "cl_error": 0.03671,
+   "cd_error": 0.000163,
+   "confidence": 0.9699
+  },
+  {
+   "grit": "80",
+   "alpha": 6.09,
+   "cl": 0.6546,
+   "cd": 0.00885,
+   "status": "PASS",
+   "cl_predicted": 0.70393,
+   "cd_predicted": 0.009,
+   "cl_error": 0.04933,
+   "cd_error": 0.00015,
+   "confidence": 0.972
+  },
+  {
+   "grit": "80",
+   "alpha": 8.3,
+   "cl": 0.8873,
+   "cd": 0.0105,
+   "status": "FAIL",
+   "cl_predicted": 0.95221,
+   "cd_predicted": 0.010259,
+   "cl_error": 0.06491,
+   "cd_error": -0.000241,
+   "confidence": 0.9784
+  },
+  {
+   "grit": "80",
+   "alpha": 10.12,
+   "cl": 1.0707,
+   "cd": 0.01201,
+   "status": "FAIL",
+   "cl_predicted": 1.15043,
+   "cd_predicted": 0.01173,
+   "cl_error": 0.07973,
+   "cd_error": -0.00028,
+   "confidence": 0.9762
+  },
+  {
+   "grit": "80",
+   "alpha": 11.13,
+   "cl": 1.1685,
+   "cd": 0.01239,
+   "status": "FAIL",
+   "cl_predicted": 1.25657,
+   "cd_predicted": 0.012734,
+   "cl_error": 0.08807,
+   "cd_error": 0.000344,
+   "confidence": 0.9716
+  },
+  {
+   "grit": "80",
+   "alpha": 12.12,
+   "cl": 1.2605,
+   "cd": 0.01332,
+   "status": "OUTSIDE_SCOPE"
+  },
+  {
+   "grit": "80",
+   "alpha": 13.08,
+   "cl": 1.3455,
+   "cd": 0.01503,
+   "status": "OUTSIDE_SCOPE"
+  },
+  {
+   "grit": "80",
+   "alpha": 14.22,
+   "cl": 1.4365,
+   "cd": 0.01625,
+   "status": "OUTSIDE_SCOPE"
+  },
+  {
+   "grit": "80",
+   "alpha": 15.26,
+   "cl": 1.5129,
+   "cd": 0.019,
+   "status": "OUTSIDE_SCOPE"
+  },
+  {
+   "grit": "80",
+   "alpha": 16.3,
+   "cl": 1.5739,
+   "cd": 0.02218,
+   "status": "OUTSIDE_SCOPE"
+  },
+  {
+   "grit": "80",
+   "alpha": 17.13,
+   "cl": 1.6116,
+   "cd": 0.0256,
+   "status": "OUTSIDE_SCOPE"
+  },
+  {
+   "grit": "80",
+   "alpha": 18.02,
+   "cl": 0.9967,
+   "cd": 0.18785,
+   "status": "OUTSIDE_SCOPE"
+  },
+  {
+   "grit": "80",
+   "alpha": 19.08,
+   "cl": 1.1358,
+   "cd": 0.27292,
+   "status": "OUTSIDE_SCOPE"
+  },
+  {
+   "grit": "120",
+   "alpha": -4.01,
+   "cl": -0.4466,
+   "cd": 0.00843,
+   "status": "PASS",
+   "cl_predicted": -0.46485,
+   "cd_predicted": 0.008387,
+   "cl_error": -0.01825,
+   "cd_error": -4.3e-05,
+   "confidence": 0.9702
+  },
+  {
+   "grit": "120",
+   "alpha": -2.12,
+   "cl": -0.2425,
+   "cd": 0.00789,
+   "status": "PASS",
+   "cl_predicted": -0.24583,
+   "cd_predicted": 0.008143,
+   "cl_error": -0.00333,
+   "cd_error": 0.000253,
+   "confidence": 0.9839
+  },
+  {
+   "grit": "120",
+   "alpha": -0.01,
+   "cl": -0.012,
+   "cd": 0.00811,
+   "status": "PASS",
+   "cl_predicted": -0.00116,
+   "cd_predicted": 0.008089,
+   "cl_error": 0.01084,
+   "cd_error": -2.1e-05,
+   "confidence": 0.9861
+  },
+  {
+   "grit": "120",
+   "alpha": 0.01,
+   "cl": -0.0122,
+   "cd": 0.00804,
+   "status": "PASS",
+   "cl_predicted": 0.00116,
+   "cd_predicted": 0.008089,
+   "cl_error": 0.01336,
+   "cd_error": 4.9e-05,
+   "confidence": 0.9861
+  },
+  {
+   "grit": "120",
+   "alpha": 2.15,
+   "cl": 0.2236,
+   "cd": 0.00823,
+   "status": "PASS",
+   "cl_predicted": 0.24931,
+   "cd_predicted": 0.008145,
+   "cl_error": 0.02571,
+   "cd_error": -8.5e-05,
+   "confidence": 0.9838
+  },
+  {
+   "grit": "120",
+   "alpha": 4.11,
+   "cl": 0.4397,
+   "cd": 0.00879,
+   "status": "PASS",
+   "cl_predicted": 0.4764,
+   "cd_predicted": 0.008408,
+   "cl_error": 0.0367,
+   "cd_error": -0.000382,
+   "confidence": 0.9692
+  },
+  {
+   "grit": "120",
+   "alpha": 6.01,
+   "cl": 0.6487,
+   "cd": 0.00842,
+   "status": "PASS",
+   "cl_predicted": 0.69481,
+   "cd_predicted": 0.008968,
+   "cl_error": 0.04611,
+   "cd_error": 0.000548,
+   "confidence": 0.9712
+  },
+  {
+   "grit": "120",
+   "alpha": 8.08,
+   "cl": 0.8701,
+   "cd": 0.00995,
+   "status": "FAIL",
+   "cl_predicted": 0.92778,
+   "cd_predicted": 0.010106,
+   "cl_error": 0.05768,
+   "cd_error": 0.000156,
+   "confidence": 0.9784
+  },
+  {
+   "grit": "120",
+   "alpha": 10.1,
+   "cl": 1.0775,
+   "cd": 0.01175,
+   "status": "FAIL",
+   "cl_predicted": 1.1483,
+   "cd_predicted": 0.011711,
+   "cl_error": 0.0708,
+   "cd_error": -3.9e-05,
+   "confidence": 0.9762
+  },
+  {
+   "grit": "120",
+   "alpha": 11.23,
+   "cl": 1.1849,
+   "cd": 0.01248,
+   "status": "FAIL",
+   "cl_predicted": 1.26691,
+   "cd_predicted": 0.012842,
+   "cl_error": 0.08201,
+   "cd_error": 0.000362,
+   "confidence": 0.9708
+  },
+  {
+   "grit": "120",
+   "alpha": 12.13,
+   "cl": 1.272,
+   "cd": 0.01282,
+   "status": "OUTSIDE_SCOPE"
+  },
+  {
+   "grit": "120",
+   "alpha": 13.26,
+   "cl": 1.3699,
+   "cd": 0.01408,
+   "status": "OUTSIDE_SCOPE"
+  },
+  {
+   "grit": "120",
+   "alpha": 14.3,
+   "cl": 1.4571,
+   "cd": 0.01628,
+   "status": "OUTSIDE_SCOPE"
+  },
+  {
+   "grit": "120",
+   "alpha": 15.27,
+   "cl": 1.528,
+   "cd": 0.0179,
+   "status": "OUTSIDE_SCOPE"
+  },
+  {
+   "grit": "120",
+   "alpha": 16.16,
+   "cl": 1.5838,
+   "cd": 0.02093,
+   "status": "OUTSIDE_SCOPE"
+  },
+  {
+   "grit": "120",
+   "alpha": 17.24,
+   "cl": 1.6347,
+   "cd": 0.02519,
+   "status": "OUTSIDE_SCOPE"
+  },
+  {
+   "grit": "120",
+   "alpha": 18.18,
+   "cl": 1.1886,
+   "cd": 0.25194,
+   "status": "OUTSIDE_SCOPE"
+  },
+  {
+   "grit": "120",
+   "alpha": 19.25,
+   "cl": 1.1888,
+   "cd": 0.28015,
+   "status": "OUTSIDE_SCOPE"
+  },
+  {
+   "grit": "180",
+   "alpha": -3.99,
+   "cl": -0.4363,
+   "cd": 0.00871,
+   "status": "PASS",
+   "cl_predicted": -0.46253,
+   "cd_predicted": 0.008383,
+   "cl_error": -0.02623,
+   "cd_error": -0.000327,
+   "confidence": 0.9704
+  },
+  {
+   "grit": "180",
+   "alpha": -1.98,
+   "cl": -0.2213,
+   "cd": 0.00792,
+   "status": "PASS",
+   "cl_predicted": -0.22958,
+   "cd_predicted": 0.008135,
+   "cl_error": -0.00828,
+   "cd_error": 0.000215,
+   "confidence": 0.9843
+  },
+  {
+   "grit": "180",
+   "alpha": -0.03,
+   "cl": -0.0115,
+   "cd": 0.00803,
+   "status": "PASS",
+   "cl_predicted": -0.00348,
+   "cd_predicted": 0.008089,
+   "cl_error": 0.00802,
+   "cd_error": 5.9e-05,
+   "confidence": 0.9861
+  },
+  {
+   "grit": "180",
+   "alpha": 0.04,
+   "cl": -0.0013,
+   "cd": 0.00811,
+   "status": "PASS",
+   "cl_predicted": 0.00463,
+   "cd_predicted": 0.008089,
+   "cl_error": 0.00593,
+   "cd_error": -2.1e-05,
+   "confidence": 0.9861
+  },
+  {
+   "grit": "180",
+   "alpha": 2.0,
+   "cl": 0.2213,
+   "cd": 0.00814,
+   "status": "PASS",
+   "cl_predicted": 0.2319,
+   "cd_predicted": 0.008136,
+   "cl_error": 0.0106,
+   "cd_error": -4e-06,
+   "confidence": 0.9842
+  },
+  {
+   "grit": "180",
+   "alpha": 4.06,
+   "cl": 0.4365,
+   "cd": 0.00814,
+   "status": "PASS",
+   "cl_predicted": 0.47063,
+   "cd_predicted": 0.008397,
+   "cl_error": 0.03413,
+   "cd_error": 0.000257,
+   "confidence": 0.9697
+  },
+  {
+   "grit": "180",
+   "alpha": 6.09,
+   "cl": 0.6558,
+   "cd": 0.00851,
+   "status": "PASS",
+   "cl_predicted": 0.70393,
+   "cd_predicted": 0.009,
+   "cl_error": 0.04813,
+   "cd_error": 0.00049,
+   "confidence": 0.972
+  },
+  {
+   "grit": "180",
+   "alpha": 8.09,
+   "cl": 0.8689,
+   "cd": 0.00985,
+   "status": "FAIL",
+   "cl_predicted": 0.92889,
+   "cd_predicted": 0.010112,
+   "cl_error": 0.05999,
+   "cd_error": 0.000262,
+   "confidence": 0.9784
+  },
+  {
+   "grit": "180",
+   "alpha": 10.18,
+   "cl": 1.0809,
+   "cd": 0.01165,
+   "status": "FAIL",
+   "cl_predicted": 1.15682,
+   "cd_predicted": 0.011785,
+   "cl_error": 0.07592,
+   "cd_error": 0.000135,
+   "confidence": 0.976
+  },
+  {
+   "grit": "180",
+   "alpha": 11.13,
+   "cl": 1.1731,
+   "cd": 0.01247,
+   "status": "FAIL",
+   "cl_predicted": 1.25657,
+   "cd_predicted": 0.012734,
+   "cl_error": 0.08347,
+   "cd_error": 0.000264,
+   "confidence": 0.9716
+  },
+  {
+   "grit": "180",
+   "alpha": 12.1,
+   "cl": 1.2644,
+   "cd": 0.01299,
+   "status": "OUTSIDE_SCOPE"
+  },
+  {
+   "grit": "180",
+   "alpha": 13.31,
+   "cl": 1.3676,
+   "cd": 0.01408,
+   "status": "OUTSIDE_SCOPE"
+  },
+  {
+   "grit": "180",
+   "alpha": 14.08,
+   "cl": 1.4316,
+   "cd": 0.01533,
+   "status": "OUTSIDE_SCOPE"
+  },
+  {
+   "grit": "180",
+   "alpha": 15.24,
+   "cl": 1.5169,
+   "cd": 0.0187,
+   "status": "OUTSIDE_SCOPE"
+  },
+  {
+   "grit": "180",
+   "alpha": 16.33,
+   "cl": 1.5855,
+   "cd": 0.02186,
+   "status": "OUTSIDE_SCOPE"
+  },
+  {
+   "grit": "180",
+   "alpha": 17.13,
+   "cl": 1.6219,
+   "cd": 0.02513,
+   "status": "OUTSIDE_SCOPE"
+  },
+  {
+   "grit": "180",
+   "alpha": 18.21,
+   "cl": 1.0104,
+   "cd": 0.25899,
+   "status": "OUTSIDE_SCOPE"
+  },
+  {
+   "grit": "180",
+   "alpha": 19.27,
+   "cl": 1.0664,
+   "cd": 0.43446,
+   "status": "OUTSIDE_SCOPE"
+  }
+ ],
+ "uiuc": {
+  "sections": [
+   [
+    "NACA 2414",
+    30,
+    3,
+    3,
+    25,
+    0.11811,
+    0.001148
+   ],
+   [
+    "NACA 2415",
+    30,
+    8,
+    9,
+    20,
+    0.07134,
+    0.001939
+   ],
+   [
+    "Total",
+    60,
+    11,
+    12,
+    45,
+    0.09473,
+    0.001544
+   ]
+  ],
+  "groups": [
+   [
+    "2414 / 100k",
+    0.14143,
+    0.001817,
+    2,
+    10
+   ],
+   [
+    "2414 / 200k",
+    0.11492,
+    0.001481,
+    1,
+    10
+   ],
+   [
+    "2414 / 300k",
+    0.1199,
+    0.001117,
+    0,
+    10
+   ],
+   [
+    "2415 / 100k",
+    0.10829,
+    0.003955,
+    0,
+    10
+   ],
+   [
+    "2415 / 200k",
+    0.07125,
+    0.001889,
+    3,
+    10
+   ],
+   [
+    "2415 / 300k",
+    0.04927,
+    0.001625,
+    5,
+    10
+   ]
+  ],
+  "variants": [
+   [
+    "Open TE, 5% trip (baseline)",
+    29,
+    20,
+    0.03836,
+    0.000194,
+    "Failed"
+   ],
+   [
+    "Closed TE, 5% trip",
+    29,
+    29,
+    0.01093,
+    0.000183,
+    "Passed screen"
+   ],
+   [
+    "Open TE, 2% trip",
+    11,
+    11,
+    0.01138,
+    0.000241,
+    "Incomplete"
+   ],
+   [
+    "Open TE, free transition",
+    29,
+    5,
+    0.03415,
+    0.002251,
+    "Failed"
+   ]
+  ]
+ }
+}

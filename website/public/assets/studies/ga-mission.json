@@ -1,0 +1,60 @@
+{
+  "mission_schema_version": 1,
+  "name": "General aviation example, clean phases (not a real aircraft)",
+  "phases": [
+    {
+      "name": "Climb",
+      "true_airspeed_m_s": 38.0,
+      "section_chord_m": 1.473,
+      "atmosphere": {
+        "model": "standard_1976",
+        "geopotential_altitude_m": 2400.0
+      },
+      "aircraft_lift": {
+        "method": "mass_load_factor",
+        "mass_kg": 1100.0,
+        "reference_area_m2": 16.2,
+        "load_factor": 1.0
+      },
+      "section_target": {
+        "method": "aircraft_cl_approximation"
+      }
+    },
+    {
+      "name": "Cruise",
+      "true_airspeed_m_s": 60.0,
+      "section_chord_m": 1.473,
+      "atmosphere": {
+        "model": "standard_1976",
+        "geopotential_altitude_m": 2400.0
+      },
+      "aircraft_lift": {
+        "method": "mass_load_factor",
+        "mass_kg": 1100.0,
+        "reference_area_m2": 16.2,
+        "load_factor": 1.0
+      },
+      "section_target": {
+        "method": "aircraft_cl_approximation"
+      }
+    },
+    {
+      "name": "Loiter",
+      "true_airspeed_m_s": 45.0,
+      "section_chord_m": 1.473,
+      "atmosphere": {
+        "model": "standard_1976",
+        "geopotential_altitude_m": 2400.0
+      },
+      "aircraft_lift": {
+        "method": "mass_load_factor",
+        "mass_kg": 1100.0,
+        "reference_area_m2": 16.2,
+        "load_factor": 1.0
+      },
+      "section_target": {
+        "method": "aircraft_cl_approximation"
+      }
+    }
+  ]
+}

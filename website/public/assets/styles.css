@@ -901,3 +901,84 @@ a:hover {
     display: none;
   }
 }
+
+/* Verification page */
+.pk .stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.pk .stack > p {
+  max-width: 74ch;
+}
+.pk .results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+  gap: 20px 32px;
+  margin: 28px 0 40px;
+}
+.pk .results div {
+  border-top: 1px solid #62677a;
+  padding-top: 10px;
+}
+.pk .results dd.m {
+  font-size: 30px;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+.pk .charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+  gap: 16px;
+}
+.pk .key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  font-size: 14px;
+}
+.pk .key li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pk .facts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+  gap: 20px 32px;
+}
+.pk .facts-grid h3 {
+  font-size: 16px;
+  font-weight: 600;
+}
+.pk .steps-list {
+  display: grid;
+  gap: 8px;
+  padding-left: 1.4em;
+  list-style: decimal;
+}
+.pk .plain {
+  display: grid;
+  gap: 10px;
+}
+.pk .plain li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 14px;
+}
+.pk .t tbody th {
+  color: inherit;
+  font-size: inherit;
+  vertical-align: middle;
+}
+.pk details > summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: underline;
+  text-decoration-color: #62677a;
+  text-underline-offset: 5px;
+}

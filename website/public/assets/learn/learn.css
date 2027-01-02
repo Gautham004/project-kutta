@@ -81,6 +81,9 @@
   color: #c3c7d4;
 }
 .pk .category {
+  /* Cards far below the screen are not laid out or painted until they come near. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1400px;
   padding: 34px 0 26px;
   scroll-margin-top: 84px;
 }

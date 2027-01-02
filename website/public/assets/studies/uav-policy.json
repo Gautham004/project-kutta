@@ -1,0 +1,42 @@
+{
+  "ranking_policy_schema_version": 1,
+  "alpha_min_deg": -4,
+  "alpha_max_deg": 14,
+  "alpha_step_deg": 0.5,
+  "cl_tolerance": 0.002,
+  "n_crit": 9,
+  "xtr_upper": 1,
+  "xtr_lower": 1,
+  "allow_low_confidence": false,
+  "phase_weights": {
+    "Takeoff": 10,
+    "Climb": 15,
+    "Cruise": 30,
+    "Loiter": 35,
+    "Landing": 10
+  },
+  "constraints": {
+    "min_thickness_ratio": 0.1,
+    "max_abs_alpha_deg": 12
+  },
+  "preferences": [
+    {
+      "metric": "cl_over_cd",
+      "weight": 6,
+      "good": 100,
+      "bad": 30
+    },
+    {
+      "metric": "abs_cm",
+      "weight": 2,
+      "good": 0.02,
+      "bad": 0.16
+    },
+    {
+      "metric": "thickness_ratio",
+      "weight": 2,
+      "good": 0.18,
+      "bad": 0.1
+    }
+  ]
+}

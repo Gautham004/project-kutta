@@ -46,13 +46,13 @@ If the edges are too near, they squeeze the flow and it speeds up around the bod
 
 If they are very far away the edges do no harm, but there is more space to fill with cells. Since large cells are fine out there, a big domain often costs less than you would expect.
 """
-engineering = "For a section in open air, the outer edge is often placed tens to hundreds of chords away, because lift disturbs the flow over long distances. Test it: enlarge the domain and see whether the answer changes."
+engineering = "For a section in open air, the outer edge is often placed tens to hundreds of chords away, because lift disturbs the flow over long distances. Test it: enlarge the domain and see whether the answer changes. Keep the mesh near the body the same while you do it, or you will not know which change caused the difference."
 try = ["Read the speed factor at 6 block heights, then at 2.2."]
 misconceptions = [["A domain a few times larger than the body is always enough.", "It depends on the flow. A lifting wing influences air much further away than a slim body without lift."]]
 equations = [{ math = '\frac{V_{\text{gap}}}{V_\infty} = \frac{H}{H - D}', note = "Average speed beside the body from continuity alone. A small domain exaggerates it." }]
 definitions = [['V_{\text{gap}}', "Average speed beside the block", "m/s"], ['V_\infty', "Speed at the inlet", "m/s"], ['H', "Height of the domain", "m"], ['D', "Height of the block", "m"]]
-assumptions = ["Two-dimensional flow with constant density, and no flow through the top and bottom."]
-quiz = { q = "You double the domain size and drag changes by 6%. What does that tell you?", options = ["The larger domain is broken", "The first domain was too small", "Nothing, because 6% is always acceptable"], answer = 1, why = "The boundaries were influencing the result. Keep enlarging until the change is negligible for your purpose." }
+assumptions = ["Two-dimensional flow with constant density, and closed side walls: no flow through the top and bottom. This is a closed channel. Other outer boundaries, such as far-field conditions, disturb the flow in other ways and often less."]
+quiz = { q = "You double the domain size, keep the mesh near the body the same, and drag changes by 6%. What does that tell you?", options = ["The larger domain is broken", "The first domain was too small", "Nothing, because 6% is always acceptable"], answer = 1, why = "The boundaries were influencing the result. Keep enlarging until the change is negligible for your purpose." }
 refs = ["vv-process", "vv-errors", "anderson"]
 related = ["boundary-conditions", "meshes", "continuity"]
 
@@ -126,7 +126,7 @@ watch = "Every edge has a color and a job. Nothing in the picture is left withou
 intuition = """
 The equations say how air behaves inside the domain. They say nothing about what comes in, what goes out or where the walls are. You have to supply that.
 
-A usual set is: speed and direction at the *inlet*, pressure at the *outlet*, and [no-slip](no-slip) on *walls*. Out in the open a *far-field* condition imitates endless air. A *symmetry* plane lets you simulate half of a symmetric problem.
+A usual set is: speed and direction at the *inlet*, pressure at the *outlet*, and [no-slip](no-slip) on *walls* if the flow is viscous. Out in the open a *far-field* condition imitates endless air. A *symmetry* plane lets you simulate half of a symmetric problem.
 
 A solver accepts wrong conditions as readily as right ones. An outlet too close behind a body can cut through its wake and push error upstream.
 """
@@ -135,7 +135,7 @@ try = ["Name the condition on each colored edge, then check the legend.", "Lower
 misconceptions = [["Symmetric shape means symmetric flow.", "Not always. A round cylinder is symmetric, and its wake still swings from side to side."]]
 equations = [{ math = '\vec{V} = 0 \; \text{at a wall} \; , \; \vec{V} = \vec{V}_\infty \; \text{at the inlet} \; , \; p = p_\infty \; \text{at the outlet}', note = "A typical set for slow external flow." }]
 definitions = [['\vec{V}', "Velocity", "m/s"], ['\vec{V}_\infty', "Free-stream velocity", "m/s"], ['p_\infty', "Free-stream static pressure", "Pa"]]
-assumptions = ["Subsonic flow. In supersonic flow information travels only downstream, so everything is given at the inlet and nothing at the outlet."]
+assumptions = ["The set above is for subsonic flow.", "Where the flow enters through a boundary faster than sound, measured at right angles to that boundary, everything is given there. Where it leaves faster than sound, nothing is given. Walls still need their own conditions, and so do subsonic parts of the same boundary, such as the boundary layer at an outlet."]
 quiz = { q = "You simulate half of a cylinder with a symmetry plane. Which effect can you no longer see?", options = ["Skin friction", "Vortices shed in turn from both sides", "The stagnation point"], answer = 1, why = "Alternating shedding needs flow across the center line, and the symmetry plane forbids it." }
 refs = ["vv-process", "vv-errors", "white"]
 related = ["domains", "no-slip", "what-cfd-does"]
@@ -160,9 +160,9 @@ Turbulence has swirls of many sizes, from as large as the wing down to a fractio
 engineering = "Models are tuned on simple flows. They do well for attached boundary layers and struggle with large [separation](flow-separation), so be careful with predicted maximum lift and stall. Say which model you used, and try a second one to see how sensitive the answer is."
 try = ["Follow the pink line as you go from DNS to RANS.", "Look for something that LES misses but DNS shows."]
 misconceptions = [["The best turbulence model is the one with the most equations.", "It depends on the flow. A one-equation model can beat a more complex one on an attached wing."]]
-equations = [{ math = 'u = \bar{u} + u′', note = "Split the speed into its average and its fluctuation." }, { math = '-\rho \bar{u′ v′} \approx \mu_t \frac{\partial \bar{u}}{\partial y}', note = "The Boussinesq idea behind most RANS models: turbulence acts like extra viscosity." }, { math = 'N \propto \text{Re}^{9/4}', note = "Rough number of grid points for DNS, which shows why it stays limited to modest Reynolds numbers." }]
+equations = [{ math = 'u = \bar{u} + u′', note = "Split the speed into its average and its fluctuation." }, { math = '-\rho \bar{u′ v′} \approx \mu_t \frac{\partial \bar{u}}{\partial y}', note = "The Boussinesq idea behind many RANS models, written for a simple shear flow: turbulence acts like extra viscosity. The full form links all turbulent stresses to all velocity gradients and adds a term with the turbulent kinetic energy." }, { math = 'N \propto \text{Re}^{9/4}', note = "Estimated number of grid points for DNS of turbulence away from walls, with Re based on the large swirls. Flow near walls follows other estimates. It shows why DNS stays limited to modest Reynolds numbers." }]
 definitions = [['\bar{u}', "Average speed", "m/s"], ['u′, v′', "Fluctuations", "m/s"], ['\mu_t', "Turbulent viscosity", "Pa·s"], ['N', "Number of grid points", "none"], ['\text{Re}', "Reynolds number of the large swirls", "none"]]
-assumptions = ["The field in the animation is synthetic. It is not a DNS, LES or RANS result."]
+assumptions = ["The field in the animation is synthetic. It is not a DNS, LES or RANS result.", "LES and RANS results depend on their models. Compare them with experiments for similar flow before you rely on them."]
 quiz = { q = "What does a RANS simulation calculate directly?", options = ["Every swirl", "The large swirls", "The average flow"], answer = 2, why = "All turbulent motion is represented by a model. Only the average is solved for." }
 refs = ["white-viscous", "vv-errors", "anderson"]
 related = ["laminar-and-turbulent-flow", "meshes", "flow-separation"]
@@ -172,7 +172,7 @@ keywords = ["RANS", "LES", "DNS"]
 id = "residuals"
 title = "Residuals and convergence"
 level = "Intermediate"
-summary = "How a solver shows that it has finished its homework, and what it does not show."
+summary = "How to judge whether a solver has finished its homework, and what that does not show."
 question = "The error curve has dropped a million times. Is the answer right?"
 example = "Tune a guitar by ear and each turn of the peg brings you closer to the right note. When you stop hearing a difference, you stop. But you may still have the wrong song."
 figure = "solver"
@@ -183,18 +183,18 @@ watch = "Look at the picture and the curve together. The lines stop moving visib
 intuition = """
 The solver starts with a guess and improves it again and again. After each pass it checks how badly the current numbers violate the equations. That mismatch is the [[residual]].
 
-When residuals fall and level off at a small value, the solution is said to have *converged*. More passes would not change it.
+A curve that has gone flat is not enough. It may have got stuck while the mismatch is still large. A solution counts as *converged* when several things are true together: the scaled residuals have fallen far below their starting value and below a limit set in advance, the results you care about no longer change, and mass, momentum and energy balance over the whole domain.
 
-This tells you that the equations *on this mesh* have been solved. It tells you nothing about whether the mesh was fine enough or the models suited the flow.
+Then the equations *on this mesh* have been solved well enough. It tells you nothing about whether the mesh was fine enough or the models suited the flow.
 """
-engineering = "Watch lift and drag as well as residuals. They should settle to a steady value. If they keep swinging, the flow itself may be unsteady, as in [vortex shedding](vortex-shedding), and a steady solver is the wrong tool."
+engineering = "Watch lift, drag and the overall mass balance as well as residuals. If they keep swinging, there are two possible causes. The numerics may be unstable: check mesh quality, step size, relaxation and scheme first. Or the flow itself may be unsteady, as in [vortex shedding](vortex-shedding), and then it needs a time-accurate simulation."
 try = ["Compare a cautious correction (0.8) with a bold one (1.9).", "Set it above 2 and watch the residual climb."]
-misconceptions = [["Small residuals mean a correct result.", "They mean a finished calculation. A wrong angle of attack converges just as nicely as the right one."]]
+misconceptions = [["A residual curve that levels off has converged.", "Only if it levels off low enough and the results are steady too. A high plateau means that the solver has stalled."], ["Small residuals mean a correct result.", "They are one indication, not proof, of iterative convergence. Even a converged calculation can be physically wrong, for example if its angle of attack is wrong."]]
 equations = [{ math = 'r = b - A x', note = "Residual of a set of linear equations: how far the current numbers are from satisfying it." }, { math = 'x_{\text{new}} = x + \omega \frac{r}{a}', note = "The update used in the animation. Over-relaxation, with ω between 1 and 2, speeds it up. Beyond 2 it diverges." }]
 definitions = [['r', "Residual", "varies"], ['A, b', "Coefficients and known terms of the equations", "varies"], ['x', "Current solution", "varies"], ['a', "Diagonal coefficient of the cell", "varies"], ['\omega', "Relaxation factor", "none"]]
 assumptions = ["The solver shown treats a linear, ideal-flow problem with successive over-relaxation. Real CFD is nonlinear and converges less smoothly."]
-quiz = { q = "Residuals are tiny, but drag still oscillates. What is the best next step?", options = ["Report the last value", "Consider that the flow may be unsteady", "Make the domain smaller"], answer = 1, why = "A force that never settles often means the flow itself changes with time." }
-refs = ["vv-errors", "vv-verify", "vv"]
+quiz = { q = "Residuals are tiny, but drag still oscillates. What is the best next step?", options = ["Report the last value", "Check the numerics, then consider that the flow may be unsteady", "Make the domain smaller"], answer = 1, why = "The swinging can come from an unstable calculation or from a flow that really changes with time. Rule out the first, then use a time-accurate simulation for the second." }
+refs = ["vv-iterative", "vv-errors", "vv-verify", "vv"]
 related = ["what-cfd-does", "mesh-independence", "verification-and-validation"]
 
 [[lesson]]
@@ -212,15 +212,15 @@ Every mesh blurs the flow a little, because each cell can hold only a simple pic
 
 To find out how much is left, solve the same problem on at least three meshes, each clearly finer than the last. If the result changes by less and less, you can estimate where it is heading, and how far off you still are.
 
-Good schemes reward refinement. With a second-order scheme, halving the cell size cuts the error to about a quarter. With a first-order scheme, only to about half.
+Good schemes reward refinement. If the solution is smooth and the mesh is already fine enough, halving the cell size cuts the error of a second-order scheme to about a quarter. With a first-order scheme, only to about half. On coarse meshes, or near shocks, the gain is usually smaller.
 """
 engineering = "Report the result from each mesh and the estimated remaining error, not only the finest value. The *grid convergence index* is a common way to state it. Refine the regions that matter for the quantity you need."
 try = ["Go from 13 to 100 cells with each scheme and compare the readouts.", "With 6 cells and the second-order scheme the curve dips below zero. That wiggle comes from the mesh and is not in the physics."]
 misconceptions = [["If two meshes agree, the answer is right.", "They may agree because both are too coarse, or because both share the same modeling error. Mesh independence covers only one kind of error."]]
 equations = [{ math = 'p = \frac{\ln \left( \frac{f_3 - f_2}{f_2 - f_1} \right)}{\ln r}', note = "Observed order of accuracy from three meshes." }, { math = 'f_{\text{exact}} \approx f_1 + \frac{f_1 - f_2}{r^p - 1}', note = "Richardson extrapolation: an estimate of the value on an infinitely fine mesh." }]
 definitions = [['f_1, f_2, f_3', "Results on fine, medium and coarse meshes", "varies"], ['r', "Refinement ratio between meshes", "none"], ['p', "Observed order of accuracy", "none"]]
-assumptions = ["The same refinement ratio between meshes, and results that change steadily.", "The animated problem is steady one-dimensional convection and diffusion with a Péclet number of 20, chosen because its exact solution is known."]
-quiz = { q = "Halving the cell size cuts the error from 8% to 2%. What order is the scheme?", options = ["First", "Second", "Fourth"], answer = 1, why = "Half the size gave a quarter of the error, and (1/2)² = 1/4." }
+assumptions = ["The same refinement ratio between meshes, a smooth solution, and results that change steadily. The meshes must be fine enough for the error to follow the order of the scheme.", "The animated problem is steady one-dimensional convection and diffusion with a Péclet number of 20, chosen because its exact solution is known."]
+quiz = { q = "On already fine meshes and a smooth solution, halving the cell size cuts the error from 8% to 2%. What order is the scheme?", options = ["First", "Second", "Fourth"], answer = 1, why = "Half the size gave a quarter of the error, and (1/2)² = 1/4." }
 refs = ["vv-grid", "vv-verify", "vv-errors"]
 related = ["meshes", "verification-and-validation", "residuals"]
 
@@ -242,7 +242,8 @@ intuition = """
 
 The order matters. Until you know how large the numerical error is, agreement with an experiment could be luck: two errors that happen to cancel.
 """
-engineering = "Neither is a one-time stamp. A setup validated for attached flow at Mach 0.2 says little about stall or about Mach 0.85. Kutta labels its present values as predictions, because a comparison with measurements at matching conditions has not been completed."
+engineering = "Neither is a one-time stamp. A setup validated for attached flow at Mach 0.2 says little about stall or about Mach 0.85. Kutta’s solver has been compared with wind-tunnel data for three sections, and it missed the limits set beforehand in both comparisons. So its values are labeled as predictions."
+demo = ["validation.html", "See how the predictions compare"]
 try = ["Switch to the first-order scheme and check that the error falls more slowly, as theory says it should."]
 misconceptions = [["Validated software gives valid results.", "Validation belongs to a use and a range of conditions. Each new use has to be examined again."], ["The experiment is always right.", "Tunnel walls, supports, surface finish and instruments all add error. A fair comparison includes the uncertainty of both sides."]]
 equations = [{ math = 'E = S - D', note = "Comparison error between simulation and measurement." }, { math = 'U_{\text{val}} = \sqrt{U_{\text{num}}^2 + U_{\text{in}}^2 + U_D^2}', note = "Validation uncertainty. If E is much larger than this, the model itself is likely at fault." }]

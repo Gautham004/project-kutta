@@ -26,8 +26,8 @@ window.KUTTA_TOPICS={
    "group": 0,
    "name": "Angle of attack",
    "model": "flow",
-   "text": "Angle of attack is the angle between the chord line and the oncoming air. Raising it turns the flow more and adds lift, by about 0.1 in cl per degree while the flow stays attached.",
-   "takeaway": "Aim for cruise a few degrees below stall and near the angle of best L/D. A section that must run close to stall leaves no margin for gusts.",
+   "text": "Angle of attack is the angle between the chord line and the oncoming air. Raising it turns the flow more and adds lift, by about 0.1 in cl per degree for a section at small angles in attached, low-speed flow.",
+   "takeaway": "Keep a margin to stall for gusts and turns. How large it has to be depends on the aircraft, its configuration and the mission.",
    "link": [
     "demos.html#uav/rankings",
     "See it on a real section"
@@ -65,7 +65,7 @@ window.KUTTA_TOPICS={
    "group": 0,
    "name": "Chord length",
    "model": "re",
-   "text": "The chord is the straight line from leading edge to trailing edge. Every coefficient is scaled by it, and doubling the chord doubles the Reynolds number.",
+   "text": "The chord is the straight line from leading edge to trailing edge. Section lift and drag coefficients are scaled by it, the moment coefficient by its square. Doubling the chord doubles the Reynolds number.",
    "takeaway": "Narrow, high-aspect-ratio wings cut induced drag but also lower the chord Reynolds number. On small aircraft that can cost more than it saves."
   },
   {
@@ -96,7 +96,7 @@ window.KUTTA_TOPICS={
    "group": 1,
    "name": "Aircraft CL and section cl",
    "model": "c:0",
-   "text": "CL describes the whole aircraft or wing: weight divided by dynamic pressure and wing area. Lowercase cl describes one slice of the wing. Along a real wing the local cl varies with planform, twist and distance from the tip.",
+   "text": "CL describes the whole aircraft or wing: lift divided by dynamic pressure and wing area. Lowercase cl describes one slice of the wing. Along a real wing the local cl varies with planform, twist and distance from the tip.",
    "takeaway": "Using CL in place of cl is a fair first guess for a simple untwisted wing. A lifting-line or AVL study gives the local values, which a study can then use directly.",
    "link": [
     "demos.html#uav/performance",
@@ -135,7 +135,7 @@ window.KUTTA_TOPICS={
    "group": 1,
    "name": "Pitching moment",
    "model": "c:4",
-   "text": "Section cm measures the twisting tendency about the quarter chord. Cambered sections are usually negative, meaning nose-down.",
+   "text": "Section cm measures the twisting tendency about the quarter chord. Ordinary cambered sections are usually negative, meaning nose-down.",
    "takeaway": "A strongly negative cm is a sign that trim will need attention. The tail load and trim drag themselves depend on tail arm, center of gravity and the whole aircraft. Tailless designs usually look for values near zero.",
    "link": [
     "demos.html#uav/trade/1",
@@ -165,7 +165,7 @@ window.KUTTA_TOPICS={
    "takeaway": "For trainers and hand-launched models, a gradual lift loss can matter more than a high peak. Predicted cl,max is less certain than attached-flow values, and anything past it is only indicative.",
    "link": [
     "demos.html#ga/rankings",
-    "Check cl,max in a ranking"
+    "See the largest angle each section needs"
    ]
   },
   {
@@ -237,7 +237,7 @@ window.KUTTA_TOPICS={
    "name": "Airfoils for endurance",
    "model": "sel",
    "text": "For a propeller aircraft, staying up longest means using the least power. That favors a high value of CL^1.5/CD, reached at a higher lift coefficient than best L/D. Jets do best near maximum L/D.",
-   "takeaway": "Weight low-speed performance above cruise, and check that the loiter cl keeps a margin below cl,max.",
+   "takeaway": "Weight low-speed performance above cruise, and check separately that the loiter cl keeps a margin below cl,max. Kutta’s ranking does not measure that margin.",
    "link": [
     "demos.html#uav",
     "Open the UAV study"
@@ -252,8 +252,8 @@ window.KUTTA_TOPICS={
    "text": "High-lift sections combine strong camber with a shape that keeps the flow attached. They allow slower landings or a smaller wing.",
    "takeaway": "Expect a larger pitching moment and more drag at low lift. Flaps on a moderate section may do the same job with less compromise.",
    "link": [
-    "demos.html#ga/trade/0",
-    "Plot maximum lift against efficiency"
+    "demos.html#uav/trade/0",
+    "Plot landing L/D against cruise L/D"
    ]
   },
   {
@@ -262,7 +262,7 @@ window.KUTTA_TOPICS={
    "group": 3,
    "name": "Airfoils for stability",
    "model": "sel",
-   "text": "A small section pitching moment removes one contribution to trim, but the section alone does not make an aircraft stable. Tail size and center of gravity decide that.",
+   "text": "A small section pitching moment removes one contribution to trim, but the section alone does not make an aircraft statically stable. That depends mostly on tail size and center of gravity.",
    "takeaway": "Prefer low |cm| when the tail is short or absent. Reflexed sections, whose trailing edge turns slightly upward, exist for this case.",
    "link": [
     "demos.html#ga/trade/1",
@@ -276,7 +276,7 @@ window.KUTTA_TOPICS={
    "name": "Structural and aerodynamic trade-offs",
    "model": "sel",
    "text": "A deeper section leaves more room for spars, fuel or batteries. Whether that saves weight depends on loads, materials and layout. More thickness usually costs some drag.",
-   "takeaway": "Look at the thickness where the spars will sit, not only the maximum. If a structural study gives you a minimum depth, enter it as a mandatory constraint.",
+   "takeaway": "Look at the thickness where the spars will sit, not only the maximum. The engine can use maximum thickness as a limit and as a preference.",
    "link": [
     "demos.html#ga/trade/2",
     "Plot thickness against efficiency"
@@ -286,33 +286,27 @@ window.KUTTA_TOPICS={
  "terms": [
   {
    "id": "conf",
-   "name": "Solver convergence confidence",
-   "text": "NeuralFoil reports roughly how likely XFOIL would be to converge at a point. It drops far from the data the network was trained on.",
+   "name": "Solver confidence",
+   "text": "NeuralFoil reports roughly how likely XFOIL would be to converge at a point. It drops far from the data the network was trained on. The ranking engine refuses a section when this value falls below 90% on the way to a target cl.",
    "takeaway": "It is not an error estimate. A value of 98% does not mean the numbers are within 2% of a wind tunnel."
   },
   {
    "id": "tie",
    "name": "Near ties",
    "text": "Scores that lie close together are flagged so that you do not read too much into the order. These studies use 3 points.",
-   "takeaway": "The threshold is a reading aid. It has not been derived from a statistical uncertainty model."
+   "takeaway": "The threshold is a reading aid. It has not been derived from a statistical uncertainty model. Small differences in score are not robust."
   },
   {
    "id": "method",
-   "name": "Relative and target-based scoring",
-   "text": "Relative scoring places each airfoil between the weakest and strongest passing candidate. Target-based scoring compares it with fixed limits. These studies use relative scoring.",
-   "takeaway": "Use relative scoring to separate a fixed list. Use targets when scores must stay the same as candidates come and go, or when “good enough” is known in advance."
+   "name": "How the score is made",
+   "text": "The engine first finds the angle of attack that gives each section the target cl in every phase. It then scores lift-to-drag ratio, pitching moment and thickness between two fixed reference values, one worth 0 and one worth 100. The phase weights and preference weights turn these into one number.",
+   "takeaway": "The reference values and weights are choices made for this example. A different mission needs its own. The score orders the sections within one study and has no meaning outside it."
   },
   {
    "id": "pareto",
    "name": "Pareto frontier",
-   "text": "A candidate is on the frontier when no other passing candidate is at least as good on both axes and better on one.",
-   "takeaway": "Every point on the frontier is a reasonable choice. Which one to take depends on how much of one quality you would give up for the other."
-  },
-  {
-   "id": "spar",
-   "name": "Spar packaging",
-   "text": "The section thickness at the chordwise positions where the spars sit. Multiplied by the local chord, it gives the depth available.",
-   "takeaway": "It is a geometric indicator only. Strength and stiffness depend on loads, materials, spar caps and skin, which need a structural analysis."
+   "text": "A candidate is on the frontier when no other eligible candidate is at least as good on both axes and better on one.",
+   "takeaway": "Every point on the frontier is a reasonable choice. Which one to take depends on how much of one quality you would give up for the other. The comparison is drawn for this page from the engine’s results. It does not change the score."
   }
  ]
 };

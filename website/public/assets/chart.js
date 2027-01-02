@@ -22,7 +22,7 @@
 </svg>
 <template data-if="tip"><div style="position: absolute; top: 4%; left: {{ tipL }}; right: {{ tipR }}; pointer-events: none; background: #ECEEF4; color: #08090C; padding: 8px 12px; font-size: 13px; line-height: 1.5; font-family: 'Geist Mono', monospace; white-space: nowrap; border-radius: 3px; z-index: 2"><div style="font-weight: 500">{{ tipHead }}</div><template data-for="r in tipRows"><div>{{ r.t }}</div></template></div></template>
 </div>
-<template data-if="legend"><div style="display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 6px 0 0 14%; font-size: 14px"><template data-for="s in lines"><span style="display: inline-flex; align-items: center; gap: 7px"><svg width="26" height="8" aria-hidden="true"><path d="M0 4H26" stroke="{{ s.color }}" stroke-width="{{ s.w }}" stroke-dasharray="{{ s.dash }}"></path></svg>{{ s.name }}</span></template><template data-if="hasTail"><span style="display: inline-flex; align-items: center; gap: 7px"><svg width="26" height="8" aria-hidden="true"><path d="M0 4H26" stroke="#A3A8B8" stroke-width="1.4" stroke-dasharray="1.5 4"></path></svg>Post-stall estimate</span></template></div></template>
+<template data-if="legend"><div style="display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 6px 0 0 14%; font-size: 14px"><template data-for="s in lines"><span style="display: inline-flex; align-items: center; gap: 7px"><svg width="26" height="8" aria-hidden="true"><path d="M0 4H26" stroke="{{ s.color }}" stroke-width="{{ s.w }}" stroke-dasharray="{{ s.dash }}"></path></svg>{{ s.name }}</span></template><template data-if="hasTail"><span style="display: inline-flex; align-items: center; gap: 7px"><svg width="26" height="8" aria-hidden="true"><path d="M0 4H26" stroke="#A3A8B8" stroke-width="1.4" stroke-dasharray="1.5 4"></path></svg>{{ tailName }}</span></template></div></template>
 </figure>`);
   function ticks(a, b, n) {
     const raw = (b - a) / n,
@@ -61,6 +61,7 @@
         learn: null,
         cur: "crosshair",
         hasTail: false,
+        tailName: "",
       };
     if (!q) return off;
     const S = q.series || [],
@@ -205,6 +206,7 @@
       })),
     });
     V.hasTail = S.some((s) => s.cut != null);
+    V.tailName = q.tail || "Post-stall estimate";
     V.bands = (q.bands || [])
       .map((b) => {
         const a = Math.max(x0, b.x0),
@@ -327,7 +329,7 @@
                 t:
                   (S.length > 1 ? s.name + "  " : q.ys + " ") +
                   n(y) +
-                  (s.cut != null && i >= s.cut ? "  post-stall" : ""),
+                  (s.cut != null && i >= s.cut ? "  " + (q.tail ? "not searched" : "post-stall") : ""),
               });
               break;
             }

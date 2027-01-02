@@ -43,7 +43,7 @@
     model: "concept",
     still: 4,
     warm: 2,
-    note: "The swirl uses a simple vortex shape: the center turns like a solid disk and the outer part turns more slowly with distance. The scenes are not to scale.",
+    note: "The swirl uses a simple, idealized vortex shape: the center turns like a solid disk and the outer part turns more slowly with distance. The scenes are not to scale.",
     controls: () => [
       {
         key: "scene",

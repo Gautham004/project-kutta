@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="How a solver shows that it has finished its homework, and what it does not show.">
+<meta name="description" content="How to judge whether a solver has finished its homework, and what that does not show.">
 <meta name="theme-color" content="#08090C">
 <title>Residuals and convergence | Project Kutta</title>
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
@@ -24,9 +24,9 @@
 <a class="skip" href="#main">Skip to content</a>
 <div class="hd" data-l="0" data-sc="0"><header class="fh">
 <a class="lg" href="../index.html" aria-label="Project Kutta home"><svg viewBox="0 0 34 14" width="34" height="14" aria-hidden="true"><path d="M1.5 8.2C2.4 3.4 8.6 1.4 15 2.2C21.6 3 27.6 5.8 32.5 9.4C24 10.6 5 12.6 1.5 8.2Z" fill="none" stroke="#ECEEF4" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Project Kutta</span></a>
-<nav class="nl" aria-label="Main"><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a></nav>
+<nav class="nl" aria-label="Main"><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="../validation.html">Verification</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a></nav>
 <div class="ac"><a class="od" href="../download.html">Get the desktop app</a><span class="dv" aria-hidden="true"></span><a class="ib tx" href="https://github.com/Gautham004/project-kutta" aria-label="Project Kutta on GitHub"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.61-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1.01.07 1.54 1.03 1.54 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.52 9.52 0 0 1 5 0c1.9-1.29 2.74-1.02 2.74-1.02.55 1.38.2 2.4.1 2.65a3.85 3.85 0 0 1 1.03 2.68c0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.86v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg><span>GitHub</span></a><button type="button" class="ib mb" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6H17M3 10H17M3 14H17"/></svg></button></div>
-<nav class="pn mn" id="menu" aria-label="Menu" hidden><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a><a class="ni" href="../download.html">Get the desktop app</a></nav>
+<nav class="pn mn" id="menu" aria-label="Menu" hidden><a class="ni" href="../demos.html">Demonstrations</a><a class="ni" href="../learn.html" aria-current="true">Learn</a><a class="ni" href="../guide.html">Tutorial</a><a class="ni" href="../validation.html">Verification</a><a class="ni" href="https://github.com/Gautham004/project-kutta/tree/main/docs">Documentation</a><a class="ni" href="../download.html">Get the desktop app</a></nav>
 </header></div>
 <!-- /static:header -->
 <main id="main" class="wrap lesson-page" data-lesson="residuals">
@@ -35,7 +35,7 @@
 <article>
 <header class="lesson-head">
 <h1>Residuals and convergence</h1>
-<p class="facts"><span>Intermediate</span><span>About 3 min</span><button type="button" class="x js-only" data-bookmark aria-pressed="false">Bookmark</button></p>
+<p class="facts"><span>Intermediate</span><span>About 4 min</span><button type="button" class="x js-only" data-bookmark aria-pressed="false">Bookmark</button></p>
 <p class="question">The error curve has dropped a million times. Is the answer right?</p>
 <p>Tune a guitar by ear and each turn of the peg brings you closer to the right note. When you stop hearing a difference, you stop. But you may still have the wrong song.</p>
 </header>
@@ -49,8 +49,8 @@
 <section>
 <h2>What is going on</h2>
 <p>The solver starts with a guess and improves it again and again. After each pass it checks how badly the current numbers violate the equations. That mismatch is the <a class="term" href="glossary.html#residual">residual</a>.</p>
-<p>When residuals fall and level off at a small value, the solution is said to have <em>converged</em>. More passes would not change it.</p>
-<p>This tells you that the equations <em>on this mesh</em> have been solved. It tells you nothing about whether the mesh was fine enough or the models suited the flow.</p>
+<p>A curve that has gone flat is not enough. It may have got stuck while the mismatch is still large. A solution counts as <em>converged</em> when several things are true together: the scaled residuals have fallen far below their starting value and below a limit set in advance, the results you care about no longer change, and mass, momentum and energy balance over the whole domain.</p>
+<p>Then the equations <em>on this mesh</em> have been solved well enough. It tells you nothing about whether the mesh was fine enough or the models suited the flow.</p>
 </section>
 <section>
 <h2>Try it</h2>
@@ -61,12 +61,13 @@
 </section>
 <section>
 <h2>Why engineers care</h2>
-<p>Watch lift and drag as well as residuals. They should settle to a steady value. If they keep swinging, the flow itself may be unsteady, as in <a href="vortex-shedding.html">vortex shedding</a>, and a steady solver is the wrong tool.</p>
+<p>Watch lift, drag and the overall mass balance as well as residuals. If they keep swinging, there are two possible causes. The numerics may be unstable: check mesh quality, step size, relaxation and scheme first. Or the flow itself may be unsteady, as in <a href="vortex-shedding.html">vortex shedding</a>, and then it needs a time-accurate simulation.</p>
 </section>
 <section>
 <h2>Easy to get wrong</h2>
 <dl class="myths">
-<div><dt>Small residuals mean a correct result.</dt><dd>They mean a finished calculation. A wrong angle of attack converges just as nicely as the right one.</dd></div>
+<div><dt>A residual curve that levels off has converged.</dt><dd>Only if it levels off low enough and the results are steady too. A high plateau means that the solver has stalled.</dd></div>
+<div><dt>Small residuals mean a correct result.</dt><dd>They are one indication, not proof, of iterative convergence. Even a converged calculation can be physically wrong, for example if its angle of attack is wrong.</dd></div>
 </dl>
 </section>
 <div class="level js-only" role="group" aria-label="Level of detail"><button type="button" class="g" data-level="intuitive" aria-pressed="true">Intuitive</button><button type="button" class="g" data-level="engineering" aria-pressed="false">Engineering</button><span class="s">Engineering opens the equations below in every lesson.</span></div>
@@ -94,10 +95,10 @@
 <p>Residuals are tiny, but drag still oscillates. What is the best next step?</p>
 <ol>
 <li><button type="button" class="answer" data-right="false">Report the last value</button></li>
-<li><button type="button" class="answer" data-right="true">Consider that the flow may be unsteady</button></li>
+<li><button type="button" class="answer" data-right="true">Check the numerics, then consider that the flow may be unsteady</button></li>
 <li><button type="button" class="answer" data-right="false">Make the domain smaller</button></li>
 </ol>
-<p class="why" role="status">A force that never settles often means the flow itself changes with time.</p>
+<p class="why" role="status">The swinging can come from an unstable calculation or from a flow that really changes with time. Rule out the first, then use a time-accurate simulation for the second.</p>
 </section>
 <section>
 <h2>Related lessons</h2>
@@ -110,6 +111,7 @@
 <section>
 <h2>References</h2>
 <ul class="references">
+<li><a class="x" href="https://www.grc.nasa.gov/WWW/wind/valid/tutorial/iterconv.html">Examining iterative convergence</a><span>NPARC Alliance CFD Verification and Validation, NASA Glenn Research Center</span></li>
 <li><a class="x" href="https://www.grc.nasa.gov/WWW/wind/valid/tutorial/errors.html">Uncertainty and error in CFD simulations</a><span>NPARC Alliance, hosted by NASA Glenn Research Center</span></li>
 <li><a class="x" href="https://www.grc.nasa.gov/WWW/wind/valid/tutorial/verassess.html">Verification assessment</a><span>NPARC Alliance, hosted by NASA Glenn Research Center</span></li>
 <li><a class="x" href="https://www.grc.nasa.gov/www/wind/valid/tutorial/tutorial.html">Tutorial on CFD verification and validation</a><span>NPARC Alliance, hosted by NASA Glenn Research Center</span></li>
